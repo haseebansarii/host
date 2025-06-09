@@ -46,12 +46,12 @@ const USAInterestForm = () => {
   };
 
   return (
-    <div className="bg-white border border-charcoal rounded-lg p-6 mt-6">
+    <div className="bg-white border border-black rounded-lg p-6 mt-6">
       <h3 className="text-xl font-bold text-black mb-4">Register Interest - USA Trip</h3>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid md:grid-cols-2 gap-4">
           <div>
-            <Label htmlFor="usa-name" className="text-charcoal">Name</Label>
+            <Label htmlFor="usa-name" className="text-black">Name</Label>
             <Input
               id="usa-name"
               name="name"
@@ -59,11 +59,11 @@ const USAInterestForm = () => {
               required
               value={formData.name}
               onChange={handleChange}
-              className="bg-white border-muted text-black focus:border-charcoal"
+              className="bg-white border-muted text-black focus:border-black"
             />
           </div>
           <div>
-            <Label htmlFor="usa-email" className="text-charcoal">Email</Label>
+            <Label htmlFor="usa-email" className="text-black">Email</Label>
             <Input
               id="usa-email"
               name="email"
@@ -71,14 +71,14 @@ const USAInterestForm = () => {
               required
               value={formData.email}
               onChange={handleChange}
-              className="bg-white border-muted text-black focus:border-charcoal"
+              className="bg-white border-muted text-black focus:border-black"
             />
           </div>
         </div>
         <Button 
           type="submit" 
           disabled={isSubmitting}
-          className="w-full bg-charcoal hover:bg-black text-white"
+          className="w-full bg-black hover:bg-matt-black text-white"
         >
           {isSubmitting ? "Adding to Waitlist..." : "Join USA Trip Waitlist"}
         </Button>

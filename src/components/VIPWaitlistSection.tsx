@@ -36,7 +36,7 @@ const VIPWaitlistSection = () => {
   };
 
   return (
-    <section className="px-6 py-16 bg-charcoal">
+    <section className="px-6 py-16 bg-black">
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Join the VIP Waitlist</h2>
         <p className="text-xl text-white mb-8">
@@ -60,7 +60,7 @@ const VIPWaitlistSection = () => {
             <Button 
               type="submit" 
               disabled={isSubmitting}
-              className="bg-black hover:bg-matt-black text-white px-8"
+              className="bg-white hover:bg-gray-100 text-black px-8"
             >
               {isSubmitting ? "Joining..." : "Join Waitlist"}
             </Button>

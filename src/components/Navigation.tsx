@@ -18,10 +18,10 @@ const Navigation = () => {
         </Link>
         
         <div className="hidden md:flex items-center space-x-8">
-          <Link to="/" className="text-white hover:text-charcoal transition-colors">
+          <Link to="/" className="text-white hover:text-gray-300 transition-colors">
             Home
           </Link>
-          <Link to="/contact" className="text-white hover:text-charcoal transition-colors">
+          <Link to="/contact" className="text-white hover:text-gray-300 transition-colors">
             Contact
           </Link>
           <Link to="/register">
