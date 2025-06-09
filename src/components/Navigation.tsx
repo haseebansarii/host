@@ -1,6 +1,5 @@
 
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   return (
@@ -23,11 +22,6 @@ const Navigation = () => {
           </Link>
           <Link to="/contact" className="text-white hover:text-gray-300 transition-colors">
             Contact
-          </Link>
-          <Link to="/register">
-            <Button variant="outline" className="border-white text-black bg-white hover:bg-gray-100 hover:text-black">
-              Register Interest
-            </Button>
           </Link>
         </div>
       </div>

@@ -2,17 +2,27 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Clock, Search, Users } from "lucide-react";
+import { Clock, Search, Users, Construction } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import USAInterestForm from "@/components/USAInterestForm";
-import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
-import VIPWaitlistSection from "@/components/VIPWaitlistSection";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-white text-black">
       <Navigation />
+      
+      {/* Construction Notice */}
+      <section className="bg-yellow-100 border-b border-yellow-300 px-6 py-4">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center mb-2">
+            <Construction className="w-6 h-6 text-yellow-600 mr-2" />
+            <h2 className="text-lg font-semibold text-yellow-800">Website Under Construction</h2>
+          </div>
+          <p className="text-yellow-700">
+            We're working on an exciting new version of our site. Check back soon for updates!
+          </p>
+        </div>
+      </section>
       
       {/* Hero Section */}
       <section className="relative px-6 py-20 md:py-32">
@@ -23,12 +33,6 @@ const Index = () => {
           <p className="text-xl md:text-2xl text-black mb-12 max-w-4xl mx-auto">
             Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
           </p>
-          
-          <Link to="/register">
-            <Button size="lg" className="bg-black hover:bg-matt-black text-white px-8 py-4 text-lg">
-              Register Interest
-            </Button>
-          </Link>
         </div>
       </section>
 
@@ -99,7 +103,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* USA Trip Section */}
+      {/* USA Trip Section - Info Only */}
       <section className="px-6 py-16 bg-muted">
         <div className="max-w-6xl mx-auto">
           <Card className="bg-white border-black">
@@ -111,17 +115,15 @@ const Index = () => {
               <blockquote className="text-2xl font-semibold text-black italic mb-8 text-center">
                 "Immerse yourself into some of America's most haunted destinations."
               </blockquote>
-              <div className="text-center mb-6">
-                <p className="text-lg font-semibold text-black">October/November 2026: Extra early bird opening soon…</p>
+              <div className="text-center">
+                <p className="text-lg font-semibold text-black">October/November 2026: More details coming soon</p>
               </div>
-              
-              <USAInterestForm />
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Tasmania Trip Section */}
+      {/* Tasmania Trip Section - Info Only */}
       <section className="px-6 py-16">
         <div className="max-w-6xl mx-auto">
           <Card className="bg-white border-black">
@@ -130,18 +132,13 @@ const Index = () => {
               <p className="text-lg text-black mb-8 max-w-4xl mx-auto leading-relaxed text-center">
                 More details coming soon
               </p>
-              <div className="text-center mb-6">
+              <div className="text-center">
                 <p className="text-lg font-semibold text-black">Starting Thursday, 12th February 2026</p>
               </div>
-              
-              <TasmaniaInterestForm />
             </CardContent>
           </Card>
         </div>
       </section>
-
-      {/* VIP Waitlist Section */}
-      <VIPWaitlistSection />
 
       <Footer />
     </div>
