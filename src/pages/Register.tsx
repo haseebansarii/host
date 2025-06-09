@@ -6,8 +6,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { UserCheck } from "lucide-react";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -23,9 +25,18 @@ const Register = () => {
     setIsSubmitting(true);
 
     try {
-      // Placeholder for Supabase integration
-      console.log("Form submission:", formData);
-      
+      const { error } = await supabase
+        .from('general_interest')
+        .insert([{
+          name: formData.name,
+          email: formData.email,
+          event_interest: formData.eventInterest
+        }]);
+
+      if (error) {
+        throw error;
+      }
+
       toast({
         title: "Interest Registered!",
         description: "Thank you for your interest. We'll be in touch soon.",
@@ -33,6 +44,7 @@ const Register = () => {
       
       setFormData({ name: "", email: "", eventInterest: "" });
     } catch (error) {
+      console.error('Error submitting general interest form:', error);
       toast({
         title: "Error",
         description: "Something went wrong. Please try again.",
@@ -58,15 +70,18 @@ const Register = () => {
         <div className="max-w-2xl mx-auto">
           <Card className="bg-white border-muted">
             <CardHeader className="text-center">
-              <CardTitle className="text-3xl text-black mb-2">Register Your Interest</CardTitle>
-              <p className="text-charcoal">
+              <div className="flex items-center justify-center mb-2">
+                <UserCheck className="w-8 h-8 text-black mr-3" />
+                <CardTitle className="text-3xl text-black">Register Your Interest</CardTitle>
+              </div>
+              <p className="text-black">
                 Join our community of paranormal travel enthusiasts
               </p>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <Label htmlFor="name" className="text-charcoal">Name</Label>
+                  <Label htmlFor="name" className="text-black">Name</Label>
                   <Input
                     id="name"
                     name="name"
@@ -74,12 +89,12 @@ const Register = () => {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="bg-white border-muted text-black focus:border-charcoal"
+                    className="bg-white border-muted text-black focus:border-black"
                   />
                 </div>
                 
                 <div>
-                  <Label htmlFor="email" className="text-charcoal">Email</Label>
+                  <Label htmlFor="email" className="text-black">Email</Label>
                   <Input
                     id="email"
                     name="email"
@@ -87,26 +102,26 @@ const Register = () => {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="bg-white border-muted text-black focus:border-charcoal"
+                    className="bg-white border-muted text-black focus:border-black"
                   />
                 </div>
                 
                 <div>
-                  <Label htmlFor="eventInterest" className="text-charcoal">Event Interest</Label>
+                  <Label htmlFor="eventInterest" className="text-black">Event Interest</Label>
                   <Textarea
                     id="eventInterest"
                     name="eventInterest"
                     placeholder="Tell us about what type of paranormal experiences interest you most..."
                     value={formData.eventInterest}
                     onChange={handleChange}
-                    className="bg-white border-muted text-black focus:border-charcoal min-h-[120px]"
+                    className="bg-white border-muted text-black focus:border-black min-h-[120px]"
                   />
                 </div>
                 
                 <Button 
                   type="submit" 
                   disabled={isSubmitting}
-                  className="w-full bg-charcoal hover:bg-black text-white py-3"
+                  className="w-full bg-black hover:bg-gray-800 text-white py-3"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Interest"}
                 </Button>

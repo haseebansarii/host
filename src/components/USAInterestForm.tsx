@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase";
+import { UserPlus } from "lucide-react";
 
 const USAInterestForm = () => {
   const [formData, setFormData] = useState({
@@ -18,9 +20,14 @@ const USAInterestForm = () => {
     setIsSubmitting(true);
 
     try {
-      // Placeholder for Supabase integration
-      console.log("USA Trip Interest:", formData);
-      
+      const { error } = await supabase
+        .from('usa_trip_interest')
+        .insert([formData]);
+
+      if (error) {
+        throw error;
+      }
+
       toast({
         title: "Interest Registered!",
         description: "You've been added to the USA trip waitlist. We'll notify you when early bird opens.",
@@ -28,6 +35,7 @@ const USAInterestForm = () => {
       
       setFormData({ name: "", email: "" });
     } catch (error) {
+      console.error('Error registering USA trip interest:', error);
       toast({
         title: "Error",
         description: "Something went wrong. Please try again.",
@@ -47,7 +55,10 @@ const USAInterestForm = () => {
 
   return (
     <div className="bg-white border border-black rounded-lg p-6 mt-6">
-      <h3 className="text-xl font-bold text-black mb-4">Register Interest - USA Trip</h3>
+      <div className="flex items-center mb-4">
+        <UserPlus className="w-5 h-5 text-black mr-2" />
+        <h3 className="text-xl font-bold text-black">Register Interest - USA Trip</h3>
+      </div>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid md:grid-cols-2 gap-4">
           <div>
@@ -78,7 +89,7 @@ const USAInterestForm = () => {
         <Button 
           type="submit" 
           disabled={isSubmitting}
-          className="w-full bg-black hover:bg-matt-black text-white"
+          className="w-full bg-black hover:bg-gray-800 text-white"
         >
           {isSubmitting ? "Adding to Waitlist..." : "Join USA Trip Waitlist"}
         </Button>

@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase";
+import { Mail } from "lucide-react";
 
 const VIPWaitlistSection = () => {
   const [email, setEmail] = useState("");
@@ -15,16 +17,28 @@ const VIPWaitlistSection = () => {
     setIsSubmitting(true);
 
     try {
-      // Placeholder for Supabase integration
-      console.log("VIP Waitlist signup:", email);
-      
-      toast({
-        title: "Welcome to the VIP Waitlist!",
-        description: "You'll be the first to know about new events and early bird discounts.",
-      });
-      
-      setEmail("");
+      const { error } = await supabase
+        .from('vip_waitlist')
+        .insert([{ email }]);
+
+      if (error) {
+        if (error.code === '23505') { // Unique constraint violation
+          toast({
+            title: "Already subscribed!",
+            description: "This email is already on our VIP waitlist.",
+          });
+        } else {
+          throw error;
+        }
+      } else {
+        toast({
+          title: "Welcome to the VIP Waitlist!",
+          description: "You'll be the first to know about new events and early bird discounts.",
+        });
+        setEmail("");
+      }
     } catch (error) {
+      console.error('Error adding to VIP waitlist:', error);
       toast({
         title: "Error",
         description: "Something went wrong. Please try again.",
@@ -38,7 +52,10 @@ const VIPWaitlistSection = () => {
   return (
     <section className="px-6 py-16 bg-black">
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Join the VIP Waitlist</h2>
+        <div className="flex items-center justify-center mb-4">
+          <Mail className="w-8 h-8 text-white mr-3" />
+          <h2 className="text-3xl md:text-4xl font-bold text-white">Join the VIP Waitlist</h2>
+        </div>
         <p className="text-xl text-white mb-8">
           Be the first to know where and when our events are happening and early bird discounts.
         </p>
