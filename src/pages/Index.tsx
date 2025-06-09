@@ -128,7 +128,7 @@ const Index = () => {
             <CardContent className="p-12">
               <h2 className="text-4xl font-bold mb-8 text-black text-center">Tasmania Paranormal Getaway</h2>
               <p className="text-lg text-black mb-8 max-w-4xl mx-auto leading-relaxed text-center">
-                Discover the haunted history of Tasmania's most mysterious locations. From the eerie corridors of Port Arthur Historic Site to the ghostly tales of Hobart's underground tunnels, experience the island's dark past through guided paranormal investigations and historical tours.
+                More details coming soon
               </p>
               <div className="text-center mb-6">
                 <p className="text-lg font-semibold text-black">Starting Thursday, 12th February 2026</p>

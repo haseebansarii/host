@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   return (
-    <nav className="px-6 py-4 bg-black border-b border-muted">
+    <nav className="px-6 py-4 bg-black border-b border-black">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
           <img 
@@ -25,7 +25,7 @@ const Navigation = () => {
             Contact
           </Link>
           <Link to="/register">
-            <Button variant="outline" className="border-white text-white hover:bg-white hover:text-black">
+            <Button variant="outline" className="border-white text-black bg-white hover:bg-gray-100 hover:text-black">
               Register Interest
             </Button>
           </Link>
