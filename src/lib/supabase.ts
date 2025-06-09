@@ -2,18 +2,8 @@
 import { createClient } from '@supabase/supabase-js'
 
 // Supabase configuration
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-
-// More helpful error message if environment variables are missing
-if (!supabaseUrl || !supabaseKey) {
-  console.error('Missing Supabase environment variables:')
-  console.error('VITE_SUPABASE_URL:', supabaseUrl ? '✓ Set' : '✗ Missing')
-  console.error('VITE_SUPABASE_ANON_KEY:', supabaseKey ? '✓ Set' : '✗ Missing')
-  console.error('Please add these in your Lovable project secrets or Supabase dashboard')
-  
-  throw new Error(`Missing Supabase environment variables. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your project settings.`)
-}
+const supabaseUrl = 'https://nfqsauqbygdrwswfzqjz.supabase.co'
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5mcXNhdXFieWdkcndzd2Z6cWp6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDk0NDUxODAsImV4cCI6MjA2NTAyMTE4MH0.9Yt6FG81460IxtoJyUZfvsOjB9fHWQHhO3y6w899L3E'
 
 export const supabase = createClient(supabaseUrl, supabaseKey)
 
