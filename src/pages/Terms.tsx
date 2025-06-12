@@ -1,31 +1,30 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
 const Terms = () => {
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
         <div className="max-w-4xl mx-auto">
-          <Card className="bg-white border-muted">
+          <Card className="bg-card border-border animate-fade-in-up">
             <CardHeader>
-              <CardTitle className="text-3xl text-black">Terms & Conditions</CardTitle>
-              <p className="text-charcoal mt-2">
+              <CardTitle className="text-3xl text-foreground">Terms & Conditions</CardTitle>
+              <p className="text-muted-foreground mt-2">
                 The Trustee for the RCKC Family Trust trading as Paranormal Holiday<br />
                 ABN: 85 601 135 707<br />
                 rob@athleticahq.com.au
               </p>
             </CardHeader>
-            <CardContent className="space-y-6 text-charcoal prose prose-charcoal max-w-none">
+            <CardContent className="space-y-6 text-muted-foreground prose prose-invert max-w-none">
               <p>
                 These Terms and Conditions apply to any order placed by a Customer for the provision of the Service by The Trustee for the RCKC Family Trust trading as Paranormal Holiday.
               </p>
               
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">Definitions</h3>
+                <h3 className="text-lg font-semibold text-foreground">Definitions</h3>
                 
                 <div className="space-y-3">
                   <p><strong>"Agreement"</strong> shall mean these Terms and Conditions together with the Application Form and Information;</p>
@@ -47,7 +46,7 @@ const Terms = () => {
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">1. Acceptance</h3>
+                <h3 className="text-lg font-semibold text-foreground">1. Acceptance</h3>
                 <p>1.1. The following shall be deemed acceptance by the Customer of the Agreement:</p>
                 <ul className="list-disc ml-6 space-y-2">
                   <li>1.1.1. the Customer completing an Application Form with the Customer's signature, or acceptance in the case of an online form;</li>
@@ -59,24 +58,24 @@ const Terms = () => {
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">2. Price</h3>
+                <h3 className="text-lg font-semibold text-foreground">2. Price</h3>
                 <p>2.1. The cost payable by the Customer to the Service Provider for the Service is the total cost of services as specified in the Application Form.</p>
                 <p>2.2. All prices are subject to alteration at any time by airlines or Third Party Providers due to currency fluctuations and any other reason. No surcharges in respect of currency deterioration will be made once full payment has been received by the Service Provider.</p>
                 <p>2.3. Prices are subject to booking at least ninety (90) days in advance of the departure date of the Service.</p>
               </div>
               
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold text-black">3. Deposit and payment</h3>
+                <h3 className="text-lg font-semibold text-foreground">3. Deposit and payment</h3>
                 <p>3.1. A deposit of $800.00 per person, or any other amount specified in writing by the Service Provider, is required immediately upon submission of the Application Form by the Customer. This deposit is non-refundable unless otherwise specified in this Agreement.</p>
               </div>
               
-              <div className="bg-muted p-6 rounded-lg">
-                <p className="text-sm text-charcoal">
+              <div className="bg-muted/30 p-6 rounded-lg">
+                <p className="text-sm text-muted-foreground">
                   <strong>Note:</strong> This is a condensed version of the full Terms & Conditions. The complete terms contain additional clauses covering payment schedules, cancellation policies, travel insurance requirements, health and fitness requirements, liability limitations, dispute resolution, and other important conditions. For the complete terms, please contact us directly.
                 </p>
               </div>
               
-              <p className="text-sm text-charcoal italic">
+              <p className="text-sm text-muted-foreground italic">
                 © Clarke Hemmerling Lawyers 2017
               </p>
             </CardContent>

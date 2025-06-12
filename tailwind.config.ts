@@ -68,7 +68,8 @@ export default {
 				},
 				charcoal: 'hsl(var(--charcoal))',
 				'matt-black': 'hsl(var(--matt-black))',
-				ivory: 'hsl(var(--ivory))'
+				ivory: 'hsl(var(--ivory))',
+				yellow: 'hsl(var(--yellow))'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

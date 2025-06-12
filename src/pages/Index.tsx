@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { BookOpen, Ghost, MapPin, Construction } from "lucide-react";
+import { BookOpen, Ghost, Users, Construction } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -12,13 +12,13 @@ const Index = () => {
       <Navigation />
       
       {/* Construction Notice */}
-      <section className="bg-accent border-b border-border px-6 py-4">
+      <section className="bg-yellow/20 border-b border-border px-6 py-4">
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center mb-2">
-            <Construction className="w-6 h-6 text-primary mr-2" />
-            <h2 className="text-lg font-semibold text-foreground">Website Under Construction</h2>
+            <Construction className="w-6 h-6 text-yellow mr-2" />
+            <h2 className="text-lg font-semibold text-yellow">Website Under Construction</h2>
           </div>
-          <p className="text-muted-foreground">
+          <p className="text-yellow/80">
             We're working on an exciting new version of our site. Check back soon for updates!
           </p>
         </div>
@@ -26,7 +26,7 @@ const Index = () => {
       
       {/* Hero Section */}
       <section className="relative px-6 py-20 md:py-32">
-        <div className="max-w-6xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center animate-fade-in-up">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">
             Paranormal Holiday
           </h1>
@@ -41,16 +41,16 @@ const Index = () => {
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-8">
             {/* History Card */}
-            <Card className="bg-card border-border hover:border-primary transition-all duration-300">
+            <Card className="bg-card border-border hover:border-primary transition-all duration-300 animate-slide-in">
               <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 animate-float">
                   <BookOpen className="w-8 h-8 text-primary-foreground" />
                 </div>
                 <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                   <img 
                     src="/lovable-uploads/75bad374-f637-42a4-8e46-4c2586f5e6ef.png" 
                     alt="Historical Cemetery Site" 
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">History</h3>
@@ -61,16 +61,16 @@ const Index = () => {
             </Card>
 
             {/* Paranormal Card */}
-            <Card className="bg-card border-border hover:border-primary transition-all duration-300">
+            <Card className="bg-card border-border hover:border-primary transition-all duration-300 animate-slide-in animate-delay-200">
               <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 animate-float animate-delay-200">
                   <Ghost className="w-8 h-8 text-primary-foreground" />
                 </div>
                 <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                   <img 
                     src="/lovable-uploads/fa16fee3-8ff4-4e74-87de-a8cdf31b6d76.png" 
                     alt="Prison Cell Investigation" 
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Paranormal</h3>
@@ -81,16 +81,16 @@ const Index = () => {
             </Card>
 
             {/* Travel Card */}
-            <Card className="bg-card border-border hover:border-primary transition-all duration-300">
+            <Card className="bg-card border-border hover:border-primary transition-all duration-300 animate-slide-in animate-delay-400">
               <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                  <MapPin className="w-8 h-8 text-primary-foreground" />
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 animate-float animate-delay-400">
+                  <Users className="w-8 h-8 text-primary-foreground" />
                 </div>
                 <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                   <img 
                     src="/lovable-uploads/65276865-9bdf-4c95-83f9-909bbcea53cb.png" 
                     alt="Travel Group in Desert" 
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <h3 className="text-2xl font-bold mb-4 text-foreground">Travel</h3>
@@ -103,27 +103,38 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Tasmania Trip Section - Now First */}
-      <section className="px-6 py-16 bg-muted">
+      {/* Tasmania Trip Section */}
+      <section className="px-6 py-16 bg-muted/30">
         <div className="max-w-6xl mx-auto">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-border animate-fade-in-up">
             <CardContent className="p-12">
               <h2 className="text-4xl font-bold mb-8 text-foreground text-center">Tasmania Paranormal Getaway</h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
                 More details coming soon
               </p>
-              <div className="text-center">
+              <div className="text-center mb-8">
                 <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
+              </div>
+              
+              {/* Tasmania Event Images */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                      <span className="text-sm">Event Image {i}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* USA Trip Section - Now Second */}
+      {/* USA Trip Section */}
       <section className="px-6 py-16">
         <div className="max-w-6xl mx-auto">
-          <Card className="bg-card border-border">
+          <Card className="bg-card border-border animate-fade-in-up">
             <CardContent className="p-12">
               <h2 className="text-4xl font-bold mb-8 text-foreground text-center">USA Paranormal Road Trip</h2>
               <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
@@ -132,8 +143,19 @@ const Index = () => {
               <blockquote className="text-2xl font-semibold text-foreground italic mb-8 text-center">
                 "Immerse yourself into some of America's most haunted destinations."
               </blockquote>
-              <div className="text-center">
+              <div className="text-center mb-8">
                 <p className="text-lg font-semibold text-foreground">6th November 2026: More details coming soon</p>
+              </div>
+              
+              {/* USA Event Images */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+                      <span className="text-sm">Event Image {i}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>

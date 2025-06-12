@@ -6,35 +6,65 @@ import Footer from "@/components/Footer";
 
 const Contact = () => {
   return (
-    <div className="min-h-screen bg-white text-black">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
-        <div className="max-w-4xl mx-auto">
-          <Card className="bg-white border-muted">
+        <div className="max-w-2xl mx-auto">
+          <Card className="bg-card border-border animate-fade-in-up">
             <CardHeader className="text-center">
-              <CardTitle className="text-3xl text-black mb-2">Contact Us</CardTitle>
-              <p className="text-charcoal">
-                Get in touch for any questions about our paranormal travel experiences
+              <CardTitle className="text-3xl text-foreground mb-4">Get In Touch</CardTitle>
+              <p className="text-muted-foreground text-lg">
+                Ready to embark on your paranormal adventure?
               </p>
             </CardHeader>
-            <CardContent className="text-center space-y-8">
-              <div className="flex items-center justify-center space-x-3">
-                <Mail className="w-6 h-6 text-charcoal" />
-                <span className="text-xl">
-                  For any questions, please contact Rob at{" "}
-                  <a 
-                    href="mailto:rob@athleticahq.com.au" 
-                    className="text-charcoal hover:text-black transition-colors underline"
-                  >
-                    rob@athleticahq.com.au
-                  </a>
-                </span>
+            <CardContent className="text-center space-y-8 p-8">
+              <div className="bg-muted/30 rounded-lg p-6">
+                <div className="flex items-center justify-center space-x-3 mb-4">
+                  <Mail className="w-6 h-6 text-primary" />
+                  <span className="text-lg font-semibold text-foreground">Email Us</span>
+                </div>
+                <a 
+                  href="mailto:rob@athleticahq.com.au" 
+                  className="text-primary hover:text-primary/80 transition-colors text-lg font-medium underline"
+                >
+                  rob@athleticahq.com.au
+                </a>
               </div>
               
-              <p className="text-charcoal">
-                Or reach out via our social media channels
-              </p>
+              <div className="text-center">
+                <p className="text-muted-foreground mb-4">
+                  Or connect with us on social media
+                </p>
+                <div className="flex justify-center space-x-4">
+                  <a 
+                    href="https://instagram.com/paranormalholiday" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-primary hover:text-primary/80 transition-colors"
+                  >
+                    Instagram
+                  </a>
+                  <span className="text-muted-foreground">•</span>
+                  <a 
+                    href="https://facebook.com/paranormalgetaway" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-primary hover:text-primary/80 transition-colors"
+                  >
+                    Facebook
+                  </a>
+                  <span className="text-muted-foreground">•</span>
+                  <a 
+                    href="https://youtube.com/@RobcoadAdventures" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-primary hover:text-primary/80 transition-colors"
+                  >
+                    YouTube
+                  </a>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>

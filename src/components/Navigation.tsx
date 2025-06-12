@@ -1,5 +1,6 @@
 
 import { Link } from "react-router-dom";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const Navigation = () => {
   return (
@@ -23,6 +24,10 @@ const Navigation = () => {
           <Link to="/contact" className="text-foreground hover:text-muted-foreground transition-colors">
             Contact
           </Link>
+          <Link to="/login" className="text-foreground hover:text-muted-foreground transition-colors">
+            Login
+          </Link>
+          <ThemeToggle />
         </div>
       </div>
     </nav>
