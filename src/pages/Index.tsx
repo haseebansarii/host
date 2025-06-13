@@ -1,7 +1,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Construction, Clock, MapPin, Users } from "lucide-react";
+import { Construction, Clock, MapPin, Users, Ghost } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -70,9 +70,7 @@ const Index = () => {
                   />
                 </div>
                 <div className="flex items-center justify-center mb-4">
-                  <div className="w-6 h-6 text-primary mr-3 flex items-center justify-center">
-                    👻
-                  </div>
+                  <Ghost className="w-6 h-6 text-primary mr-3" />
                   <h3 className="text-2xl font-bold text-foreground">Paranormal</h3>
                 </div>
                 <p className="text-muted-foreground">
@@ -150,8 +148,11 @@ const Index = () => {
               <blockquote className="text-2xl font-semibold text-foreground italic mb-8 text-center">
                 "Immerse yourself into some of America's most haunted destinations."
               </blockquote>
+              <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
+                More details coming soon
+              </p>
               <div className="text-center mb-8">
-                <p className="text-lg font-semibold text-foreground">6th November 2026: More details coming soon</p>
+                <p className="text-lg font-semibold text-foreground">Starting Friday, 6th November 2026</p>
               </div>
               
               {/* USA Event Images */}
