@@ -10,19 +10,6 @@ const Index = () => {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
-      {/* Construction Notice */}
-      <section className="bg-yellow/20 border-b border-border px-6 py-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="flex items-center justify-center mb-2">
-            <Construction className="w-6 h-6 text-yellow mr-2" />
-            <h2 className="text-lg font-semibold text-yellow">Website Under Construction</h2>
-          </div>
-          <p className="text-yellow/80">
-            We're working on an exciting new version of our site. Check back soon for updates!
-          </p>
-        </div>
-      </section>
-      
       {/* Hero Section */}
       <section className="relative px-6 py-20 md:py-32">
         <div className="max-w-6xl mx-auto text-center animate-fade-in-up">
@@ -31,6 +18,19 @@ const Index = () => {
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-4xl mx-auto">
             Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
+          </p>
+        </div>
+      </section>
+
+      {/* Construction Notice */}
+      <section className="bg-[#403514] border-b border-border px-6 py-4">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center mb-2">
+            <Construction className="w-6 h-6 text-[#E7B008] mr-2" />
+            <h2 className="text-lg font-semibold text-[#E7B008]">Website Under Construction</h2>
+          </div>
+          <p className="text-[#E7B008]/80">
+            We're working on an exciting new version of our site. Check back soon for updates!
           </p>
         </div>
       </section>
@@ -221,14 +221,18 @@ const Index = () => {
                   />
                 </div>
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground bg-muted">
-                    <span className="text-sm">Event Image 5</span>
-                  </div>
+                  <img 
+                    src="/lovable-uploads/a0dd8728-eb38-4404-90cf-8b819b9bbaaf.png"
+                    alt="Desert Ghost Art Installation"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground bg-muted">
-                    <span className="text-sm">Event Image 6</span>
-                  </div>
+                  <img 
+                    src="/lovable-uploads/f838d783-ddb4-433a-94ea-aa74aef710d1.png"
+                    alt="Zak Bagan's Haunted Museum"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </CardContent>

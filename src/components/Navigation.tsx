@@ -17,7 +17,7 @@ const Navigation = () => {
   const isMobile = useIsMobile();
 
   return (
-    <nav className="px-6 py-4 bg-background border-b border-border">
+    <nav className="px-6 py-4 bg-[#403514] border-b border-border">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
           <img 
@@ -25,20 +25,20 @@ const Navigation = () => {
             alt="Paranormal Holiday Logo" 
             className="h-10 w-10"
           />
-          <span className="text-2xl font-bold text-foreground">
+          <span className="text-2xl font-bold text-[#E7B008]">
             Paranormal Holiday
           </span>
         </Link>
         
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-8">
-          <Link to="/" className="text-foreground hover:text-muted-foreground transition-colors">
+          <Link to="/" className="text-[#E7B008] hover:text-[#E7B008]/80 transition-colors">
             Home
           </Link>
-          <Link to="/contact" className="text-foreground hover:text-muted-foreground transition-colors">
+          <Link to="/contact" className="text-[#E7B008] hover:text-[#E7B008]/80 transition-colors">
             Contact
           </Link>
-          <Link to="/login" className="text-foreground hover:text-muted-foreground transition-colors">
+          <Link to="/login" className="text-[#E7B008] hover:text-[#E7B008]/80 transition-colors">
             Login
           </Link>
           <ThemeToggle />
@@ -50,7 +50,7 @@ const Navigation = () => {
             <ThemeToggle />
             <Drawer>
               <DrawerTrigger asChild>
-                <Button variant="ghost" size="sm" className="h-9 w-9 px-0">
+                <Button variant="ghost" size="sm" className="h-9 w-9 px-0 text-[#E7B008] hover:text-[#E7B008]/80 hover:bg-[#E7B008]/10">
                   <Menu className="h-5 w-5" />
                   <span className="sr-only">Toggle menu</span>
                 </Button>
