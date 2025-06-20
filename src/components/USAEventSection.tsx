@@ -25,7 +25,7 @@ const USAEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Friday, 6th November 2026</p>
             </div>
             
-            {/* USA Event Images */}
+            {/* USA Event Images - Corrected */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 

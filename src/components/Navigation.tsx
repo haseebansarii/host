@@ -17,13 +17,13 @@ const Navigation = () => {
   const isMobile = useIsMobile();
 
   return (
-    <nav className="px-6 py-4 bg-background border-b border-border">
+    <nav className="sticky top-0 z-50 px-6 py-6 bg-background border-b border-border">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
           <img 
-            src="/lovable-uploads/8b3c0821-2b1f-491f-a216-6e6ca21a9386.png" 
+            src="/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png" 
             alt="Paranormal Holiday Logo" 
-            className="h-10 w-10"
+            className="h-12 w-auto"
           />
         </Link>
         

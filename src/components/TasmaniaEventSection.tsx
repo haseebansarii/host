@@ -1,6 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin } from "lucide-react";
+import { MapPin, Ghost } from "lucide-react";
 
 const TasmaniaEventSection = () => {
   return (
@@ -19,7 +19,7 @@ const TasmaniaEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
             </div>
             
-            {/* Tasmania Event Images */}
+            {/* Tasmania Event Images - Corrected */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
@@ -62,6 +62,48 @@ const TasmaniaEventSection = () => {
                   alt="Tasmania Prison Stone Wall"
                   className="w-full h-full object-cover"
                 />
+              </div>
+            </div>
+
+            {/* Tasmania Itinerary Preview Section */}
+            <div className="mt-16 pt-12 border-t border-border">
+              <div className="text-center mb-12">
+                <h3 className="text-3xl font-bold text-foreground mb-4">Where We're Going in Tasmania... <Ghost className="inline-block w-8 h-8 ml-2" /></h3>
+                <p className="text-muted-foreground">A preview of our haunted destinations</p>
+              </div>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Port Arthur Historic Site</p>
+                    <p className="text-sm text-muted-foreground">Key Stop</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Coal Mines Historic Site</p>
+                    <p className="text-sm text-muted-foreground">Day Visit</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Hobart Penitentiary</p>
+                    <p className="text-sm text-muted-foreground">Key Stop</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Richmond Gaol</p>
+                    <p className="text-sm text-muted-foreground">Day Visit</p>
+                  </div>
+                </div>
               </div>
             </div>
           </CardContent>
