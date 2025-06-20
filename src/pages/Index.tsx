@@ -122,34 +122,6 @@ const Index = () => {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                   <img 
-                    src="/lovable-uploads/bc08f67a-98a2-49a6-861d-b32448f65e49.png"
-                    alt="Tasmania Historic Prison Ruins"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                  <img 
-                    src="/lovable-uploads/d385394e-cea5-4a7f-bc0a-c0de71204322.png"
-                    alt="Tasmania Historic Prison Building"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                  <img 
-                    src="/lovable-uploads/4c00d34b-5cbc-4b56-bb40-0c8532977dfe.png"
-                    alt="Tasmania Historic Stone Building"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                  <img 
-                    src="/lovable-uploads/08749b4c-c7d7-430a-bb67-ad1a2b525664.png"
-                    alt="Tasmania Prison Corridor"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                  <img 
                     src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png"
                     alt="Tasmania Historic Prison at Night"
                     className="w-full h-full object-cover"
@@ -157,8 +129,36 @@ const Index = () => {
                 </div>
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                   <img 
+                    src="/lovable-uploads/ec7e970f-a6d3-4415-9012-ce6507aa6a3b.png"
+                    alt="Tasmania Historic Stone Ruins"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/6b12c533-215e-4f16-9c0d-0dd51406acb2.png"
+                    alt="Tasmania Prison Cell Corridor"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
                     src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png"
-                    alt="Tasmania Dark Prison Tunnel"
+                    alt="Tasmania Dark Underground Tunnel"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/82af071b-71ca-4384-9254-235f632fc495.png"
+                    alt="Tasmania Historic Building"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png"
+                    alt="Tasmania Prison Stone Wall"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -191,31 +191,31 @@ const Index = () => {
               </div>
               
               {/* USA Event Images */}
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                   <img 
-                    src="/lovable-uploads/82af071b-71ca-4384-9254-235f632fc495.png"
+                    src="/lovable-uploads/4c00d34b-5cbc-4b56-bb40-0c8532977dfe.png"
                     alt="Winchester Mystery House"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                   <img 
-                    src="/lovable-uploads/ec7e970f-a6d3-4415-9012-ce6507aa6a3b.png"
+                    src="/lovable-uploads/d385394e-cea5-4a7f-bc0a-c0de71204322.png"
                     alt="USS Hornet Aircraft Carrier"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                   <img 
-                    src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png"
+                    src="/lovable-uploads/08749b4c-c7d7-430a-bb67-ad1a2b525664.png"
                     alt="Alcatraz Prison Cell Block"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                   <img 
-                    src="/lovable-uploads/6b12c533-215e-4f16-9c0d-0dd51406acb2.png"
+                    src="/lovable-uploads/bc08f67a-98a2-49a6-861d-b32448f65e49.png"
                     alt="Old Washoe Club Virginia City"
                     className="w-full h-full object-cover"
                   />
@@ -233,6 +233,95 @@ const Index = () => {
                     alt="Zak Bagan's Haunted Museum"
                     className="w-full h-full object-cover"
                   />
+                </div>
+              </div>
+
+              {/* Itinerary Preview Section */}
+              <div className="mt-16 pt-12 border-t border-border">
+                <div className="text-center mb-12">
+                  <h3 className="text-3xl font-bold text-foreground mb-4">Where We're Going... <Ghost className="inline-block w-8 h-8 ml-2" /></h3>
+                  <p className="text-muted-foreground">A preview of our haunted destinations</p>
+                </div>
+                
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Winchester Mystery House</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">USS Hornet – Haunted Aircraft Carrier</p>
+                      <p className="text-sm text-muted-foreground">Overnight Stay</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Alcatraz Prison</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Golden Gate Bridge</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Old Washoe Club</p>
+                      <p className="text-sm text-muted-foreground">Overnight Stay</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Mackie Mansion</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Goldfield Hotel</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Goldfield High School</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Amargosa Opera House</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Pioneer Saloon</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                    <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                    <div>
+                      <p className="font-semibold text-foreground">Zak Bagans' The Haunted Museum</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </CardContent>
