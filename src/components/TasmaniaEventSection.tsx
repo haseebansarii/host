@@ -19,8 +19,8 @@ const TasmaniaEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
             </div>
             
-            {/* Tasmania Event Images - Corrected */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+            {/* Tasmania Event Images - Only the 2 correct ones */}
+            <div className="grid grid-cols-2 gap-4 mt-8 max-w-2xl mx-auto">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
                   src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png"
@@ -30,36 +30,8 @@ const TasmaniaEventSection = () => {
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/ec7e970f-a6d3-4415-9012-ce6507aa6a3b.png"
-                  alt="Tasmania Historic Stone Ruins"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/6b12c533-215e-4f16-9c0d-0dd51406acb2.png"
-                  alt="Tasmania Prison Cell Corridor"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
                   src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png"
                   alt="Tasmania Dark Underground Tunnel"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/82af071b-71ca-4384-9254-235f632fc495.png"
-                  alt="Tasmania Historic Building"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png"
-                  alt="Tasmania Prison Stone Wall"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -77,7 +49,6 @@ const TasmaniaEventSection = () => {
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Port Arthur Historic Site</p>
-                    <p className="text-sm text-muted-foreground">Key Stop</p>
                   </div>
                 </div>
                 
@@ -85,7 +56,6 @@ const TasmaniaEventSection = () => {
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Coal Mines Historic Site</p>
-                    <p className="text-sm text-muted-foreground">Day Visit</p>
                   </div>
                 </div>
                 
@@ -93,7 +63,6 @@ const TasmaniaEventSection = () => {
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Hobart Penitentiary</p>
-                    <p className="text-sm text-muted-foreground">Key Stop</p>
                   </div>
                 </div>
                 
@@ -101,7 +70,6 @@ const TasmaniaEventSection = () => {
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Richmond Gaol</p>
-                    <p className="text-sm text-muted-foreground">Day Visit</p>
                   </div>
                 </div>
               </div>
