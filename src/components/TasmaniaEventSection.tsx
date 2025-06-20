@@ -19,8 +19,8 @@ const TasmaniaEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
             </div>
             
-            {/* Tasmania Event Images - Only the 2 correct ones */}
-            <div className="grid grid-cols-2 gap-4 mt-8 max-w-2xl mx-auto">
+            {/* Tasmania Event Images - All 9 images */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
                   src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png"
@@ -32,6 +32,55 @@ const TasmaniaEventSection = () => {
                 <img 
                   src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png"
                   alt="Tasmania Dark Underground Tunnel"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/99da6649-3d08-4a66-9743-c427409f4ecb.png"
+                  alt="Tasmania Historic Stone Prison Building"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/3a9d5d29-6717-4054-a0f2-d502674ba0ca.png"
+                  alt="Tasmania Historic Ruins with Tower"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/d17ab2f4-cf1e-4cd3-bc36-4b8c37bccebb.png"
+                  alt="Tasmania Historic Brick Tower"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/eef33603-dcb1-464c-89d1-427826a4794d.png"
+                  alt="Tasmania Prison Corridor Interior"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/c4073a85-3a13-4fca-84d2-a80f69168dfe.png"
+                  alt="Tasmania Historic Church Ruins"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/8eeb839b-33bf-41a9-a4e7-5e492fafd530.png"
+                  alt="Tasmania Historic Prison Windows View"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/3a901173-96bc-4235-95b9-c0a756235a1f"
+                  alt="Tasmania Historic Building at Night"
                   className="w-full h-full object-cover"
                 />
               </div>
