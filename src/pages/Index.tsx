@@ -120,13 +120,48 @@ const Index = () => {
               
               {/* Tasmania Event Images */}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                      <span className="text-sm">Event Image {i}</span>
-                    </div>
-                  </div>
-                ))}
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/bc08f67a-98a2-49a6-861d-b32448f65e49.png"
+                    alt="Tasmania Historic Prison Ruins"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/d385394e-cea5-4a7f-bc0a-c0de71204322.png"
+                    alt="Tasmania Historic Prison Building"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/4c00d34b-5cbc-4b56-bb40-0c8532977dfe.png"
+                    alt="Tasmania Historic Stone Building"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/08749b4c-c7d7-430a-bb67-ad1a2b525664.png"
+                    alt="Tasmania Prison Corridor"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png"
+                    alt="Tasmania Historic Prison at Night"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png"
+                    alt="Tasmania Dark Prison Tunnel"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -157,13 +192,44 @@ const Index = () => {
               
               {/* USA Event Images */}
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                      <span className="text-sm">Event Image {i}</span>
-                    </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/82af071b-71ca-4384-9254-235f632fc495.png"
+                    alt="Winchester Mystery House"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/ec7e970f-a6d3-4415-9012-ce6507aa6a3b.png"
+                    alt="USS Hornet Aircraft Carrier"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png"
+                    alt="Alcatraz Prison Cell Block"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <img 
+                    src="/lovable-uploads/6b12c533-215e-4f16-9c0d-0dd51406acb2.png"
+                    alt="Old Washoe Club Virginia City"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground bg-muted">
+                    <span className="text-sm">Event Image 5</span>
                   </div>
-                ))}
+                </div>
+                <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground bg-muted">
+                    <span className="text-sm">Event Image 6</span>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
