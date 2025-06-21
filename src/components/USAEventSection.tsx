@@ -1,14 +1,11 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
-
 const USAEventSection = () => {
-  return (
-    <section className="px-6 py-16">
+  return <section className="px-6 py-16">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8">
+            <div className="flex items-center justify-center mb-8 bg-amber-600 bg-[403514]">
               <MapPin className="w-8 h-8 text-primary mr-3" />
               <h2 className="text-4xl font-bold text-foreground">USA Paranormal Road Trip</h2>
             </div>
@@ -18,9 +15,7 @@ const USAEventSection = () => {
             <blockquote className="text-2xl font-semibold text-foreground italic mb-8 text-center">
               "Immerse yourself into some of America's most haunted destinations."
             </blockquote>
-            <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
-              More details coming soon
-            </p>
+            <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">Opening soon...</p>
             <div className="text-center mb-8">
               <p className="text-lg font-semibold text-foreground">Starting Friday, 6th November 2026</p>
             </div>
@@ -28,67 +23,31 @@ const USAEventSection = () => {
             {/* USA Event Images - All 9 new images */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/3d1461fc-1978-4875-929d-98760f761778.png"
-                  alt="Winchester Mystery House Rooftop"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/3d1461fc-1978-4875-929d-98760f761778.png" alt="Winchester Mystery House Rooftop" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/d696ad03-98c3-4961-80ad-bfa67c6225fb.png"
-                  alt="Winchester Mystery House Exterior"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/d696ad03-98c3-4961-80ad-bfa67c6225fb.png" alt="Winchester Mystery House Exterior" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png"
-                  alt="USS Hornet Medical Bay"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png" alt="USS Hornet Medical Bay" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/bdf6a601-1274-4e6d-956a-531759ce175b.png"
-                  alt="USS Hornet Aircraft Carrier Exterior"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/bdf6a601-1274-4e6d-956a-531759ce175b.png" alt="USS Hornet Aircraft Carrier Exterior" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/34dd0d8f-e97e-4879-a1b9-b59f31aeecde.png"
-                  alt="Golden Gate Bridge View from Alcatraz"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/34dd0d8f-e97e-4879-a1b9-b59f31aeecde.png" alt="Golden Gate Bridge View from Alcatraz" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/f6b13dd3-2cea-4b6b-a281-d685515aba9b.png"
-                  alt="Alcatraz Prison Cell Block"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/f6b13dd3-2cea-4b6b-a281-d685515aba9b.png" alt="Alcatraz Prison Cell Block" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/258f3f8c-fa41-4115-a4e0-822eed27c937.png"
-                  alt="Alcatraz Prison Cells"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/258f3f8c-fa41-4115-a4e0-822eed27c937.png" alt="Alcatraz Prison Cells" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/0bc02a86-d862-478d-87f6-5ab544036dd2.png"
-                  alt="Old Washoe Club Virginia City"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/0bc02a86-d862-478d-87f6-5ab544036dd2.png" alt="Old Washoe Club Virginia City" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png"
-                  alt="Historic Wooden Staircase Interior"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png" alt="Historic Wooden Staircase Interior" className="w-full h-full object-cover" />
               </div>
             </div>
 
@@ -140,7 +99,7 @@ const USAEventSection = () => {
                 <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-foreground">Mackie Mansion</p>
+                    <p className="font-semibold text-foreground">Mackay Mansion</p>
                   </div>
                 </div>
                 
@@ -175,7 +134,7 @@ const USAEventSection = () => {
                 <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-foreground">Zak Bagans' The Haunted Museum</p>
+                    <p className="font-semibold text-foreground">Zak Bagans The Haunted Museum</p>
                   </div>
                 </div>
               </div>
@@ -183,8 +142,6 @@ const USAEventSection = () => {
           </CardContent>
         </Card>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default USAEventSection;
