@@ -5,7 +5,7 @@ const USAEventSection = () => {
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8 bg-amber-600 bg-[403514]">
+            <div className="flex items-center justify-center mb-8 bg-[403514] bg-[#403514]">
               <MapPin className="w-8 h-8 text-primary mr-3" />
               <h2 className="text-4xl font-bold text-foreground">USA Paranormal Road Trip</h2>
             </div>

@@ -1,14 +1,11 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
-
 const TasmaniaEventSection = () => {
-  return (
-    <section className="px-6 py-16 bg-muted/30">
+  return <section className="px-6 py-16 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8">
+            <div className="flex items-center justify-center mb-8 bg-[#403514]">
               <MapPin className="w-8 h-8 text-primary mr-3" />
               <h2 className="text-4xl font-bold text-foreground">Tasmania Paranormal Getaway</h2>
             </div>
@@ -22,67 +19,31 @@ const TasmaniaEventSection = () => {
             {/* Tasmania Event Images - All 9 images with corrected ninth image */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png"
-                  alt="Tasmania Historic Prison at Night"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png" alt="Tasmania Historic Prison at Night" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png"
-                  alt="Tasmania Dark Underground Tunnel"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png" alt="Tasmania Dark Underground Tunnel" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/99da6649-3d08-4a66-9743-c427409f4ecb.png"
-                  alt="Tasmania Historic Stone Prison Building"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/99da6649-3d08-4a66-9743-c427409f4ecb.png" alt="Tasmania Historic Stone Prison Building" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/3a9d5d29-6717-4054-a0f2-d502674ba0ca.png"
-                  alt="Tasmania Historic Ruins with Tower"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/3a9d5d29-6717-4054-a0f2-d502674ba0ca.png" alt="Tasmania Historic Ruins with Tower" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/d17ab2f4-cf1e-4cd3-bc36-4b8c37bccebb.png"
-                  alt="Tasmania Historic Brick Tower"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/d17ab2f4-cf1e-4cd3-bc36-4b8c37bccebb.png" alt="Tasmania Historic Brick Tower" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/eef33603-dcb1-464c-89d1-427826a4794d.png"
-                  alt="Tasmania Prison Corridor Interior"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/eef33603-dcb1-464c-89d1-427826a4794d.png" alt="Tasmania Prison Corridor Interior" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/c4073a85-3a13-4fca-84d2-a80f69168dfe.png"
-                  alt="Tasmania Historic Church Ruins"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/c4073a85-3a13-4fca-84d2-a80f69168dfe.png" alt="Tasmania Historic Church Ruins" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/8eeb839b-33bf-41a9-a4e7-5e492fafd530.png"
-                  alt="Tasmania Historic Prison Windows View"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/8eeb839b-33bf-41a9-a4e7-5e492fafd530.png" alt="Tasmania Historic Prison Windows View" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/177d0583-37f7-46a1-9345-caf5c96d1ae7.png"
-                  alt="Tasmania Bathroom with Checkered Floor and Bathtub"
-                  className="w-full h-full object-cover"
-                />
+                <img src="/lovable-uploads/177d0583-37f7-46a1-9345-caf5c96d1ae7.png" alt="Tasmania Bathroom with Checkered Floor and Bathtub" className="w-full h-full object-cover" />
               </div>
             </div>
 
@@ -141,8 +102,6 @@ const TasmaniaEventSection = () => {
           </CardContent>
         </Card>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default TasmaniaEventSection;
