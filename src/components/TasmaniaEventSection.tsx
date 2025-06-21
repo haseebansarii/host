@@ -19,7 +19,7 @@ const TasmaniaEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
             </div>
             
-            {/* Tasmania Event Images - All 9 images */}
+            {/* Tasmania Event Images - All 9 images with corrected ninth image */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
@@ -79,8 +79,8 @@ const TasmaniaEventSection = () => {
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/3a901173-96bc-4235-95b9-c0a756235a1f.png"
-                  alt="Tasmania Historic Building at Night"
+                  src="/lovable-uploads/177d0583-37f7-46a1-9345-caf5c96d1ae7.png"
+                  alt="Tasmania Bathroom with Checkered Floor and Bathtub"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -119,6 +119,21 @@ const TasmaniaEventSection = () => {
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Richmond Gaol</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Willow Court Asylum</p>
+                    <p className="text-sm text-muted-foreground">Includes a paranormal investigation experience</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Hobart Historic Tour</p>
                   </div>
                 </div>
               </div>

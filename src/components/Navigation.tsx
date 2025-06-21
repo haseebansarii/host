@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Menu } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useTheme } from "@/components/ThemeProvider";
 import {
   Drawer,
   DrawerClose,
@@ -15,13 +16,14 @@ import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   const isMobile = useIsMobile();
+  const { theme } = useTheme();
 
   return (
     <nav className="sticky top-0 z-50 px-6 py-6 bg-background border-b border-border">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
           <img 
-            src="/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png" 
+            src={theme === 'light' ? "/lovable-uploads/eb67f31f-6229-40de-a5d9-9ea110947060.png" : "/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png"}
             alt="Paranormal Holiday Logo" 
             className="h-12 w-auto"
           />
