@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Heart, Ghost, Fire, Eye } from "lucide-react";
+import { Heart, Ghost, Flame, Eye } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useState } from "react";
@@ -90,7 +90,7 @@ const Events = () => {
                         onClick={() => handleReaction(event.id, 'fire')}
                         className="flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group"
                       >
-                        <Fire className="w-5 h-5 text-orange-500 group-hover:text-orange-400" />
+                        <Flame className="w-5 h-5 text-orange-500 group-hover:text-orange-400" />
                         <span className="text-sm font-medium">{event.reactions.fire}</span>
                       </button>
                       
