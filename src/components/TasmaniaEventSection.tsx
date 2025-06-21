@@ -79,7 +79,7 @@ const TasmaniaEventSection = () => {
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/3a901173-96bc-4235-95b9-c0a756235a1f"
+                  src="/lovable-uploads/3a901173-96bc-4235-95b9-c0a756235a1f.png"
                   alt="Tasmania Historic Building at Night"
                   className="w-full h-full object-cover"
                 />

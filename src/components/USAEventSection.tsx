@@ -25,47 +25,68 @@ const USAEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Friday, 6th November 2026</p>
             </div>
             
-            {/* USA Event Images - All 6 correct images */}
+            {/* USA Event Images - All 9 new images */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/4c00d34b-5cbc-4b56-bb40-0c8532977dfe.png"
-                  alt="Winchester Mystery House"
+                  src="/lovable-uploads/3d1461fc-1978-4875-929d-98760f761778.png"
+                  alt="Winchester Mystery House Rooftop"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/d385394e-cea5-4a7f-bc0a-c0de71204322.png"
-                  alt="USS Hornet Aircraft Carrier"
+                  src="/lovable-uploads/d696ad03-98c3-4961-80ad-bfa67c6225fb.png"
+                  alt="Winchester Mystery House Exterior"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/08749b4c-c7d7-430a-bb67-ad1a2b525664.png"
+                  src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png"
+                  alt="USS Hornet Medical Bay"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/bdf6a601-1274-4e6d-956a-531759ce175b.png"
+                  alt="USS Hornet Aircraft Carrier Exterior"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/34dd0d8f-e97e-4879-a1b9-b59f31aeecde.png"
+                  alt="Golden Gate Bridge View from Alcatraz"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/f6b13dd3-2cea-4b6b-a281-d685515aba9b.png"
                   alt="Alcatraz Prison Cell Block"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/bc08f67a-98a2-49a6-861d-b32448f65e49.png"
+                  src="/lovable-uploads/258f3f8c-fa41-4115-a4e0-822eed27c937.png"
+                  alt="Alcatraz Prison Cells"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img 
+                  src="/lovable-uploads/0bc02a86-d862-478d-87f6-5ab544036dd2.png"
                   alt="Old Washoe Club Virginia City"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img 
-                  src="/lovable-uploads/a0dd8728-eb38-4404-90cf-8b819b9bbaaf.png"
-                  alt="Desert Ghost Art Installation"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/lovable-uploads/f838d783-ddb4-433a-94ea-aa74aef710d1.png"
-                  alt="Zak Bagan's Haunted Museum"
+                  src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png"
+                  alt="Historic Wooden Staircase Interior"
                   className="w-full h-full object-cover"
                 />
               </div>
