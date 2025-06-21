@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail } from "lucide-react";
+import { Mail, Instagram, Facebook, Youtube } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
@@ -36,32 +36,30 @@ const Contact = () => {
                 <p className="text-muted-foreground mb-4">
                   Or connect with us on social media
                 </p>
-                <div className="flex justify-center space-x-4">
+                <div className="flex justify-center space-x-6">
                   <a 
                     href="https://instagram.com/paranormalholiday" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-primary hover:text-primary/80 transition-colors"
+                    className="text-foreground hover:text-[#403514] transition-colors"
                   >
-                    Instagram
+                    <Instagram className="w-6 h-6" />
                   </a>
-                  <span className="text-muted-foreground">•</span>
                   <a 
                     href="https://facebook.com/paranormalgetaway" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-primary hover:text-primary/80 transition-colors"
+                    className="text-foreground hover:text-[#403514] transition-colors"
                   >
-                    Facebook
+                    <Facebook className="w-6 h-6" />
                   </a>
-                  <span className="text-muted-foreground">•</span>
                   <a 
                     href="https://youtube.com/@RobcoadAdventures" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="text-primary hover:text-primary/80 transition-colors"
+                    className="text-foreground hover:text-[#403514] transition-colors"
                   >
-                    YouTube
+                    <Youtube className="w-6 h-6" />
                   </a>
                 </div>
               </div>

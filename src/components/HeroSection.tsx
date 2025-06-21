@@ -1,8 +1,12 @@
 
 const HeroSection = () => {
   return (
-    <section className="relative px-6 py-20 md:py-32">
-      <div className="max-w-6xl mx-auto text-center animate-fade-in-up">
+    <section className="relative px-6 py-20 md:py-32 overflow-hidden">
+      {/* Shimmer background effect */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#403514]/10 to-transparent animate-shimmer"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-[#E7B008]/5 via-transparent to-[#403514]/5 animate-pulse"></div>
+      
+      <div className="max-w-6xl mx-auto text-center animate-fade-in-up relative z-10">
         <h1 className="text-5xl md:text-7xl font-bold mb-6 text-foreground">
           Paranormal Holiday
         </h1>

@@ -79,7 +79,7 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 85%;
+    --border: 0 0% 82%;
     --input: 0 0% 89.8%;
     --ring: 0 0% 3.9%;
 
@@ -139,6 +139,11 @@
   }
 }
 
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
@@ -149,6 +154,10 @@
 
 .animate-slide-in {
   animation: slideIn 0.6s ease-out;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
 }
 
 .animate-delay-200 {

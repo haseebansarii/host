@@ -25,7 +25,7 @@ const Footer = () => {
               href="https://instagram.com/paranormalholiday" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground transition-colors"
+              className="text-foreground hover:text-[#403514] transition-colors"
             >
               <Instagram className="w-5 h-5" />
             </a>
@@ -33,7 +33,7 @@ const Footer = () => {
               href="https://facebook.com/paranormalgetaway" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground transition-colors"
+              className="text-foreground hover:text-[#403514] transition-colors"
             >
               <Facebook className="w-5 h-5" />
             </a>
@@ -41,7 +41,7 @@ const Footer = () => {
               href="https://youtube.com/@RobcoadAdventures" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-foreground hover:text-muted-foreground transition-colors"
+              className="text-foreground hover:text-[#403514] transition-colors"
             >
               <Youtube className="w-5 h-5" />
             </a>

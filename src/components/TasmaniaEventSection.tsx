@@ -1,13 +1,15 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
+
 const TasmaniaEventSection = () => {
-  return <section className="px-6 py-16 bg-muted/30">
+  return (
+    <section className="px-6 py-16 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8 bg-[#403514]">
-              <MapPin className="w-8 h-8 text-primary mr-3" />
-              <h2 className="text-4xl font-bold text-foreground">Tasmania Paranormal Getaway</h2>
+            <div className="flex items-center justify-center mb-8 bg-[#403514] py-6 px-8 rounded-lg">
+              <MapPin className="w-8 h-8 text-[#E7B008] mr-3" />
+              <h2 className="text-4xl font-bold text-[#E7B008]">Tasmania Paranormal Getaway</h2>
             </div>
             <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
               More details coming soon
@@ -102,6 +104,8 @@ const TasmaniaEventSection = () => {
           </CardContent>
         </Card>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default TasmaniaEventSection;

@@ -1,13 +1,15 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
+
 const USAEventSection = () => {
-  return <section className="px-6 py-16">
+  return (
+    <section className="px-6 py-16 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8 bg-[403514] bg-[#403514]">
-              <MapPin className="w-8 h-8 text-primary mr-3" />
-              <h2 className="text-4xl font-bold text-foreground">USA Paranormal Road Trip</h2>
+            <div className="flex items-center justify-center mb-8 bg-[#403514] py-6 px-8 rounded-lg">
+              <MapPin className="w-8 h-8 text-[#E7B008] mr-3" />
+              <h2 className="text-4xl font-bold text-[#E7B008]">USA Paranormal Road Trip</h2>
             </div>
             <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
               Explore America's most haunted destinations in California and Nevada, from the Winchester Mystery House and Alcatraz Prison to the strange and very haunted Clown Motel and Mizpah Hotel. Experience an overnight stay and the history at iconic sites like the USS Hornet. Visit Goldfield High School, Death Valley and many more.
@@ -142,6 +144,8 @@ const USAEventSection = () => {
           </CardContent>
         </Card>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default USAEventSection;
