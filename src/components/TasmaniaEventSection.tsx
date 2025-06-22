@@ -1,3 +1,4 @@
+
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
 
@@ -18,7 +19,7 @@ const TasmaniaEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
             </div>
             
-            {/* Tasmania Event Images - All 9 images with corrected ninth image */}
+            {/* Tasmania Event Images - All 12 images including the 3 new ones */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/26042e60-cf5d-4c96-a902-1e594c2ac887.png" alt="Tasmania Historic Prison at Night" className="w-full h-full object-cover" />
@@ -46,6 +47,16 @@ const TasmaniaEventSection = () => {
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/177d0583-37f7-46a1-9345-caf5c96d1ae7.png" alt="Tasmania Bathroom with Checkered Floor and Bathtub" className="w-full h-full object-cover" />
+              </div>
+              {/* New images added */}
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img src="/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" alt="Tasmania Historic Reception Building at Night" className="w-full h-full object-cover" />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img src="/lovable-uploads/c3b96909-7d97-4d03-8d02-8d6d159b0b0f.png" alt="Tasmania Historic Stone Building Facade" className="w-full h-full object-cover" />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img src="/lovable-uploads/1e2fc004-ea78-47b2-8901-6c2d2bb59477.png" alt="Tasmania Historic Prison Complex Ruins" className="w-full h-full object-cover" />
               </div>
             </div>
 
