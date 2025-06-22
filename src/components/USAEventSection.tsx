@@ -1,3 +1,4 @@
+
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
 
@@ -7,7 +8,7 @@ const USAEventSection = () => {
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8 bg-[#403514] py-6 px-8 rounded-lg">
+            <div className="flex items-center justify-center mb-8 bg-[#403514] py-8 px-8 rounded-lg">
               <MapPin className="w-8 h-8 text-[#E7B008] mr-3" />
               <h2 className="text-4xl font-bold text-[#E7B008]">USA Paranormal Road Trip</h2>
             </div>
@@ -22,7 +23,7 @@ const USAEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Friday, 6th November 2026</p>
             </div>
             
-            {/* USA Event Images - All 9 new images */}
+            {/* USA Event Images - Updated with 3 new images added to existing 9 */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/3d1461fc-1978-4875-929d-98760f761778.png" alt="Winchester Mystery House Rooftop" className="w-full h-full object-cover" />
@@ -50,6 +51,16 @@ const USAEventSection = () => {
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png" alt="Historic Wooden Staircase Interior" className="w-full h-full object-cover" />
+              </div>
+              {/* New USA images */}
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img src="/lovable-uploads/52ba1b63-5dea-4f26-8a5c-16d496c2a433.png" alt="Pioneer Saloon Historic Building" className="w-full h-full object-cover" />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img src="/lovable-uploads/4b6bf533-d28a-4222-8356-d4f21e908dc6.png" alt="Washoe Club Virginia City Visit" className="w-full h-full object-cover" />
+              </div>
+              <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
+                <img src="/lovable-uploads/7ace55cb-c443-4cb6-9118-c059fb488176.png" alt="Gold Hill Hotel & Saloon Evening" className="w-full h-full object-cover" />
               </div>
             </div>
 

@@ -12,10 +12,10 @@ const Footer = () => {
           </div>
           
           <div className="flex items-center space-x-6">
-            <Link to="/privacy" className="text-foreground hover:text-muted-foreground transition-colors">
+            <Link to="/privacy" className="text-foreground hover:text-[#403514] transition-colors">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="text-foreground hover:text-muted-foreground transition-colors">
+            <Link to="/terms" className="text-foreground hover:text-[#403514] transition-colors">
               Terms & Conditions
             </Link>
           </div>

@@ -13,20 +13,25 @@ const Contact = () => {
         <div className="max-w-2xl mx-auto">
           <Card className="bg-card border-border animate-fade-in-up">
             <CardHeader className="text-center">
-              <CardTitle className="text-3xl text-foreground mb-4">Get In Touch</CardTitle>
-              <p className="text-muted-foreground text-lg">
+              <div className="relative">
+                {/* Shimmer effect background for the heading */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#403514]/20 to-transparent animate-shimmer"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#E7B008]/10 via-transparent to-[#403514]/10 animate-pulse"></div>
+                <CardTitle className="relative text-3xl text-foreground mb-4 z-10">Get In Touch</CardTitle>
+              </div>
+              <p className="text-muted-foreground">
                 Ready to embark on your paranormal adventure?
               </p>
             </CardHeader>
-            <CardContent className="text-center space-y-8 p-8">
-              <div className="bg-muted/30 rounded-lg p-6">
-                <div className="flex items-center justify-center space-x-3 mb-4">
-                  <Mail className="w-6 h-6 text-primary" />
-                  <span className="text-lg font-semibold text-foreground">Email Us</span>
+            <CardContent className="text-center space-y-6 p-6">
+              <div className="bg-muted/20 rounded-lg p-6">
+                <div className="flex items-center justify-center space-x-3 mb-3">
+                  <Mail className="w-5 h-5 text-primary" />
+                  <span className="text-lg text-foreground">Email Us</span>
                 </div>
                 <a 
                   href="mailto:rob@athleticahq.com.au" 
-                  className="text-primary hover:text-primary/80 transition-colors text-lg font-medium underline"
+                  className="text-primary hover:text-primary/80 transition-colors text-lg underline"
                 >
                   rob@athleticahq.com.au
                 </a>

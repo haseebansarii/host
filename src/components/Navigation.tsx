@@ -31,13 +31,13 @@ const Navigation = () => {
         
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-8">
-          <Link to="/" className="text-foreground hover:text-foreground/80 transition-colors">
+          <Link to="/" className="text-foreground hover:text-[#403514] transition-colors">
             Home
           </Link>
-          <Link to="/contact" className="text-foreground hover:text-foreground/80 transition-colors">
+          <Link to="/contact" className="text-foreground hover:text-[#403514] transition-colors">
             Contact
           </Link>
-          <Link to="/login" className="text-foreground hover:text-foreground/80 transition-colors">
+          <Link to="/login" className="text-foreground hover:text-[#403514] transition-colors">
             Login
           </Link>
           <ThemeToggle />
@@ -49,8 +49,8 @@ const Navigation = () => {
             <ThemeToggle />
             <Drawer>
               <DrawerTrigger asChild>
-                <Button variant="ghost" size="sm" className="h-9 w-9 px-0 text-foreground hover:text-foreground/80 hover:bg-foreground/10">
-                  <Menu className="h-5 w-5" />
+                <Button variant="ghost" size="sm" className="h-10 w-10 px-0 text-foreground hover:text-foreground/80 hover:bg-foreground/10">
+                  <Menu className="h-6 w-6" />
                   <span className="sr-only">Toggle menu</span>
                 </Button>
               </DrawerTrigger>
@@ -62,7 +62,7 @@ const Navigation = () => {
                   <DrawerClose asChild>
                     <Link 
                       to="/" 
-                      className="block w-full text-left py-2 text-foreground hover:text-muted-foreground transition-colors"
+                      className="block w-full text-left py-2 text-foreground hover:text-[#403514] transition-colors"
                     >
                       Home
                     </Link>
@@ -70,7 +70,7 @@ const Navigation = () => {
                   <DrawerClose asChild>
                     <Link 
                       to="/contact" 
-                      className="block w-full text-left py-2 text-foreground hover:text-muted-foreground transition-colors"
+                      className="block w-full text-left py-2 text-foreground hover:text-[#403514] transition-colors"
                     >
                       Contact
                     </Link>
@@ -78,7 +78,7 @@ const Navigation = () => {
                   <DrawerClose asChild>
                     <Link 
                       to="/login" 
-                      className="block w-full text-left py-2 text-foreground hover:text-muted-foreground transition-colors"
+                      className="block w-full text-left py-2 text-foreground hover:text-[#403514] transition-colors"
                     >
                       Login
                     </Link>
