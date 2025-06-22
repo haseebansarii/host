@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Users, CreditCard, Calendar, Search, Construction, DollarSign } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const AdminDashboard = () => {
   // Mock data for demonstration
@@ -15,9 +16,9 @@ const AdminDashboard = () => {
   ];
 
   const mockPayments = [
-    { id: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "2024-12-15", status: "Completed" },
-    { id: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "2024-12-14", status: "Completed" },
-    { id: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "2024-12-13", status: "Pending" },
+    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "2024-12-15", status: "Completed" },
+    { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "2024-12-14", status: "Completed" },
+    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "2024-12-13", status: "Pending" },
   ];
 
   return (
@@ -37,9 +38,19 @@ const AdminDashboard = () => {
             </p>
           </div>
 
-          <div className="mb-8 animate-fade-in-up">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
-            <p className="text-muted-foreground">Manage customers, bookings, and payments</p>
+          <div className="flex items-center justify-between mb-8 animate-fade-in-up">
+            <div>
+              <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
+              <p className="text-muted-foreground">Manage customers, bookings, and payments</p>
+            </div>
+            
+            {/* Search moved to top right */}
+            <div className="flex items-center space-x-2">
+              <Input placeholder="Search customers..." className="w-64" />
+              <Button size="sm" variant="outline">
+                <Search className="w-4 h-4" />
+              </Button>
+            </div>
           </div>
 
           {/* Stats Overview */}
@@ -96,18 +107,10 @@ const AdminDashboard = () => {
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Customer Management */}
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-semibold text-foreground flex items-center">
-                  <Users className="w-6 h-6 mr-2" />
-                  Customer Management
-                </h2>
-                <div className="flex items-center space-x-2">
-                  <Input placeholder="Search customers..." className="w-64" />
-                  <Button size="sm" variant="outline">
-                    <Search className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
+              <h2 className="text-2xl font-semibold text-foreground flex items-center">
+                <Users className="w-6 h-6 mr-2" />
+                Customer Management
+              </h2>
               
               <Card className="bg-card border-border animate-fade-in-up">
                 <CardContent className="p-0">
@@ -126,7 +129,12 @@ const AdminDashboard = () => {
                           <tr key={customer.id} className="border-b border-border hover:bg-muted/30">
                             <td className="p-4">
                               <div>
-                                <p className="font-medium text-foreground">{customer.name}</p>
+                                <Link 
+                                  to={`/admin/customer/${customer.id}`}
+                                  className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                                >
+                                  {customer.name}
+                                </Link>
                                 <p className="text-sm text-muted-foreground">{customer.email}</p>
                               </div>
                             </td>
@@ -173,7 +181,12 @@ const AdminDashboard = () => {
                         {mockPayments.map((payment) => (
                           <tr key={payment.id} className="border-b border-border hover:bg-muted/30">
                             <td className="p-4">
-                              <p className="font-medium text-foreground">{payment.customer}</p>
+                              <Link 
+                                to={`/admin/customer/${payment.customerId}`}
+                                className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                              >
+                                {payment.customer}
+                              </Link>
                               <p className="text-sm text-muted-foreground">{payment.date}</p>
                             </td>
                             <td className="p-4 text-muted-foreground text-sm">{payment.event}</td>

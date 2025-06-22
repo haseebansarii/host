@@ -1,4 +1,3 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Ghost } from "lucide-react";
 
@@ -23,7 +22,7 @@ const USAEventSection = () => {
               <p className="text-lg font-semibold text-foreground">Starting Friday, 6th November 2026</p>
             </div>
             
-            {/* USA Event Images - Updated with 3 new images added to existing 9 */}
+            {/* USA Event Images - Updated with replacement image */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/3d1461fc-1978-4875-929d-98760f761778.png" alt="Winchester Mystery House Rooftop" className="w-full h-full object-cover" />
@@ -46,13 +45,14 @@ const USAEventSection = () => {
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/258f3f8c-fa41-4115-a4e0-822eed27c937.png" alt="Alcatraz Prison Cells" className="w-full h-full object-cover" />
               </div>
+              {/* Replaced the Old Washoe Club red building image with new upload */}
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img src="/lovable-uploads/0bc02a86-d862-478d-87f6-5ab544036dd2.png" alt="Old Washoe Club Virginia City" className="w-full h-full object-cover" />
+                <img src="/lovable-uploads/99da6649-3d08-4a66-9743-c427409f4ecb.png" alt="Historic Paranormal Location" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png" alt="Historic Wooden Staircase Interior" className="w-full h-full object-cover" />
               </div>
-              {/* New USA images */}
+              {/* Existing USA images */}
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/52ba1b63-5dea-4f26-8a5c-16d496c2a433.png" alt="Pioneer Saloon Historic Building" className="w-full h-full object-cover" />
               </div>
@@ -127,6 +127,13 @@ const USAEventSection = () => {
                   <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-foreground">Goldfield High School</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors">
+                  <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-semibold text-foreground">Mizpah Hotel</p>
                   </div>
                 </div>
                 

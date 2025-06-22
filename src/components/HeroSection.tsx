@@ -24,8 +24,8 @@ const HeroSection = () => {
               <span className="absolute inset-0 text-[#E7B008]/40 blur-sm transform -translate-x-1 translate-y-1">
                 HOLIDAY
               </span>
-              {/* Knockout/Hollow effect for HOLIDAY */}
-              <span className="relative text-transparent bg-clip-text bg-gradient-to-b from-[#E7B008] via-[#E7B008] to-[#403514] [-webkit-text-stroke:2px_#E7B008] [text-stroke:2px_#E7B008] sm:[-webkit-text-stroke:3px_#E7B008] sm:[text-stroke:3px_#E7B008]">
+              {/* Reverted Holiday styling - removing knockout effect */}
+              <span className="relative text-transparent bg-clip-text bg-gradient-to-b from-[#E7B008] via-[#E7B008] to-[#403514]">
                 HOLIDAY
               </span>
             </span>
@@ -40,7 +40,7 @@ const HeroSection = () => {
         </div>
         
         {/* Smaller subtext for better hierarchy */}
-        <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-12 max-w-4xl mx-auto leading-relaxed px-4">
+        <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-12 max-w-4xl mx-auto leading-relaxed px-4">
           Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
         </p>
       </div>
