@@ -1,9 +1,10 @@
 
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Menu } from "lucide-react";
+import { Menu, LogOut, User } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme } from "@/components/ThemeProvider";
+import { useAuth } from "@/hooks/useAuth";
 import {
   Drawer,
   DrawerClose,
@@ -12,11 +13,22 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   const isMobile = useIsMobile();
   const { theme } = useTheme();
+  const { user, profile, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   return (
     <nav className="sticky top-0 z-50 px-6 py-6 bg-background border-b border-border">
@@ -37,12 +49,40 @@ const Navigation = () => {
           <Link to="/events" className="text-foreground hover:text-[#E7B008] transition-colors">
             Events
           </Link>
+          <Link to="/store" className="text-foreground hover:text-[#E7B008] transition-colors">
+            Store
+          </Link>
           <Link to="/contact" className="text-foreground hover:text-[#E7B008] transition-colors">
             Contact
           </Link>
-          <Link to="/login" className="text-foreground hover:text-[#E7B008] transition-colors">
-            Login
+          <Link to="/register" className="text-foreground hover:text-[#E7B008] transition-colors">
+            Become a Member
           </Link>
+          
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  <User className="w-4 h-4 mr-2" />
+                  {profile?.full_name || user.email}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem asChild>
+                  <Link to="/dashboard">Dashboard</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSignOut}>
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Sign Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link to="/login" className="text-foreground hover:text-[#E7B008] transition-colors">
+              Login
+            </Link>
+          )}
+          
           <ThemeToggle />
         </div>
 
@@ -80,6 +120,14 @@ const Navigation = () => {
                   </DrawerClose>
                   <DrawerClose asChild>
                     <Link 
+                      to="/store" 
+                      className="block w-full text-left py-2 text-foreground hover:text-[#E7B008] transition-colors"
+                    >
+                      Store
+                    </Link>
+                  </DrawerClose>
+                  <DrawerClose asChild>
+                    <Link 
                       to="/contact" 
                       className="block w-full text-left py-2 text-foreground hover:text-[#E7B008] transition-colors"
                     >
@@ -88,12 +136,42 @@ const Navigation = () => {
                   </DrawerClose>
                   <DrawerClose asChild>
                     <Link 
-                      to="/login" 
+                      to="/register" 
                       className="block w-full text-left py-2 text-foreground hover:text-[#E7B008] transition-colors"
                     >
-                      Login
+                      Become a Member
                     </Link>
                   </DrawerClose>
+                  
+                  {user ? (
+                    <>
+                      <DrawerClose asChild>
+                        <Link 
+                          to="/dashboard" 
+                          className="block w-full text-left py-2 text-foreground hover:text-[#E7B008] transition-colors"
+                        >
+                          Dashboard
+                        </Link>
+                      </DrawerClose>
+                      <DrawerClose asChild>
+                        <button 
+                          onClick={handleSignOut}
+                          className="block w-full text-left py-2 text-foreground hover:text-[#E7B008] transition-colors"
+                        >
+                          Sign Out
+                        </button>
+                      </DrawerClose>
+                    </>
+                  ) : (
+                    <DrawerClose asChild>
+                      <Link 
+                        to="/login" 
+                        className="block w-full text-left py-2 text-foreground hover:text-[#E7B008] transition-colors"
+                      >
+                        Login
+                      </Link>
+                    </DrawerClose>
+                  )}
                 </div>
               </DrawerContent>
             </Drawer>

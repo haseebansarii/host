@@ -5,84 +5,194 @@ import { Input } from "@/components/ui/input";
 import { Heart, Ghost, Flame, Eye, MessageCircle } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+
+interface Event {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+}
+
+interface ReactionCounts {
+  [eventId: string]: {
+    heart: number;
+    ghost: number;
+    flame: number;
+    eye: number;
+  };
+}
+
+interface UserReactions {
+  [eventId: string]: {
+    heart: boolean;
+    ghost: boolean;
+    flame: boolean;
+    eye: boolean;
+  };
+}
+
+interface CommentCounts {
+  [eventId: string]: number;
+}
 
 const Events = () => {
-  const [reactions, setReactions] = useState({
-    tasmania: { heart: 12, ghost: 8, fire: 15, eye: 6 },
-    usa: { heart: 24, ghost: 18, fire: 32, eye: 14 },
-    sa: { heart: 5, ghost: 3, fire: 7, eye: 2 }
-  });
-
-  const [selectedReactions, setSelectedReactions] = useState({
-    tasmania: { heart: false, ghost: false, fire: false, eye: false },
-    usa: { heart: false, ghost: false, fire: false, eye: false },
-    sa: { heart: false, ghost: false, fire: false, eye: false }
-  });
-
-  const [comments, setComments] = useState({
-    tasmania: 4,
-    usa: 8,
-    sa: 2
-  });
-
+  const { user } = useAuth();
+  const { toast } = useToast();
+  
+  const [events, setEvents] = useState<Event[]>([]);
+  const [reactionCounts, setReactionCounts] = useState<ReactionCounts>({});
+  const [userReactions, setUserReactions] = useState<UserReactions>({});
+  const [commentCounts, setCommentCounts] = useState<CommentCounts>({});
   const [newComment, setNewComment] = useState('');
-  const [isLoggedIn] = useState(false); // Mock login state
 
-  const handleReaction = (eventId: string, reactionType: string) => {
-    if (!isLoggedIn) return;
-    
-    const isSelected = selectedReactions[eventId as keyof typeof selectedReactions][reactionType as keyof typeof selectedReactions.tasmania];
-    
-    setReactions(prev => ({
-      ...prev,
-      [eventId]: {
-        ...prev[eventId as keyof typeof prev],
-        [reactionType]: prev[eventId as keyof typeof prev][reactionType as keyof typeof prev.tasmania] + (isSelected ? -1 : 1)
-      }
-    }));
+  useEffect(() => {
+    fetchEvents();
+    fetchReactionCounts();
+    fetchCommentCounts();
+    if (user) {
+      fetchUserReactions();
+    }
+  }, [user]);
 
-    setSelectedReactions(prev => ({
-      ...prev,
-      [eventId]: {
-        ...prev[eventId as keyof typeof prev],
-        [reactionType]: !prev[eventId as keyof typeof prev][reactionType as keyof typeof prev.tasmania]
-      }
-    }));
+  const fetchEvents = async () => {
+    const { data, error } = await supabase
+      .from('events')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching events:', error);
+    } else {
+      setEvents(data || []);
+    }
   };
 
-  const events = [
-    {
-      id: 'tasmania',
-      title: 'Tasmania Paranormal Getaway',
-      duration: '4 nights',
-      description: 'Explore haunted historic sites including Port Arthur and Willow Court Asylum with guided paranormal investigations.',
-      reactions: reactions.tasmania,
-      commentCount: comments.tasmania
-    },
-    {
-      id: 'usa',
-      title: 'USA Paranormal Road Trip',
-      duration: '12 nights',
-      description: 'An epic cross-country journey through America\'s most haunted locations and supernatural hotspots.',
-      reactions: reactions.usa,
-      commentCount: comments.usa
-    },
-    {
-      id: 'sa',
-      title: 'South Australian Paranormal Adventure',
-      duration: 'TBA',
-      description: 'No dates yet, more info coming soon. Stay tuned for updates on this exciting new paranormal adventure.',
-      reactions: reactions.sa,
-      commentCount: comments.sa
+  const fetchReactionCounts = async () => {
+    const { data, error } = await supabase
+      .from('reactions')
+      .select('event_id, reaction_type');
+
+    if (error) {
+      console.error('Error fetching reactions:', error);
+      return;
     }
-  ];
+
+    const counts: ReactionCounts = {};
+    data?.forEach((reaction) => {
+      if (!counts[reaction.event_id]) {
+        counts[reaction.event_id] = { heart: 0, ghost: 0, flame: 0, eye: 0 };
+      }
+      counts[reaction.event_id][reaction.reaction_type as keyof typeof counts[reaction.event_id]]++;
+    });
+
+    setReactionCounts(counts);
+  };
+
+  const fetchUserReactions = async () => {
+    if (!user) return;
+
+    const { data, error } = await supabase
+      .from('reactions')
+      .select('event_id, reaction_type')
+      .eq('user_id', user.id);
+
+    if (error) {
+      console.error('Error fetching user reactions:', error);
+      return;
+    }
+
+    const userReactionMap: UserReactions = {};
+    data?.forEach((reaction) => {
+      if (!userReactionMap[reaction.event_id]) {
+        userReactionMap[reaction.event_id] = { heart: false, ghost: false, flame: false, eye: false };
+      }
+      userReactionMap[reaction.event_id][reaction.reaction_type as keyof typeof userReactionMap[reaction.event_id]] = true;
+    });
+
+    setUserReactions(userReactionMap);
+  };
+
+  const fetchCommentCounts = async () => {
+    const { data, error } = await supabase
+      .from('comments')
+      .select('event_id');
+
+    if (error) {
+      console.error('Error fetching comments:', error);
+      return;
+    }
+
+    const counts: CommentCounts = {};
+    data?.forEach((comment) => {
+      counts[comment.event_id] = (counts[comment.event_id] || 0) + 1;
+    });
+
+    setCommentCounts(counts);
+  };
+
+  const handleReaction = async (eventId: string, reactionType: string) => {
+    if (!user) {
+      toast({
+        title: "Please log in",
+        description: "You need to be logged in to react to events.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const isCurrentlySelected = userReactions[eventId]?.[reactionType as keyof typeof userReactions[eventId]];
+
+    if (isCurrentlySelected) {
+      // Remove reaction
+      const { error } = await supabase
+        .from('reactions')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('event_id', eventId)
+        .eq('reaction_type', reactionType);
+
+      if (error) {
+        console.error('Error removing reaction:', error);
+        return;
+      }
+    } else {
+      // Add reaction
+      const { error } = await supabase
+        .from('reactions')
+        .insert({
+          user_id: user.id,
+          event_id: eventId,
+          reaction_type: reactionType,
+        });
+
+      if (error) {
+        console.error('Error adding reaction:', error);
+        return;
+      }
+    }
+
+    // Refresh data
+    fetchReactionCounts();
+    fetchUserReactions();
+  };
+
+  const getReactionCount = (eventId: string, reactionType: string) => {
+    return reactionCounts[eventId]?.[reactionType as keyof typeof reactionCounts[eventId]] || 0;
+  };
+
+  const isReactionSelected = (eventId: string, reactionType: string) => {
+    return userReactions[eventId]?.[reactionType as keyof typeof userReactions[eventId]] || false;
+  };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navigation />
       
-      <div className="px-6 py-16">
+      <div className="flex-1 px-6 py-16">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">Events</h1>
@@ -94,7 +204,7 @@ const Events = () => {
               <Card key={event.id} className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
                 <CardHeader>
                   <CardTitle className="text-2xl text-foreground">{event.title}</CardTitle>
-                  <p className="text-lg font-semibold text-[#E7B008]">{event.duration}</p>
+                  <p className="text-lg font-semibold text-[#E7B008]">{event.location}</p>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <p className="text-muted-foreground leading-relaxed">{event.description}</p>
@@ -102,71 +212,34 @@ const Events = () => {
                   {/* Reactions Section */}
                   <div className="border-t border-border pt-4">
                     <div className="flex items-center justify-center space-x-6">
-                      <button
-                        onClick={() => handleReaction(event.id, 'heart')}
-                        disabled={!isLoggedIn}
-                        className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}
-                      >
-                        <Heart 
-                          className={`w-5 h-5 group-hover:text-red-400 ${
-                            selectedReactions[event.id as keyof typeof selectedReactions].heart 
-                              ? 'text-red-500 fill-red-500' 
-                              : 'text-red-500'
-                          }`} 
-                        />
-                        <span className="text-sm font-medium">{event.reactions.heart}</span>
-                      </button>
-                      
-                      <button
-                        onClick={() => handleReaction(event.id, 'ghost')}
-                        disabled={!isLoggedIn}
-                        className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}
-                      >
-                        <Ghost 
-                          className={`w-5 h-5 group-hover:text-purple-300 ${
-                            selectedReactions[event.id as keyof typeof selectedReactions].ghost 
-                              ? 'text-purple-400 fill-purple-400' 
-                              : 'text-purple-400'
-                          }`} 
-                        />
-                        <span className="text-sm font-medium">{event.reactions.ghost}</span>
-                      </button>
-                      
-                      <button
-                        onClick={() => handleReaction(event.id, 'fire')}
-                        disabled={!isLoggedIn}
-                        className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}
-                      >
-                        <Flame 
-                          className={`w-5 h-5 group-hover:text-orange-400 ${
-                            selectedReactions[event.id as keyof typeof selectedReactions].fire 
-                              ? 'text-orange-500 fill-orange-500' 
-                              : 'text-orange-500'
-                          }`} 
-                        />
-                        <span className="text-sm font-medium">{event.reactions.fire}</span>
-                      </button>
-                      
-                      <button
-                        onClick={() => handleReaction(event.id, 'eye')}
-                        disabled={!isLoggedIn}
-                        className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${!isLoggedIn ? 'opacity-50 cursor-not-allowed' : ''}`}
-                      >
-                        <Eye 
-                          className={`w-5 h-5 group-hover:text-blue-300 ${
-                            selectedReactions[event.id as keyof typeof selectedReactions].eye 
-                              ? 'text-blue-400 fill-blue-400' 
-                              : 'text-blue-400'
-                          }`} 
-                        />
-                        <span className="text-sm font-medium">{event.reactions.eye}</span>
-                      </button>
+                      {[
+                        { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400' },
+                        { type: 'ghost', icon: Ghost, color: 'text-purple-400', hoverColor: 'group-hover:text-purple-300' },
+                        { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400' },
+                        { type: 'eye', icon: Eye, color: 'text-blue-400', hoverColor: 'group-hover:text-blue-300' },
+                      ].map(({ type, icon: Icon, color, hoverColor }) => (
+                        <button
+                          key={type}
+                          onClick={() => handleReaction(event.id, type)}
+                          disabled={!user}
+                          className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${
+                            !user ? 'opacity-50 cursor-not-allowed' : ''
+                          }`}
+                        >
+                          <Icon 
+                            className={`w-5 h-5 ${color} ${hoverColor} ${
+                              isReactionSelected(event.id, type) ? `fill-current` : ''
+                            }`} 
+                          />
+                          <span className="text-sm font-medium">{getReactionCount(event.id, type)}</span>
+                        </button>
+                      ))}
                     </div>
                   </div>
                   
                   {/* Comments Section */}
                   <div className="border-t border-border pt-4">
-                    {isLoggedIn ? (
+                    {user ? (
                       <div className="space-y-4">
                         <div className="flex items-center space-x-2">
                           <Input 
@@ -186,12 +259,12 @@ const Events = () => {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-2 text-muted-foreground">
                             <MessageCircle className="w-4 h-4" />
-                            <span className="text-sm">{event.commentCount} comments</span>
+                            <span className="text-sm">{commentCounts[event.id] || 0} comments</span>
                           </div>
                         </div>
                         <div className="bg-muted/20 rounded-lg p-4 text-center">
                           <p className="text-muted-foreground text-sm">
-                            Please <Button variant="link" className="p-0 h-auto text-primary">log in</Button> to leave comments and reactions.
+                            Please <Button variant="link" className="p-0 h-auto text-primary" onClick={() => window.location.href = '/login'}>log in</Button> to leave comments and reactions.
                           </p>
                         </div>
                       </div>
