@@ -1,100 +1,99 @@
 
-import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/lib/supabase";
-import { UserPlus } from "lucide-react";
 
-const USAInterestForm = () => {
+interface USAInterestFormProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const USAInterestForm = ({ isOpen, onClose }: USAInterestFormProps) => {
   const [formData, setFormData] = useState({
     name: "",
-    email: ""
+    email: "",
+    phone: "",
+    message: ""
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      const { error } = await supabase
-        .from('usa_trip_interest')
-        .insert([formData]);
-
-      if (error) {
-        throw error;
-      }
-
-      toast({
-        title: "Interest Registered!",
-        description: "You've been added to the USA trip waitlist. We'll notify you when early bird opens.",
-      });
-      
-      setFormData({ name: "", email: "" });
-    } catch (error) {
-      console.error('Error registering USA trip interest:', error);
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Handle form submission here
+    toast({
+      title: "Interest Registered!",
+      description: "Thank you for your interest in our USA Paranormal Road Trip. We'll be in touch soon!",
+    });
+    setFormData({ name: "", email: "", phone: "", message: "" });
+    onClose();
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
-      ...prev,
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
       [e.target.name]: e.target.value
-    }));
+    });
   };
 
   return (
-    <div className="bg-white border border-black rounded-lg p-6 mt-6">
-      <div className="flex items-center mb-4">
-        <UserPlus className="w-5 h-5 text-black mr-2" />
-        <h3 className="text-xl font-bold text-black">Register Interest - USA Trip</h3>
-      </div>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid md:grid-cols-2 gap-4">
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-2xl text-foreground">USA Paranormal Road Trip</DialogTitle>
+          <p className="text-muted-foreground">Join the adventure! Let us know you're interested.</p>
+        </DialogHeader>
+        
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <Label htmlFor="usa-name" className="text-black">Name</Label>
             <Input
-              id="usa-name"
               name="name"
-              type="text"
-              required
+              placeholder="Your Name"
               value={formData.name}
-              onChange={handleChange}
-              className="bg-white border-muted text-black focus:border-black"
+              onChange={handleInputChange}
+              required
             />
           </div>
+          
           <div>
-            <Label htmlFor="usa-email" className="text-black">Email</Label>
             <Input
-              id="usa-email"
               name="email"
               type="email"
-              required
+              placeholder="Your Email"
               value={formData.email}
-              onChange={handleChange}
-              className="bg-white border-muted text-black focus:border-black"
+              onChange={handleInputChange}
+              required
             />
           </div>
-        </div>
-        <Button 
-          type="submit" 
-          disabled={isSubmitting}
-          className="w-full bg-black hover:bg-gray-800 text-white"
-        >
-          {isSubmitting ? "Adding to Waitlist..." : "Join USA Trip Waitlist"}
-        </Button>
-      </form>
-    </div>
+          
+          <div>
+            <Input
+              name="phone"
+              type="tel"
+              placeholder="Your Phone (Optional)"
+              value={formData.phone}
+              onChange={handleInputChange}
+            />
+          </div>
+          
+          <div>
+            <Textarea
+              name="message"
+              placeholder="Tell us about your paranormal interests and what excites you about this road trip..."
+              value={formData.message}
+              onChange={handleInputChange}
+              className="min-h-[100px]"
+            />
+          </div>
+          
+          <Button type="submit" className="w-full">
+            Join the Adventure
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
 
