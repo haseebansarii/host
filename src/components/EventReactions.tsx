@@ -1,0 +1,120 @@
+
+import { Heart, Ghost, Flame, Eye } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+
+interface ReactionCounts {
+  [eventId: string]: {
+    heart: number;
+    ghost: number;
+    flame: number;
+    eye: number;
+  };
+}
+
+interface UserReactions {
+  [eventId: string]: {
+    heart: boolean;
+    ghost: boolean;
+    flame: boolean;
+    eye: boolean;
+  };
+}
+
+interface EventReactionsProps {
+  eventId: string;
+  reactionCounts: ReactionCounts;
+  userReactions: UserReactions;
+  onReactionUpdate: () => void;
+}
+
+const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpdate }: EventReactionsProps) => {
+  const { user } = useAuth();
+  const { toast } = useToast();
+
+  const handleReaction = async (reactionType: string) => {
+    if (!user) {
+      toast({
+        title: "Please log in",
+        description: "You need to be logged in to react to events.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const isCurrentlySelected = userReactions[eventId]?.[reactionType as keyof typeof userReactions[typeof eventId]];
+
+    if (isCurrentlySelected) {
+      // Remove reaction
+      const { error } = await supabase
+        .from('reactions')
+        .delete()
+        .eq('user_id', user.id)
+        .eq('event_id', eventId)
+        .eq('reaction_type', reactionType);
+
+      if (error) {
+        console.error('Error removing reaction:', error);
+        return;
+      }
+    } else {
+      // Add reaction
+      const { error } = await supabase
+        .from('reactions')
+        .insert({
+          user_id: user.id,
+          event_id: eventId,
+          reaction_type: reactionType,
+        });
+
+      if (error) {
+        console.error('Error adding reaction:', error);
+        return;
+      }
+    }
+
+    onReactionUpdate();
+  };
+
+  const getReactionCount = (reactionType: string) => {
+    return reactionCounts[eventId]?.[reactionType as keyof typeof reactionCounts[typeof eventId]] || 0;
+  };
+
+  const isReactionSelected = (reactionType: string) => {
+    return userReactions[eventId]?.[reactionType as keyof typeof userReactions[typeof eventId]] || false;
+  };
+
+  const reactions = [
+    { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400' },
+    { type: 'ghost', icon: Ghost, color: 'text-purple-400', hoverColor: 'group-hover:text-purple-300' },
+    { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400' },
+    { type: 'eye', icon: Eye, color: 'text-blue-400', hoverColor: 'group-hover:text-blue-300' },
+  ];
+
+  return (
+    <div className="border-t border-border pt-4">
+      <div className="flex items-center justify-center space-x-6">
+        {reactions.map(({ type, icon: Icon, color, hoverColor }) => (
+          <button
+            key={type}
+            onClick={() => handleReaction(type)}
+            disabled={!user}
+            className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${
+              !user ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
+          >
+            <Icon 
+              className={`w-5 h-5 ${color} ${hoverColor} ${
+                isReactionSelected(type) ? `fill-current` : ''
+              }`} 
+            />
+            <span className="text-sm font-medium">{getReactionCount(type)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default EventReactions;

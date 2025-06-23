@@ -1,0 +1,142 @@
+
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
+
+interface Event {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+}
+
+interface ReactionCounts {
+  [eventId: string]: {
+    heart: number;
+    ghost: number;
+    flame: number;
+    eye: number;
+  };
+}
+
+interface UserReactions {
+  [eventId: string]: {
+    heart: boolean;
+    ghost: boolean;
+    flame: boolean;
+    eye: boolean;
+  };
+}
+
+interface CommentCounts {
+  [eventId: string]: number;
+}
+
+export const useEventData = () => {
+  const { user } = useAuth();
+  const [events, setEvents] = useState<Event[]>([]);
+  const [reactionCounts, setReactionCounts] = useState<ReactionCounts>({});
+  const [userReactions, setUserReactions] = useState<UserReactions>({});
+  const [commentCounts, setCommentCounts] = useState<CommentCounts>({});
+
+  const fetchEvents = async () => {
+    const { data, error } = await supabase
+      .from('events')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching events:', error);
+    } else {
+      setEvents(data || []);
+    }
+  };
+
+  const fetchReactionCounts = async () => {
+    const { data, error } = await supabase
+      .from('reactions')
+      .select('event_id, reaction_type');
+
+    if (error) {
+      console.error('Error fetching reactions:', error);
+      return;
+    }
+
+    const counts: ReactionCounts = {};
+    data?.forEach((reaction) => {
+      if (!counts[reaction.event_id]) {
+        counts[reaction.event_id] = { heart: 0, ghost: 0, flame: 0, eye: 0 };
+      }
+      const reactionType = reaction.reaction_type as keyof typeof counts[reaction.event_id];
+      counts[reaction.event_id][reactionType]++;
+    });
+
+    setReactionCounts(counts);
+  };
+
+  const fetchUserReactions = async () => {
+    if (!user) return;
+
+    const { data, error } = await supabase
+      .from('reactions')
+      .select('event_id, reaction_type')
+      .eq('user_id', user.id);
+
+    if (error) {
+      console.error('Error fetching user reactions:', error);
+      return;
+    }
+
+    const userReactionMap: UserReactions = {};
+    data?.forEach((reaction) => {
+      if (!userReactionMap[reaction.event_id]) {
+        userReactionMap[reaction.event_id] = { heart: false, ghost: false, flame: false, eye: false };
+      }
+      const reactionType = reaction.reaction_type as keyof typeof userReactionMap[reaction.event_id];
+      userReactionMap[reaction.event_id][reactionType] = true;
+    });
+
+    setUserReactions(userReactionMap);
+  };
+
+  const fetchCommentCounts = async () => {
+    const { data, error } = await supabase
+      .from('comments')
+      .select('event_id');
+
+    if (error) {
+      console.error('Error fetching comments:', error);
+      return;
+    }
+
+    const counts: CommentCounts = {};
+    data?.forEach((comment) => {
+      counts[comment.event_id] = (counts[comment.event_id] || 0) + 1;
+    });
+
+    setCommentCounts(counts);
+  };
+
+  const refreshData = () => {
+    fetchReactionCounts();
+    fetchUserReactions();
+    fetchCommentCounts();
+  };
+
+  useEffect(() => {
+    fetchEvents();
+    fetchReactionCounts();
+    fetchCommentCounts();
+    if (user) {
+      fetchUserReactions();
+    }
+  }, [user]);
+
+  return {
+    events,
+    reactionCounts,
+    userReactions,
+    commentCounts,
+    refreshData,
+  };
+};
