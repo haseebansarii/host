@@ -86,7 +86,8 @@ const Events = () => {
       if (!counts[reaction.event_id]) {
         counts[reaction.event_id] = { heart: 0, ghost: 0, flame: 0, eye: 0 };
       }
-      counts[reaction.event_id][reaction.reaction_type as keyof typeof counts[reaction.event_id]]++;
+      const reactionType = reaction.reaction_type as keyof typeof counts[reaction.event_id];
+      counts[reaction.event_id][reactionType]++;
     });
 
     setReactionCounts(counts);
@@ -110,7 +111,8 @@ const Events = () => {
       if (!userReactionMap[reaction.event_id]) {
         userReactionMap[reaction.event_id] = { heart: false, ghost: false, flame: false, eye: false };
       }
-      userReactionMap[reaction.event_id][reaction.reaction_type as keyof typeof userReactionMap[reaction.event_id]] = true;
+      const reactionType = reaction.reaction_type as keyof typeof userReactionMap[reaction.event_id];
+      userReactionMap[reaction.event_id][reactionType] = true;
     });
 
     setUserReactions(userReactionMap);
