@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { MembershipModal } from "@/components/MembershipModal";
+import MembershipModal from "@/components/MembershipModal";
 import { useState } from "react";
 
 const HeroSection = () => {
