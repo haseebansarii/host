@@ -2,6 +2,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import AuthTabs from "@/components/AuthTabs";
+import VerticalSidebar from "@/components/VerticalSidebar";
 import { useAuth } from "@/hooks/useAuth";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -26,13 +27,16 @@ const Login = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <Navigation />
-      
-      <div className="flex-1 px-6 py-16">
-        <AuthTabs />
+      <VerticalSidebar />
+      <div className="md:ml-16 flex flex-col flex-1">
+        <Navigation />
+        
+        <div className="flex-1 px-6 py-16">
+          <AuthTabs />
+        </div>
+        
+        <Footer />
       </div>
-      
-      <Footer />
     </div>
   );
 };
