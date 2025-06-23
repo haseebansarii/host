@@ -67,7 +67,7 @@ export const useEventData = () => {
       if (!counts[reaction.event_id]) {
         counts[reaction.event_id] = { heart: 0, ghost: 0, flame: 0, eye: 0 };
       }
-      const reactionType = reaction.reaction_type as keyof typeof counts[reaction.event_id];
+      const reactionType = reaction.reaction_type as keyof ReactionCounts[string];
       counts[reaction.event_id][reactionType]++;
     });
 
@@ -92,7 +92,7 @@ export const useEventData = () => {
       if (!userReactionMap[reaction.event_id]) {
         userReactionMap[reaction.event_id] = { heart: false, ghost: false, flame: false, eye: false };
       }
-      const reactionType = reaction.reaction_type as keyof typeof userReactionMap[reaction.event_id];
+      const reactionType = reaction.reaction_type as keyof UserReactions[string];
       userReactionMap[reaction.event_id][reactionType] = true;
     });
 
