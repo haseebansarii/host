@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 const Footer = () => {
   return <footer className="bg-matt-black text-ivory py-12 px-6">
@@ -48,9 +47,7 @@ haunted destinations.</p>
         </div>
         
         <div className="border-t border-ivory/20 mt-8 pt-8 text-center">
-          <p className="text-sm text-ivory/60">
-            &copy; 2024 Paranormal Holiday. All rights reserved.
-          </p>
+          <p className="text-sm text-ivory/60">© 2025 Paranormal Holiday. All rights reserved.</p>
         </div>
       </div>
     </footer>;
