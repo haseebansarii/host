@@ -6,7 +6,7 @@ const HeroSection = () => {
   return <>
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-matt-black via-charcoal/80 to-matt-black">
         {/* Subtle shimmer effect */}
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-10 bg-black/30">
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#403514]/20 to-transparent animate-shimmer"></div>
         </div>
         
