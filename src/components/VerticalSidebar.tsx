@@ -26,40 +26,40 @@ const VerticalSidebar = () => {
       {/* Hamburger Menu - slightly larger */}
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="sm" className="h-12 w-12 p-0 text-[#E7B008] hover:text-[#E7B008]/80 hover:bg-[#E7B008]/10">
+          <Button variant="ghost" size="sm" className="h-12 w-12 p-0 text-[#403514] hover:text-[#403514]/80 hover:bg-[#403514]/10">
             <Menu className="h-7 w-7" />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-80 bg-matt-black border-[#E7B008]/20">
+        <SheetContent side="left" className="w-80 bg-matt-black border-[#403514]/20">
           <SheetHeader>
-            <SheetTitle className="text-[#E7B008] text-xl">Menu</SheetTitle>
+            <SheetTitle className="text-[#403514] text-xl">Menu</SheetTitle>
           </SheetHeader>
           <div className="flex flex-col space-y-4 mt-8">
             <Link 
               to="/" 
               onClick={() => setIsOpen(false)}
-              className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg"
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg"
             >
               Home
             </Link>
             <Link 
               to="/events" 
               onClick={() => setIsOpen(false)}
-              className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg"
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg"
             >
               Events
             </Link>
             <Link 
               to="/store" 
               onClick={() => setIsOpen(false)}
-              className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg"
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg"
             >
               Store
             </Link>
             <Link 
               to="/contact" 
               onClick={() => setIsOpen(false)}
-              className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg"
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg"
             >
               Contact
             </Link>
@@ -70,13 +70,13 @@ const VerticalSidebar = () => {
                   <Link 
                     to="/dashboard" 
                     onClick={() => setIsOpen(false)}
-                    className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg block"
+                    className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg block"
                   >
                     Dashboard
                   </Link>
                   <button 
                     onClick={handleSignOut}
-                    className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg text-left w-full"
+                    className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg text-left w-full"
                   >
                     Sign Out
                   </button>
@@ -86,14 +86,14 @@ const VerticalSidebar = () => {
                   <Link 
                     to="/login" 
                     onClick={() => setIsOpen(false)}
-                    className="text-foreground hover:text-[#E7B008] transition-colors py-2 text-lg block"
+                    className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg block"
                   >
                     Login
                   </Link>
                   <Link 
                     to="/login" 
                     onClick={() => setIsOpen(false)}
-                    className="text-[#E7B008] hover:text-[#E7B008]/80 transition-colors py-2 text-lg block font-semibold"
+                    className="text-[#403514] hover:text-[#403514]/80 transition-colors py-2 text-lg block font-semibold"
                   >
                     Register
                   </Link>
@@ -118,13 +118,13 @@ const VerticalSidebar = () => {
         </div>
       </div>
 
-      {/* Social Media Icons - updated with new platforms and hover effects */}
+      {/* Social Media Icons - updated with correct hover color */}
       <div className="flex flex-col space-y-4">
         <a 
           href="https://instagram.com/paranormalholiday" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-[#E7B008] transition-colors"
+          className="text-muted-foreground hover:text-[#403514] transition-colors"
           title="@paranormalholiday"
         >
           <Instagram className="w-5 h-5" />
@@ -133,7 +133,7 @@ const VerticalSidebar = () => {
           href="https://facebook.com/paranormalgetaway" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-[#E7B008] transition-colors"
+          className="text-muted-foreground hover:text-[#403514] transition-colors"
           title="@paranormalgetaway"
         >
           <Facebook className="w-5 h-5" />
@@ -142,7 +142,7 @@ const VerticalSidebar = () => {
           href="https://youtube.com/@robcoadadventures" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-[#E7B008] transition-colors"
+          className="text-muted-foreground hover:text-[#403514] transition-colors"
           title="@robcoadadventures"
         >
           <Youtube className="w-5 h-5" />

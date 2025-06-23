@@ -1,10 +1,34 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Instagram, Facebook, Youtube } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { useState } from "react";
 
 const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission here
+    console.log('Form submitted:', formData);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
@@ -16,58 +40,73 @@ const Contact = () => {
               <div className="relative">
                 {/* Shimmer effect background for the heading */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#403514]/20 to-transparent animate-shimmer"></div>
-                <div className="absolute inset-0 bg-gradient-to-br from-[#E7B008]/10 via-transparent to-[#403514]/10 animate-pulse"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#403514]/10 via-transparent to-[#403514]/10 animate-pulse"></div>
                 <CardTitle className="relative text-3xl text-foreground mb-4 z-10">Get In Touch</CardTitle>
               </div>
               <p className="text-muted-foreground">
                 Ready to embark on your paranormal adventure?
               </p>
             </CardHeader>
-            <CardContent className="text-center space-y-6 p-6">
-              <div className="bg-muted/20 rounded-lg p-6">
-                <div className="flex items-center justify-center space-x-3 mb-3">
-                  <Mail className="w-5 h-5 text-primary" />
-                  <span className="text-lg text-foreground">Email Us</span>
+            <CardContent className="p-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name *</Label>
+                  <Input 
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="bg-background border-input"
+                  />
                 </div>
-                <a 
-                  href="mailto:rob@athleticahq.com.au" 
-                  className="text-primary hover:text-primary/80 transition-colors text-lg underline"
+                
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email *</Label>
+                  <Input 
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="bg-background border-input"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone</Label>
+                  <Input 
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="bg-background border-input"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="message">Message *</Label>
+                  <Textarea 
+                    id="message"
+                    name="message"
+                    required
+                    rows={6}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="bg-background border-input resize-none"
+                  />
+                </div>
+                
+                <Button 
+                  type="submit" 
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
                 >
-                  rob@athleticahq.com.au
-                </a>
-              </div>
-              
-              <div className="text-center">
-                <p className="text-muted-foreground mb-4">
-                  Or connect with us on social media
-                </p>
-                <div className="flex justify-center space-x-6">
-                  <a 
-                    href="https://instagram.com/paranormalholiday" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-foreground hover:text-[#403514] transition-colors"
-                  >
-                    <Instagram className="w-6 h-6" />
-                  </a>
-                  <a 
-                    href="https://facebook.com/paranormalgetaway" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-foreground hover:text-[#403514] transition-colors"
-                  >
-                    <Facebook className="w-6 h-6" />
-                  </a>
-                  <a 
-                    href="https://youtube.com/@RobcoadAdventures" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-foreground hover:text-[#403514] transition-colors"
-                  >
-                    <Youtube className="w-6 h-6" />
-                  </a>
-                </div>
-              </div>
+                  Send Message
+                </Button>
+              </form>
             </CardContent>
           </Card>
         </div>
