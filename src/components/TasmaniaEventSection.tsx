@@ -1,22 +1,35 @@
 
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { MapPin, Ghost } from "lucide-react";
 
 const TasmaniaEventSection = () => {
   return (
     <section className="px-6 py-16 bg-muted/30">
       <div className="max-w-6xl mx-auto">
-        <Card className="bg-card border-border animate-fade-in-up">
+        <Card className="bg-card border-border animate-fade-in-up hover:shadow-lg transition-shadow duration-300">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8 bg-[#403514] py-6 px-8 rounded-lg">
-              <MapPin className="w-8 h-8 text-[#E7B008] mr-3" />
-              <h2 className="text-4xl font-bold text-[#E7B008]">Tasmania Paranormal Getaway</h2>
+            <div className="flex items-center justify-center mb-8 bg-[#403514] py-6 px-8 rounded-lg hover:bg-[#503514] transition-colors duration-300">
+              <Ghost className="w-8 h-8 text-white mr-3" />
+              <h2 className="text-4xl font-bold text-white">Tasmania Paranormal Getaway</h2>
             </div>
+            
             <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">
-              More details coming soon
+              Join us for an unforgettable journey through Tasmania's most haunted locations. Experience the supernatural in one of the world's most mysterious islands. Explore historic prisons, asylums, and paranormal hotspots with expert guides and professional ghost hunting equipment.
             </p>
+            
             <div className="text-center mb-8">
-              <p className="text-lg font-semibold text-foreground">Starting Thursday, 12th February 2026</p>
+              <p className="text-lg font-semibold text-foreground mb-2">Starting Thursday, 12th February 2026</p>
+              <p className="text-base text-muted-foreground">7-day immersive paranormal experience</p>
+            </div>
+
+            <div className="text-center mb-8">
+              <Button 
+                size="lg"
+                className="bg-[#E7B008] hover:bg-[#E7B008]/90 text-black font-bold text-lg px-8 py-6 hover:scale-105 transition-transform duration-300"
+              >
+                Express Interest
+              </Button>
             </div>
             
             {/* Tasmania Event Images - All 12 images including the 3 new ones */}
@@ -48,7 +61,6 @@ const TasmaniaEventSection = () => {
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/177d0583-37f7-46a1-9345-caf5c96d1ae7.png" alt="Tasmania Bathroom with Checkered Floor and Bathtub" className="w-full h-full object-cover" />
               </div>
-              {/* New images added */}
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" alt="Tasmania Historic Reception Building at Night" className="w-full h-full object-cover" />
               </div>
