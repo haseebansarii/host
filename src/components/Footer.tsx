@@ -1,16 +1,13 @@
-
 import { Link } from "react-router-dom";
-
 const Footer = () => {
-  return (
-    <footer className="bg-matt-black text-ivory py-12 px-6">
+  return <footer className="bg-matt-black text-ivory py-12 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <h3 className="text-xl font-bold text-[#E7B008]">Paranormal Holiday</h3>
-            <p className="text-sm text-ivory/80">
-              Discover the world's most haunted destinations with expert guides and immersive experiences.
-            </p>
+            <p className="text-sm text-ivory/80">Step into a time capsule at
+some of the world’s most
+haunted destinations.</p>
           </div>
           
           <div className="space-y-4">
@@ -55,8 +52,6 @@ const Footer = () => {
           </p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
