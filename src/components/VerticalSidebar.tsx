@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Menu, Instagram, Twitter, Facebook } from "lucide-react";
+import { Menu, Instagram, Facebook, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -23,11 +23,11 @@ const VerticalSidebar = () => {
 
   return (
     <div className="fixed left-0 top-0 h-full w-16 bg-matt-black border-r border-border z-50 flex flex-col items-center py-6">
-      {/* Hamburger Menu */}
+      {/* Hamburger Menu - slightly larger */}
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="sm" className="h-10 w-10 p-0 text-[#E7B008] hover:text-[#E7B008]/80 hover:bg-[#E7B008]/10">
-            <Menu className="h-6 w-6" />
+          <Button variant="ghost" size="sm" className="h-12 w-12 p-0 text-[#E7B008] hover:text-[#E7B008]/80 hover:bg-[#E7B008]/10">
+            <Menu className="h-7 w-7" />
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="w-80 bg-matt-black border-[#E7B008]/20">
@@ -104,45 +104,48 @@ const VerticalSidebar = () => {
         </SheetContent>
       </Sheet>
 
-      {/* Vertical Labels */}
+      {/* Vertical Labels - reordered */}
       <div className="flex-1 flex flex-col justify-center items-center space-y-8">
-        <div className="writing-mode-vertical text-xs text-muted-foreground tracking-widest">
-          <span className="transform rotate-180" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-            SOCIAL MEDIA
-          </span>
-        </div>
         <div className="writing-mode-vertical text-xs text-muted-foreground tracking-widest">
           <span className="transform rotate-180" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
             INFO
           </span>
         </div>
+        <div className="writing-mode-vertical text-xs text-muted-foreground tracking-widest">
+          <span className="transform rotate-180" style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+            SOCIAL MEDIA
+          </span>
+        </div>
       </div>
 
-      {/* Social Media Icons */}
+      {/* Social Media Icons - updated with new platforms and hover effects */}
       <div className="flex flex-col space-y-4">
         <a 
-          href="https://instagram.com" 
+          href="https://instagram.com/paranormalholiday" 
           target="_blank" 
           rel="noopener noreferrer"
           className="text-muted-foreground hover:text-[#E7B008] transition-colors"
+          title="@paranormalholiday"
         >
           <Instagram className="w-5 h-5" />
         </a>
         <a 
-          href="https://twitter.com" 
+          href="https://facebook.com/paranormalgetaway" 
           target="_blank" 
           rel="noopener noreferrer"
           className="text-muted-foreground hover:text-[#E7B008] transition-colors"
-        >
-          <Twitter className="w-5 h-5" />
-        </a>
-        <a 
-          href="https://facebook.com" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="text-muted-foreground hover:text-[#E7B008] transition-colors"
+          title="@paranormalgetaway"
         >
           <Facebook className="w-5 h-5" />
+        </a>
+        <a 
+          href="https://youtube.com/@robcoadadventures" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-muted-foreground hover:text-[#E7B008] transition-colors"
+          title="@robcoadadventures"
+        >
+          <Youtube className="w-5 h-5" />
         </a>
       </div>
     </div>

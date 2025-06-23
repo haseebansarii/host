@@ -1,7 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { MapPin, Ghost } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 const USAEventSection = () => {
   return (
@@ -10,7 +9,7 @@ const USAEventSection = () => {
         <Card className="bg-card border-border animate-fade-in-up hover:shadow-lg transition-shadow duration-300">
           <CardContent className="p-12">
             <div className="flex items-center justify-center mb-8 bg-[#403514] py-8 px-8 rounded-lg hover:bg-[#503514] transition-colors duration-300">
-              <Ghost className="w-8 h-8 text-white mr-3" />
+              <MapPin className="w-8 h-8 text-white mr-3" />
               <h2 className="text-4xl font-bold text-white">USA Paranormal Road Trip</h2>
             </div>
             
@@ -24,19 +23,10 @@ const USAEventSection = () => {
             
             <div className="text-center mb-8">
               <p className="text-lg font-semibold text-foreground mb-2">Starting Friday, 6th November 2026</p>
-              <p className="text-base text-muted-foreground">Epic cross-country paranormal adventure</p>
-            </div>
-
-            <div className="text-center mb-8">
-              <Button 
-                size="lg"
-                className="bg-[#E7B008] hover:bg-[#E7B008]/90 text-black font-bold text-lg px-8 py-6 hover:scale-105 transition-transform duration-300"
-              >
-                Join the Adventure
-              </Button>
+              <p className="text-base text-muted-foreground">12 Night Paranormal Adventure</p>
             </div>
             
-            {/* USA Event Images - Updated with replacement image */}
+            {/* USA Event Images - Updated with Devil's Golf Course image */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 mb-12">
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/3d1461fc-1978-4875-929d-98760f761778.png" alt="Winchester Mystery House Rooftop" className="w-full h-full object-cover" />
@@ -60,7 +50,7 @@ const USAEventSection = () => {
                 <img src="/lovable-uploads/258f3f8c-fa41-4115-a4e0-822eed27c937.png" alt="Alcatraz Prison Cells" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
-                <img src="/lovable-uploads/99da6649-3d08-4a66-9743-c427409f4ecb.png" alt="Historic Paranormal Location" className="w-full h-full object-cover" />
+                <img src="/lovable-uploads/85e16817-04b0-4af7-b4bd-b9702f03ffb8.png" alt="Devil's Golf Course" className="w-full h-full object-cover" />
               </div>
               <div className="aspect-square bg-muted rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300">
                 <img src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png" alt="Historic Wooden Staircase Interior" className="w-full h-full object-cover" />
@@ -79,7 +69,7 @@ const USAEventSection = () => {
             {/* Itinerary Preview Section */}
             <div className="mt-16 pt-12 border-t border-border">
               <div className="text-center mb-12">
-                <h3 className="text-3xl font-bold text-foreground mb-4">Where We're Going... <Ghost className="inline-block w-8 h-8 ml-2" /></h3>
+                <h3 className="text-3xl font-bold text-foreground mb-4">Where We're Going... <MapPin className="inline-block w-8 h-8 ml-2" /></h3>
                 <p className="text-muted-foreground">A preview of our haunted destinations</p>
               </div>
               

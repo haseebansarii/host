@@ -23,7 +23,7 @@ const Navigation = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-40 px-6 py-6 bg-background border-b border-border ml-0 md:ml-16">
+    <nav className="sticky top-0 z-30 px-6 py-6 bg-background border-b border-border">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center space-x-3">
           <img 

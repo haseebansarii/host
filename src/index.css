@@ -140,9 +140,9 @@
 }
 
 @keyframes shimmer {
-  0% { transform: translateX(-100%); opacity: 0.3; }
-  50% { opacity: 0.8; }
-  100% { transform: translateX(100%); opacity: 0.3; }
+  0% { transform: translateX(-100%); opacity: 0.1; }
+  50% { opacity: 0.3; }
+  100% { transform: translateX(100%); opacity: 0.1; }
 }
 
 .animate-float {
@@ -158,7 +158,7 @@
 }
 
 .animate-shimmer {
-  animation: shimmer 4s ease-in-out infinite;
+  animation: shimmer 6s ease-in-out infinite;
 }
 
 .animate-delay-200 {

@@ -1,50 +1,60 @@
 
+import { Button } from "@/components/ui/button";
+import { MembershipModal } from "@/components/MembershipModal";
+import { useState } from "react";
+
 const HeroSection = () => {
+  const [showMembershipModal, setShowMembershipModal] = useState(false);
+
   return (
-    <section className="relative px-6 py-20 md:py-32 overflow-hidden">
-      {/* Enhanced shimmer background effect */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#403514]/30 to-transparent animate-shimmer"></div>
-      <div className="absolute inset-0 bg-gradient-to-br from-[#E7B008]/15 via-transparent to-[#403514]/15 animate-pulse"></div>
-      <div className="absolute inset-0 bg-gradient-to-l from-transparent via-[#E7B008]/10 to-transparent animate-shimmer" style={{ animationDelay: '1s' }}></div>
-      
-      <div className="max-w-6xl mx-auto text-center animate-fade-in-up relative z-10">
-        <div className="relative mb-8">
-          {/* Main heading with bold, paranormal styling and mobile optimization */}
-          <h1 className="relative text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-black mb-6 text-foreground tracking-tight leading-none">
-            <span className="relative inline-block">
-              <span className="absolute inset-0 text-[#403514]/30 blur-sm transform translate-x-2 translate-y-2">
-                PARANORMAL
-              </span>
-              <span className="relative text-transparent bg-clip-text bg-gradient-to-b from-foreground via-foreground to-muted-foreground">
-                PARANORMAL
-              </span>
-            </span>
-            <br />
-            <span className="relative inline-block">
-              <span className="absolute inset-0 text-[#E7B008]/40 blur-sm transform -translate-x-1 translate-y-1">
-                HOLIDAY
-              </span>
-              {/* Reverted Holiday styling - removing knockout effect */}
-              <span className="relative text-transparent bg-clip-text bg-gradient-to-b from-[#E7B008] via-[#E7B008] to-[#403514]">
-                HOLIDAY
-              </span>
-            </span>
+    <>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-matt-black via-charcoal/80 to-matt-black">
+        {/* Background Image with overlay */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/lovable-uploads/65276865-9bdf-4c95-83f9-909bbcea53cb.png')",
+          }}
+        >
+          <div className="absolute inset-0 bg-black/60"></div>
+        </div>
+        
+        {/* Subtle shimmer effect */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#E7B008]/10 to-transparent animate-shimmer"></div>
+        </div>
+        
+        {/* Content */}
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 text-ivory animate-fade-in-up">
+            Paranormal Holiday
           </h1>
-          
-          {/* Ghostly overlay effect */}
-          <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-4 left-4 w-full h-full text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-[#403514]/10 blur-md animate-pulse">
-              PARANORMAL HOLIDAY
-            </div>
+          <p className="text-xl md:text-2xl mb-8 text-ivory/90 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
+            Embark on spine-tingling adventures through the world's most haunted destinations
+          </p>
+          <div className="space-y-4 animate-fade-in-up animate-delay-400">
+            <Button 
+              size="lg" 
+              className="bg-[#E7B008] hover:bg-[#E7B008]/90 text-black font-bold text-lg px-8 py-6 hover:scale-105 transition-transform duration-300"
+              onClick={() => setShowMembershipModal(true)}
+            >
+              Join Our Community
+            </Button>
           </div>
         </div>
         
-        {/* Smaller subtext for better hierarchy */}
-        <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-12 max-w-4xl mx-auto leading-relaxed px-4">
-          Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
-        </p>
-      </div>
-    </section>
+        {/* Floating elements */}
+        <div className="absolute top-20 left-10 w-4 h-4 bg-[#E7B008]/30 rounded-full animate-float"></div>
+        <div className="absolute top-40 right-20 w-6 h-6 bg-ivory/20 rounded-full animate-float animate-delay-200"></div>
+        <div className="absolute bottom-32 left-20 w-3 h-3 bg-[#E7B008]/40 rounded-full animate-float animate-delay-400"></div>
+        <div className="absolute bottom-20 right-10 w-5 h-5 bg-ivory/15 rounded-full animate-float animate-delay-600"></div>
+      </section>
+
+      <MembershipModal 
+        isOpen={showMembershipModal} 
+        onClose={() => setShowMembershipModal(false)} 
+      />
+    </>
   );
 };
 
