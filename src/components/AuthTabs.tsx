@@ -9,7 +9,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import MembershipModal from "./MembershipModal";
-
 const AuthTabs = () => {
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
@@ -19,28 +18,31 @@ const AuthTabs = () => {
   const [loginLoading, setLoginLoading] = useState(false);
   const [registerLoading, setRegisterLoading] = useState(false);
   const [showMembershipModal, setShowMembershipModal] = useState(false);
-  
-  const { signIn, signUp } = useAuth();
+  const {
+    signIn,
+    signUp
+  } = useAuth();
   const navigate = useNavigate();
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginLoading(true);
-    
     try {
-      const { error } = await signIn(loginEmail, loginPassword);
-      
+      const {
+        error
+      } = await signIn(loginEmail, loginPassword);
       if (error) {
         toast({
           title: "Login Failed",
           description: error.message,
-          variant: "destructive",
+          variant: "destructive"
         });
       } else {
         toast({
           title: "Welcome back!",
-          description: "You've successfully logged in.",
+          description: "You've successfully logged in."
         });
         navigate('/events');
       }
@@ -48,30 +50,29 @@ const AuthTabs = () => {
       toast({
         title: "Login Error",
         description: "Something went wrong. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setLoginLoading(false);
     }
   };
-
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setRegisterLoading(true);
-    
     try {
-      const { error } = await signUp(registerEmail, registerPassword, registerName);
-      
+      const {
+        error
+      } = await signUp(registerEmail, registerPassword, registerName);
       if (error) {
         toast({
           title: "Registration Failed",
           description: error.message,
-          variant: "destructive",
+          variant: "destructive"
         });
       } else {
         toast({
           title: "Registration Successful!",
-          description: "Please check your email to confirm your account.",
+          description: "Please check your email to confirm your account."
         });
         // Clear form
         setRegisterEmail('');
@@ -82,23 +83,18 @@ const AuthTabs = () => {
       toast({
         title: "Registration Error",
         description: "Something went wrong. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setRegisterLoading(false);
     }
   };
-
-  return (
-    <>
+  return <>
       <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl text-foreground">
-            Access the Paranormal Holiday Portal
-          </CardTitle>
-          <p className="text-muted-foreground">
-            Join our paranormal community and unlock exclusive benefits
-          </p>
+          <CardTitle className="text-2xl text-foreground">Access the
+Paranormal Holiday Portal</CardTitle>
+          <p className="text-muted-foreground">Join our paranormal community and unlock exclusive benefits.</p>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="login" className="w-full">
@@ -117,25 +113,11 @@ const AuthTabs = () => {
               <form onSubmit={handleLogin} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="login-email">Email</Label>
-                  <Input
-                    id="login-email"
-                    type="email"
-                    placeholder="Enter your email"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    required
-                  />
+                  <Input id="login-email" type="email" placeholder="Enter your email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="login-password">Password</Label>
-                  <Input
-                    id="login-password"
-                    type="password"
-                    placeholder="Enter your password"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    required
-                  />
+                  <Input id="login-password" type="password" placeholder="Enter your password" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required />
                 </div>
                 <Button type="submit" className="w-full" disabled={loginLoading}>
                   {loginLoading ? "Signing In..." : "Sign In"}
@@ -153,36 +135,15 @@ const AuthTabs = () => {
               <form onSubmit={handleRegister} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="register-name">Full Name</Label>
-                  <Input
-                    id="register-name"
-                    type="text"
-                    placeholder="Enter your full name"
-                    value={registerName}
-                    onChange={(e) => setRegisterName(e.target.value)}
-                    required
-                  />
+                  <Input id="register-name" type="text" placeholder="Enter your full name" value={registerName} onChange={e => setRegisterName(e.target.value)} required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="register-email">Email</Label>
-                  <Input
-                    id="register-email"
-                    type="email"
-                    placeholder="Enter your email"
-                    value={registerEmail}
-                    onChange={(e) => setRegisterEmail(e.target.value)}
-                    required
-                  />
+                  <Input id="register-email" type="email" placeholder="Enter your email" value={registerEmail} onChange={e => setRegisterEmail(e.target.value)} required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="register-password">Password</Label>
-                  <Input
-                    id="register-password"
-                    type="password"
-                    placeholder="Create a password"
-                    value={registerPassword}
-                    onChange={(e) => setRegisterPassword(e.target.value)}
-                    required
-                  />
+                  <Input id="register-password" type="password" placeholder="Create a password" value={registerPassword} onChange={e => setRegisterPassword(e.target.value)} required />
                 </div>
                 <Button type="submit" className="w-full" disabled={registerLoading}>
                   {registerLoading ? "Creating Account..." : "Become a VIP Member"}
@@ -192,23 +153,14 @@ const AuthTabs = () => {
           </Tabs>
           
           <div className="mt-6 text-center">
-            <Button 
-              variant="link" 
-              onClick={() => setShowMembershipModal(true)}
-              className="text-primary hover:text-primary/80"
-            >
+            <Button variant="link" onClick={() => setShowMembershipModal(true)} className="text-primary hover:text-primary/80">
               Learn more about membership benefits
             </Button>
           </div>
         </CardContent>
       </Card>
 
-      <MembershipModal 
-        isOpen={showMembershipModal} 
-        onClose={() => setShowMembershipModal(false)} 
-      />
-    </>
-  );
+      <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
+    </>;
 };
-
 export default AuthTabs;
