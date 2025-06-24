@@ -1,37 +1,37 @@
-
 import { Button } from "@/components/ui/button";
 import MembershipModal from "@/components/MembershipModal";
 import ConstructionBanner from "@/components/ConstructionBanner";
 import { useState } from "react";
-
 const HeroSection = () => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
-  
-  return (
-    <>
+  return <>
       {/* Construction Banner moved above hero content */}
       <ConstructionBanner />
       
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ backgroundColor: '#212121' }}>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{
+      backgroundColor: '#212121'
+    }}>
         {/* Content */}
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           {/* New banner-style heading and subtext */}
-          <div className="w-full mb-8" style={{ backgroundColor: '#403514' }}>
-            <div className="py-6 px-4">
-              <h1 className="text-4xl font-bold mb-4 animate-fade-in-up md:text-6xl" style={{ color: '#E7B008' }}>
+          <div className="w-full mb-8" style={{
+          backgroundColor: '#403514'
+        }}>
+            <div className="py-[12px] px-[90px]">
+              <h1 className="text-4xl font-bold mb-4 animate-fade-in-up md:text-6xl" style={{
+              color: '#E7B008'
+            }}>
                 Paranormal Holiday
               </h1>
-              <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200" style={{ color: '#E7B008' }}>
+              <p style={{
+              color: '#E7B008'
+            }} className="text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 md:text-lg">
                 Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
               </p>
             </div>
           </div>
           <div className="space-y-4 animate-fade-in-up animate-delay-400">
-            <Button 
-              size="lg" 
-              className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 
-              onClick={() => setShowMembershipModal(true)}
-            >
+            <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" onClick={() => setShowMembershipModal(true)}>
               Join Our Community
             </Button>
           </div>
@@ -39,8 +39,6 @@ const HeroSection = () => {
       </section>
 
       <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
-    </>
-  );
+    </>;
 };
-
 export default HeroSection;
