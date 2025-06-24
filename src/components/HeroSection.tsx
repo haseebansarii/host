@@ -18,13 +18,13 @@ const HeroSection = () => {
           <h1 className="text-4xl font-bold mb-6 text-ivory animate-fade-in-up md:text-6xl">
             Paranormal Holiday
           </h1>
-          <p className="text-xl md:text-2xl mb-8 text-ivory/90 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
+          <p className="text-lg md:text-xl mb-8 text-ivory/90 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
             Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
           </p>
           <div className="space-y-4 animate-fade-in-up animate-delay-400">
             <Button 
               size="lg" 
-              className="bg-[#403514] hover:bg-[#403514]/90 text-white font-bold text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 
+              className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 
               onClick={() => setShowMembershipModal(true)}
             >
               Join Our Community

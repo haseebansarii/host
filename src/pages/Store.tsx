@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import VerticalSidebar from "@/components/VerticalSidebar";
 import { ShoppingBag, Filter, Calendar, Shirt } from "lucide-react";
 import { useState } from "react";
 
@@ -67,97 +68,100 @@ const Store = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navigation />
-      
-      <div className="px-6 py-16">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12 animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground flex items-center justify-center">
-              <ShoppingBag className="w-10 h-10 mr-4" />
-              Online Store
-            </h1>
-            <p className="text-xl text-muted-foreground">Paranormal adventures and exclusive merchandise</p>
-          </div>
-          
-          {/* Filter Buttons */}
-          <div className="flex items-center justify-center space-x-4 mb-12">
-            <Button
-              variant={filter === 'all' ? 'default' : 'outline'}
-              onClick={() => setFilter('all')}
-              className="flex items-center space-x-2"
-            >
-              <Filter className="w-4 h-4" />
-              <span>Show All</span>
-            </Button>
-            <Button
-              variant={filter === 'events' ? 'default' : 'outline'}
-              onClick={() => setFilter('events')}
-              className="flex items-center space-x-2"
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Events Only</span>
-            </Button>
-            <Button
-              variant={filter === 'merch' ? 'default' : 'outline'}
-              onClick={() => setFilter('merch')}
-              className="flex items-center space-x-2"
-            >
-              <Shirt className="w-4 h-4" />
-              <span>Merch Only</span>
-            </Button>
-          </div>
-          
-          {/* Products Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProducts.map((product) => (
-              <Card key={product.id} className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300 group">
-                <CardHeader className="p-0">
-                  <div className="aspect-square bg-muted rounded-t-lg overflow-hidden">
-                    <img 
-                      src={product.image} 
-                      alt={product.name} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
-                    />
-                  </div>
-                </CardHeader>
-                <CardContent className="p-6 space-y-4">
-                  <div className="flex items-start justify-between">
-                    <CardTitle className="text-xl text-foreground">{product.name}</CardTitle>
-                    <Badge variant={product.type === 'event' ? 'default' : 'secondary'}>
-                      {product.type === 'event' ? 'Event' : 'Merch'}
-                    </Badge>
-                  </div>
-                  
-                  <p className="text-muted-foreground">{product.description}</p>
-                  
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-foreground">
-                      ${product.price}
-                    </span>
-                    <Badge 
-                      variant={product.status === 'available' ? 'default' : product.status === 'booking' ? 'secondary' : 'outline'}
-                      className={product.status === 'coming-soon' ? 'text-yellow' : ''}
+      <VerticalSidebar />
+      <div className="md:ml-16">
+        <Navigation />
+        
+        <div className="px-6 py-16">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12 animate-fade-in-up">
+              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground flex items-center justify-center">
+                <ShoppingBag className="w-10 h-10 mr-4" />
+                Online Store
+              </h1>
+              <p className="text-xl text-muted-foreground">Paranormal adventures and exclusive merchandise</p>
+            </div>
+            
+            {/* Filter Buttons */}
+            <div className="flex items-center justify-center space-x-4 mb-12">
+              <Button
+                variant={filter === 'all' ? 'default' : 'outline'}
+                onClick={() => setFilter('all')}
+                className="flex items-center space-x-2"
+              >
+                <Filter className="w-4 h-4" />
+                <span>Show All</span>
+              </Button>
+              <Button
+                variant={filter === 'events' ? 'default' : 'outline'}
+                onClick={() => setFilter('events')}
+                className="flex items-center space-x-2"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Events Only</span>
+              </Button>
+              <Button
+                variant={filter === 'merch' ? 'default' : 'outline'}
+                onClick={() => setFilter('merch')}
+                className="flex items-center space-x-2"
+              >
+                <Shirt className="w-4 h-4" />
+                <span>Merch Only</span>
+              </Button>
+            </div>
+            
+            {/* Products Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredProducts.map((product) => (
+                <Card key={product.id} className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300 group">
+                  <CardHeader className="p-0">
+                    <div className="aspect-square bg-muted rounded-t-lg overflow-hidden">
+                      <img 
+                        src={product.image} 
+                        alt={product.name} 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                      />
+                    </div>
+                  </CardHeader>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-start justify-between">
+                      <CardTitle className="text-xl text-foreground">{product.name}</CardTitle>
+                      <Badge variant={product.type === 'event' ? 'default' : 'secondary'}>
+                        {product.type === 'event' ? 'Event' : 'Merch'}
+                      </Badge>
+                    </div>
+                    
+                    <p className="text-muted-foreground">{product.description}</p>
+                    
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl font-bold text-foreground">
+                        ${product.price}
+                      </span>
+                      <Badge 
+                        variant={product.status === 'available' ? 'default' : product.status === 'booking' ? 'secondary' : 'outline'}
+                        className={product.status === 'coming-soon' ? 'text-yellow' : ''}
+                      >
+                        {product.status === 'available' ? 'Available' : 
+                         product.status === 'booking' ? 'Book Now' : 'Coming Soon'}
+                      </Badge>
+                    </div>
+                    
+                    <Button 
+                      className="w-full" 
+                      disabled={product.status === 'coming-soon'}
+                      variant={product.type === 'event' ? 'default' : 'outline'}
                     >
-                      {product.status === 'available' ? 'Available' : 
-                       product.status === 'booking' ? 'Book Now' : 'Coming Soon'}
-                    </Badge>
-                  </div>
-                  
-                  <Button 
-                    className="w-full" 
-                    disabled={product.status === 'coming-soon'}
-                    variant={product.type === 'event' ? 'default' : 'outline'}
-                  >
-                    {product.type === 'event' ? 'Book Event' : 'Add to Cart'}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
+                      {product.type === 'event' ? 'Book Event' : 'Add to Cart'}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </div>
+        
+        <Footer />
       </div>
-      
-      <Footer />
     </div>
   );
 };
