@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { User, LogOut } from "lucide-react";
+import { User, LogOut, ShoppingCart } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme } from "@/components/ThemeProvider";
 import { useAuth } from "@/hooks/useAuth";
@@ -23,18 +23,27 @@ const Navigation = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-30 px-6 py-6 bg-background border-b border-border">
+    <nav className="sticky top-0 z-30 px-6 py-4 bg-background border-b border-border ml-0 md:ml-16">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center space-x-3">
+        <Link to="/" className="flex items-center space-x-3 ml-4 md:ml-0">
           <img 
             src={theme === 'light' ? "/lovable-uploads/eb67f31f-6229-40de-a5d9-9ea110947060.png" : "/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png"}
             alt="Paranormal Holiday Logo" 
-            className="h-12 w-auto"
+            className="h-10 w-auto"
           />
         </Link>
         
-        {/* Right side - just auth and theme toggle */}
+        {/* Right side - shopping cart, auth and theme toggle */}
         <div className="flex items-center space-x-4">
+          {/* Shopping Cart */}
+          <div className="relative">
+            <Button variant="ghost" size="sm" className="relative">
+              <ShoppingCart className="w-4 h-4" />
+              {/* Red notification dot - hidden by default, show when items in cart */}
+              <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs hidden"></span>
+            </Button>
+          </div>
+
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -54,12 +63,19 @@ const Navigation = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link to="/login" className="text-foreground hover:text-[#E7B008] transition-colors">
-              Login
-            </Link>
+            <Button 
+              asChild 
+              variant="ghost" 
+              size="sm"
+              className="border border-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
+            >
+              <Link to="/login">Login</Link>
+            </Button>
           )}
           
-          <ThemeToggle />
+          <div className="hover:bg-[#403514] hover:text-white rounded-md transition-colors">
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </nav>

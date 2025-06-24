@@ -2,7 +2,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
-import ConstructionBanner from "@/components/ConstructionBanner";
 import ContentBlocks from "@/components/ContentBlocks";
 import VerticalSidebar from "@/components/VerticalSidebar";
 import TasmaniaEventSection from "@/components/TasmaniaEventSection";
@@ -21,10 +20,9 @@ const Index = () => {
       <div className="md:ml-16">
         <Navigation />
         <HeroSection />
-        <ConstructionBanner />
         <ContentBlocks />
         
-        {/* Restored Original Event Sections */}
+        {/* Event Sections */}
         <TasmaniaEventSection />
         <USAEventSection />
         

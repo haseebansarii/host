@@ -11,7 +11,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="sm"
       onClick={toggleTheme}
-      className="h-9 w-9 px-0"
+      className="h-9 w-9 px-0 hover:bg-[#403514] hover:text-white transition-colors"
     >
       {theme === 'dark' ? (
         <Sun className="h-4 w-4" />

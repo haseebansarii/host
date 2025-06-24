@@ -111,6 +111,30 @@
   }
 }
 
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+  .md\:ml-16 {
+    margin-left: 0;
+  }
+  
+  /* Ensure text is not cut off by sidebar on mobile */
+  .relative {
+    z-index: 1;
+  }
+  
+  /* Fix header spacing on mobile */
+  nav {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Ensure content flows properly around sidebar */
+  section, main, div {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+}
+
 /* Animation keyframes */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
@@ -139,12 +163,6 @@
   }
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%); opacity: 0.1; }
-  50% { opacity: 0.3; }
-  100% { transform: translateX(100%); opacity: 0.1; }
-}
-
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
@@ -155,10 +173,6 @@
 
 .animate-slide-in {
   animation: slideIn 0.6s ease-out;
-}
-
-.animate-shimmer {
-  animation: shimmer 6s ease-in-out infinite;
 }
 
 .animate-delay-200 {
