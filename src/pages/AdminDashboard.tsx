@@ -4,10 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, Construction, DollarSign } from "lucide-react";
+import { Users, CreditCard, Calendar, Search, DollarSign, Store } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const AdminDashboard = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  
   // Mock data for demonstration
   const mockCustomers = [
     { id: 1, name: "John Smith", email: "john@example.com", events: 2, totalSpent: 5600, status: "Active" },
@@ -21,32 +24,31 @@ const AdminDashboard = () => {
     { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "2024-12-13", status: "Pending" },
   ];
 
+  const filteredCustomers = mockCustomers.filter(customer =>
+    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    customer.email.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          {/* Under Construction Notice */}
-          <div className="bg-yellow/20 border border-yellow/30 rounded-lg p-4 mb-8 text-center">
-            <div className="flex items-center justify-center mb-2">
-              <Construction className="w-5 h-5 text-yellow mr-2" />
-              <span className="text-yellow font-medium">Admin Dashboard Under Development</span>
-            </div>
-            <p className="text-yellow/80 text-sm">
-              This is a preview of the admin dashboard. Full functionality coming soon!
-            </p>
-          </div>
-
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
               <p className="text-muted-foreground">Manage customers, bookings, and payments</p>
             </div>
             
-            {/* Search moved to top right */}
+            {/* Search functionality */}
             <div className="flex items-center space-x-2">
-              <Input placeholder="Search customers..." className="w-64" />
+              <Input 
+                placeholder="Search customers..." 
+                className="w-64"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
               <Button size="sm" variant="outline">
                 <Search className="w-4 h-4" />
               </Button>
@@ -54,7 +56,7 @@ const AdminDashboard = () => {
           </div>
 
           {/* Stats Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
             <Card className="bg-card border-border animate-slide-in">
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
@@ -102,6 +104,21 @@ const AdminDashboard = () => {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Online Store Management Card */}
+            <Card className="bg-card border-border animate-slide-in animate-delay-800 cursor-pointer hover:bg-muted/30 transition-colors">
+              <Link to="/admin/store" className="block">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Store Management</p>
+                      <p className="text-lg font-bold text-foreground">Manage</p>
+                    </div>
+                    <Store className="w-8 h-8 text-primary" />
+                  </div>
+                </CardContent>
+              </Link>
+            </Card>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -125,7 +142,7 @@ const AdminDashboard = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {mockCustomers.map((customer) => (
+                        {filteredCustomers.map((customer) => (
                           <tr key={customer.id} className="border-b border-border hover:bg-muted/30">
                             <td className="p-4">
                               <div>

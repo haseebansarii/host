@@ -1,7 +1,11 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import EventReactions from "./EventReactions";
 import EventComments from "./EventComments";
+import { Heart } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useState } from "react";
 
 interface Event {
   id: string;
@@ -49,11 +53,35 @@ const EventCard = ({
   onReactionUpdate, 
   onCommentUpdate 
 }: EventCardProps) => {
+  const { user } = useAuth();
+  const [isSaved, setIsSaved] = useState(false);
+
+  const handleSaveEvent = () => {
+    if (!user) return;
+    setIsSaved(!isSaved);
+    // Here you would typically save to a database or local storage
+    console.log(`Event ${event.id} ${isSaved ? 'removed from' : 'saved to'} favorites`);
+  };
+
   return (
     <Card className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
       <CardHeader>
-        <CardTitle className="text-2xl text-foreground">{event.title}</CardTitle>
-        <p className="text-lg font-semibold text-[#E7B008]">{event.location}</p>
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <CardTitle className="text-2xl text-foreground">{event.title}</CardTitle>
+            <p className="text-lg font-semibold text-[#E7B008]">{event.location}</p>
+          </div>
+          {user && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleSaveEvent}
+              className={`ml-4 ${isSaved ? 'text-red-500 hover:text-red-600' : 'text-muted-foreground hover:text-[#403514]'}`}
+            >
+              <Heart className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`} />
+            </Button>
+          )}
+        </div>
       </CardHeader>
       <CardContent className="space-y-6">
         <p className="text-muted-foreground leading-relaxed">{event.description}</p>

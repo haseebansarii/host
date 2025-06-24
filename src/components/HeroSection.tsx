@@ -15,12 +15,17 @@ const HeroSection = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ backgroundColor: '#212121' }}>
         {/* Content */}
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold mb-6 text-ivory animate-fade-in-up md:text-6xl">
-            Paranormal Holiday
-          </h1>
-          <p className="text-lg md:text-xl mb-8 text-ivory/90 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
-            Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
-          </p>
+          {/* New banner-style heading and subtext */}
+          <div className="w-full mb-8" style={{ backgroundColor: '#403514' }}>
+            <div className="py-6 px-4">
+              <h1 className="text-4xl font-bold mb-4 animate-fade-in-up md:text-6xl" style={{ color: '#E7B008' }}>
+                Paranormal Holiday
+              </h1>
+              <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200" style={{ color: '#E7B008' }}>
+                Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
+              </p>
+            </div>
+          </div>
           <div className="space-y-4 animate-fade-in-up animate-delay-400">
             <Button 
               size="lg" 

@@ -4,9 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar, CreditCard, MapPin, Clock, Construction, Users, CheckCircle, Heart, MessageCircle } from "lucide-react";
+import { Calendar, CreditCard, MapPin, Clock, Users, CheckCircle, Heart, MessageCircle } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { Link } from "react-router-dom";
 
 const Dashboard = () => {
+  const { profile } = useAuth();
+  
   // Mock data for demonstration
   const mockBookings = [
     {
@@ -15,6 +19,7 @@ const Dashboard = () => {
       date: "12th February 2026",
       totalPrice: 2400,
       paid: 800,
+      invoiceNumber: "INV-2024-001",
       installments: [
         { date: "Jan 2025", amount: 800, paid: true },
         { date: "Feb 2025", amount: 800, paid: false },
@@ -27,6 +32,7 @@ const Dashboard = () => {
       date: "6th November 2026",
       totalPrice: 3200,
       paid: 800,
+      invoiceNumber: "INV-2024-002",
       installments: [
         { date: "Dec 2025", amount: 800, paid: true },
         { date: "Jan 2026", amount: 800, paid: false },
@@ -36,25 +42,16 @@ const Dashboard = () => {
     }
   ];
 
+  const firstName = profile?.full_name?.split(' ')[0] || 'User';
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
         <div className="max-w-6xl mx-auto">
-          {/* Under Construction Notice */}
-          <div className="bg-yellow/20 border border-yellow/30 rounded-lg p-4 mb-8 text-center">
-            <div className="flex items-center justify-center mb-2">
-              <Construction className="w-5 h-5 text-yellow mr-2" />
-              <span className="text-yellow font-medium">Dashboard Under Development</span>
-            </div>
-            <p className="text-yellow/80 text-sm">
-              This is a preview of your customer dashboard. Full functionality coming soon!
-            </p>
-          </div>
-
           <div className="mb-8 animate-fade-in-up">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Welcome Back!</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-2">Welcome Back, {firstName}!</h1>
             <p className="text-muted-foreground">Manage your paranormal adventures and payment plans</p>
           </div>
 
@@ -96,16 +93,18 @@ const Dashboard = () => {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-600">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Reactions Given</p>
-                    <p className="text-2xl font-bold text-foreground">14</p>
+            <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors">
+              <Link to="/events" className="block">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Favorites</p>
+                      <p className="text-2xl font-bold text-foreground">3</p>
+                    </div>
+                    <Heart className="w-8 h-8 text-primary" />
                   </div>
-                  <Heart className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
+                </CardContent>
+              </Link>
             </Card>
           </div>
 
@@ -129,6 +128,10 @@ const Dashboard = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-muted-foreground">Invoice:</span>
+                      <span className="font-semibold text-foreground">{booking.invoiceNumber}</span>
+                    </div>
                     <div className="flex justify-between items-center">
                       <span className="text-muted-foreground">Total Price:</span>
                       <span className="font-semibold text-foreground">${booking.totalPrice}</span>

@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import EventCard from "@/components/EventCard";
 import VerticalSidebar from "@/components/VerticalSidebar";
 import { useEventData } from "@/hooks/useEventData";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const Events = () => {
   const { 
@@ -13,11 +14,13 @@ const Events = () => {
     commentCounts, 
     refreshData 
   } = useEventData();
+  
+  const isMobile = useIsMobile();
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
-      <VerticalSidebar />
-      <div className="md:ml-16 flex flex-col flex-1">
+      {!isMobile && <VerticalSidebar />}
+      <div className={`${!isMobile ? 'md:ml-16' : ''} flex flex-col flex-1`}>
         <Navigation />
         
         <div className="flex-1 px-6 py-16">
