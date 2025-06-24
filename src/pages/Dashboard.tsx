@@ -69,16 +69,18 @@ const Dashboard = () => {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-200">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Upcoming Events</p>
-                    <p className="text-2xl font-bold text-foreground">2</p>
+            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors">
+              <Link to="/events" className="block">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">All Events</p>
+                      <p className="text-2xl font-bold text-foreground">10</p>
+                    </div>
+                    <Users className="w-8 h-8 text-primary" />
                   </div>
-                  <Users className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
+                </CardContent>
+              </Link>
             </Card>
             
             <Card className="bg-card border-border animate-slide-in animate-delay-400">
@@ -94,7 +96,7 @@ const Dashboard = () => {
             </Card>
             
             <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors">
-              <Link to="/events" className="block">
+              <Link to="/favorites" className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -144,7 +146,7 @@ const Dashboard = () => {
                       <span className="text-muted-foreground">Remaining:</span>
                       <span className="font-semibold text-yellow">${booking.totalPrice - booking.paid}</span>
                     </div>
-                    <Progress value={(booking.paid / booking.totalPrice) * 100} className="w-full" />
+                    <Progress value={(booking.paid / booking.totalPrice) * 100} className="w-full [&>div]:bg-green-500" />
                     <Button variant="outline" className="w-full">
                       View Details
                     </Button>

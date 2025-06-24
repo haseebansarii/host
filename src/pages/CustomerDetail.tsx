@@ -1,163 +1,155 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowLeft, User, Mail, Phone, Calendar, CreditCard, MapPin } from "lucide-react";
+import { ArrowLeft, User, Mail, Phone, Calendar, CreditCard } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 const CustomerDetail = () => {
   const { id } = useParams();
   
-  // Mock customer data
-  const customer = {
-    id: 1,
-    name: "John Smith",
-    email: "john@example.com",
-    phone: "+1 (555) 123-4567",
-    joinDate: "January 2024",
-    memberStatus: "VIP Member",
-    totalSpent: 5600,
-    bookings: [
-      {
-        id: 1,
-        event: "Tasmania Paranormal Getaway",
-        date: "12th February 2026",
-        status: "Confirmed",
-        totalPrice: 2400,
-        paid: 800
-      },
-      {
-        id: 2,
-        event: "USA Paranormal Road Trip",
-        date: "6th November 2026",
-        status: "Pending Payment",
-        totalPrice: 3200,
-        paid: 800
-      }
-    ],
-    paymentHistory: [
-      { id: 1, date: "2024-12-15", event: "Tasmania Getaway", amount: 800, status: "Completed" },
-      { id: 2, date: "2024-12-01", event: "USA Road Trip", amount: 800, status: "Completed" },
-    ]
-  };
+  // Mock data - in real app this would be fetched based on the ID
+  const mockCustomers = [
+    { 
+      id: 1, 
+      name: "John Smith", 
+      email: "john@example.com", 
+      phone: "+1 555-0123",
+      joinDate: "2024-01-15",
+      totalSpent: 5600,
+      status: "Active",
+      bookings: [
+        { event: "Tasmania Getaway", date: "Feb 2026", paid: 800, total: 2400, status: "Active" },
+        { event: "USA Road Trip", date: "Nov 2026", paid: 800, total: 3200, status: "Active" }
+      ]
+    },
+    { 
+      id: 2, 
+      name: "Sarah Johnson", 
+      email: "sarah@example.com", 
+      phone: "+1 555-0456",
+      joinDate: "2024-03-22",
+      totalSpent: 2400,
+      status: "Active",
+      bookings: [
+        { event: "Tasmania Getaway", date: "Feb 2026", paid: 800, total: 2400, status: "Active" }
+      ]
+    },
+    { 
+      id: 3, 
+      name: "Mike Wilson", 
+      email: "mike@example.com", 
+      phone: "+1 555-0789",
+      joinDate: "2024-05-10",
+      totalSpent: 3200,
+      status: "Pending",
+      bookings: [
+        { event: "USA Road Trip", date: "Nov 2026", paid: 800, total: 3200, status: "Pending" }
+      ]
+    }
+  ];
+
+  const customer = mockCustomers.find(c => c.id === parseInt(id || '1')) || mockCustomers[0];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center mb-8">
-            <Button variant="ghost" asChild className="mr-4">
-              <Link to="/admin" className="flex items-center">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center mb-8 animate-fade-in-up">
+            <Link to="/admin" className="mr-4">
+              <Button variant="outline" size="sm">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Admin Dashboard
-              </Link>
-            </Button>
-            <h1 className="text-3xl font-bold text-foreground">Customer Details</h1>
+                Back
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold text-foreground mb-2">Customer Profile</h1>
+              <p className="text-muted-foreground">Detailed customer information and booking history</p>
+            </div>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-8">
+          <div className="grid gap-8">
             {/* Customer Info */}
-            <div className="lg:col-span-1 space-y-6">
-              <Card className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <User className="w-5 h-5 mr-2" />
-                    Customer Information
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="text-2xl text-foreground flex items-center">
+                  <User className="w-6 h-6 mr-2" />
+                  {customer.name}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-3">
+                    <Mail className="w-5 h-5 text-muted-foreground" />
+                    <span>{customer.email}</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Phone className="w-5 h-5 text-muted-foreground" />
+                    <span>{customer.phone}</span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <Calendar className="w-5 h-5 text-muted-foreground" />
+                    <span>Joined: {customer.joinDate}</span>
+                  </div>
+                </div>
+                <div className="space-y-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">{customer.name}</h3>
-                    <Badge variant="secondary" className="mt-1">{customer.memberStatus}</Badge>
+                    <p className="text-sm text-muted-foreground">Status</p>
+                    <span className={`px-3 py-1 rounded-full text-sm ${
+                      customer.status === 'Active' 
+                        ? 'bg-green-500/20 text-green-500' 
+                        : 'bg-yellow/20 text-yellow'
+                    }`}>
+                      {customer.status}
+                    </span>
                   </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex items-center text-muted-foreground">
-                      <Mail className="w-4 h-4 mr-2" />
-                      <span className="text-sm">{customer.email}</span>
-                    </div>
-                    <div className="flex items-center text-muted-foreground">
-                      <Phone className="w-4 h-4 mr-2" />
-                      <span className="text-sm">{customer.phone}</span>
-                    </div>
-                    <div className="flex items-center text-muted-foreground">
-                      <Calendar className="w-4 h-4 mr-2" />
-                      <span className="text-sm">Joined {customer.joinDate}</span>
-                    </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Total Spent</p>
+                    <p className="text-2xl font-bold text-foreground">${customer.totalSpent}</p>
                   </div>
-                  
-                  <div className="pt-4 border-t border-border">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">Total Spent</span>
-                      <span className="font-semibold text-foreground">${customer.totalSpent}</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+                </div>
+              </CardContent>
+            </Card>
 
-            {/* Bookings and Payments */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Bookings */}
-              <Card className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <MapPin className="w-5 h-5 mr-2" />
-                    Event Bookings
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {customer.bookings.map((booking) => (
-                      <div key={booking.id} className="p-4 rounded-lg bg-muted/30 space-y-2">
-                        <div className="flex items-center justify-between">
-                          <h4 className="font-semibold text-foreground">{booking.event}</h4>
-                          <Badge variant={booking.status === 'Confirmed' ? 'default' : 'secondary'}>
-                            {booking.status}
-                          </Badge>
-                        </div>
-                        <div className="flex items-center justify-between text-sm text-muted-foreground">
-                          <span>{booking.date}</span>
-                          <span>${booking.paid} / ${booking.totalPrice} paid</span>
-                        </div>
+            {/* Booking History */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="text-xl text-foreground flex items-center">
+                  <CreditCard className="w-5 h-5 mr-2" />
+                  Booking History
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {customer.bookings.map((booking, index) => (
+                  <div key={index} className="p-4 border border-border rounded-lg">
+                    <div className="flex justify-between items-start mb-3">
+                      <div>
+                        <h3 className="font-semibold text-foreground">{booking.event}</h3>
+                        <p className="text-sm text-muted-foreground">{booking.date}</p>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Payment History */}
-              <Card className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <CreditCard className="w-5 h-5 mr-2" />
-                    Payment History
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    {customer.paymentHistory.map((payment) => (
-                      <div key={payment.id} className="flex items-center justify-between p-4 rounded-lg bg-muted/30">
-                        <div>
-                          <p className="font-medium text-foreground">{payment.event}</p>
-                          <p className="text-sm text-muted-foreground">{payment.date}</p>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-semibold text-foreground">${payment.amount}</p>
-                          <Badge variant="default" className="text-xs">
-                            {payment.status}
-                          </Badge>
-                        </div>
+                      <span className={`px-2 py-1 rounded-full text-xs ${
+                        booking.status === 'Active' 
+                          ? 'bg-green-500/20 text-green-500' 
+                          : 'bg-yellow/20 text-yellow'
+                      }`}>
+                        {booking.status}
+                      </span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Payment Progress</span>
+                        <span className="text-foreground">${booking.paid} / ${booking.total}</span>
                       </div>
-                    ))}
+                      <Progress value={(booking.paid / booking.total) * 100} className="w-full [&>div]:bg-green-500" />
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
+                ))}
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>

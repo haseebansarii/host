@@ -57,28 +57,32 @@ const AdminDashboard = () => {
 
           {/* Stats Overview */}
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
-            <Card className="bg-card border-border animate-slide-in">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Total Customers</p>
-                    <p className="text-2xl font-bold text-foreground">156</p>
+            <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors">
+              <Link to="/admin/customers" className="block">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Total Customers</p>
+                      <p className="text-2xl font-bold text-foreground">156</p>
+                    </div>
+                    <Users className="w-8 h-8 text-primary" />
                   </div>
-                  <Users className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
+                </CardContent>
+              </Link>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-200">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Active Bookings</p>
-                    <p className="text-2xl font-bold text-foreground">42</p>
+            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors">
+              <Link to="/admin/bookings" className="block">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Active Bookings</p>
+                      <p className="text-2xl font-bold text-foreground">42</p>
+                    </div>
+                    <Calendar className="w-8 h-8 text-primary" />
                   </div>
-                  <Calendar className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
+                </CardContent>
+              </Link>
             </Card>
             
             <Card className="bg-card border-border animate-slide-in animate-delay-400">
@@ -93,19 +97,21 @@ const AdminDashboard = () => {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-600">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Pending Payments</p>
-                    <p className="text-2xl font-bold text-foreground">8</p>
+            <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors">
+              <Link to="/admin/payment-plans" className="block">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Payment Plans</p>
+                      <p className="text-2xl font-bold text-foreground">8</p>
+                    </div>
+                    <CreditCard className="w-8 h-8 text-primary" />
                   </div>
-                  <CreditCard className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
+                </CardContent>
+              </Link>
             </Card>
 
-            {/* Online Store Management Card */}
+            {/* Store Management Card */}
             <Card className="bg-card border-border animate-slide-in animate-delay-800 cursor-pointer hover:bg-muted/30 transition-colors">
               <Link to="/admin/store" className="block">
                 <CardContent className="p-6">
