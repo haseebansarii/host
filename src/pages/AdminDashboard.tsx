@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, DollarSign, Store } from "lucide-react";
+import { Users, CreditCard, Calendar, Search, DollarSign, Store, CalendarDays, Package } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
@@ -56,7 +56,7 @@ const AdminDashboard = () => {
           </div>
 
           {/* Stats Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors">
               <Link to="/admin/customers" className="block">
                 <CardContent className="p-6">
@@ -85,19 +85,7 @@ const AdminDashboard = () => {
               </Link>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-400">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Total Revenue</p>
-                    <p className="text-2xl font-bold text-foreground">$127,400</p>
-                  </div>
-                  <DollarSign className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors">
+            <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors">
               <Link to="/admin/payment-plans" className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -110,21 +98,68 @@ const AdminDashboard = () => {
                 </CardContent>
               </Link>
             </Card>
+          </div>
 
-            {/* Store Management Card */}
-            <Card className="bg-card border-border animate-slide-in animate-delay-800 cursor-pointer hover:bg-muted/30 transition-colors">
-              <Link to="/admin/store" className="block">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-muted-foreground text-sm">Store Management</p>
-                      <p className="text-lg font-bold text-foreground">Manage</p>
+          {/* Management Sections */}
+          <div className="space-y-8 mb-8">
+            <div>
+              <h2 className="text-2xl font-semibold mb-4">Event & Store Management</h2>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors">
+                  <Link to="/admin/events" className="block">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-muted-foreground text-sm">Event Management</p>
+                          <p className="text-lg font-bold text-foreground">Manage</p>
+                        </div>
+                        <CalendarDays className="w-8 h-8 text-primary" />
+                      </div>
+                    </CardContent>
+                  </Link>
+                </Card>
+
+                <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors">
+                  <Link to="/admin/merchandise" className="block">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-muted-foreground text-sm">Manage Merchandise</p>
+                          <p className="text-lg font-bold text-foreground">Products</p>
+                        </div>
+                        <Package className="w-8 h-8 text-primary" />
+                      </div>
+                    </CardContent>
+                  </Link>
+                </Card>
+
+                <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors">
+                  <Link to="/admin/store" className="block">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <p className="text-muted-foreground text-sm">Store Management</p>
+                          <p className="text-lg font-bold text-foreground">Manage</p>
+                        </div>
+                        <Store className="w-8 h-8 text-primary" />
+                      </div>
+                    </CardContent>
+                  </Link>
+                </Card>
+
+                <Card className="bg-card border-border animate-slide-in animate-delay-600">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-muted-foreground text-sm">Total Revenue</p>
+                        <p className="text-2xl font-bold text-foreground">$127,400</p>
+                      </div>
+                      <DollarSign className="w-8 h-8 text-primary" />
                     </div>
-                    <Store className="w-8 h-8 text-primary" />
-                  </div>
-                </CardContent>
-              </Link>
-            </Card>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">

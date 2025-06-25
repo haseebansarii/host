@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar, CreditCard, MapPin, Clock, Users, CheckCircle, Heart, MessageCircle } from "lucide-react";
+import { Calendar, CreditCard, MapPin, Clock, Users, CheckCircle, Heart, MessageCircle, ChevronRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
 
@@ -69,7 +69,7 @@ const Dashboard = () => {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors">
+            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors group">
               <Link to="/events" className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -77,7 +77,10 @@ const Dashboard = () => {
                       <p className="text-muted-foreground text-sm">All Events</p>
                       <p className="text-2xl font-bold text-foreground">10</p>
                     </div>
-                    <Users className="w-8 h-8 text-primary" />
+                    <div className="flex items-center space-x-2">
+                      <Users className="w-8 h-8 text-primary" />
+                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
                   </div>
                 </CardContent>
               </Link>
@@ -95,7 +98,7 @@ const Dashboard = () => {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors">
+            <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors group">
               <Link to="/favorites" className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -103,7 +106,10 @@ const Dashboard = () => {
                       <p className="text-muted-foreground text-sm">Favorites</p>
                       <p className="text-2xl font-bold text-foreground">3</p>
                     </div>
-                    <Heart className="w-8 h-8 text-primary" />
+                    <div className="flex items-center space-x-2">
+                      <Heart className="w-8 h-8 text-primary" />
+                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
                   </div>
                 </CardContent>
               </Link>
