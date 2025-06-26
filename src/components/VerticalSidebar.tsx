@@ -143,7 +143,7 @@ const VerticalSidebar = () => {
             writingMode: 'vertical-rl',
             textOrientation: 'mixed'
           }}>
-            SOCIAL MEDIA!
+            SOCIAL MEDIA
           </span>
         </div>
       </div>
