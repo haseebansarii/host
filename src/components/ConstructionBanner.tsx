@@ -10,7 +10,7 @@ const ConstructionBanner = () => {
           <h2 className="text-lg font-semibold text-[#E7B008]">Website Under Construction</h2>
         </div>
         <p className="text-[#E7B008]/80">
-          We're working on an exciting new version of our site. Check back soon for updates!
+          We're working on an exciting new version of our site. Check back soon for updates!!
         </p>
       </div>
     </section>
