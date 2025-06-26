@@ -61,7 +61,7 @@ const Register = () => {
                 </p>
                 <div className="flex items-center space-x-3">
                   <Check className="w-5 h-5 text-purple-300" />
-                  <span className="text-sm text-purple-200">Priority booking for limited events!</span>
+                  <span className="text-sm text-purple-200">Priority booking for limited events</span>
                 </div>
               </div>
 
