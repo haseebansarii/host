@@ -1,16 +1,29 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, DollarSign, Store, CalendarDays, Package } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Users, CreditCard, Calendar, Search, Construction, DollarSign } from "lucide-react";
+import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 
 const AdminDashboard = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  
+  const { user, loading, isAdmin } = useAuth();
+
+  // Redirect non-admin users
+  if (!loading && (!user || !isAdmin)) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // Show loading state while checking auth
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground">Loading...</div>
+      </div>
+    );
+  }
+
   // Mock data for demonstration
   const mockCustomers = [
     { id: 1, name: "John Smith", email: "john@example.com", events: 2, totalSpent: 5600, status: "Active" },
@@ -24,31 +37,32 @@ const AdminDashboard = () => {
     { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "2024-12-13", status: "Pending" },
   ];
 
-  const filteredCustomers = mockCustomers.filter(customer =>
-    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    customer.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
+          {/* Under Construction Notice */}
+          <div className="bg-yellow/20 border border-yellow/30 rounded-lg p-4 mb-8 text-center">
+            <div className="flex items-center justify-center mb-2">
+              <Construction className="w-5 h-5 text-yellow mr-2" />
+              <span className="text-yellow font-medium">Admin Dashboard Under Development</span>
+            </div>
+            <p className="text-yellow/80 text-sm">
+              This is a preview of the admin dashboard. Full functionality coming soon!
+            </p>
+          </div>
+
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
               <p className="text-muted-foreground">Manage customers, bookings, and payments</p>
             </div>
             
-            {/* Search functionality */}
+            {/* Search moved to top right */}
             <div className="flex items-center space-x-2">
-              <Input 
-                placeholder="Search customers..." 
-                className="w-64"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+              <Input placeholder="Search customers..." className="w-64" />
               <Button size="sm" variant="outline">
                 <Search className="w-4 h-4" />
               </Button>
@@ -56,110 +70,54 @@ const AdminDashboard = () => {
           </div>
 
           {/* Stats Overview */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors">
-              <Link to="/admin/customers" className="block">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-muted-foreground text-sm">Total Customers</p>
-                      <p className="text-2xl font-bold text-foreground">156</p>
-                    </div>
-                    <Users className="w-8 h-8 text-primary" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <Card className="bg-card border-border animate-slide-in">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Total Customers</p>
+                    <p className="text-2xl font-bold text-foreground">156</p>
                   </div>
-                </CardContent>
-              </Link>
+                  <Users className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors">
-              <Link to="/admin/bookings" className="block">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-muted-foreground text-sm">Active Bookings</p>
-                      <p className="text-2xl font-bold text-foreground">42</p>
-                    </div>
-                    <Calendar className="w-8 h-8 text-primary" />
+            <Card className="bg-card border-border animate-slide-in animate-delay-200">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Active Bookings</p>
+                    <p className="text-2xl font-bold text-foreground">42</p>
                   </div>
-                </CardContent>
-              </Link>
+                  <Calendar className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors">
-              <Link to="/admin/payment-plans" className="block">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-muted-foreground text-sm">Payment Plans</p>
-                      <p className="text-2xl font-bold text-foreground">8</p>
-                    </div>
-                    <CreditCard className="w-8 h-8 text-primary" />
+            <Card className="bg-card border-border animate-slide-in animate-delay-400">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Total Revenue</p>
+                    <p className="text-2xl font-bold text-foreground">$127,400</p>
                   </div>
-                </CardContent>
-              </Link>
+                  <DollarSign className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
             </Card>
-          </div>
-
-          {/* Management Sections */}
-          <div className="space-y-8 mb-8">
-            <div>
-              <h2 className="text-2xl font-semibold mb-4">Event & Store Management</h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors">
-                  <Link to="/admin/events" className="block">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-muted-foreground text-sm">Event Management</p>
-                          <p className="text-lg font-bold text-foreground">Manage</p>
-                        </div>
-                        <CalendarDays className="w-8 h-8 text-primary" />
-                      </div>
-                    </CardContent>
-                  </Link>
-                </Card>
-
-                <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors">
-                  <Link to="/admin/merchandise" className="block">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-muted-foreground text-sm">Manage Merchandise</p>
-                          <p className="text-lg font-bold text-foreground">Products</p>
-                        </div>
-                        <Package className="w-8 h-8 text-primary" />
-                      </div>
-                    </CardContent>
-                  </Link>
-                </Card>
-
-                <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors">
-                  <Link to="/admin/store" className="block">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-muted-foreground text-sm">Store Management</p>
-                          <p className="text-lg font-bold text-foreground">Manage</p>
-                        </div>
-                        <Store className="w-8 h-8 text-primary" />
-                      </div>
-                    </CardContent>
-                  </Link>
-                </Card>
-
-                <Card className="bg-card border-border animate-slide-in animate-delay-600">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <p className="text-muted-foreground text-sm">Total Revenue</p>
-                        <p className="text-2xl font-bold text-foreground">$127,400</p>
-                      </div>
-                      <DollarSign className="w-8 h-8 text-primary" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-600">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Pending Payments</p>
+                    <p className="text-2xl font-bold text-foreground">8</p>
+                  </div>
+                  <CreditCard className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
+            </Card>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -183,7 +141,7 @@ const AdminDashboard = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {filteredCustomers.map((customer) => (
+                        {mockCustomers.map((customer) => (
                           <tr key={customer.id} className="border-b border-border hover:bg-muted/30">
                             <td className="p-4">
                               <div>

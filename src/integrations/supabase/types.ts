@@ -73,25 +73,25 @@ export type Database = {
           created_at: string | null
           full_name: string | null
           id: string
-          is_admin: boolean | null
           member_status: string | null
           updated_at: string | null
+          is_admin: boolean | null
         }
         Insert: {
           created_at?: string | null
           full_name?: string | null
           id: string
-          is_admin?: boolean | null
           member_status?: string | null
           updated_at?: string | null
+          is_admin?: boolean | null
         }
         Update: {
           created_at?: string | null
           full_name?: string | null
           id?: string
-          is_admin?: boolean | null
           member_status?: string | null
           updated_at?: string | null
+          is_admin?: boolean | null
         }
         Relationships: []
       }
