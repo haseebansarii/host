@@ -27,17 +27,18 @@ const AdminDashboard = () => {
     );
   }
 
-  // Mock data for demonstration
+  // Mock data for demonstration - sorted by date/invoice in descending order
   const mockCustomers = [
     { id: 1, name: "John Smith", email: "john@example.com", events: 2, totalSpent: 5600, status: "Active" },
     { id: 2, name: "Sarah Johnson", email: "sarah@example.com", events: 1, totalSpent: 2400, status: "Active" },
     { id: 3, name: "Mike Wilson", email: "mike@example.com", events: 1, totalSpent: 3200, status: "Pending" },
   ];
 
+  // Recent sales sorted by date (descending) - most recent first
   const mockPayments = [
+    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "16 December, 2025", status: "Pending", invoice: "INV-2024-003" },
     { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "15 December, 2025", status: "Completed", invoice: "INV-2024-001" },
     { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "14 December, 2025", status: "Completed", invoice: "INV-2024-002" },
-    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "13 December, 2025", status: "Pending", invoice: "INV-2024-003" },
   ];
 
   const filteredCustomers = mockCustomers.filter(customer =>
@@ -137,8 +138,8 @@ const AdminDashboard = () => {
             </Link>
           </div>
 
-          {/* Member Management Card */}
-          <div className="mb-8">
+          {/* Management Tools */}
+          <div className="grid md:grid-cols-2 gap-6 mb-8">
             <Link to="/admin/customers">
               <Card className="bg-card border-border animate-fade-in-up hover:bg-muted/30 transition-colors cursor-pointer group">
                 <CardContent className="p-6">
@@ -148,6 +149,26 @@ const AdminDashboard = () => {
                       <div>
                         <h3 className="text-xl font-semibold text-foreground">Member Management</h3>
                         <p className="text-muted-foreground">View and manage all customer accounts</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/admin/event-management">
+              <Card className="bg-card border-border animate-fade-in-up hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Calendar className="w-8 h-8 text-primary" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
+                        <p className="text-muted-foreground">Create events with detailed itineraries</p>
                       </div>
                     </div>
                     <div className="flex items-center space-x-2">

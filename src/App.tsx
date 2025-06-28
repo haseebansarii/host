@@ -20,6 +20,7 @@ import AdminBookings from "./pages/AdminBookings";
 import AdminPaymentPlans from "./pages/AdminPaymentPlans";
 import AdminStoreManagement from "./pages/AdminStoreManagement";
 import AdminEvents from "./pages/AdminEvents";
+import AdminEventManagement from "./pages/AdminEventManagement";
 import AdminMerchandise from "./pages/AdminMerchandise";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
@@ -54,6 +55,7 @@ const App = () => (
               <Route path="/admin/payment-plans" element={<AdminPaymentPlans />} />
               <Route path="/admin/store" element={<AdminStoreManagement />} />
               <Route path="/admin/events" element={<AdminEvents />} />
+              <Route path="/admin/event-management" element={<AdminEventManagement />} />
               <Route path="/admin/merchandise" element={<AdminMerchandise />} />
               <Route path="/admin/customer/:id" element={<CustomerDetail />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
