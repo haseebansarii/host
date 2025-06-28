@@ -41,7 +41,7 @@ const HeroSection = () => {
             </Button>
           </div>
         </div>
-      </SidebarProvider>
+      </section>
 
       <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
     </>
