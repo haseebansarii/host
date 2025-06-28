@@ -142,8 +142,8 @@ const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
             </TabsContent>
             
             <TabsContent value="register" className="space-y-4 mt-6">
-              <div className="bg-[#403514] border border-[#E7B008]/30 rounded-lg p-4 text-center mb-4">
-                <p className="text-[#E7B008] font-medium text-sm">
+              <div className="rounded-lg p-4 text-center mb-4 bg-[#FFFAF0] dark:bg-[#403514] border border-[#F1B440]/30 dark:border-[#E7B008]/30">
+                <p className="text-[#F1B440] dark:text-[#E7B008] font-medium text-sm">
                   VIP Member Benefits: React to events • Comment on adventures • Early booking access
                 </p>
               </div>

@@ -1,5 +1,5 @@
 
-import { MessageCircle, Send } from "lucide-react";
+import { MessageCircle, Send, Reply } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,6 +17,7 @@ interface Comment {
   created_at: string;
   user_id: string;
   user_name?: string;
+  parent_id?: string;
 }
 
 interface EventCommentsProps {
@@ -29,13 +30,15 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
   const { user } = useAuth();
   const { toast } = useToast();
   const [newComment, setNewComment] = useState('');
+  const [replyContent, setReplyContent] = useState('');
+  const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
 
   const fetchComments = async () => {
     const { data, error } = await supabase
       .from('comments')
-      .select('id, content, created_at, user_id')
+      .select('id, content, created_at, user_id, parent_id')
       .eq('event_id', eventId)
       .order('created_at', { ascending: true });
 
@@ -51,6 +54,22 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
       fetchComments();
     }
   }, [eventId, user]);
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    const month = date.toLocaleString('default', { month: 'long' });
+    const year = date.getFullYear();
+    return `${day}${suffix} ${month}, ${year}`;
+  };
+
+  const processContent = (content: string) => {
+    // Simple @ mention processing - highlight @username patterns
+    return content.replace(/@(\w+)/g, '<span class="text-primary font-medium">@$1</span>');
+  };
 
   const handleCommentSubmit = async () => {
     if (!user || !newComment.trim()) return;
@@ -83,13 +102,136 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
     setIsSubmitting(false);
   };
 
+  const handleReplySubmit = async (parentId: string) => {
+    if (!user || !replyContent.trim()) return;
+
+    setIsSubmitting(true);
+    const { error } = await supabase
+      .from('comments')
+      .insert({
+        user_id: user.id,
+        event_id: eventId,
+        content: replyContent.trim(),
+        parent_id: parentId,
+      });
+
+    if (error) {
+      console.error('Error adding reply:', error);
+      toast({
+        title: "Error",
+        description: "Failed to post reply. Please try again.",
+        variant: "destructive",
+      });
+    } else {
+      setReplyContent('');
+      setReplyingTo(null);
+      onCommentUpdate();
+      fetchComments();
+      toast({
+        title: "Reply posted!",
+        description: "Your reply has been added successfully.",
+      });
+    }
+    setIsSubmitting(false);
+  };
+
+  const mainComments = comments.filter(comment => !comment.parent_id);
+  const getReplies = (commentId: string) => comments.filter(comment => comment.parent_id === commentId);
+
   return (
     <div className="border-t border-border pt-4">
       {user ? (
         <div className="space-y-4">
+          {comments.length > 0 && (
+            <div className="space-y-3">
+              <h4 className="font-semibold text-foreground">Comments ({comments.length})</h4>
+              {mainComments.map((comment) => (
+                <div key={comment.id} className="space-y-2">
+                  <div className="bg-muted/20 rounded-lg p-3">
+                    <div className="flex justify-between items-start mb-2">
+                      <span className="font-medium text-sm text-foreground">
+                        {comment.user_name || 'Anonymous'}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        {formatDate(comment.created_at)}
+                      </span>
+                    </div>
+                    <p 
+                      className="text-foreground text-sm mb-2"
+                      dangerouslySetInnerHTML={{ __html: processContent(comment.content) }}
+                    />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
+                      className="text-xs text-muted-foreground hover:text-foreground p-0 h-auto"
+                    >
+                      <Reply className="w-3 h-3 mr-1" />
+                      Reply
+                    </Button>
+                  </div>
+                  
+                  {/* Replies */}
+                  {getReplies(comment.id).map((reply) => (
+                    <div key={reply.id} className="ml-6 bg-muted/10 rounded-lg p-3">
+                      <div className="flex justify-between items-start mb-2">
+                        <span className="font-medium text-sm text-foreground">
+                          {reply.user_name || 'Anonymous'}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {formatDate(reply.created_at)}
+                        </span>
+                      </div>
+                      <p 
+                        className="text-foreground text-sm"
+                        dangerouslySetInnerHTML={{ __html: processContent(reply.content) }}
+                      />
+                    </div>
+                  ))}
+                  
+                  {/* Reply form */}
+                  {replyingTo === comment.id && (
+                    <div className="ml-6 space-y-2">
+                      <Input 
+                        placeholder="Write your reply... (use @username to mention someone)"
+                        value={replyContent}
+                        onChange={(e) => setReplyContent(e.target.value)}
+                        className="w-full"
+                        onKeyPress={(e) => {
+                          if (e.key === 'Enter' && !e.shiftKey) {
+                            e.preventDefault();
+                            handleReplySubmit(comment.id);
+                          }
+                        }}
+                      />
+                      <div className="flex justify-end space-x-2">
+                        <Button 
+                          variant="outline"
+                          size="sm" 
+                          onClick={() => setReplyingTo(null)}
+                        >
+                          Cancel
+                        </Button>
+                        <Button 
+                          size="sm" 
+                          onClick={() => handleReplySubmit(comment.id)}
+                          disabled={!replyContent.trim() || isSubmitting}
+                          className="flex items-center space-x-1"
+                        >
+                          <Send className="w-4 h-4" />
+                          <span>{isSubmitting ? 'Posting...' : 'Reply'}</span>
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          
           <div className="w-full space-y-2">
             <Input 
-              placeholder="Share your thoughts about this event..." 
+              placeholder="Share your thoughts about this event... (use @username to mention someone)" 
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
               className="w-full"
@@ -112,25 +254,6 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
               </Button>
             </div>
           </div>
-          
-          {comments.length > 0 && (
-            <div className="space-y-3 mt-6">
-              <h4 className="font-semibold text-foreground">Comments ({comments.length})</h4>
-              {comments.map((comment) => (
-                <div key={comment.id} className="bg-muted/20 rounded-lg p-3">
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="font-medium text-sm text-foreground">
-                      {comment.user_name || 'Anonymous'}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {new Date(comment.created_at).toLocaleDateString()}
-                    </span>
-                  </div>
-                  <p className="text-foreground text-sm">{comment.content}</p>
-                </div>
-              ))}
-            </div>
-          )}
           
           <div className="text-sm text-muted-foreground">
             Join the discussion with other paranormal enthusiasts!
