@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -130,6 +131,7 @@ const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
                     placeholder="Enter your password" 
                     value={loginPassword} 
                     onChange={(e) => setLoginPassword(e.target.value)} 
+                    showPasswordToggle={true}
                     required 
                   />
                 </div>
@@ -140,7 +142,7 @@ const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
             </TabsContent>
             
             <TabsContent value="register" className="space-y-4 mt-6">
-              <div className="bg-[#E7B008]/10 border border-[#E7B008]/30 rounded-lg p-4 text-center mb-4">
+              <div className="bg-[#403514] border border-[#E7B008]/30 rounded-lg p-4 text-center mb-4">
                 <p className="text-[#E7B008] font-medium text-sm">
                   VIP Member Benefits: React to events • Comment on adventures • Early booking access
                 </p>
@@ -177,6 +179,7 @@ const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
                     placeholder="Create a password" 
                     value={registerPassword} 
                     onChange={(e) => setRegisterPassword(e.target.value)} 
+                    showPasswordToggle={true}
                     required 
                   />
                 </div>

@@ -1,4 +1,3 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin } from "lucide-react";
 
@@ -8,9 +7,10 @@ const TasmaniaEventSection = () => {
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border animate-fade-in-up hover:shadow-lg transition-shadow duration-300">
           <CardContent className="p-12">
-            <div className="flex items-center justify-center mb-8 bg-[#403514] py-6 px-8 rounded-lg hover:bg-[#503514] transition-colors duration-300">
-              <MapPin className="w-8 h-8 text-white mr-3" />
-              <h2 className="text-4xl font-bold text-white">Tasmania Paranormal Getaway</h2>
+            <div className="flex items-center justify-center mb-8 bg-black py-6 px-8 rounded-lg relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#E7B008]/10 via-[#E7B008]/5 to-[#E7B008]/10 opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
+              <MapPin className="w-8 h-8 text-white mr-3 relative z-10" />
+              <h2 className="text-4xl font-bold text-white relative z-10">Tasmania Paranormal Getaway</h2>
             </div>
             
             <p className="text-lg text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed text-center">

@@ -32,15 +32,16 @@ const Events = () => {
             
             <div className="space-y-8">
               {events.map((event) => (
-                <EventCard
-                  key={event.id}
-                  event={event}
-                  reactionCounts={reactionCounts}
-                  userReactions={userReactions}
-                  commentCounts={commentCounts}
-                  onReactionUpdate={refreshData}
-                  onCommentUpdate={refreshData}
-                />
+                <div key={event.id} className="light:bg-[#FFFFF0] dark:bg-card rounded-lg">
+                  <EventCard
+                    event={event}
+                    reactionCounts={reactionCounts}
+                    userReactions={userReactions}
+                    commentCounts={commentCounts}
+                    onReactionUpdate={refreshData}
+                    onCommentUpdate={refreshData}
+                  />
+                </div>
               ))}
             </div>
           </div>
