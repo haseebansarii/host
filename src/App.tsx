@@ -28,6 +28,9 @@ import AdminMerchandise from "./pages/AdminMerchandise";
 import AdminPaymentPlans from "./pages/AdminPaymentPlans";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerManagement from "./pages/CustomerManagement";
+import AdminAddCustomer from "./pages/AdminAddCustomer";
+import AdminEditCustomer from "./pages/AdminEditCustomer";
+import AdminEventItinerary from "./pages/AdminEventItinerary";
 
 const queryClient = new QueryClient();
 
@@ -55,7 +58,10 @@ function App() {
               <Route path="/favorites" element={<CustomerFavorites />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/admin/events" element={<AdminEvents />} />
+              <Route path="/admin/events/itinerary/:eventId" element={<AdminEventItinerary />} />
               <Route path="/admin/customers" element={<AdminCustomers />} />
+              <Route path="/admin/customer/add" element={<AdminAddCustomer />} />
+              <Route path="/admin/customer/edit/:customerId" element={<AdminEditCustomer />} />
               <Route path="/admin/bookings" element={<AdminBookings />} />
               <Route path="/admin/store" element={<AdminStoreManagement />} />
               <Route path="/admin/merchandise" element={<AdminMerchandise />} />

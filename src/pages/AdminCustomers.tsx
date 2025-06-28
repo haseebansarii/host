@@ -4,12 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, Search, Mail, ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const AdminCustomers = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const navigate = useNavigate();
   
   // Mock data for demonstration
   const mockCustomers = [
@@ -21,8 +22,8 @@ const AdminCustomers = () => {
       totalSpent: 5600, 
       status: "Active",
       phone: "+1 555-0123",
-      joinDate: "2024-01-15",
-      lastActivity: "2024-12-20",
+      joinDate: "15 January, 2025",
+      lastActivity: "20 December, 2025",
       eventHistory: ["Tasmania Getaway", "USA Road Trip"]
     },
     { 
@@ -33,8 +34,8 @@ const AdminCustomers = () => {
       totalSpent: 2400, 
       status: "Active",
       phone: "+1 555-0456",
-      joinDate: "2024-03-22",
-      lastActivity: "2024-12-18",
+      joinDate: "22 March, 2025",
+      lastActivity: "18 December, 2025",
       eventHistory: ["Tasmania Getaway"]
     },
     { 
@@ -45,8 +46,8 @@ const AdminCustomers = () => {
       totalSpent: 3200, 
       status: "Pending",
       phone: "+1 555-0789",
-      joinDate: "2024-05-10",
-      lastActivity: "2024-12-15",
+      joinDate: "10 May, 2025",
+      lastActivity: "15 December, 2025",
       eventHistory: ["USA Road Trip"]
     },
   ];
@@ -55,6 +56,22 @@ const AdminCustomers = () => {
     customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     customer.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const handleEmailCustomer = (customer: any) => {
+    window.location.href = `mailto:${customer.email}`;
+  };
+
+  const handleEditCustomer = (customerId: number) => {
+    navigate(`/admin/customer/edit/${customerId}`);
+  };
+
+  const handleViewCustomer = (customerId: number) => {
+    navigate(`/admin/customer/${customerId}`);
+  };
+
+  const handleAddCustomer = () => {
+    navigate('/admin/customer/add');
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -67,35 +84,41 @@ const AdminCustomers = () => {
               <Link to="/admin">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back
+                  Back to Dashboard
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">All Customers</h1>
-                <p className="text-muted-foreground">Manage customer accounts and details</p>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Customer Management</h1>
+                <p className="text-muted-foreground">Manage all customer accounts and details</p>
               </div>
             </div>
             
-            <div className="flex items-center space-x-2">
-              <Input 
-                placeholder="Search customers..." 
-                className="w-64"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <Button size="sm" variant="outline">
-                <Search className="w-4 h-4" />
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2">
+                <Input 
+                  placeholder="Search customers..." 
+                  className="w-64"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <Button size="sm" variant="outline">
+                  <Search className="w-4 h-4" />
+                </Button>
+              </div>
+              <Button onClick={handleAddCustomer}>
+                <Plus className="w-4 h-4 mr-2" />
+                Add Customer
               </Button>
             </div>
           </div>
 
-          <div className="grid gap-6">
+          <div className="grid gap-4">
             {filteredCustomers.map((customer) => (
-              <Card key={customer.id} className="bg-card border-border">
-                <CardHeader>
+              <Card key={customer.id} className="bg-card border-border hover:bg-muted/30 transition-colors">
+                <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-xl text-foreground flex items-center">
-                      <Users className="w-5 h-5 mr-2" />
+                    <CardTitle className="text-lg text-foreground flex items-center">
+                      <Users className="w-4 h-4 mr-2" />
                       {customer.name}
                     </CardTitle>
                     <div className="flex items-center space-x-2">
@@ -106,44 +129,48 @@ const AdminCustomers = () => {
                       }`}>
                         {customer.status}
                       </span>
-                      <Button size="sm" variant="outline">
-                        <Mail className="w-4 h-4 mr-2" />
-                        Email Receipt
+                      <Button size="sm" variant="outline" onClick={() => handleEmailCustomer(customer)}>
+                        <Mail className="w-4 h-4 mr-1" />
+                        Email
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => handleEditCustomer(customer.id)}>
+                        <Edit className="w-4 h-4 mr-1" />
+                        Edit
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => handleViewCustomer(customer.id)}>
+                        <Eye className="w-4 h-4 mr-1" />
+                        View
                       </Button>
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid md:grid-cols-2 gap-4">
+                <CardContent className="pt-0 space-y-3">
+                  <div className="grid md:grid-cols-3 gap-4 text-sm">
                     <div>
-                      <p className="text-sm text-muted-foreground">Contact Information</p>
+                      <p className="text-muted-foreground">Contact</p>
                       <p className="text-foreground">{customer.email}</p>
                       <p className="text-foreground">{customer.phone}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground">Account Details</p>
+                      <p className="text-muted-foreground">Account</p>
                       <p className="text-foreground">Joined: {customer.joinDate}</p>
-                      <p className="text-foreground">Last Activity: {customer.lastActivity}</p>
+                      <p className="text-foreground">Last: {customer.lastActivity}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Statistics</p>
+                      <p className="text-foreground">Events: {customer.events}</p>
+                      <p className="text-foreground">Spent: ${customer.totalSpent}</p>
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground mb-2">Event History</p>
-                    <div className="flex flex-wrap gap-2">
+                    <p className="text-sm text-muted-foreground mb-1">Event History</p>
+                    <div className="flex flex-wrap gap-1">
                       {customer.eventHistory.map((event, index) => (
-                        <span key={index} className="px-3 py-1 bg-muted rounded-full text-sm">
+                        <span key={index} className="px-2 py-1 bg-muted rounded text-xs">
                           {event}
                         </span>
                       ))}
                     </div>
-                  </div>
-                  <div className="flex justify-between items-center pt-4 border-t">
-                    <div>
-                      <p className="text-sm text-muted-foreground">Total Events: {customer.events}</p>
-                      <p className="text-sm text-muted-foreground">Total Spent: ${customer.totalSpent}</p>
-                    </div>
-                    <Link to={`/admin/customer/${customer.id}`}>
-                      <Button variant="outline">View Profile</Button>
-                    </Link>
                   </div>
                 </CardContent>
               </Card>
