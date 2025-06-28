@@ -5,16 +5,26 @@ import { Label } from "@/components/ui/label";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar as CalendarIcon, ArrowLeft, Plus, Edit, Trash2, GripVertical, MapPin } from "lucide-react";
+import { Calendar as CalendarIcon, ArrowLeft, Plus, Edit, Trash2, GripVertical, MapPin, Hotel, Car, Plane, Package } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { format, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
 
+const ACTIVITY_TYPES = [
+  { id: 'accommodation', label: 'Accommodation', icon: Hotel, color: 'bg-blue-500/20 text-blue-500 border-blue-500/30' },
+  { id: 'tours', label: 'Tours', icon: MapPin, color: 'bg-green-500/20 text-green-500 border-green-500/30' },
+  { id: 'transport', label: 'Transport', icon: Car, color: 'bg-orange-500/20 text-orange-500 border-orange-500/30' },
+  { id: 'misc', label: 'Misc', icon: Package, color: 'bg-purple-500/20 text-purple-500 border-purple-500/30' }
+];
+
 const AdminEventManagement = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [selectedActivityType, setSelectedActivityType] = useState('accommodation');
+  const [isPublished, setIsPublished] = useState(false);
   const [formData, setFormData] = useState({
     title: "",
     startDate: null,
@@ -51,13 +61,15 @@ const AdminEventManagement = () => {
   };
 
   const addActivity = (dayId) => {
+    const selectedType = ACTIVITY_TYPES.find(type => type.id === selectedActivityType);
     const newActivity = {
       id: Date.now(),
-      title: "New Activity",
+      title: "",
       description: "",
-      startTime: "09:00",
-      endTime: "10:00",
-      type: "activity"
+      startTime: "",
+      endTime: "",
+      type: selectedActivityType,
+      typeColor: selectedType.color
     };
 
     setItinerary(itinerary.map(day => 
@@ -94,10 +106,12 @@ const AdminEventManagement = () => {
 
   const handleDragStart = (e, activity, dayId) => {
     setDraggedItem({ activity, dayId });
+    e.dataTransfer.effectAllowed = "move";
   };
 
   const handleDragOver = (e) => {
     e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
   };
 
   const handleDrop = (e, targetDayId) => {
@@ -121,12 +135,26 @@ const AdminEventManagement = () => {
     setDraggedItem(null);
   };
 
-  const saveEvent = () => {
-    console.log("Saving event:", { formData, itinerary });
+  const saveEvent = (publish = false) => {
+    console.log("Saving event:", { formData, itinerary, published: publish });
+    if (publish) {
+      setIsPublished(true);
+      console.log("Event published to public site");
+    }
     setShowCreateDialog(false);
     // Reset form
     setFormData({ title: "", startDate: null, endDate: null });
     setItinerary([]);
+    setIsPublished(false);
+  };
+
+  const getActivityTypeIcon = (type) => {
+    const activityType = ACTIVITY_TYPES.find(t => t.id === type);
+    if (activityType) {
+      const IconComponent = activityType.icon;
+      return <IconComponent className="w-4 h-4" />;
+    }
+    return <Package className="w-4 h-4" />;
   };
 
   return (
@@ -170,7 +198,7 @@ const AdminEventManagement = () => {
                         id="eventTitle"
                         value={formData.title}
                         onChange={(e) => setFormData({...formData, title: e.target.value})}
-                        placeholder="Enter event title"
+                        placeholder="Enter event title (e.g., Tasmania Ghost Hunt)"
                       />
                     </div>
                   </div>
@@ -233,6 +261,28 @@ const AdminEventManagement = () => {
                     </div>
                   </div>
 
+                  {/* Activity Type Filters */}
+                  <div className="border-t pt-6">
+                    <Label className="text-base font-semibold mb-3 block">Activity Type</Label>
+                    <div className="flex flex-wrap gap-2">
+                      {ACTIVITY_TYPES.map((type) => {
+                        const IconComponent = type.icon;
+                        return (
+                          <Button
+                            key={type.id}
+                            variant={selectedActivityType === type.id ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => setSelectedActivityType(type.id)}
+                            className="flex items-center space-x-2"
+                          >
+                            <IconComponent className="w-4 h-4" />
+                            <span>{type.label}</span>
+                          </Button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   {/* Itinerary Builder */}
                   <div className="border-t pt-6">
                     <div className="flex items-center justify-between mb-4">
@@ -266,13 +316,27 @@ const AdminEventManagement = () => {
                                   <Plus className="w-4 h-4 mr-2" />
                                   Add Activity
                                 </Button>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() => removeDay(day.id)}
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </Button>
+                                <AlertDialog>
+                                  <AlertDialogTrigger asChild>
+                                    <Button size="sm" variant="outline">
+                                      <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                  </AlertDialogTrigger>
+                                  <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                      <AlertDialogTitle>Delete Day</AlertDialogTitle>
+                                      <AlertDialogDescription>
+                                        Are you sure you want to delete this day? This action cannot be undone.
+                                      </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                      <AlertDialogAction onClick={() => removeDay(day.id)}>
+                                        Delete
+                                      </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                  </AlertDialogContent>
+                                </AlertDialog>
                               </div>
                             </div>
                           </CardHeader>
@@ -286,14 +350,21 @@ const AdminEventManagement = () => {
                                 key={activity.id}
                                 draggable
                                 onDragStart={(e) => handleDragStart(e, activity, day.id)}
-                                className="flex items-center space-x-3 p-3 bg-muted/30 rounded-lg border border-border hover:bg-muted/50 cursor-move transition-colors"
+                                className={cn(
+                                  "flex items-center space-x-3 p-3 rounded-lg border transition-colors cursor-move",
+                                  activity.typeColor || "bg-muted/30 border-border hover:bg-muted/50"
+                                )}
+                                style={{ cursor: 'ns-resize' }}
                               >
-                                <GripVertical className="w-4 h-4 text-muted-foreground" />
+                                <div className="flex items-center space-x-2">
+                                  <GripVertical className="w-4 h-4 text-muted-foreground" />
+                                  {getActivityTypeIcon(activity.type)}
+                                </div>
                                 <div className="flex-1 grid grid-cols-3 gap-3">
                                   <Input
                                     value={activity.title}
                                     onChange={(e) => updateActivity(day.id, activity.id, { title: e.target.value })}
-                                    placeholder="Activity title"
+                                    placeholder="Enter activity name (e.g., Check-in at Hotel)"
                                     className="text-sm"
                                   />
                                   <div className="flex space-x-2">
@@ -301,29 +372,45 @@ const AdminEventManagement = () => {
                                       type="time"
                                       value={activity.startTime}
                                       onChange={(e) => updateActivity(day.id, activity.id, { startTime: e.target.value })}
+                                      placeholder="Start time (optional)"
                                       className="text-sm"
                                     />
                                     <Input
                                       type="time"
                                       value={activity.endTime}
                                       onChange={(e) => updateActivity(day.id, activity.id, { endTime: e.target.value })}
+                                      placeholder="End time (optional)"
                                       className="text-sm"
                                     />
                                   </div>
                                   <Input
                                     value={activity.description}
                                     onChange={(e) => updateActivity(day.id, activity.id, { description: e.target.value })}
-                                    placeholder="Description"
+                                    placeholder="Add details (e.g., Room 205, include breakfast)"
                                     className="text-sm"
                                   />
                                 </div>
-                                <Button
-                                  size="sm"
-                                  variant="outline"
-                                  onClick={() => removeActivity(day.id, activity.id)}
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </Button>
+                                <AlertDialog>
+                                  <AlertDialogTrigger asChild>
+                                    <Button size="sm" variant="outline">
+                                      <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                  </AlertDialogTrigger>
+                                  <AlertDialogContent>
+                                    <AlertDialogHeader>
+                                      <AlertDialogTitle>Delete Activity</AlertDialogTitle>
+                                      <AlertDialogDescription>
+                                        Are you sure you want to delete this activity? This action cannot be undone.
+                                      </AlertDialogDescription>
+                                    </AlertDialogHeader>
+                                    <AlertDialogFooter>
+                                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                      <AlertDialogAction onClick={() => removeActivity(day.id, activity.id)}>
+                                        Delete
+                                      </AlertDialogAction>
+                                    </AlertDialogFooter>
+                                  </AlertDialogContent>
+                                </AlertDialog>
                               </div>
                             ))}
                             {day.activities.length === 0 && (
@@ -347,8 +434,11 @@ const AdminEventManagement = () => {
                     <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
                       Cancel
                     </Button>
-                    <Button onClick={saveEvent}>
-                      Save Event
+                    <Button variant="outline" onClick={() => saveEvent(false)}>
+                      Save Draft
+                    </Button>
+                    <Button onClick={() => saveEvent(true)}>
+                      Save & Publish to Public Site
                     </Button>
                   </div>
                 </div>
