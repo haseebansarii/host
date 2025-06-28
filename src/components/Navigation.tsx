@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -13,17 +14,10 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { User, Heart, LogOut } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
-
-interface NavLink {
-  label: string;
-  path: string;
-}
 
 const Navigation = () => {
   const { user, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const isMobile = useIsMobile();
 
   const handleSignOut = async () => {
     try {
@@ -35,25 +29,18 @@ const Navigation = () => {
 
   return (
     <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40">
-      <div className="flex h-16 items-center justify-between px-4">
-        {/* Hide sidebar trigger on mobile */}
-        {!isMobile && (
-          <div className="flex items-center space-x-4">
-            {/* Sidebar trigger space */}
-          </div>
-        )}
-        
-        {/* Logo - center on mobile, left on desktop */}
-        <div className={`${isMobile ? 'absolute left-1/2 transform -translate-x-1/2' : ''}`}>
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+      <div className="flex h-16 items-center justify-between px-4 md:px-6">
+        {/* Logo - centered on mobile, left-aligned on desktop */}
+        <div className="flex-1 md:flex-initial">
+          <Link to="/" className="flex items-center justify-center md:justify-start">
+            <div className="text-xl md:text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
               Paranormal Holidays
             </div>
           </Link>
         </div>
 
-        {/* Right side - optimized for mobile */}
-        <div className="flex items-center space-x-2">
+        {/* Right side - optimized spacing for mobile */}
+        <div className="flex items-center space-x-3">
           <ThemeToggle />
           
           {user ? (
