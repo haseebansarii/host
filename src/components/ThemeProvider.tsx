@@ -13,15 +13,23 @@ const ThemeProviderContext = createContext<ThemeProviderContextType | undefined>
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    const savedTheme = localStorage.getItem('paranormal-holiday-theme') as Theme;
-    return savedTheme || 'dark';
+    try {
+      const savedTheme = localStorage.getItem('paranormal-holiday-theme') as Theme;
+      return savedTheme || 'dark';
+    } catch {
+      return 'dark';
+    }
   });
 
   useEffect(() => {
-    const root = window.document.documentElement;
-    root.classList.remove('light', 'dark');
-    root.classList.add(theme);
-    localStorage.setItem('paranormal-holiday-theme', theme);
+    try {
+      const root = window.document.documentElement;
+      root.classList.remove('light', 'dark');
+      root.classList.add(theme);
+      localStorage.setItem('paranormal-holiday-theme', theme);
+    } catch (error) {
+      console.error('Theme setting error:', error);
+    }
   }, [theme]);
 
   const toggleTheme = () => {
