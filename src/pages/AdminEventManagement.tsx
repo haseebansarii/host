@@ -490,7 +490,8 @@ const AdminEventManagement = () => {
                                   className="flex items-start space-x-3 p-4 rounded-lg border border-border bg-muted/20 hover:bg-muted/40 transition-colors cursor-move"
                                   onMouseDown={(e) => {
                                     // Only allow drag from grip handle, not from input fields
-                                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                                    const target = e.target as HTMLElement;
+                                    if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
                                       e.stopPropagation();
                                     }
                                   }}
