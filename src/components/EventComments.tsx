@@ -1,4 +1,3 @@
-
 import { MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -108,11 +107,45 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
     }
   };
 
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const month = date.toLocaleDateString('en-GB', { month: 'long' });
+    const year = date.getFullYear();
+    
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' :
+                   day === 2 || day === 22 ? 'nd' :
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    
+    return `${day}${suffix} ${month} ${year}`;
+  };
+
   return (
     <div className="border-t border-border pt-4">
       {user ? (
         <div className="space-y-4">
-          <div className="flex flex-col space-y-2">
+          {/* Show existing comments first */}
+          {comments.length > 0 && (
+            <div className="space-y-3">
+              <h4 className="font-semibold text-foreground">Comments ({comments.length})</h4>
+              {comments.map((comment) => (
+                <div key={comment.id} className="bg-muted/20 rounded-lg p-3">
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="font-medium text-sm text-foreground">
+                      {comment.profiles?.full_name || 'Anonymous'}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {formatDate(comment.created_at)}
+                    </span>
+                  </div>
+                  <p className="text-foreground text-sm">{comment.content}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          
+          {/* Comment input box moved below existing comments */}
+          <div className="flex flex-col space-y-2 mt-6">
             <Textarea 
               placeholder="Share your thoughts about this event..." 
               value={newComment}
@@ -137,25 +170,6 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
               </Button>
             </div>
           </div>
-          
-          {comments.length > 0 && (
-            <div className="space-y-3 mt-6">
-              <h4 className="font-semibold text-foreground">Comments ({comments.length})</h4>
-              {comments.map((comment) => (
-                <div key={comment.id} className="bg-muted/20 rounded-lg p-3">
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="font-medium text-sm text-foreground">
-                      {comment.profiles?.full_name || 'Anonymous'}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {new Date(comment.created_at).toLocaleDateString()}
-                    </span>
-                  </div>
-                  <p className="text-foreground text-sm">{comment.content}</p>
-                </div>
-              ))}
-            </div>
-          )}
           
           <div className="text-sm text-muted-foreground">
             Join the discussion with other paranormal enthusiasts!

@@ -22,24 +22,12 @@ const VerticalSidebar = () => {
     { icon: Phone, label: "Contact", path: "/contact" },
   ];
 
-  const sidebarBgClass = theme === 'light' 
-    ? 'bg-[#FFFFF0] border-r border-gray-200' 
-    : 'bg-[#222222] border-r border-gray-700';
-    
-  const textClass = theme === 'light' 
-    ? 'text-gray-800' 
-    : 'text-white';
-    
-  const hoverClass = theme === 'light' 
-    ? 'hover:bg-gray-200 hover:text-gray-900' 
-    : 'hover:bg-gray-700 hover:text-white';
-
   return (
     <>
       {/* Mobile menu button */}
       <button
         onClick={toggleSidebar}
-        className={`md:hidden fixed top-4 left-4 z-50 p-2 rounded-lg ${sidebarBgClass} ${textClass} shadow-lg`}
+        className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-sidebar border border-sidebar-border text-sidebar-foreground shadow-lg"
       >
         {isOpen ? <X size={24} /> : <Menu size={24} />}
       </button>
@@ -54,15 +42,15 @@ const VerticalSidebar = () => {
 
       {/* Sidebar */}
       <div className={`
-        fixed left-0 top-0 h-full w-16 ${sidebarBgClass} z-30
+        fixed left-0 top-0 h-full w-16 bg-sidebar border-r border-sidebar-border z-30
         transition-all duration-300 ease-in-out
         ${isOpen ? 'w-64' : 'w-16'}
         ${isOpen ? 'md:w-64' : 'md:w-16'}
         flex flex-col
       `}>
         {/* Logo/Brand area */}
-        <div className="flex items-center justify-center h-16 border-b border-gray-600">
-          <div className={`font-bold ${textClass} transition-all duration-300 ${isOpen ? 'text-lg' : 'text-sm'}`}>
+        <div className="flex items-center justify-center h-16 border-b border-sidebar-border">
+          <div className={`font-bold text-sidebar-foreground transition-all duration-300 ${isOpen ? 'text-lg' : 'text-sm'}`}>
             {isOpen ? 'PH' : 'P'}
           </div>
         </div>
@@ -80,8 +68,8 @@ const VerticalSidebar = () => {
                     to={item.path}
                     className={`
                       flex items-center px-3 py-3 rounded-lg transition-all duration-200
-                      ${textClass} ${hoverClass}
-                      ${isActive ? (theme === 'light' ? 'bg-gray-200 text-gray-900' : 'bg-gray-700 text-white') : ''}
+                      text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
+                      ${isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''}
                       group
                     `}
                     onClick={() => setIsOpen(false)}
@@ -99,13 +87,13 @@ const VerticalSidebar = () => {
 
         {/* User section */}
         {user && (
-          <div className="border-t border-gray-600 p-4">
+          <div className="border-t border-sidebar-border p-4">
             <Link
               to="/dashboard"
               className={`
                 flex items-center px-3 py-3 rounded-lg transition-all duration-200
-                ${textClass} ${hoverClass}
-                ${location.pathname === '/dashboard' ? (theme === 'light' ? 'bg-gray-200 text-gray-900' : 'bg-gray-700 text-white') : ''}
+                text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
+                ${location.pathname === '/dashboard' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''}
               `}
               onClick={() => setIsOpen(false)}
             >
