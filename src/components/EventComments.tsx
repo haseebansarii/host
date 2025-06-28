@@ -17,7 +17,15 @@ interface Comment {
   created_at: string;
   user_id: string;
   user_name?: string;
-  parent_id?: string;
+}
+
+interface CommentReply {
+  id: string;
+  content: string;
+  created_at: string;
+  user_id: string;
+  parent_comment_id: string;
+  user_name?: string;
 }
 
 interface EventCommentsProps {
@@ -34,11 +42,12 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
+  const [replies, setReplies] = useState<CommentReply[]>([]);
 
   const fetchComments = async () => {
     const { data, error } = await supabase
       .from('comments')
-      .select('id, content, created_at, user_id, parent_id')
+      .select('id, content, created_at, user_id')
       .eq('event_id', eventId)
       .order('created_at', { ascending: true });
 
@@ -49,9 +58,24 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
     }
   };
 
+  const fetchReplies = async () => {
+    const { data, error } = await supabase
+      .from('comment_replies')
+      .select('id, content, created_at, user_id, parent_comment_id')
+      .eq('event_id', eventId)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching replies:', error);
+    } else {
+      setReplies(data || []);
+    }
+  };
+
   useEffect(() => {
     if (user) {
       fetchComments();
+      fetchReplies();
     }
   }, [eventId, user]);
 
@@ -107,12 +131,12 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
 
     setIsSubmitting(true);
     const { error } = await supabase
-      .from('comments')
+      .from('comment_replies')
       .insert({
         user_id: user.id,
         event_id: eventId,
         content: replyContent.trim(),
-        parent_id: parentId,
+        parent_comment_id: parentId,
       });
 
     if (error) {
@@ -126,7 +150,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
       setReplyContent('');
       setReplyingTo(null);
       onCommentUpdate();
-      fetchComments();
+      fetchReplies();
       toast({
         title: "Reply posted!",
         description: "Your reply has been added successfully.",
@@ -135,8 +159,8 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
     setIsSubmitting(false);
   };
 
-  const mainComments = comments.filter(comment => !comment.parent_id);
-  const getReplies = (commentId: string) => comments.filter(comment => comment.parent_id === commentId);
+  const getRepliesForComment = (commentId: string) => 
+    replies.filter(reply => reply.parent_comment_id === commentId);
 
   return (
     <div className="border-t border-border pt-4">
@@ -145,7 +169,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
           {comments.length > 0 && (
             <div className="space-y-3">
               <h4 className="font-semibold text-foreground">Comments ({comments.length})</h4>
-              {mainComments.map((comment) => (
+              {comments.map((comment) => (
                 <div key={comment.id} className="space-y-2">
                   <div className="bg-muted/20 rounded-lg p-3">
                     <div className="flex justify-between items-start mb-2">
@@ -172,7 +196,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
                   </div>
                   
                   {/* Replies */}
-                  {getReplies(comment.id).map((reply) => (
+                  {getRepliesForComment(comment.id).map((reply) => (
                     <div key={reply.id} className="ml-6 bg-muted/10 rounded-lg p-3">
                       <div className="flex justify-between items-start mb-2">
                         <span className="font-medium text-sm text-foreground">
