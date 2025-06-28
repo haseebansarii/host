@@ -16,9 +16,7 @@ interface Comment {
   content: string;
   created_at: string;
   user_id: string;
-  profiles?: {
-    full_name: string;
-  };
+  user_name?: string;
 }
 
 interface EventCommentsProps {
@@ -37,15 +35,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
   const fetchComments = async () => {
     const { data, error } = await supabase
       .from('comments')
-      .select(`
-        id,
-        content,
-        created_at,
-        user_id,
-        profiles (
-          full_name
-        )
-      `)
+      .select('id, content, created_at, user_id')
       .eq('event_id', eventId)
       .order('created_at', { ascending: true });
 
@@ -97,12 +87,12 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
     <div className="border-t border-border pt-4">
       {user ? (
         <div className="space-y-4">
-          <div className="flex items-center space-x-2">
+          <div className="w-full space-y-2">
             <Input 
               placeholder="Share your thoughts about this event..." 
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
-              className="flex-1 h-20 resize-none"
+              className="w-full"
               onKeyPress={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
@@ -110,15 +100,17 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
                 }
               }}
             />
-            <Button 
-              size="sm" 
-              onClick={handleCommentSubmit}
-              disabled={!newComment.trim() || isSubmitting}
-              className="flex items-center space-x-1"
-            >
-              <Send className="w-4 h-4" />
-              <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
-            </Button>
+            <div className="flex justify-end">
+              <Button 
+                size="sm" 
+                onClick={handleCommentSubmit}
+                disabled={!newComment.trim() || isSubmitting}
+                className="flex items-center space-x-1"
+              >
+                <Send className="w-4 h-4" />
+                <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
+              </Button>
+            </div>
           </div>
           
           {comments.length > 0 && (
@@ -128,7 +120,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
                 <div key={comment.id} className="bg-muted/20 rounded-lg p-3">
                   <div className="flex justify-between items-start mb-2">
                     <span className="font-medium text-sm text-foreground">
-                      {comment.profiles?.full_name || 'Anonymous'}
+                      {comment.user_name || 'Anonymous'}
                     </span>
                     <span className="text-xs text-muted-foreground">
                       {new Date(comment.created_at).toLocaleDateString()}

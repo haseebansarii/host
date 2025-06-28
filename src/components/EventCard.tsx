@@ -6,7 +6,6 @@ import EventComments from "./EventComments";
 import { Heart } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 interface Event {
@@ -62,47 +61,12 @@ const EventCard = ({
   const handleSaveEvent = async () => {
     if (!user) return;
 
-    try {
-      if (isSaved) {
-        // Remove from favorites
-        const { error } = await supabase
-          .from('favorites')
-          .delete()
-          .eq('user_id', user.id)
-          .eq('event_id', event.id);
-
-        if (error) throw error;
-        
-        setIsSaved(false);
-        toast({
-          title: "Removed from favorites",
-          description: "Event removed from your favorites list.",
-        });
-      } else {
-        // Add to favorites
-        const { error } = await supabase
-          .from('favorites')
-          .insert({
-            user_id: user.id,
-            event_id: event.id,
-          });
-
-        if (error) throw error;
-        
-        setIsSaved(true);
-        toast({
-          title: "Added to favorites",
-          description: "Event saved to your favorites list.",
-        });
-      }
-    } catch (error) {
-      console.error('Error updating favorites:', error);
-      toast({
-        title: "Error",
-        description: "Failed to update favorites. Please try again.",
-        variant: "destructive",
-      });
-    }
+    // Temporarily disabled - favorites table not available
+    toast({
+      title: "Feature temporarily unavailable",
+      description: "Favorites functionality is being restored.",
+      variant: "destructive",
+    });
   };
 
   return (

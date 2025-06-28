@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -58,7 +57,7 @@ const Dashboard = () => {
           {/* Statistics Cards - Reordered */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors group">
-              <Link to="/events" className="block">
+              <Link to="/events" state={{ from: '/dashboard' }} className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -121,8 +120,8 @@ const Dashboard = () => {
             </Card>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Your Bookings */}
+          <div className="grid lg:grid-cols-1 gap-8">
+            {/* Your Bookings - Full Width */}
             <div className="space-y-6">
               <h2 className="text-2xl font-semibold text-foreground flex items-center">
                 <Calendar className="w-6 h-6 mr-2" />
@@ -141,68 +140,63 @@ const Dashboard = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Invoice:</span>
-                      <span className="font-semibold text-foreground">{booking.invoiceNumber}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Total Price:</span>
-                      <span className="font-semibold text-foreground">${booking.totalPrice}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Amount Paid:</span>
-                      <span className="font-semibold text-green-500">${booking.paid}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground">Remaining:</span>
-                      <span className="font-semibold text-yellow">${booking.totalPrice - booking.paid}</span>
-                    </div>
-                    <Progress value={(booking.paid / booking.totalPrice) * 100} className="w-full [&>div]:bg-green-500" />
-                    <Button variant="outline" className="w-full">
-                      View Details
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Payment Plans */}
-            <div className="space-y-6">
-              <h2 className="text-2xl font-semibold text-foreground flex items-center">
-                <CreditCard className="w-6 h-6 mr-2" />
-                Payment Plans
-              </h2>
-              
-              {mockBookings.map((booking) => (
-                <Card key={`payment-${booking.id}`} className="bg-card border-border animate-slide-in animate-delay-200">
-                  <CardHeader>
-                    <CardTitle className="text-lg text-foreground">{booking.event}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    {booking.installments.map((installment, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
-                        <div className="flex items-center space-x-3">
-                          <div className={`w-3 h-3 rounded-full ${installment.paid ? 'bg-green-500' : 'bg-muted'}`} />
-                          <div>
-                            <span className="text-sm font-medium text-foreground">{installment.date}</span>
-                            <div className="flex items-center text-xs text-muted-foreground">
-                              <Clock className="w-3 h-3 mr-1" />
-                              {installment.paid ? 'Paid' : 'Pending'}
-                            </div>
-                          </div>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-muted-foreground">Invoice:</span>
+                          <span className="font-semibold text-foreground">{booking.invoiceNumber}</span>
                         </div>
-                        <span className={`font-semibold ${installment.paid ? 'text-green-500' : 'text-foreground'}`}>
-                          ${installment.amount}
-                        </span>
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-muted-foreground">Total Price:</span>
+                          <span className="font-semibold text-foreground">${booking.totalPrice}</span>
+                        </div>
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-muted-foreground">Amount Paid:</span>
+                          <span className="font-semibold text-green-500">${booking.paid}</span>
+                        </div>
+                        <div className="flex justify-between items-center mb-4">
+                          <span className="text-muted-foreground">Remaining:</span>
+                          <span className="font-semibold text-yellow">${booking.totalPrice - booking.paid}</span>
+                        </div>
+                        <Progress value={(booking.paid / booking.totalPrice) * 100} className="w-full [&>div]:bg-green-500 mb-4" />
+                        <Button variant="outline" className="w-full">
+                          View Details
+                        </Button>
                       </div>
-                    ))}
-                    <Button 
-                      className="w-full mt-4" 
-                      variant={booking.installments.some(i => !i.paid) ? "default" : "outline"}
-                      disabled
-                    >
-                      {booking.installments.some(i => !i.paid) ? 'Make Payment' : 'Fully Paid'}
-                    </Button>
+                      
+                      <div>
+                        <h3 className="text-lg font-semibold text-foreground mb-3 flex items-center">
+                          <CreditCard className="w-5 h-5 mr-2" />
+                          Payment Plan
+                        </h3>
+                        <div className="space-y-2">
+                          {booking.installments.map((installment, index) => (
+                            <div key={index} className="flex items-center justify-between p-2 rounded-lg bg-muted/30">
+                              <div className="flex items-center space-x-3">
+                                <div className={`w-3 h-3 rounded-full ${installment.paid ? 'bg-green-500' : 'bg-muted'}`} />
+                                <div>
+                                  <span className="text-sm font-medium text-foreground">{installment.date}</span>
+                                  <div className="flex items-center text-xs text-muted-foreground">
+                                    <Clock className="w-3 h-3 mr-1" />
+                                    {installment.paid ? 'Paid' : 'Pending'}
+                                  </div>
+                                </div>
+                              </div>
+                              <span className={`font-semibold ${installment.paid ? 'text-green-500' : 'text-foreground'}`}>
+                                ${installment.amount}
+                              </span>
+                            </div>
+                          ))}
+                          <Button 
+                            className="w-full mt-3" 
+                            variant={booking.installments.some(i => !i.paid) ? "default" : "outline"}
+                            disabled
+                          >
+                            {booking.installments.some(i => !i.paid) ? 'Make Payment' : 'Fully Paid'}
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               ))}

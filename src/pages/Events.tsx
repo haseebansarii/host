@@ -5,6 +5,9 @@ import EventCard from "@/components/EventCard";
 import VerticalSidebar from "@/components/VerticalSidebar";
 import { useEventData } from "@/hooks/useEventData";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Events = () => {
   const { 
@@ -16,6 +19,19 @@ const Events = () => {
   } = useEventData();
   
   const isMobile = useIsMobile();
+  const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Check if user came from dashboard
+  const showBackButton = location.state?.from === '/dashboard';
+
+  const handleBack = () => {
+    if (location.state?.from) {
+      navigate(location.state.from);
+    } else {
+      navigate(-1);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
@@ -25,6 +41,20 @@ const Events = () => {
         
         <div className="flex-1 px-6 py-16">
           <div className="max-w-4xl mx-auto">
+            {showBackButton && (
+              <div className="mb-6">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={handleBack}
+                  className="flex items-center space-x-2"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to Dashboard</span>
+                </Button>
+              </div>
+            )}
+            
             <div className="text-center mb-12">
               <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">Events</h1>
               <p className="text-xl text-muted-foreground">Discover our upcoming paranormal adventures</p>
