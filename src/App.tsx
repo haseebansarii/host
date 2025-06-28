@@ -4,66 +4,71 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { AuthProvider } from "@/hooks/useAuth";
+import { ThemeProvider } from "next-themes";
 import Index from "./pages/Index";
-import Contact from "./pages/Contact";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
 import Events from "./pages/Events";
 import Store from "./pages/Store";
-import Privacy from "./pages/Privacy";
+import Contact from "./pages/Contact";
 import Terms from "./pages/Terms";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
+import Privacy from "./pages/Privacy";
+import NotFound from "./pages/NotFound";
+import CompletedEvents from "./pages/CompletedEvents";
+import EventItinerary from "./pages/EventItinerary";
+import ShareExperience from "./pages/ShareExperience";
+import CustomerFavorites from "./pages/CustomerFavorites";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminEvents from "./pages/AdminEvents";
 import AdminCustomers from "./pages/AdminCustomers";
 import AdminBookings from "./pages/AdminBookings";
-import AdminPaymentPlans from "./pages/AdminPaymentPlans";
 import AdminStoreManagement from "./pages/AdminStoreManagement";
-import AdminEvents from "./pages/AdminEvents";
 import AdminMerchandise from "./pages/AdminMerchandise";
+import AdminPaymentPlans from "./pages/AdminPaymentPlans";
 import CustomerDetail from "./pages/CustomerDetail";
-import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
-import CompletedEvents from "./pages/CompletedEvents";
-import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <AuthProvider>
+function App() {
+  return (
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+      <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <Toaster />
           <Sonner />
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/contact" element={<Contact />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/events" element={<Events />} />
               <Route path="/store" element={<Store />} />
-              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="/terms" element={<Terms />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/favorites" element={<CustomerFavorites />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/completed-events" element={<CompletedEvents />} />
+              <Route path="/event-itinerary/:eventId" element={<EventItinerary />} />
+              <Route path="/share-experience/:eventId" element={<ShareExperience />} />
+              <Route path="/favorites" element={<CustomerFavorites />} />
               <Route path="/admin" element={<AdminDashboard />} />
-              <Route path="/admin/customers" element={<CustomerManagement />} />
-              <Route path="/admin/bookings" element={<AdminBookings />} />
-              <Route path="/admin/payment-plans" element={<AdminPaymentPlans />} />
-              <Route path="/admin/store" element={<AdminStoreManagement />} />
               <Route path="/admin/events" element={<AdminEvents />} />
+              <Route path="/admin/customers" element={<AdminCustomers />} />
+              <Route path="/admin/bookings" element={<AdminBookings />} />
+              <Route path="/admin/store" element={<AdminStoreManagement />} />
               <Route path="/admin/merchandise" element={<AdminMerchandise />} />
-              <Route path="/admin/customer/:id" element={<CustomerDetail />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="/admin/payment-plans" element={<AdminPaymentPlans />} />
+              <Route path="/admin/customer/:customerId" element={<CustomerDetail />} />
+              <Route path="/admin/customer-management" element={<CustomerManagement />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
         </TooltipProvider>
-      </AuthProvider>
+      </QueryClientProvider>
     </ThemeProvider>
-  </QueryClientProvider>
-);
+  );
+}
 
 export default App;

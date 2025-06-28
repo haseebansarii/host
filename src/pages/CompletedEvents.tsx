@@ -86,13 +86,17 @@ const CompletedEvents = () => {
                       <p className="text-muted-foreground leading-relaxed">{event.summary}</p>
                       
                       <div className="flex items-center justify-between pt-4 border-t border-border">
-                        <Button variant="outline" size="sm" className="flex items-center">
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          View Itinerary
-                        </Button>
-                        <Button variant="ghost" size="sm" className="text-primary">
-                          Share Experience
-                        </Button>
+                        <Link to={`/event-itinerary/${event.id}`}>
+                          <Button variant="outline" size="sm" className="flex items-center">
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            View Itinerary
+                          </Button>
+                        </Link>
+                        <Link to={`/share-experience/${event.id}`}>
+                          <Button variant="ghost" size="sm" className="text-primary">
+                            Share Experience
+                          </Button>
+                        </Link>
                       </div>
                     </CardContent>
                   </Card>

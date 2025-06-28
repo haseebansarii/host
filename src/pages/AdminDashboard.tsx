@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight } from "lucide-react";
+import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight, Plus } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
@@ -129,6 +129,32 @@ const AdminDashboard = () => {
                     </div>
                     <div className="flex items-center space-x-2">
                       <CreditCard className="w-8 h-8 text-primary" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
+          {/* Event Management Card */}
+          <div className="mb-8">
+            <Link to="/admin/events">
+              <Card className="bg-card border-border animate-fade-in-up hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Calendar className="w-8 h-8 text-primary" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
+                        <p className="text-muted-foreground">Create and manage paranormal events</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Button size="sm" className="flex items-center">
+                        <Plus className="w-4 h-4 mr-1" />
+                        Create Event
+                      </Button>
                       <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                     </div>
                   </div>
