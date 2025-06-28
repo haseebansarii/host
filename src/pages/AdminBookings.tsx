@@ -1,39 +1,74 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar, ArrowLeft, Users, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowLeft, Search, Calendar, MapPin, Users, DollarSign } from "lucide-react";
+import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { useState } from "react";
+import { format } from "date-fns";
 
 const AdminBookings = () => {
+  const { user, loading, isAdmin } = useAuth();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // Redirect non-admin users
+  if (!loading && (!user || !isAdmin)) {
+    return <Navigate to="/login" replace />;
+  }
+
+  // Show loading state while checking auth
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground">Loading...</div>
+      </div>
+    );
+  }
+
   const mockBookings = [
     {
       id: 1,
+      customer: "John Smith",
+      email: "john@example.com",
       event: "Tasmania Paranormal Getaway",
-      date: "12th February 2026",
-      location: "Tasmania, Australia",
-      totalBookings: 8,
-      maxCapacity: 12,
-      customers: [
-        { name: "John Smith", email: "john@example.com", paid: 800, total: 2400 },
-        { name: "Sarah Johnson", email: "sarah@example.com", paid: 800, total: 2400 },
-        { name: "Mike Davis", email: "mike@example.com", paid: 1200, total: 2400 },
-      ]
+      startDate: "2026-02-12",
+      endDate: "2026-02-16",
+      status: "Confirmed",
+      amount: 2400,
+      paymentStatus: "Paid"
     },
     {
       id: 2,
+      customer: "Sarah Johnson",
+      email: "sarah@example.com",
       event: "USA Paranormal Road Trip",
-      date: "6th November 2026",
-      location: "Multiple USA Locations",
-      totalBookings: 5,
-      maxCapacity: 10,
-      customers: [
-        { name: "Emma Wilson", email: "emma@example.com", paid: 800, total: 3200 },
-        { name: "James Brown", email: "james@example.com", paid: 1600, total: 3200 },
-      ]
+      startDate: "2026-11-06",
+      endDate: "2026-11-13",
+      status: "Pending",
+      amount: 3200,
+      paymentStatus: "Partial"
+    },
+    {
+      id: 3,
+      customer: "Mike Wilson",
+      email: "mike@example.com",
+      event: "Tasmania Paranormal Getaway",
+      startDate: "2026-02-12",
+      endDate: "2026-02-16",
+      status: "Confirmed",
+      amount: 2400,
+      paymentStatus: "Pending"
     }
   ];
+
+  const filteredBookings = mockBookings.filter(booking =>
+    booking.customer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    booking.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    booking.event.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -41,75 +76,144 @@ const AdminBookings = () => {
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center mb-8 animate-fade-in-up">
-            <Link to="/admin" className="mr-4">
-              <Button variant="outline" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
+          <div className="flex items-center justify-between mb-8 animate-fade-in-up">
+            <div className="flex items-center">
+              <Link to="/admin" className="mr-4">
+                <Button variant="outline" size="sm">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back
+                </Button>
+              </Link>
+              <div>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Active Bookings</h1>
+                <p className="text-muted-foreground">Manage customer bookings and reservations</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-2">
+              <Input 
+                placeholder="Search bookings..." 
+                className="w-64"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <Button size="sm" variant="outline">
+                <Search className="w-4 h-4" />
               </Button>
-            </Link>
-            <div>
-              <h1 className="text-3xl font-bold text-foreground mb-2">Active Bookings</h1>
-              <p className="text-muted-foreground">Manage current event bookings and customer enrollments</p>
             </div>
           </div>
 
-          <div className="space-y-8">
-            {mockBookings.map((booking) => (
-              <Card key={booking.id} className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle className="text-2xl text-foreground flex items-center justify-between">
-                    <div className="flex items-center">
-                      <Calendar className="w-6 h-6 mr-3" />
-                      {booking.event}
-                    </div>
-                    <div className="text-sm text-muted-foreground flex items-center">
-                      <MapPin className="w-4 h-4 mr-1" />
-                      {booking.date}
-                    </div>
-                  </CardTitle>
-                  <div className="flex items-center justify-between">
-                    <p className="text-muted-foreground">{booking.location}</p>
-                    <div className="flex items-center space-x-4">
-                      <span className="text-sm text-muted-foreground">
-                        <Users className="w-4 h-4 inline mr-1" />
-                        {booking.totalBookings}/{booking.maxCapacity} spots filled
-                      </span>
-                      <div className="w-32 bg-muted rounded-full h-2">
-                        <div 
-                          className="bg-primary h-2 rounded-full" 
-                          style={{ width: `${(booking.totalBookings / booking.maxCapacity) * 100}%` }}
-                        />
-                      </div>
-                    </div>
+          {/* Stats Overview */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <Card className="bg-card border-border animate-slide-in">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Total Bookings</p>
+                    <p className="text-2xl font-bold text-foreground">42</p>
                   </div>
-                </CardHeader>
-                <CardContent>
-                  <h3 className="text-lg font-semibold mb-4">Enrolled Customers</h3>
-                  <div className="space-y-3">
-                    {booking.customers.map((customer, index) => (
-                      <div key={index} className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
+                  <Calendar className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-200">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Confirmed</p>
+                    <p className="text-2xl font-bold text-foreground">38</p>
+                  </div>
+                  <Users className="w-8 h-8 text-green-500" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-400">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Pending</p>
+                    <p className="text-2xl font-bold text-foreground">4</p>
+                  </div>
+                  <MapPin className="w-8 h-8 text-yellow-500" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-600">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Revenue</p>
+                    <p className="text-2xl font-bold text-foreground">$98,400</p>
+                  </div>
+                  <DollarSign className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Bookings List */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold text-foreground">Bookings</h2>
+            
+            <div className="space-y-3">
+              {filteredBookings.map((booking) => (
+                <Card key={booking.id} className="bg-card border-2 border-border hover:border-primary/30 transition-colors">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                          <Users className="w-6 h-6 text-primary" />
+                        </div>
                         <div>
-                          <p className="font-medium text-foreground">{customer.name}</p>
-                          <p className="text-sm text-muted-foreground">{customer.email}</p>
-                        </div>
-                        <div className="text-right">
-                          <p className="text-sm text-muted-foreground">
-                            Paid: ${customer.paid} / ${customer.total}
-                          </p>
-                          <div className="w-24 bg-muted rounded-full h-1 mt-1">
-                            <div 
-                              className="bg-green-500 h-1 rounded-full" 
-                              style={{ width: `${(customer.paid / customer.total) * 100}%` }}
-                            />
-                          </div>
+                          <h3 className="text-lg font-semibold text-foreground">{booking.customer}</h3>
+                          <p className="text-sm text-muted-foreground">{booking.email}</p>
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                      <div className="flex items-center space-x-4">
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          booking.status === 'Confirmed' 
+                            ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
+                            : 'bg-yellow-500/20 text-yellow-500 border border-yellow-500/30'
+                        }`}>
+                          {booking.status}
+                        </span>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          booking.paymentStatus === 'Paid' 
+                            ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
+                            : booking.paymentStatus === 'Partial'
+                            ? 'bg-orange-500/20 text-orange-500 border border-orange-500/30'
+                            : 'bg-red-500/20 text-red-500 border border-red-500/30'
+                        }`}>
+                          {booking.paymentStatus}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-4 gap-4 text-sm border-t border-border pt-4">
+                      <div>
+                        <p className="text-muted-foreground font-medium">Event</p>
+                        <p className="text-foreground">{booking.event}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">Start Date</p>
+                        <p className="text-foreground">{format(new Date(booking.startDate), "MMM dd, yyyy")}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">End Date</p>
+                        <p className="text-foreground">{format(new Date(booking.endDate), "MMM dd, yyyy")}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">Amount</p>
+                        <p className="text-foreground font-semibold">${booking.amount}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </div>
       </div>

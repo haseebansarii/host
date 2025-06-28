@@ -1,38 +1,36 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar as CalendarIcon, ArrowLeft, Plus, Edit, Trash2, GripVertical, MapPin, Hotel, Car, Plane, Package } from "lucide-react";
+import { Calendar as CalendarIcon, ArrowLeft, Plus, Trash2, GripVertical, MapPin, ImagePlus } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { format, addDays } from "date-fns";
 import { cn } from "@/lib/utils";
-
-const ACTIVITY_TYPES = [
-  { id: 'accommodation', label: 'Accommodation', icon: Hotel, color: 'bg-blue-500/20 text-blue-500 border-blue-500/30' },
-  { id: 'tours', label: 'Tours', icon: MapPin, color: 'bg-green-500/20 text-green-500 border-green-500/30' },
-  { id: 'transport', label: 'Transport', icon: Car, color: 'bg-orange-500/20 text-orange-500 border-orange-500/30' },
-  { id: 'misc', label: 'Misc', icon: Package, color: 'bg-purple-500/20 text-purple-500 border-purple-500/30' }
-];
+import { useToast } from "@/hooks/use-toast";
 
 const AdminEventManagement = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
-  const [selectedActivityType, setSelectedActivityType] = useState('accommodation');
   const [isPublished, setIsPublished] = useState(false);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     title: "",
     startDate: null,
     endDate: null,
+    maxRegistrations: "",
   });
 
   const [itinerary, setItinerary] = useState([]);
   const [draggedItem, setDraggedItem] = useState(null);
+  const [draggedDay, setDraggedDay] = useState(null);
 
   const handleDateSelect = (date, field) => {
     if (field === 'startDate') {
@@ -55,21 +53,17 @@ const AdminEventManagement = () => {
       id: Date.now(),
       dayNumber: itinerary.length + 1,
       date: formData.startDate ? addDays(formData.startDate, itinerary.length) : new Date(),
-      activities: []
+      activities: [],
+      photos: []
     };
     setItinerary([...itinerary, newDay]);
   };
 
   const addActivity = (dayId) => {
-    const selectedType = ACTIVITY_TYPES.find(type => type.id === selectedActivityType);
     const newActivity = {
       id: Date.now(),
       title: "",
-      description: "",
-      startTime: "",
-      endTime: "",
-      type: selectedActivityType,
-      typeColor: selectedType.color
+      description: ""
     };
 
     setItinerary(itinerary.map(day => 
@@ -101,20 +95,52 @@ const AdminEventManagement = () => {
   };
 
   const removeDay = (dayId) => {
-    setItinerary(itinerary.filter(day => day.id !== dayId));
+    const updatedItinerary = itinerary.filter(day => day.id !== dayId);
+    // Renumber days
+    const renumberedItinerary = updatedItinerary.map((day, index) => ({
+      ...day,
+      dayNumber: index + 1
+    }));
+    setItinerary(renumberedItinerary);
   };
 
-  const handleDragStart = (e, activity, dayId) => {
+  const addPhoto = (dayId) => {
+    // In a real app, this would open a file picker
+    const newPhoto = {
+      id: Date.now(),
+      url: "/placeholder.svg",
+      name: "Day photo"
+    };
+
+    setItinerary(itinerary.map(day => 
+      day.id === dayId 
+        ? { ...day, photos: [...day.photos, newPhoto] }
+        : day
+    ));
+  };
+
+  const removePhoto = (dayId, photoId) => {
+    setItinerary(itinerary.map(day => 
+      day.id === dayId
+        ? { ...day, photos: day.photos.filter(photo => photo.id !== photoId) }
+        : day
+    ));
+  };
+
+  // Activity drag and drop
+  const handleActivityDragStart = (e, activity, dayId) => {
     setDraggedItem({ activity, dayId });
     e.dataTransfer.effectAllowed = "move";
+    // Prevent text selection during drag
+    e.dataTransfer.setData("text/plain", "");
   };
 
-  const handleDragOver = (e) => {
+  const handleActivityDragOver = (e) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
   };
 
-  const handleDrop = (e, targetDayId) => {
+  const handleActivityDrop = (e, targetDayId) => {
     e.preventDefault();
     if (!draggedItem) return;
 
@@ -135,26 +161,105 @@ const AdminEventManagement = () => {
     setDraggedItem(null);
   };
 
+  // Day drag and drop
+  const handleDayDragStart = (e, day) => {
+    setDraggedDay(day);
+    e.dataTransfer.effectAllowed = "move";
+  };
+
+  const handleDayDragOver = (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+  };
+
+  const handleDayDrop = (e, targetDay) => {
+    e.preventDefault();
+    if (!draggedDay || draggedDay.id === targetDay.id) {
+      setDraggedDay(null);
+      return;
+    }
+
+    const draggedIndex = itinerary.findIndex(day => day.id === draggedDay.id);
+    const targetIndex = itinerary.findIndex(day => day.id === targetDay.id);
+
+    const newItinerary = [...itinerary];
+    const [removed] = newItinerary.splice(draggedIndex, 1);
+    newItinerary.splice(targetIndex, 0, removed);
+
+    // Renumber days
+    const renumberedItinerary = newItinerary.map((day, index) => ({
+      ...day,
+      dayNumber: index + 1
+    }));
+
+    setItinerary(renumberedItinerary);
+    setDraggedDay(null);
+  };
+
   const saveEvent = (publish = false) => {
     console.log("Saving event:", { formData, itinerary, published: publish });
+    
     if (publish) {
       setIsPublished(true);
       console.log("Event published to public site");
+      
+      // Ghost confetti animation
+      const colors = ['#8B5CF6', '#A855F7', '#C084FC', '#DDD6FE'];
+      const confettiCount = 50;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.innerHTML = '👻';
+        confetti.style.position = 'fixed';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-20px';
+        confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+        confetti.style.zIndex = '9999';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+        
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => {
+          confetti.remove();
+        }, 5000);
+      }
+      
+      // Add CSS animation for falling ghosts
+      if (!document.querySelector('#ghost-confetti-style')) {
+        const style = document.createElement('style');
+        style.id = 'ghost-confetti-style';
+        style.textContent = `
+          @keyframes fall {
+            from {
+              transform: translateY(-20px) rotate(0deg);
+              opacity: 1;
+            }
+            to {
+              transform: translateY(100vh) rotate(360deg);
+              opacity: 0;
+            }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+      
+      toast({
+        title: "Event Published! 👻",
+        description: "Your paranormal event is now live on the public site.",
+      });
+    } else {
+      toast({
+        title: "Draft Saved! 👻",
+        description: "Your event draft has been saved successfully.",
+      });
     }
+    
     setShowCreateDialog(false);
     // Reset form
-    setFormData({ title: "", startDate: null, endDate: null });
+    setFormData({ title: "", startDate: null, endDate: null, maxRegistrations: "" });
     setItinerary([]);
     setIsPublished(false);
-  };
-
-  const getActivityTypeIcon = (type) => {
-    const activityType = ACTIVITY_TYPES.find(t => t.id === type);
-    if (activityType) {
-      const IconComponent = activityType.icon;
-      return <IconComponent className="w-4 h-4" />;
-    }
-    return <Package className="w-4 h-4" />;
   };
 
   return (
@@ -199,6 +304,16 @@ const AdminEventManagement = () => {
                         value={formData.title}
                         onChange={(e) => setFormData({...formData, title: e.target.value})}
                         placeholder="Enter event title (e.g., Tasmania Ghost Hunt)"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="maxRegistrations">Maximum Registrations (Optional)</Label>
+                      <Input
+                        id="maxRegistrations"
+                        type="number"
+                        value={formData.maxRegistrations}
+                        onChange={(e) => setFormData({...formData, maxRegistrations: e.target.value})}
+                        placeholder="Leave blank for unlimited"
                       />
                     </div>
                   </div>
@@ -261,28 +376,6 @@ const AdminEventManagement = () => {
                     </div>
                   </div>
 
-                  {/* Activity Type Filters */}
-                  <div className="border-t pt-6">
-                    <Label className="text-base font-semibold mb-3 block">Activity Type</Label>
-                    <div className="flex flex-wrap gap-2">
-                      {ACTIVITY_TYPES.map((type) => {
-                        const IconComponent = type.icon;
-                        return (
-                          <Button
-                            key={type.id}
-                            variant={selectedActivityType === type.id ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setSelectedActivityType(type.id)}
-                            className="flex items-center space-x-2"
-                          >
-                            <IconComponent className="w-4 h-4" />
-                            <span>{type.label}</span>
-                          </Button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
                   {/* Itinerary Builder */}
                   <div className="border-t pt-6">
                     <div className="flex items-center justify-between mb-4">
@@ -295,10 +388,18 @@ const AdminEventManagement = () => {
 
                     <div className="space-y-6">
                       {itinerary.map((day) => (
-                        <Card key={day.id} className="bg-card border-border">
+                        <Card 
+                          key={day.id} 
+                          className="bg-card border-border"
+                          draggable
+                          onDragStart={(e) => handleDayDragStart(e, day)}
+                          onDragOver={handleDayDragOver}
+                          onDrop={(e) => handleDayDrop(e, day)}
+                        >
                           <CardHeader className="pb-3">
                             <div className="flex items-center justify-between">
                               <div className="flex items-center space-x-3">
+                                <GripVertical className="w-5 h-5 text-muted-foreground cursor-move" />
                                 <MapPin className="w-5 h-5 text-primary" />
                                 <div>
                                   <CardTitle className="text-lg">Day {day.dayNumber}</CardTitle>
@@ -311,6 +412,14 @@ const AdminEventManagement = () => {
                                 <Button
                                   size="sm"
                                   variant="outline"
+                                  onClick={() => addPhoto(day.id)}
+                                >
+                                  <ImagePlus className="w-4 h-4 mr-2" />
+                                  Add Photo
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
                                   onClick={() => addActivity(day.id)}
                                 >
                                   <Plus className="w-4 h-4 mr-2" />
@@ -318,7 +427,7 @@ const AdminEventManagement = () => {
                                 </Button>
                                 <AlertDialog>
                                   <AlertDialogTrigger asChild>
-                                    <Button size="sm" variant="outline">
+                                    <Button size="sm" variant="outline" className="text-red-500 hover:text-red-600 hover:bg-red-50">
                                       <Trash2 className="w-4 h-4" />
                                     </Button>
                                   </AlertDialogTrigger>
@@ -331,7 +440,7 @@ const AdminEventManagement = () => {
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>
                                       <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                      <AlertDialogAction onClick={() => removeDay(day.id)}>
+                                      <AlertDialogAction onClick={() => removeDay(day.id)} className="bg-red-500 hover:bg-red-600">
                                         Delete
                                       </AlertDialogAction>
                                     </AlertDialogFooter>
@@ -340,84 +449,100 @@ const AdminEventManagement = () => {
                               </div>
                             </div>
                           </CardHeader>
-                          <CardContent
-                            className="min-h-[100px] space-y-3"
-                            onDragOver={handleDragOver}
-                            onDrop={(e) => handleDrop(e, day.id)}
-                          >
-                            {day.activities.map((activity) => (
-                              <div
-                                key={activity.id}
-                                draggable
-                                onDragStart={(e) => handleDragStart(e, activity, day.id)}
-                                className={cn(
-                                  "flex items-center space-x-3 p-3 rounded-lg border transition-colors cursor-move",
-                                  activity.typeColor || "bg-muted/30 border-border hover:bg-muted/50"
-                                )}
-                                style={{ cursor: 'ns-resize' }}
-                              >
-                                <div className="flex items-center space-x-2">
-                                  <GripVertical className="w-4 h-4 text-muted-foreground" />
-                                  {getActivityTypeIcon(activity.type)}
+                          <CardContent className="space-y-4">
+                            {/* Photos */}
+                            {day.photos.length > 0 && (
+                              <div className="space-y-2">
+                                <Label className="text-sm font-medium">Photos</Label>
+                                <div className="flex flex-wrap gap-2">
+                                  {day.photos.map((photo) => (
+                                    <div key={photo.id} className="relative">
+                                      <img 
+                                        src={photo.url} 
+                                        alt={photo.name}
+                                        className="w-20 h-20 object-cover rounded border border-border"
+                                      />
+                                      <Button
+                                        size="sm"
+                                        variant="outline"
+                                        className="absolute -top-2 -right-2 w-6 h-6 p-0 bg-red-500 hover:bg-red-600 text-white border-red-500"
+                                        onClick={() => removePhoto(day.id, photo.id)}
+                                      >
+                                        ×
+                                      </Button>
+                                    </div>
+                                  ))}
                                 </div>
-                                <div className="flex-1 grid grid-cols-3 gap-3">
-                                  <Input
-                                    value={activity.title}
-                                    onChange={(e) => updateActivity(day.id, activity.id, { title: e.target.value })}
-                                    placeholder="Enter activity name (e.g., Check-in at Hotel)"
-                                    className="text-sm"
-                                  />
-                                  <div className="flex space-x-2">
-                                    <Input
-                                      type="time"
-                                      value={activity.startTime}
-                                      onChange={(e) => updateActivity(day.id, activity.id, { startTime: e.target.value })}
-                                      placeholder="Start time (optional)"
-                                      className="text-sm"
-                                    />
-                                    <Input
-                                      type="time"
-                                      value={activity.endTime}
-                                      onChange={(e) => updateActivity(day.id, activity.id, { endTime: e.target.value })}
-                                      placeholder="End time (optional)"
-                                      className="text-sm"
-                                    />
-                                  </div>
-                                  <Input
-                                    value={activity.description}
-                                    onChange={(e) => updateActivity(day.id, activity.id, { description: e.target.value })}
-                                    placeholder="Add details (e.g., Room 205, include breakfast)"
-                                    className="text-sm"
-                                  />
-                                </div>
-                                <AlertDialog>
-                                  <AlertDialogTrigger asChild>
-                                    <Button size="sm" variant="outline">
-                                      <Trash2 className="w-4 h-4" />
-                                    </Button>
-                                  </AlertDialogTrigger>
-                                  <AlertDialogContent>
-                                    <AlertDialogHeader>
-                                      <AlertDialogTitle>Delete Activity</AlertDialogTitle>
-                                      <AlertDialogDescription>
-                                        Are you sure you want to delete this activity? This action cannot be undone.
-                                      </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter>
-                                      <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                      <AlertDialogAction onClick={() => removeActivity(day.id, activity.id)}>
-                                        Delete
-                                      </AlertDialogAction>
-                                    </AlertDialogFooter>
-                                  </AlertDialogContent>
-                                </AlertDialog>
-                              </div>
-                            ))}
-                            {day.activities.length === 0 && (
-                              <div className="text-center py-8 text-muted-foreground">
-                                <p>No activities added yet. Click "Add Activity" to get started.</p>
                               </div>
                             )}
+
+                            {/* Activities */}
+                            <div
+                              className="min-h-[100px] space-y-3"
+                              onDragOver={handleActivityDragOver}
+                              onDrop={(e) => handleActivityDrop(e, day.id)}
+                            >
+                              {day.activities.map((activity) => (
+                                <div
+                                  key={activity.id}
+                                  draggable
+                                  onDragStart={(e) => handleActivityDragStart(e, activity, day.id)}
+                                  className="flex items-start space-x-3 p-4 rounded-lg border border-border bg-muted/20 hover:bg-muted/40 transition-colors cursor-move"
+                                  onMouseDown={(e) => {
+                                    // Only allow drag from grip handle, not from input fields
+                                    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                                      e.stopPropagation();
+                                    }
+                                  }}
+                                >
+                                  <GripVertical className="w-5 h-5 text-muted-foreground cursor-move mt-2 flex-shrink-0" />
+                                  <div className="flex-1 space-y-3">
+                                    <Input
+                                      value={activity.title}
+                                      onChange={(e) => updateActivity(day.id, activity.id, { title: e.target.value })}
+                                      placeholder="Enter activity name (e.g., Check-in at Hotel)"
+                                      className="text-base font-medium"
+                                      onMouseDown={(e) => e.stopPropagation()}
+                                      onDragStart={(e) => e.preventDefault()}
+                                    />
+                                    <Textarea
+                                      value={activity.description}
+                                      onChange={(e) => updateActivity(day.id, activity.id, { description: e.target.value })}
+                                      placeholder="Add activity details (e.g., Room 205, include breakfast)"
+                                      className="min-h-[80px] resize-y"
+                                      onMouseDown={(e) => e.stopPropagation()}
+                                      onDragStart={(e) => e.preventDefault()}
+                                    />
+                                  </div>
+                                  <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                      <Button size="sm" variant="outline" className="text-red-500 hover:text-red-600 hover:bg-red-50 flex-shrink-0 mt-2">
+                                        <Trash2 className="w-4 h-4" />
+                                      </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                      <AlertDialogHeader>
+                                        <AlertDialogTitle>Delete Activity</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                          Are you sure you want to delete this activity? This action cannot be undone.
+                                        </AlertDialogDescription>
+                                      </AlertDialogHeader>
+                                      <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => removeActivity(day.id, activity.id)} className="bg-red-500 hover:bg-red-600">
+                                          Delete
+                                        </AlertDialogAction>
+                                      </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                  </AlertDialog>
+                                </div>
+                              ))}
+                              {day.activities.length === 0 && (
+                                <div className="text-center py-8 text-muted-foreground">
+                                  <p>No activities added yet. Click "Add Activity" to get started.</p>
+                                </div>
+                              )}
+                            </div>
                           </CardContent>
                         </Card>
                       ))}

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight } from "lucide-react";
+import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight, ChevronUp, ChevronDown } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
@@ -12,6 +12,7 @@ import { useState } from "react";
 const AdminDashboard = () => {
   const { user, loading, isAdmin } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortConfig, setSortConfig] = useState({ key: null, direction: 'asc' });
 
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
@@ -35,16 +36,58 @@ const AdminDashboard = () => {
   ];
 
   // Recent sales sorted by date (descending) - most recent first
-  const mockPayments = [
-    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "16 December, 2025", status: "Pending", invoice: "INV-2024-003" },
-    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "15 December, 2025", status: "Completed", invoice: "INV-2024-001" },
-    { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "14 December, 2025", status: "Completed", invoice: "INV-2024-002" },
-  ];
+  const [mockPayments, setMockPayments] = useState([
+    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "2025-12-16", dateDisplay: "16 December, 2025", status: "Pending", invoice: "INV-2024-003" },
+    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "2025-12-15", dateDisplay: "15 December, 2025", status: "Completed", invoice: "INV-2024-001" },
+    { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "2025-12-14", dateDisplay: "14 December, 2025", status: "Completed", invoice: "INV-2024-002" },
+  ]);
 
   const filteredCustomers = mockCustomers.filter(customer =>
     customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     customer.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const handleSort = (key) => {
+    let direction = 'asc';
+    if (sortConfig.key === key && sortConfig.direction === 'asc') {
+      direction = 'desc';
+    }
+
+    const sortedPayments = [...mockPayments].sort((a, b) => {
+      let aValue = a[key];
+      let bValue = b[key];
+
+      // Handle different data types
+      if (key === 'amount') {
+        aValue = Number(aValue);
+        bValue = Number(bValue);
+      } else if (key === 'date') {
+        aValue = new Date(aValue);
+        bValue = new Date(bValue);
+      } else if (typeof aValue === 'string') {
+        aValue = aValue.toLowerCase();
+        bValue = bValue.toLowerCase();
+      }
+
+      if (direction === 'asc') {
+        return aValue > bValue ? 1 : -1;
+      } else {
+        return aValue < bValue ? 1 : -1;
+      }
+    });
+
+    setMockPayments(sortedPayments);
+    setSortConfig({ key, direction });
+  };
+
+  const getSortIcon = (columnKey) => {
+    if (sortConfig.key !== columnKey) {
+      return <ChevronUp className="w-4 h-4 text-muted-foreground opacity-50" />;
+    }
+    return sortConfig.direction === 'asc' 
+      ? <ChevronUp className="w-4 h-4 text-primary" />
+      : <ChevronDown className="w-4 h-4 text-primary" />;
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -245,19 +288,67 @@ const AdminDashboard = () => {
                   <table className="w-full">
                     <thead className="border-b border-border">
                       <tr>
-                        <th className="text-left p-4 text-muted-foreground text-sm">Invoice</th>
-                        <th className="text-left p-4 text-muted-foreground text-sm">Date</th>
-                        <th className="text-left p-4 text-muted-foreground text-sm">Customer</th>
-                        <th className="text-left p-4 text-muted-foreground text-sm">Event</th>
-                        <th className="text-left p-4 text-muted-foreground text-sm">Amount</th>
-                        <th className="text-left p-4 text-muted-foreground text-sm">Status</th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">
+                          <button 
+                            onClick={() => handleSort('invoice')}
+                            className="flex items-center space-x-1 hover:text-foreground transition-colors"
+                          >
+                            <span>Invoice</span>
+                            {getSortIcon('invoice')}
+                          </button>
+                        </th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">
+                          <button 
+                            onClick={() => handleSort('date')}
+                            className="flex items-center space-x-1 hover:text-foreground transition-colors"
+                          >
+                            <span>Date</span>
+                            {getSortIcon('date')}
+                          </button>
+                        </th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">
+                          <button 
+                            onClick={() => handleSort('customer')}
+                            className="flex items-center space-x-1 hover:text-foreground transition-colors"
+                          >
+                            <span>Customer</span>
+                            {getSortIcon('customer')}
+                          </button>
+                        </th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">
+                          <button 
+                            onClick={() => handleSort('event')}
+                            className="flex items-center space-x-1 hover:text-foreground transition-colors"
+                          >
+                            <span>Event</span>
+                            {getSortIcon('event')}
+                          </button>
+                        </th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">
+                          <button 
+                            onClick={() => handleSort('amount')}
+                            className="flex items-center space-x-1 hover:text-foreground transition-colors"
+                          >
+                            <span>Amount</span>
+                            {getSortIcon('amount')}
+                          </button>
+                        </th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">
+                          <button 
+                            onClick={() => handleSort('status')}
+                            className="flex items-center space-x-1 hover:text-foreground transition-colors"
+                          >
+                            <span>Status</span>
+                            {getSortIcon('status')}
+                          </button>
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
                       {mockPayments.map((payment) => (
                         <tr key={payment.id} className="border-b border-border hover:bg-muted/30">
                           <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
-                          <td className="p-4 text-foreground">{payment.date}</td>
+                          <td className="p-4 text-foreground">{payment.dateDisplay}</td>
                           <td className="p-4">
                             <Link 
                               to={`/admin/customer/${payment.customerId}`}
