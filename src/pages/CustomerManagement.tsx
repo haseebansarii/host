@@ -7,7 +7,7 @@ import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Copy } from "lucide-re
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { useToast } from "@/hooks/useToast";
+import { useToast } from "@/hooks/use-toast";
 
 const CustomerManagement = () => {
   const { user, loading, isAdmin } = useAuth();
@@ -132,10 +132,10 @@ const CustomerManagement = () => {
             </div>
           </div>
 
-          <div className="grid gap-4">
+          <div className="grid gap-3">
             {filteredCustomers.map((customer) => (
               <Card key={customer.id} className="bg-card border-border hover:bg-muted/30 transition-colors">
-                <CardHeader className="pb-3">
+                <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-xl text-foreground flex items-center">
                       <Users className="w-5 h-5 mr-2" />
@@ -170,8 +170,8 @@ const CustomerManagement = () => {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="grid md:grid-cols-2 gap-4">
+                <CardContent className="space-y-2 py-3">
+                  <div className="grid md:grid-cols-2 gap-3">
                     <div>
                       <p className="text-sm text-muted-foreground">Contact Information</p>
                       <div className="flex items-center space-x-2">
@@ -194,7 +194,7 @@ const CustomerManagement = () => {
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground mb-2">Event History</p>
+                    <p className="text-sm text-muted-foreground mb-1">Event History</p>
                     <div className="flex flex-wrap gap-2">
                       {customer.eventHistory.map((event, index) => (
                         <span key={index} className="px-3 py-1 bg-muted rounded-full text-sm">
