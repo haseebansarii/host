@@ -5,7 +5,7 @@ import EventReactions from "./EventReactions";
 import EventComments from "./EventComments";
 import { Heart } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -59,8 +59,42 @@ const EventCard = ({
   const { toast } = useToast();
   const [isSaved, setIsSaved] = useState(false);
 
+  // Check if event is already saved when component mounts
+  useEffect(() => {
+    const checkIfSaved = async () => {
+      if (!user) return;
+
+      try {
+        const { data, error } = await supabase
+          .from('favorites')
+          .select('id')
+          .eq('user_id', user.id)
+          .eq('event_id', event.id)
+          .single();
+
+        if (error && error.code !== 'PGRST116') {
+          console.error('Error checking favorite status:', error);
+          return;
+        }
+
+        setIsSaved(!!data);
+      } catch (error) {
+        console.error('Error checking favorite status:', error);
+      }
+    };
+
+    checkIfSaved();
+  }, [user, event.id]);
+
   const handleSaveEvent = async () => {
-    if (!user) return;
+    if (!user) {
+      toast({
+        title: "Login required",
+        description: "Please log in to save events to your favorites.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     try {
       if (isSaved) {

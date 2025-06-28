@@ -1,7 +1,7 @@
 
 import { MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useState, useEffect } from "react";
@@ -35,53 +35,60 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
   const [comments, setComments] = useState<Comment[]>([]);
 
   const fetchComments = async () => {
-    const { data, error } = await supabase
-      .from('comments')
-      .select(`
-        id,
-        content,
-        created_at,
-        user_id,
-        profiles (
-          full_name
-        )
-      `)
-      .eq('event_id', eventId)
-      .order('created_at', { ascending: true });
+    try {
+      const { data, error } = await supabase
+        .from('comments')
+        .select(`
+          id,
+          content,
+          created_at,
+          user_id
+        `)
+        .eq('event_id', eventId)
+        .order('created_at', { ascending: true });
 
-    if (error) {
+      if (error) {
+        console.error('Error fetching comments:', error);
+        return;
+      }
+
+      // Fetch user profiles separately to avoid relation issues
+      const userIds = [...new Set(data?.map(comment => comment.user_id) || [])];
+      const { data: profiles } = await supabase
+        .from('profiles')
+        .select('id, full_name')
+        .in('id', userIds);
+
+      const commentsWithProfiles = data?.map(comment => ({
+        ...comment,
+        profiles: profiles?.find(profile => profile.id === comment.user_id) || { full_name: 'Anonymous' }
+      })) || [];
+
+      setComments(commentsWithProfiles);
+    } catch (error) {
       console.error('Error fetching comments:', error);
-    } else {
-      setComments(data || []);
     }
   };
 
   useEffect(() => {
-    if (user) {
-      fetchComments();
-    }
-  }, [eventId, user]);
+    fetchComments();
+  }, [eventId]);
 
   const handleCommentSubmit = async () => {
     if (!user || !newComment.trim()) return;
 
     setIsSubmitting(true);
-    const { error } = await supabase
-      .from('comments')
-      .insert({
-        user_id: user.id,
-        event_id: eventId,
-        content: newComment.trim(),
-      });
+    try {
+      const { error } = await supabase
+        .from('comments')
+        .insert({
+          user_id: user.id,
+          event_id: eventId,
+          content: newComment.trim(),
+        });
 
-    if (error) {
-      console.error('Error adding comment:', error);
-      toast({
-        title: "Error",
-        description: "Failed to post comment. Please try again.",
-        variant: "destructive",
-      });
-    } else {
+      if (error) throw error;
+
       setNewComment('');
       onCommentUpdate();
       fetchComments();
@@ -89,20 +96,28 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
         title: "Comment posted!",
         description: "Your comment has been added successfully.",
       });
+    } catch (error) {
+      console.error('Error adding comment:', error);
+      toast({
+        title: "Error",
+        description: "Failed to post comment. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (
     <div className="border-t border-border pt-4">
       {user ? (
         <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <Input 
+          <div className="flex flex-col space-y-2">
+            <Textarea 
               placeholder="Share your thoughts about this event..." 
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
-              className="flex-1 h-20 resize-none"
+              className="w-full min-h-[80px] resize-none"
               onKeyPress={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
@@ -110,15 +125,17 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
                 }
               }}
             />
-            <Button 
-              size="sm" 
-              onClick={handleCommentSubmit}
-              disabled={!newComment.trim() || isSubmitting}
-              className="flex items-center space-x-1"
-            >
-              <Send className="w-4 h-4" />
-              <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
-            </Button>
+            <div className="flex justify-end">
+              <Button 
+                size="sm" 
+                onClick={handleCommentSubmit}
+                disabled={!newComment.trim() || isSubmitting}
+                className="flex items-center space-x-2"
+              >
+                <Send className="w-4 h-4" />
+                <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
+              </Button>
+            </div>
           </div>
           
           {comments.length > 0 && (
