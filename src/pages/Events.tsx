@@ -23,7 +23,7 @@ const Events = () => {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-[#FFFFF0] text-foreground flex flex-col">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       {!isMobile && <VerticalSidebar />}
       <div className={`${!isMobile ? 'md:ml-16' : ''} flex flex-col flex-1`}>
         <Navigation />
@@ -49,7 +49,7 @@ const Events = () => {
             
             <div className="space-y-8">
               {events.map((event) => (
-                <div key={event.id} className="bg-white rounded-lg shadow-sm">
+                <div key={event.id} className="bg-card rounded-lg shadow-sm border border-border">
                   <EventCard
                     event={event}
                     reactionCounts={reactionCounts}

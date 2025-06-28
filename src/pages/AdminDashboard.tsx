@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight } from "lucide-react";
+import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight, CalendarDays } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
@@ -34,10 +34,11 @@ const AdminDashboard = () => {
     { id: 3, name: "Mike Wilson", email: "mike@example.com", events: 1, totalSpent: 3200, status: "Pending" },
   ];
 
+  // Mock payments sorted by date (most recent first)
   const mockPayments = [
-    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "15 December, 2025", status: "Completed", invoice: "INV-2024-001" },
+    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "15 December, 2025", status: "Pending", invoice: "INV-2024-003" },
     { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "14 December, 2025", status: "Completed", invoice: "INV-2024-002" },
-    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "13 December, 2025", status: "Pending", invoice: "INV-2024-003" },
+    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "13 December, 2025", status: "Completed", invoice: "INV-2024-001" },
   ];
 
   const filteredCustomers = mockCustomers.filter(customer =>
@@ -137,6 +138,29 @@ const AdminDashboard = () => {
             </Link>
           </div>
 
+          {/* Event Management Card - NEW */}
+          <div className="mb-8">
+            <Link to="/admin/events">
+              <Card className="bg-card border-border animate-fade-in-up hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <CalendarDays className="w-8 h-8 text-primary" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
+                        <p className="text-muted-foreground">Create and manage events with detailed itineraries</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
           {/* Member Management Card */}
           <div className="mb-8">
             <Link to="/admin/customers">
@@ -211,7 +235,7 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {/* Recent Sales - Full Width */}
+          {/* Recent Sales - Full Width with sorted data */}
           <div className="w-full">
             <h2 className="text-2xl font-semibold text-foreground flex items-center mb-6">
               <CreditCard className="w-6 h-6 mr-2" />
