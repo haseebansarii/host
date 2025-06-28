@@ -9,76 +9,24 @@ import { Heart, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
 import { useEventData } from "@/hooks/useEventData";
-import { useState, useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 const CustomerFavorites = () => {
   const { user } = useAuth();
   const { events, reactionCounts, userReactions, commentCounts, refreshData } = useEventData();
-  const { toast } = useToast();
-  const [favoriteEvents, setFavoriteEvents] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  
+  // Mock saved events - in real app this would be filtered based on user's saved events
+  const savedEventIds = ["1", "2"]; // This would come from user's saved events
+  const favoriteEvents = events.filter(event => savedEventIds.includes(event.id));
 
-  const fetchFavoriteEvents = async () => {
-    if (!user) return;
-
-    try {
-      const { data: favorites, error } = await supabase
-        .from('favorites')
-        .select('event_id')
-        .eq('user_id', user.id);
-
-      if (error) throw error;
-
-      const favoriteEventIds = favorites?.map(fav => fav.event_id) || [];
-      const filteredEvents = events.filter(event => favoriteEventIds.includes(event.id));
-      setFavoriteEvents(filteredEvents);
-    } catch (error) {
-      console.error('Error fetching favorite events:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (user && events.length > 0) {
-      fetchFavoriteEvents();
-    } else {
-      setLoading(false);
-    }
-  }, [user, events]);
-
-  const handleRemoveFromFavorites = async (eventId: string) => {
-    if (!user) return;
-
-    try {
-      const { error } = await supabase
-        .from('favorites')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('event_id', eventId);
-
-      if (error) throw error;
-
-      setFavoriteEvents(prev => prev.filter(event => event.id !== eventId));
-      toast({
-        title: "Removed from favorites",
-        description: "Event removed from your favorites list.",
-      });
-    } catch (error) {
-      console.error('Error removing from favorites:', error);
-      toast({
-        title: "Error",
-        description: "Failed to remove from favorites. Please try again.",
-        variant: "destructive",
-      });
-    }
+  const handleRemoveFromFavorites = (eventId: string) => {
+    // Here you would remove from favorites
+    console.log(`Removing event ${eventId} from favorites`);
   };
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#FFFFF0] text-foreground">
+      <div className="min-h-screen bg-background text-foreground">
         <Navigation />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
@@ -94,7 +42,7 @@ const CustomerFavorites = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFFF0] text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -112,12 +60,8 @@ const CustomerFavorites = () => {
             </div>
           </div>
           
-          {loading ? (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">Loading your favorites...</p>
-            </div>
-          ) : favoriteEvents.length === 0 ? (
-            <Card className="bg-white border-border text-center py-12">
+          {favoriteEvents.length === 0 ? (
+            <Card className="bg-card border-border text-center py-12">
               <CardContent>
                 <Heart className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
                 <h3 className="text-xl font-semibold mb-2">No favorites yet</h3>
@@ -132,7 +76,7 @@ const CustomerFavorites = () => {
           ) : (
             <div className="space-y-8">
               {favoriteEvents.map((event) => (
-                <Card key={event.id} className="bg-white border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
+                <Card key={event.id} className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex-1">

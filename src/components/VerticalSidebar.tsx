@@ -1,130 +1,184 @@
 
 import { useState } from "react";
-import { Home, Calendar, ShoppingBag, Phone, Menu, X, Instagram, Facebook, Youtube } from "lucide-react";
+import { Menu, Instagram, Facebook, Youtube, Home, Calendar, Store, Phone, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger, DrawerClose } from "@/components/ui/drawer";
+import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Link, useLocation } from "react-router-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const VerticalSidebar = () => {
+  const { user, signOut } = useAuth();
+  const isMobile = useIsMobile();
   const [isOpen, setIsOpen] = useState(false);
-  const { user } = useAuth();
-  const location = useLocation();
 
-  const toggleSidebar = () => {
-    setIsOpen(!isOpen);
+  const handleSignOut = async () => {
+    await signOut();
+    setIsOpen(false);
   };
 
   const menuItems = [
-    { icon: Home, label: "Home", path: "/" },
-    { icon: Calendar, label: "Events", path: "/events" },
-    { icon: ShoppingBag, label: "Store", path: "/store" },
-    { icon: Phone, label: "Contact", path: "/contact" },
+    { label: "Home", icon: Home, path: "/" },
+    { label: "Events", icon: Calendar, path: "/events" },
+    { label: "Store", icon: Store, path: "/store" },
+    { label: "Contact", icon: Phone, path: "/contact" },
   ];
 
-  return (
-    <>
-      {/* Desktop hamburger button - only visible on desktop */}
-      <button
-        onClick={toggleSidebar}
-        className="hidden md:block fixed top-4 left-4 z-50 p-2 text-foreground hover:text-accent-foreground transition-colors"
-      >
-        {isOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Overlay for when sidebar is open */}
-      {isOpen && (
-        <div
-          className="hidden md:block fixed inset-0 bg-black bg-opacity-50 z-40"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
-
-      {/* Sidebar - only visible on desktop */}
-      <div className={`
-        hidden md:block fixed left-0 top-0 h-full bg-sidebar border-r border-sidebar-border z-45
-        transition-all duration-300 ease-in-out
-        ${isOpen ? 'w-64 translate-x-0' : 'w-0 -translate-x-full'}
-        flex flex-col
-      `}>
-        {/* Navigation items */}
-        <nav className="flex-1 py-16">
-          <ul className="space-y-2 px-4">
-            {menuItems.map((item, index) => {
-              const Icon = item.icon;
-              const isActive = location.pathname === item.path;
-              
-              return (
-                <li key={index}>
-                  <Link
-                    to={item.path}
-                    className={`
-                      flex items-center px-4 py-3 rounded-lg transition-all duration-200
-                      text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
-                      ${isActive ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''}
-                    `}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <Icon size={20} className="mr-3" />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* User section */}
-        {user && (
-          <div className="border-t border-sidebar-border p-4">
-            <Link
-              to="/dashboard"
-              className={`
-                flex items-center px-4 py-3 rounded-lg transition-all duration-200
-                text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground
-                ${location.pathname === '/dashboard' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : ''}
-              `}
-              onClick={() => setIsOpen(false)}
+  const MenuContent = ({ onClose }: { onClose: () => void }) => (
+    <div className="flex flex-col space-y-4 mt-8">
+      {menuItems.map((item) => (
+        <Link 
+          key={item.label}
+          to={item.path} 
+          onClick={onClose} 
+          className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg flex items-center gap-3"
+        >
+          <item.icon className="w-5 h-5" />
+          {item.label}
+        </Link>
+      ))}
+      
+      <div className="border-t border-border pt-4">
+        {user ? (
+          <>
+            <Link 
+              to="/dashboard" 
+              onClick={onClose} 
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg block"
             >
-              <div className="w-6 h-6 rounded-full bg-purple-500 flex items-center justify-center text-white text-sm font-bold mr-3">
-                {user.email?.charAt(0).toUpperCase()}
-              </div>
-              <span>Dashboard</span>
+              Dashboard
             </Link>
-          </div>
+            <button 
+              onClick={handleSignOut} 
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg text-left w-full"
+            >
+              Sign Out
+            </button>
+          </>
+        ) : (
+          <>
+            <Link 
+              to="/login" 
+              onClick={onClose} 
+              className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg block border border-[#403514] rounded px-3 py-2 text-center"
+            >
+              Login
+            </Link>
+            <Link 
+              to="/login?tab=register" 
+              onClick={onClose} 
+              className="text-foreground hover:bg-[#403514] hover:text-white transition-colors py-2 text-lg block font-normal border border-[#403514] rounded px-3 py-2 text-center mt-2"
+            >
+              Register
+            </Link>
+          </>
         )}
+      </div>
+    </div>
+  );
 
-        {/* Social Media section at bottom */}
-        <div className="border-t border-sidebar-border p-4">
-          <div className="text-sidebar-foreground text-sm font-medium mb-3 tracking-widest">
+  if (isMobile) {
+    return (
+      <Drawer open={isOpen} onOpenChange={setIsOpen}>
+        <DrawerTrigger asChild>
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="fixed left-4 top-4 z-50 h-12 w-12 p-0 hover:bg-[#403514] text-zinc-600 hover:text-white transition-colors"
+          >
+            <Menu className="h-7 w-7" />
+          </Button>
+        </DrawerTrigger>
+        <DrawerContent className="light:bg-ivory dark:bg-matt-black border-[#403514]/20 h-[80vh]">
+          <DrawerHeader className="flex items-center justify-between">
+            <DrawerTitle className="light:text-black dark:text-white text-xl">Menu</DrawerTitle>
+            <DrawerClose asChild>
+              <Button variant="ghost" size="sm" className="light:text-black dark:text-white hover:text-[#403514]">
+                <X className="h-5 w-5" />
+              </Button>
+            </DrawerClose>
+          </DrawerHeader>
+          <div className="px-6 pb-6">
+            <MenuContent onClose={() => setIsOpen(false)} />
+          </div>
+        </DrawerContent>
+      </Drawer>
+    );
+  }
+
+  return (
+    <div className="fixed left-0 top-0 h-full w-16 light:bg-ivory dark:bg-matt-black border-r border-border z-50 flex flex-col items-center py-6">
+      {/* Hamburger Menu */}
+      <Sheet open={isOpen} onOpenChange={setIsOpen}>
+        <SheetTrigger asChild>
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="h-12 w-12 p-0 hover:bg-[#403514] text-zinc-600 hover:text-white transition-colors"
+          >
+            <Menu className="h-7 w-7" />
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="w-80 light:bg-ivory dark:bg-matt-black border-[#403514]/20">
+          <SheetHeader>
+            <SheetTitle className="light:text-black dark:text-white text-xl">Menu</SheetTitle>
+          </SheetHeader>
+          <MenuContent onClose={() => setIsOpen(false)} />
+        </SheetContent>
+      </Sheet>
+
+      {/* Vertical Labels */}
+      <div className="flex-1 flex flex-col justify-center items-center space-y-8">
+        <div className="writing-mode-vertical text-xs text-muted-foreground tracking-widest">
+          <span className="transform rotate-180" style={{
+            writingMode: 'vertical-rl',
+            textOrientation: 'mixed'
+          }}>
+            INFO
+          </span>
+        </div>
+        <div className="writing-mode-vertical text-xs text-muted-foreground tracking-widest">
+          <span className="transform rotate-180" style={{
+            writingMode: 'vertical-rl',
+            textOrientation: 'mixed'
+          }}>
             SOCIAL MEDIA
-          </div>
-          <div className="flex space-x-4">
-            <a href="#" className="text-sidebar-foreground hover:text-sidebar-accent-foreground transition-colors">
-              <Instagram size={20} />
-            </a>
-            <a href="#" className="text-sidebar-foreground hover:text-sidebar-accent-foreground transition-colors">
-              <Facebook size={20} />
-            </a>
-            <a href="#" className="text-sidebar-foreground hover:text-sidebar-accent-foreground transition-colors">
-              <Youtube size={20} />
-            </a>
-          </div>
+          </span>
         </div>
       </div>
 
-      {/* Vertical text when sidebar is collapsed - only on desktop */}
-      {!isOpen && (
-        <div className="hidden md:block fixed left-4 top-1/2 transform -translate-y-1/2 z-30">
-          <div className="flex flex-col items-center space-y-8">
-            <div className="transform -rotate-90 whitespace-nowrap text-sidebar-foreground text-sm font-medium tracking-widest">
-              INFO
-            </div>
-            <div className="transform -rotate-90 whitespace-nowrap text-sidebar-foreground text-sm font-medium tracking-widest">
-              SOCIAL MEDIA
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+      {/* Social Media Icons */}
+      <div className="flex flex-col space-y-4">
+        <a 
+          href="https://instagram.com/paranormalholiday" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="text-muted-foreground hover:text-[#403514] transition-colors" 
+          title="@paranormalholiday"
+        >
+          <Instagram className="w-5 h-5" />
+        </a>
+        <a 
+          href="https://facebook.com/paranormalgetaway" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="text-muted-foreground hover:text-[#403514] transition-colors" 
+          title="@paranormalgetaway"
+        >
+          <Facebook className="w-5 h-5" />
+        </a>
+        <a 
+          href="https://youtube.com/@robcoadadventures" 
+          target="_blank" 
+          rel="noopener noreferrer" 
+          className="text-muted-foreground hover:text-[#403514] transition-colors" 
+          title="@robcoadadventures"
+        >
+          <Youtube className="w-5 h-5" />
+        </a>
+      </div>
+    </div>
   );
 };
 

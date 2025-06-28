@@ -1,13 +1,8 @@
+
 import { Heart, Ghost, Flame, Eye } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 
 interface ReactionCounts {
   [eventId: string]: {
@@ -91,40 +86,32 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
   };
 
   const reactions = [
-    { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400', tooltip: 'Love this' },
-    { type: 'ghost', icon: Ghost, color: 'text-purple-400', hoverColor: 'group-hover:text-purple-300', tooltip: 'Creepy' },
-    { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400', tooltip: 'Hot topic' },
-    { type: 'eye', icon: Eye, color: 'text-blue-400', hoverColor: 'group-hover:text-blue-300', tooltip: 'Keen to join' },
+    { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400' },
+    { type: 'ghost', icon: Ghost, color: 'text-purple-400', hoverColor: 'group-hover:text-purple-300' },
+    { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400' },
+    { type: 'eye', icon: Eye, color: 'text-blue-400', hoverColor: 'group-hover:text-blue-300' },
   ];
 
   return (
     <div className="border-t border-border pt-4">
       <div className="flex items-center justify-center space-x-6">
-        <TooltipProvider>
-          {reactions.map(({ type, icon: Icon, color, hoverColor, tooltip }) => (
-            <Tooltip key={type}>
-              <TooltipTrigger asChild>
-                <button
-                  onClick={() => handleReaction(type)}
-                  disabled={!user}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${
-                    !user ? 'opacity-50 cursor-not-allowed' : ''
-                  }`}
-                >
-                  <Icon 
-                    className={`w-5 h-5 ${color} ${hoverColor} ${
-                      isReactionSelected(type) ? `fill-current` : ''
-                    }`} 
-                  />
-                  <span className="text-sm font-medium">{getReactionCount(type)}</span>
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{tooltip}</p>
-              </TooltipContent>
-            </Tooltip>
-          ))}
-        </TooltipProvider>
+        {reactions.map(({ type, icon: Icon, color, hoverColor }) => (
+          <button
+            key={type}
+            onClick={() => handleReaction(type)}
+            disabled={!user}
+            className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${
+              !user ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
+          >
+            <Icon 
+              className={`w-5 h-5 ${color} ${hoverColor} ${
+                isReactionSelected(type) ? `fill-current` : ''
+              }`} 
+            />
+            <span className="text-sm font-medium">{getReactionCount(type)}</span>
+          </button>
+        ))}
       </div>
     </div>
   );

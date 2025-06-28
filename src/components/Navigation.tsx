@@ -1,97 +1,118 @@
-
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { User, LogOut, ShoppingCart, Shield } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { useTheme } from "@/components/ThemeProvider";
+import { useAuth } from "@/hooks/useAuth";
+import { useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/useAuth";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { User, Heart, LogOut } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const Navigation = () => {
-  const { user, signOut } = useAuth();
-  const [isOpen, setIsOpen] = useState(false);
+  const isMobile = useIsMobile();
+  const { theme } = useTheme();
+  const { user, profile, signOut, isAdmin } = useAuth();
+  const [cartItems, setCartItems] = useState(0);
+  const [isCartOpen, setIsCartOpen] = useState(false);
 
   const handleSignOut = async () => {
-    try {
-      await signOut();
-    } catch (error) {
-      console.error('Error signing out:', error);
-    }
+    await signOut();
   };
 
   return (
-    <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40">
-      <div className="flex h-16 items-center justify-between px-4 md:px-6">
-        {/* Logo - centered on mobile, left-aligned on desktop */}
-        <div className="flex-1 md:flex-initial">
-          <Link to="/" className="flex items-center justify-center md:justify-start">
-            <div className="text-xl md:text-2xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              Paranormal Holidays
-            </div>
-          </Link>
-        </div>
+    <nav className={`sticky top-0 z-30 px-6 py-4 bg-background border-b border-border ${isMobile ? 'ml-0' : 'ml-16'}`}>
+      <div className="max-w-6xl mx-auto flex items-center justify-between">
+        <Link to="/" className={`flex items-center space-x-3 ${isMobile ? 'ml-16' : 'ml-4 md:ml-0'}`}>
+          <img 
+            src={theme === 'light' ? "/lovable-uploads/eb67f31f-6229-40de-a5d9-9ea110947060.png" : "/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png"}
+            alt="Paranormal Holiday Logo" 
+            className="h-10 w-auto"
+          />
+        </Link>
+        
+        {/* Right side - shopping cart, auth and theme toggle */}
+        <div className="flex items-center space-x-4">
+          {/* Shopping Cart */}
+          <div className="relative">
+            <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="sm" className="relative hover:bg-muted/50">
+                  <ShoppingCart className="w-4 h-4" />
+                  {cartItems > 0 && (
+                    <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white text-[10px]">
+                      {cartItems}
+                    </span>
+                  )}
+                </Button>
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>Shopping Cart</SheetTitle>
+                </SheetHeader>
+                <div className="mt-6">
+                  {cartItems === 0 ? (
+                    <p className="text-muted-foreground">Your cart is empty</p>
+                  ) : (
+                    <div>
+                      <p>Cart functionality will be implemented here</p>
+                    </div>
+                  )}
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
 
-        {/* Right side - optimized spacing for mobile */}
-        <div className="flex items-center space-x-3">
-          <ThemeToggle />
-          
           {user ? (
-            <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+            <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                  <Avatar className="h-8 w-8">
-                    <AvatarImage src="" />
-                    <AvatarFallback className="bg-purple-500 text-white">
-                      {user.email?.charAt(0).toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
+                <Button variant="ghost" size="sm">
+                  <User className="w-4 h-4 mr-2" />
+                  {profile?.full_name || user.email}
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
-                <DropdownMenuLabel className="font-normal">
-                  <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{user.email}</p>
-                    <p className="text-xs leading-none text-muted-foreground">
-                      VIP Member
-                    </p>
-                  </div>
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
+              <DropdownMenuContent>
                 <DropdownMenuItem asChild>
-                  <Link to="/dashboard" className="w-full cursor-pointer">
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Dashboard</span>
-                  </Link>
+                  <Link to="/dashboard">Dashboard</Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/favorites" className="w-full cursor-pointer">
-                    <Heart className="mr-2 h-4 w-4" />
-                    <span>Favorites</span>
-                  </Link>
-                </DropdownMenuItem>
+                {isAdmin && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link to="/admin">
+                        <Shield className="w-4 h-4 mr-2" />
+                        Admin Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                  </>
+                )}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem 
-                  className="cursor-pointer text-red-600 focus:text-red-600" 
-                  onClick={handleSignOut}
-                >
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Log out</span>
+                <DropdownMenuItem onClick={handleSignOut}>
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Sign Out
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button asChild size="sm">
-              <Link to="/login">Sign In</Link>
+            <Button 
+              asChild 
+              variant="ghost" 
+              size="sm"
+              className="border border-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
+            >
+              <Link to="/login">Login</Link>
             </Button>
           )}
+          
+          <div className="hover:bg-muted/50 rounded-md transition-colors">
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </nav>
