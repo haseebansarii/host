@@ -4,13 +4,15 @@ import { Button } from "@/components/ui/button";
 import { useEventForm } from "@/hooks/useEventForm";
 import EventBasicInfo from "./EventBasicInfo";
 import ItineraryBuilder from "./ItineraryBuilder";
+import { useEffect } from "react";
 
 interface EventFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  editingEvent?: any;
 }
 
-const EventFormDialog = ({ open, onOpenChange }: EventFormDialogProps) => {
+const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogProps) => {
   const {
     formData,
     setFormData,
@@ -28,8 +30,26 @@ const EventFormDialog = ({ open, onOpenChange }: EventFormDialogProps) => {
     resetForm
   } = useEventForm();
 
+  useEffect(() => {
+    if (editingEvent && open) {
+      // Load the editing event data into the form
+      setFormData({
+        title: editingEvent.title,
+        startDate: editingEvent.startDate ? new Date(editingEvent.startDate) : null,
+        endDate: editingEvent.endDate ? new Date(editingEvent.endDate) : null,
+        maxRegistrations: editingEvent.maxRegistrations,
+      });
+      setItinerary(editingEvent.itinerary || []);
+    }
+  }, [editingEvent, open, setFormData, setItinerary]);
+
   const handleSave = (publish = false) => {
     saveEvent(publish);
+    onOpenChange(false);
+    resetForm();
+  };
+
+  const handleClose = () => {
     onOpenChange(false);
     resetForm();
   };
@@ -38,7 +58,9 @@ const EventFormDialog = ({ open, onOpenChange }: EventFormDialogProps) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Create New Event</DialogTitle>
+          <DialogTitle>
+            {editingEvent ? 'Edit Event' : 'Create New Event'}
+          </DialogTitle>
         </DialogHeader>
         
         <div className="space-y-6">
@@ -61,7 +83,7 @@ const EventFormDialog = ({ open, onOpenChange }: EventFormDialogProps) => {
           />
 
           <div className="flex justify-end space-x-4 pt-6 border-t">
-            <Button variant="outline" onClick={() => onOpenChange(false)}>
+            <Button variant="outline" onClick={handleClose}>
               Cancel
             </Button>
             <Button variant="outline" onClick={() => handleSave(false)}>
