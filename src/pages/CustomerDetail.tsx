@@ -1,14 +1,17 @@
-import { useParams, Navigate } from "react-router-dom";
+
+import { useParams, Navigate, Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { User, Mail, Calendar, DollarSign, Ghost, Star } from "lucide-react";
+import { User, Mail, Calendar, DollarSign, Ghost, Star, ArrowLeft, Edit } from "lucide-react";
+import { useState } from "react";
 
 const CustomerDetail = () => {
   const { id } = useParams();
   const { user, loading, isAdmin } = useAuth();
+  const [isEditing, setIsEditing] = useState(false);
 
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
@@ -29,12 +32,12 @@ const CustomerDetail = () => {
     id: 1,
     name: "John Smith",
     email: "john@example.com",
-    joinDate: "2024-01-15",
+    joinDate: "15 January, 2025",
     totalSpent: 5600,
     memberStatus: "VIP Member",
     eventsAttended: [
-      { id: 1, name: "Tasmania Paranormal Investigation", date: "2024-12-15", cost: 2800 },
-      { id: 2, name: "USA Paranormal Road Trip", date: "2025-03-20", cost: 2800 },
+      { id: 1, name: "Tasmania Paranormal Investigation", date: "15 December, 2024", cost: 2800 },
+      { id: 2, name: "USA Paranormal Road Trip", date: "20 March, 2025", cost: 2800 },
     ],
     favoriteLocations: ["Port Arthur Historic Site", "The Stanley Hotel"],
   };
@@ -46,8 +49,19 @@ const CustomerDetail = () => {
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold text-foreground">Customer Details</h1>
-            <Button variant="outline">Edit Customer</Button>
+            <div className="flex items-center space-x-4">
+              <Link to="/admin">
+                <Button variant="outline" size="sm">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back to Dashboard
+                </Button>
+              </Link>
+              <h1 className="text-3xl font-bold text-foreground">Customer Details</h1>
+            </div>
+            <Button variant="outline" onClick={() => setIsEditing(!isEditing)}>
+              <Edit className="w-4 h-4 mr-2" />
+              {isEditing ? 'Save Changes' : 'Edit Customer'}
+            </Button>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

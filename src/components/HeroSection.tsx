@@ -21,7 +21,7 @@ const HeroSection = () => {
         </div>
       </section>
       
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ backgroundColor: '#212121' }}>
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
         {/* Content */}
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           {/* Full-width banner-style heading and subtext */}
@@ -41,7 +41,7 @@ const HeroSection = () => {
             </Button>
           </div>
         </div>
-      </section>
+      </SidebarProvider>
 
       <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
     </>

@@ -1,14 +1,17 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, CreditCard, Calendar, Search, Construction, DollarSign } from "lucide-react";
+import { Users, CreditCard, Calendar, Search, DollarSign, ExternalLink, ArrowRight } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { useState } from "react";
 
 const AdminDashboard = () => {
   const { user, loading, isAdmin } = useAuth();
+  const [searchTerm, setSearchTerm] = useState("");
 
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
@@ -32,10 +35,15 @@ const AdminDashboard = () => {
   ];
 
   const mockPayments = [
-    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "2024-12-15", status: "Completed" },
-    { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "2024-12-14", status: "Completed" },
-    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "2024-12-13", status: "Pending" },
+    { id: 1, customerId: 1, customer: "John Smith", event: "Tasmania Getaway", amount: 800, date: "15 December, 2025", status: "Completed", invoice: "INV-2024-001" },
+    { id: 2, customerId: 2, customer: "Sarah Johnson", event: "Tasmania Getaway", amount: 800, date: "14 December, 2025", status: "Completed", invoice: "INV-2024-002" },
+    { id: 3, customerId: 3, customer: "Mike Wilson", event: "USA Road Trip", amount: 800, date: "13 December, 2025", status: "Pending", invoice: "INV-2024-003" },
   ];
+
+  const filteredCustomers = mockCustomers.filter(customer =>
+    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    customer.email.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -43,57 +51,61 @@ const AdminDashboard = () => {
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          {/* Under Construction Notice */}
-          <div className="bg-yellow/20 border border-yellow/30 rounded-lg p-4 mb-8 text-center">
-            <div className="flex items-center justify-center mb-2">
-              <Construction className="w-5 h-5 text-yellow mr-2" />
-              <span className="text-yellow font-medium">Admin Dashboard Under Development</span>
-            </div>
-            <p className="text-yellow/80 text-sm">
-              This is a preview of the admin dashboard. Full functionality coming soon!
-            </p>
-          </div>
-
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
               <p className="text-muted-foreground">Manage customers, bookings, and payments</p>
             </div>
             
-            {/* Search moved to top right */}
+            {/* Active search functionality */}
             <div className="flex items-center space-x-2">
-              <Input placeholder="Search customers..." className="w-64" />
+              <Input 
+                placeholder="Search customers..." 
+                className="w-64"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
               <Button size="sm" variant="outline">
                 <Search className="w-4 h-4" />
               </Button>
             </div>
           </div>
 
-          {/* Stats Overview */}
+          {/* Stats Overview - Made clickable with icons */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <Card className="bg-card border-border animate-slide-in">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Total Customers</p>
-                    <p className="text-2xl font-bold text-foreground">156</p>
+            <Link to="/admin/customers">
+              <Card className="bg-card border-border animate-slide-in hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Total Customers</p>
+                      <p className="text-2xl font-bold text-foreground">156</p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Users className="w-8 h-8 text-primary" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
                   </div>
-                  <Users className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-200">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Active Bookings</p>
-                    <p className="text-2xl font-bold text-foreground">42</p>
+            <Link to="/admin/bookings">
+              <Card className="bg-card border-border animate-slide-in animate-delay-200 hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Active Bookings</p>
+                      <p className="text-2xl font-bold text-foreground">42</p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Calendar className="w-8 h-8 text-primary" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
                   </div>
-                  <Calendar className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
             
             <Card className="bg-card border-border animate-slide-in animate-delay-400">
               <CardContent className="p-6">
@@ -107,28 +119,52 @@ const AdminDashboard = () => {
               </CardContent>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-600">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Pending Payments</p>
-                    <p className="text-2xl font-bold text-foreground">8</p>
+            <Link to="/admin/payment-plans">
+              <Card className="bg-card border-border animate-slide-in animate-delay-600 hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-muted-foreground text-sm">Payment Plans</p>
+                      <p className="text-2xl font-bold text-foreground">8</p>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CreditCard className="w-8 h-8 text-primary" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
                   </div>
-                  <CreditCard className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Customer Management */}
-            <div className="space-y-6">
-              <h2 className="text-2xl font-semibold text-foreground flex items-center">
-                <Users className="w-6 h-6 mr-2" />
-                Customer Management
-              </h2>
-              
-              <Card className="bg-card border-border animate-fade-in-up">
+          {/* Member Management Card */}
+          <div className="mb-8">
+            <Link to="/admin/customers">
+              <Card className="bg-card border-border animate-fade-in-up hover:bg-muted/30 transition-colors cursor-pointer group">
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Users className="w-8 h-8 text-primary" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground">Member Management</h3>
+                        <p className="text-muted-foreground">View and manage all customer accounts</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
+          {/* Search Results */}
+          {searchTerm && (
+            <div className="mb-8">
+              <h2 className="text-xl font-semibold text-foreground mb-4">Search Results</h2>
+              <Card className="bg-card border-border">
                 <CardContent className="p-0">
                   <div className="overflow-x-auto">
                     <table className="w-full">
@@ -141,7 +177,7 @@ const AdminDashboard = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {mockCustomers.map((customer) => (
+                        {filteredCustomers.map((customer) => (
                           <tr key={customer.id} className="border-b border-border hover:bg-muted/30">
                             <td className="p-4">
                               <div>
@@ -173,57 +209,60 @@ const AdminDashboard = () => {
                 </CardContent>
               </Card>
             </div>
+          )}
 
-            {/* Payment Management */}
-            <div className="space-y-6">
-              <h2 className="text-2xl font-semibold text-foreground flex items-center">
-                <CreditCard className="w-6 h-6 mr-2" />
-                Recent Payments
-              </h2>
-              
-              <Card className="bg-card border-border animate-fade-in-up">
-                <CardContent className="p-0">
-                  <div className="overflow-x-auto">
-                    <table className="w-full">
-                      <thead className="border-b border-border">
-                        <tr>
-                          <th className="text-left p-4 text-muted-foreground text-sm">Customer</th>
-                          <th className="text-left p-4 text-muted-foreground text-sm">Event</th>
-                          <th className="text-left p-4 text-muted-foreground text-sm">Amount</th>
-                          <th className="text-left p-4 text-muted-foreground text-sm">Status</th>
+          {/* Recent Sales - Full Width */}
+          <div className="w-full">
+            <h2 className="text-2xl font-semibold text-foreground flex items-center mb-6">
+              <CreditCard className="w-6 h-6 mr-2" />
+              Recent Sales
+            </h2>
+            
+            <Card className="bg-card border-border animate-fade-in-up">
+              <CardContent className="p-0">
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="border-b border-border">
+                      <tr>
+                        <th className="text-left p-4 text-muted-foreground text-sm">Invoice</th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">Date</th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">Customer</th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">Event</th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">Amount</th>
+                        <th className="text-left p-4 text-muted-foreground text-sm">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {mockPayments.map((payment) => (
+                        <tr key={payment.id} className="border-b border-border hover:bg-muted/30">
+                          <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
+                          <td className="p-4 text-foreground">{payment.date}</td>
+                          <td className="p-4">
+                            <Link 
+                              to={`/admin/customer/${payment.customerId}`}
+                              className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                            >
+                              {payment.customer}
+                            </Link>
+                          </td>
+                          <td className="p-4 text-muted-foreground text-sm">{payment.event}</td>
+                          <td className="p-4 text-foreground font-semibold">${payment.amount}</td>
+                          <td className="p-4">
+                            <span className={`px-2 py-1 rounded-full text-xs ${
+                              payment.status === 'Completed' 
+                                ? 'bg-green-500/20 text-green-500' 
+                                : 'bg-yellow/20 text-yellow'
+                            }`}>
+                              {payment.status}
+                            </span>
+                          </td>
                         </tr>
-                      </thead>
-                      <tbody>
-                        {mockPayments.map((payment) => (
-                          <tr key={payment.id} className="border-b border-border hover:bg-muted/30">
-                            <td className="p-4">
-                              <Link 
-                                to={`/admin/customer/${payment.customerId}`}
-                                className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
-                              >
-                                {payment.customer}
-                              </Link>
-                              <p className="text-sm text-muted-foreground">{payment.date}</p>
-                            </td>
-                            <td className="p-4 text-muted-foreground text-sm">{payment.event}</td>
-                            <td className="p-4 text-foreground font-semibold">${payment.amount}</td>
-                            <td className="p-4">
-                              <span className={`px-2 py-1 rounded-full text-xs ${
-                                payment.status === 'Completed' 
-                                  ? 'bg-green-500/20 text-green-500' 
-                                  : 'bg-yellow/20 text-yellow'
-                              }`}>
-                                {payment.status}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
