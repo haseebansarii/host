@@ -1,17 +1,18 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus } from "lucide-react";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Copy } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/useToast";
 
 const CustomerManagement = () => {
   const { user, loading, isAdmin } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
+  const { toast } = useToast();
   
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
@@ -72,6 +73,26 @@ const CustomerManagement = () => {
     customer.email.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const copyToClipboard = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast({
+        title: "Copied!",
+        description: "Email address copied to clipboard",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to copy email address",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleEmailCustomer = (email: string) => {
+    window.location.href = `mailto:${email}`;
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
@@ -111,10 +132,10 @@ const CustomerManagement = () => {
             </div>
           </div>
 
-          <div className="grid gap-6">
+          <div className="grid gap-4">
             {filteredCustomers.map((customer) => (
               <Card key={customer.id} className="bg-card border-border hover:bg-muted/30 transition-colors">
-                <CardHeader>
+                <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
                     <CardTitle className="text-xl text-foreground flex items-center">
                       <Users className="w-5 h-5 mr-2" />
@@ -128,7 +149,11 @@ const CustomerManagement = () => {
                       }`}>
                         {customer.status}
                       </span>
-                      <Button size="sm" variant="outline">
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleEmailCustomer(customer.email)}
+                      >
                         <Mail className="w-4 h-4 mr-2" />
                         Email
                       </Button>
@@ -145,11 +170,21 @@ const CustomerManagement = () => {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-3">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <p className="text-sm text-muted-foreground">Contact Information</p>
-                      <p className="text-foreground">{customer.email}</p>
+                      <div className="flex items-center space-x-2">
+                        <p className="text-foreground">{customer.email}</p>
+                        <Button 
+                          size="sm" 
+                          variant="ghost" 
+                          className="h-6 w-6 p-0"
+                          onClick={() => copyToClipboard(customer.email)}
+                        >
+                          <Copy className="w-3 h-3" />
+                        </Button>
+                      </div>
                       <p className="text-foreground">{customer.phone}</p>
                     </div>
                     <div>
@@ -168,7 +203,7 @@ const CustomerManagement = () => {
                       ))}
                     </div>
                   </div>
-                  <div className="flex justify-between items-center pt-4 border-t">
+                  <div className="flex justify-between items-center pt-2 border-t">
                     <div>
                       <p className="text-sm text-muted-foreground">Total Events: {customer.events}</p>
                       <p className="text-sm text-muted-foreground">Total Spent: ${customer.totalSpent}</p>

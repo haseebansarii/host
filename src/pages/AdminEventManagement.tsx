@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar, MapPin, Plus, Trash2, GripVertical, ArrowLeft } from "lucide-react";
+import { Calendar, MapPin, Plus, Trash2, GripVertical, ArrowLeft, Edit } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
@@ -49,6 +49,7 @@ const AdminEventManagement = () => {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [itinerary, setItinerary] = useState<ItineraryDay[]>([]);
   const [isCreatingEvent, setIsCreatingEvent] = useState(false);
+  const [editingItem, setEditingItem] = useState<ItineraryItem | null>(null);
   const [newEvent, setNewEvent] = useState({
     title: '',
     description: '',
@@ -226,6 +227,37 @@ const AdminEventManagement = () => {
     }
   };
 
+  const updateEvent = async (eventId: string, updates: Partial<Event>) => {
+    try {
+      const { error } = await supabase
+        .from('events')
+        .update(updates)
+        .eq('id', eventId);
+
+      if (error) throw error;
+
+      setEvents(prev => prev.map(event => 
+        event.id === eventId ? { ...event, ...updates } : event
+      ));
+
+      if (selectedEvent?.id === eventId) {
+        setSelectedEvent(prev => prev ? { ...prev, ...updates } : null);
+      }
+
+      toast({
+        title: "Success",
+        description: "Event updated successfully",
+      });
+    } catch (error) {
+      console.error('Error updating event:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update event",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
@@ -318,112 +350,132 @@ const AdminEventManagement = () => {
             </Dialog>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Events List */}
-            <div className="lg:col-span-1">
-              <Card className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle>Events</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {events.map((event) => (
-                    <div
-                      key={event.id}
-                      className={`p-4 rounded-lg border cursor-pointer transition-colors ${
-                        selectedEvent?.id === event.id
-                          ? 'border-primary bg-primary/10'
-                          : 'border-border hover:bg-muted/30'
-                      }`}
-                      onClick={() => {
-                        setSelectedEvent(event);
-                        fetchItinerary(event.id);
-                      }}
-                    >
-                      <h3 className="font-semibold text-foreground mb-2">{event.title}</h3>
-                      <div className="flex items-center text-sm text-muted-foreground mb-1">
-                        <Calendar className="w-4 h-4 mr-2" />
-                        {event.start_date}
-                      </div>
-                      {event.location && (
-                        <div className="flex items-center text-sm text-muted-foreground">
-                          <MapPin className="w-4 h-4 mr-2" />
-                          {event.location}
-                        </div>
-                      )}
+          {/* Horizontal scrollable events */}
+          <div className="mb-8">
+            <h2 className="text-xl font-semibold mb-4">Select Event</h2>
+            <div className="flex gap-4 overflow-x-auto pb-4">
+              {events.map((event) => (
+                <Card
+                  key={event.id}
+                  className={`min-w-[300px] cursor-pointer transition-all ${
+                    selectedEvent?.id === event.id
+                      ? 'border-primary bg-primary/10'
+                      : 'border-border hover:bg-muted/30'
+                  }`}
+                  onClick={() => {
+                    setSelectedEvent(event);
+                    fetchItinerary(event.id);
+                  }}
+                >
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg">{event.title}</CardTitle>
+                    <div className="flex items-center text-sm text-muted-foreground">
+                      <Calendar className="w-4 h-4 mr-2" />
+                      {event.start_date}
                     </div>
-                  ))}
-                </CardContent>
-              </Card>
+                    {event.location && (
+                      <div className="flex items-center text-sm text-muted-foreground">
+                        <MapPin className="w-4 h-4 mr-2" />
+                        {event.location}
+                      </div>
+                    )}
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <div className="flex gap-2">
+                      <Input
+                        type="date"
+                        value={event.start_date || ''}
+                        onChange={(e) => updateEvent(event.id, { start_date: e.target.value })}
+                        className="text-xs"
+                      />
+                      <Input
+                        type="date"
+                        value={event.end_date || ''}
+                        onChange={(e) => updateEvent(event.id, { end_date: e.target.value })}
+                        className="text-xs"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
+          </div>
 
-            {/* Itinerary Builder */}
-            <div className="lg:col-span-2">
-              {selectedEvent ? (
-                <Card className="bg-card border-border">
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <CardTitle>Itinerary: {selectedEvent.title}</CardTitle>
-                      <Button onClick={() => addItineraryDay(selectedEvent.id)}>
+          {/* Full-width itinerary builder */}
+          {selectedEvent && (
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle>Itinerary: {selectedEvent.title}</CardTitle>
+                  <Button onClick={() => addItineraryDay(selectedEvent.id)}>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Day
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                {itinerary.map((day) => (
+                  <div key={day.id} className="border border-border rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="font-semibold text-foreground">
+                        Day {day.day_number} - {day.date}
+                      </h3>
+                      <Button
+                        size="sm"
+                        onClick={() => addItineraryItem(day.id)}
+                      >
                         <Plus className="w-4 h-4 mr-2" />
-                        Add Day
+                        Add Activity
                       </Button>
                     </div>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    {itinerary.map((day) => (
-                      <div key={day.id} className="border border-border rounded-lg p-4">
-                        <div className="flex items-center justify-between mb-4">
-                          <h3 className="font-semibold text-foreground">
-                            Day {day.day_number} - {day.date}
-                          </h3>
-                          <Button
-                            size="sm"
-                            onClick={() => addItineraryItem(day.id)}
-                          >
-                            <Plus className="w-4 h-4 mr-2" />
-                            Add Activity
-                          </Button>
-                        </div>
-                        
-                        <div className="space-y-3">
-                          {day.items.map((item) => (
-                            <div
-                              key={item.id}
-                              className="flex items-center space-x-3 p-3 bg-muted/20 rounded-lg"
-                            >
-                              <GripVertical className="w-4 h-4 text-muted-foreground cursor-move" />
-                              <div className="flex-1">
-                                <div className="flex items-center space-x-2 mb-1">
-                                  <span className="text-sm font-medium">{item.start_time} - {item.end_time}</span>
-                                </div>
-                                <h4 className="font-medium text-foreground">{item.title}</h4>
-                                {item.description && (
-                                  <p className="text-sm text-muted-foreground">{item.description}</p>
-                                )}
-                              </div>
-                              <Button variant="ghost" size="sm" className="text-destructive">
+                    
+                    <div className="space-y-3">
+                      {day.items.map((item) => (
+                        <div
+                          key={item.id}
+                          className="flex items-center space-x-3 p-3 bg-muted/20 rounded-lg group"
+                          draggable
+                        >
+                          <GripVertical className="w-4 h-4 text-muted-foreground cursor-move" />
+                          <div className="flex-1 grid grid-cols-4 gap-4">
+                            <Input
+                              value={item.title}
+                              placeholder="Activity title"
+                              className="font-medium"
+                            />
+                            <Input
+                              value={item.description || ''}
+                              placeholder="Description"
+                            />
+                            <div className="flex gap-2">
+                              <Input
+                                type="time"
+                                value={item.start_time}
+                                className="text-sm"
+                              />
+                              <Input
+                                type="time"
+                                value={item.end_time}
+                                className="text-sm"
+                              />
+                            </div>
+                            <div className="flex gap-2">
+                              <Button size="sm" variant="outline">
+                                <Edit className="w-4 h-4" />
+                              </Button>
+                              <Button size="sm" variant="outline" className="text-destructive">
                                 <Trash2 className="w-4 h-4" />
                               </Button>
                             </div>
-                          ))}
+                          </div>
                         </div>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              ) : (
-                <Card className="bg-card border-border">
-                  <CardContent className="flex items-center justify-center h-64">
-                    <div className="text-center">
-                      <Calendar className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
-                      <h3 className="text-lg font-semibold text-foreground mb-2">Select an Event</h3>
-                      <p className="text-muted-foreground">Choose an event from the list to manage its itinerary</p>
+                      ))}
                     </div>
-                  </CardContent>
-                </Card>
-              )}
-            </div>
-          </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
       
