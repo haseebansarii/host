@@ -1,14 +1,24 @@
 
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 interface CommentCounts {
   [eventId: string]: number;
+}
+
+interface Comment {
+  id: string;
+  content: string;
+  created_at: string;
+  user_id: string;
+  profiles?: {
+    full_name: string;
+  };
 }
 
 interface EventCommentsProps {
@@ -22,6 +32,35 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
   const { toast } = useToast();
   const [newComment, setNewComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [comments, setComments] = useState<Comment[]>([]);
+
+  const fetchComments = async () => {
+    const { data, error } = await supabase
+      .from('comments')
+      .select(`
+        id,
+        content,
+        created_at,
+        user_id,
+        profiles (
+          full_name
+        )
+      `)
+      .eq('event_id', eventId)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching comments:', error);
+    } else {
+      setComments(data || []);
+    }
+  };
+
+  useEffect(() => {
+    if (user) {
+      fetchComments();
+    }
+  }, [eventId, user]);
 
   const handleCommentSubmit = async () => {
     if (!user || !newComment.trim()) return;
@@ -45,6 +84,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
     } else {
       setNewComment('');
       onCommentUpdate();
+      fetchComments();
       toast({
         title: "Comment posted!",
         description: "Your comment has been added successfully.",
@@ -62,7 +102,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
               placeholder="Share your thoughts about this event..." 
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
-              className="flex-1"
+              className="flex-1 h-20 resize-none"
               onKeyPress={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
@@ -74,10 +114,32 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
               size="sm" 
               onClick={handleCommentSubmit}
               disabled={!newComment.trim() || isSubmitting}
+              className="flex items-center space-x-1"
             >
-              {isSubmitting ? 'Posting...' : 'Post'}
+              <Send className="w-4 h-4" />
+              <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
             </Button>
           </div>
+          
+          {comments.length > 0 && (
+            <div className="space-y-3 mt-6">
+              <h4 className="font-semibold text-foreground">Comments ({comments.length})</h4>
+              {comments.map((comment) => (
+                <div key={comment.id} className="bg-muted/20 rounded-lg p-3">
+                  <div className="flex justify-between items-start mb-2">
+                    <span className="font-medium text-sm text-foreground">
+                      {comment.profiles?.full_name || 'Anonymous'}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {new Date(comment.created_at).toLocaleDateString()}
+                    </span>
+                  </div>
+                  <p className="text-foreground text-sm">{comment.content}</p>
+                </div>
+              ))}
+            </div>
+          )}
+          
           <div className="text-sm text-muted-foreground">
             Join the discussion with other paranormal enthusiasts!
           </div>

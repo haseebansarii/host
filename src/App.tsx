@@ -24,6 +24,7 @@ import AdminMerchandise from "./pages/AdminMerchandise";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
+import CompletedEvents from "./pages/CompletedEvents";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -46,6 +47,7 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/favorites" element={<CustomerFavorites />} />
+              <Route path="/completed-events" element={<CompletedEvents />} />
               <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/admin/customers" element={<CustomerManagement />} />
               <Route path="/admin/bookings" element={<AdminBookings />} />

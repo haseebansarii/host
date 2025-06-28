@@ -90,11 +90,11 @@ const VerticalSidebar = () => {
             <Menu className="h-7 w-7" />
           </Button>
         </DrawerTrigger>
-        <DrawerContent className="bg-matt-black border-[#403514]/20 h-[80vh]">
+        <DrawerContent className="light:bg-ivory dark:bg-matt-black border-[#403514]/20 h-[80vh]">
           <DrawerHeader className="flex items-center justify-between">
-            <DrawerTitle className="text-white text-xl">Menu</DrawerTitle>
+            <DrawerTitle className="light:text-black dark:text-white text-xl">Menu</DrawerTitle>
             <DrawerClose asChild>
-              <Button variant="ghost" size="sm" className="text-white hover:text-[#403514]">
+              <Button variant="ghost" size="sm" className="light:text-black dark:text-white hover:text-[#403514]">
                 <X className="h-5 w-5" />
               </Button>
             </DrawerClose>
@@ -108,7 +108,7 @@ const VerticalSidebar = () => {
   }
 
   return (
-    <div className="fixed left-0 top-0 h-full w-16 bg-matt-black border-r border-border z-50 flex flex-col items-center py-6">
+    <div className="fixed left-0 top-0 h-full w-16 light:bg-ivory dark:bg-matt-black border-r border-border z-50 flex flex-col items-center py-6">
       {/* Hamburger Menu */}
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger asChild>
@@ -120,9 +120,9 @@ const VerticalSidebar = () => {
             <Menu className="h-7 w-7" />
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-80 bg-matt-black border-[#403514]/20">
+        <SheetContent side="left" className="w-80 light:bg-ivory dark:bg-matt-black border-[#403514]/20">
           <SheetHeader>
-            <SheetTitle className="text-white text-xl">Menu</SheetTitle>
+            <SheetTitle className="light:text-black dark:text-white text-xl">Menu</SheetTitle>
           </SheetHeader>
           <MenuContent onClose={() => setIsOpen(false)} />
         </SheetContent>
