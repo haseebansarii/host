@@ -3,28 +3,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
+
 @layer base {
   :root {
     --background: 0 0% 9%;
     --foreground: 0 0% 98%;
+
     --card: 0 0% 13%;
     --card-foreground: 0 0% 98%;
+
     --popover: 0 0% 13%;
     --popover-foreground: 0 0% 98%;
+
     --primary: 0 0% 98%;
     --primary-foreground: 0 0% 9%;
+
     --secondary: 0 0% 15%;
     --secondary-foreground: 0 0% 98%;
+
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 65%;
+
     --accent: 0 0% 15%;
     --accent-foreground: 0 0% 98%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
+
     --border: 0 0% 20%;
     --input: 0 0% 20%;
     --ring: 0 0% 35%;
+
     --radius: 0.5rem;
+
     --sidebar-background: 0 0% 13%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 0 0% 98%;
@@ -33,6 +45,8 @@
     --sidebar-accent-foreground: 0 0% 98%;
     --sidebar-border: 0 0% 20%;
     --sidebar-ring: 0 0% 35%;
+    
+    /* Custom colour variables */
     --charcoal: 0 0% 35%;
     --black: 0 0% 0%;
     --matt-black: 0 0% 13%;
@@ -43,23 +57,32 @@
   .light {
     --background: 60 9% 98%;
     --foreground: 0 0% 3.9%;
+
     --card: 0 0% 100%;
     --card-foreground: 0 0% 3.9%;
+
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 3.9%;
+
     --primary: 0 0% 9%;
     --primary-foreground: 0 0% 98%;
+
     --secondary: 0 0% 96.1%;
     --secondary-foreground: 0 0% 9%;
+
     --muted: 0 0% 96.1%;
     --muted-foreground: 0 0% 45.1%;
+
     --accent: 0 0% 96.1%;
     --accent-foreground: 0 0% 9%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
+
     --border: 0 0% 85%;
     --input: 0 0% 89.8%;
     --ring: 0 0% 3.9%;
+
     --sidebar-background: 60 9% 98%;
     --sidebar-foreground: 0 0% 3.9%;
     --sidebar-primary: 0 0% 9%;
@@ -68,28 +91,23 @@
     --sidebar-accent-foreground: 0 0% 9%;
     --sidebar-border: 0 0% 85%;
     --sidebar-ring: 0 0% 3.9%;
+    
+    /* Custom colour variables for light mode */
     --charcoal: 0 0% 35%;
     --black: 0 0% 0%;
     --matt-black: 0 0% 13%;
     --ivory: 60 9% 98%;
     --yellow: 45 93% 47%;
   }
+}
 
+@layer base {
   * {
     @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground font-montserrat transition-colors duration-300;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-  }
-
-  #root {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
   }
 }
 
@@ -99,15 +117,18 @@
     margin-left: 0;
   }
   
+  /* Ensure text is not cut off by sidebar on mobile */
   .relative {
     z-index: 1;
   }
   
+  /* Fix header spacing on mobile */
   nav {
     padding-left: 1rem;
     padding-right: 1rem;
   }
   
+  /* Ensure content flows properly around sidebar */
   section, main, div {
     word-wrap: break-word;
     overflow-wrap: break-word;

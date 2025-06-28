@@ -1,45 +1,99 @@
 
-import React from 'react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 interface TasmaniaInterestFormProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const TasmaniaInterestForm: React.FC<TasmaniaInterestFormProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+const TasmaniaInterestForm = ({ isOpen, onClose }: TasmaniaInterestFormProps) => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: ""
+  });
+  const { toast } = useToast();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission here
+    toast({
+      title: "Interest Registered!",
+      description: "Thank you for your interest in our Tasmania Paranormal Getaway. We'll be in touch soon!",
+    });
+    setFormData({ name: "", email: "", phone: "", message: "" });
+    onClose();
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-card p-6 rounded-lg max-w-md w-full border border-border">
-        <h3 className="text-2xl font-bold mb-4 text-foreground">Tasmania Interest Form</h3>
-        <p className="text-muted-foreground mb-6">
-          Get notified when Tasmania events become available.
-        </p>
-        <form className="space-y-4">
-          <input
-            type="email"
-            placeholder="Your email address"
-            className="w-full p-3 border border-border rounded-lg bg-background text-foreground"
-          />
-          <div className="flex space-x-4">
-            <button
-              type="submit"
-              className="flex-1 bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              Subscribe
-            </button>
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 border border-border text-foreground px-4 py-2 rounded-lg hover:bg-accent transition-colors"
-            >
-              Cancel
-            </button>
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-2xl text-foreground">Tasmania Paranormal Getaway</DialogTitle>
+          <p className="text-muted-foreground">Express your interest and we'll keep you updated!</p>
+        </DialogHeader>
+        
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Input
+              name="name"
+              placeholder="Your Name"
+              value={formData.name}
+              onChange={handleInputChange}
+              required
+            />
           </div>
+          
+          <div>
+            <Input
+              name="email"
+              type="email"
+              placeholder="Your Email"
+              value={formData.email}
+              onChange={handleInputChange}
+              required
+            />
+          </div>
+          
+          <div>
+            <Input
+              name="phone"
+              type="tel"
+              placeholder="Your Phone (Optional)"
+              value={formData.phone}
+              onChange={handleInputChange}
+            />
+          </div>
+          
+          <div>
+            <Textarea
+              name="message"
+              placeholder="Tell us why you're interested in this paranormal adventure..."
+              value={formData.message}
+              onChange={handleInputChange}
+              className="min-h-[100px]"
+            />
+          </div>
+          
+          <Button type="submit" className="w-full">
+            Submit Interest
+          </Button>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

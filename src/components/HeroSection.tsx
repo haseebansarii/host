@@ -1,27 +1,50 @@
 
-import React from 'react';
+import { Button } from "@/components/ui/button";
+import MembershipModal from "@/components/MembershipModal";
+import ConstructionBanner from "@/components/ConstructionBanner";
+import { useState } from "react";
 
 const HeroSection = () => {
+  const [showMembershipModal, setShowMembershipModal] = useState(false);
+
   return (
-    <section className="min-h-screen bg-background text-foreground flex items-center justify-center">
-      <div className="text-center px-4">
-        <h1 className="text-6xl md:text-8xl font-bold mb-6 text-foreground">
-          Paranormal Holiday
-        </h1>
-        <p className="text-xl md:text-2xl mb-8 text-muted-foreground max-w-3xl mx-auto">
-          Custom travel experiences to historical and unexplained locations. 
-          Paranormal investigations and historical site visits with expert guides.
-        </p>
-        <div className="space-x-4">
-          <button className="bg-primary text-primary-foreground px-8 py-3 rounded-lg text-lg font-semibold hover:bg-primary/90 transition-colors">
-            Explore Events
-          </button>
-          <button className="border border-border text-foreground px-8 py-3 rounded-lg text-lg font-semibold hover:bg-accent transition-colors">
-            Learn More
-          </button>
+    <>
+      {/* Construction Banner with new styling */}
+      <section className="w-full px-6 py-4" style={{ backgroundColor: '#371E1E' }}>
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="flex items-center justify-center mb-2">
+            <h2 className="text-lg font-semibold" style={{ color: '#BA1F1F' }}>Website Under Construction</h2>
+          </div>
+          <p style={{ color: '#BA1F1F' }}>
+            We're working on an exciting new version of our site. Check back soon for updates!
+          </p>
         </div>
-      </div>
-    </section>
+      </section>
+      
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+        {/* Content */}
+        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+          {/* Full-width banner-style heading and subtext */}
+          <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-8" style={{ backgroundColor: '#403514' }}>
+            <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
+              <h1 className="text-4xl font-bold mb-4 animate-fade-in-up md:text-6xl" style={{ color: '#E7B008' }}>
+                Paranormal Holiday
+              </h1>
+              <p style={{ color: '#E7B008' }} className="text-base max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 md:text-lg">
+                Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
+              </p>
+            </div>
+          </div>
+          <div className="space-y-4 animate-fade-in-up animate-delay-400">
+            <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" onClick={() => setShowMembershipModal(true)}>
+              Join Our Community
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
+    </>
   );
 };
 

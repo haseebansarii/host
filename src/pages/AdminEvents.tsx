@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,7 +7,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar as CalendarIcon, ArrowLeft, Plus, Edit, Trash2, Copy, ChevronRight, MapPin } from "lucide-react";
+import { Calendar as CalendarIcon, ArrowLeft, Plus, Edit, Trash2, Copy, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { format } from "date-fns";
@@ -267,12 +268,6 @@ const AdminEvents = () => {
                         }`}>
                           {event.status}
                         </span>
-                        <Link to={`/admin/events/itinerary/${event.id}`}>
-                          <Button size="sm" variant="outline">
-                            <MapPin className="w-4 h-4 mr-1" />
-                            Build Itinerary
-                          </Button>
-                        </Link>
                         <Button size="sm" variant="outline" onClick={() => handleEdit(event)}>
                           <Edit className="w-4 h-4" />
                         </Button>
