@@ -27,10 +27,10 @@ const HeroSection = () => {
           {/* Full-width banner-style heading and subtext */}
           <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-8" style={{ backgroundColor: '#403514' }}>
             <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
-              <h1 className="text-4xl font-bold mb-4 animate-fade-in-up md:text-6xl" style={{ color: '#E7B008' }}>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up" style={{ color: '#E7B008' }}>
                 Paranormal Holiday
               </h1>
-              <p style={{ color: '#E7B008' }} className="text-base max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 md:text-lg">
+              <p style={{ color: '#E7B008' }} className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
                 Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
               </p>
             </div>

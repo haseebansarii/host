@@ -59,7 +59,7 @@ const VerticalSidebar = () => {
         ) : (
           <>
             <Link 
-              to="/login" 
+              to="/login?tab=login" 
               onClick={onClose} 
               className="text-foreground hover:text-[#403514] transition-colors py-2 text-lg block border border-[#403514] rounded px-3 py-2 text-center"
             >
