@@ -12,7 +12,7 @@ interface LearnMoreModalProps {
 const LearnMoreModal = ({ isOpen, onClose, eventType }: LearnMoreModalProps) => {
   const renderUSAContent = () => (
     <div className="space-y-4">
-      <div className="text-center">
+      <div className="text-left">
         <h3 className="text-lg font-semibold mb-1">American Paranormal Road Trip</h3>
         <h4 className="text-md font-medium text-muted-foreground mb-4">Destinations</h4>
       </div>
@@ -30,20 +30,22 @@ const LearnMoreModal = ({ isOpen, onClose, eventType }: LearnMoreModalProps) => 
           'Death Valley',
           'The Mob Museum, Las Vegas',
           "Zak Bagans' Haunted Museum",
-          'Golden Gate Bridge',
-          '...and more.'
+          'Golden Gate Bridge'
         ].map((location, index) => (
           <div key={index} className="flex items-center gap-2">
             <ChevronRight className="w-4 h-4 text-white flex-shrink-0" />
             <span className="text-sm">{location}</span>
           </div>
         ))}
+        <div className="flex items-center gap-2">
+          <span className="text-sm">...and more.</span>
+        </div>
       </div>
     </div>
   );
 
   const renderTasmaniaContent = () => (
-    <div className="space-y-4 text-center">
+    <div className="space-y-4 text-left">
       <h3 className="text-lg font-semibold mb-4">Tasmania Paranormal Getaway</h3>
       <div className="space-y-3 text-muted-foreground">
         <p>This paranormal adventure is currently in development. We're looking forward to revealing full details soon.</p>

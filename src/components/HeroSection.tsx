@@ -28,22 +28,11 @@ const HeroSection = () => {
       </section>
       
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
-        {/* Subtle mist effect behind all content */}
-        <div className="absolute inset-0 pointer-events-none z-0">
-          <div 
-            className="absolute inset-0 opacity-10"
-            style={{
-              background: 'radial-gradient(ellipse at 30% 40%, rgba(231, 176, 8, 0.3) 0%, transparent 60%), radial-gradient(ellipse at 70% 20%, rgba(231, 176, 8, 0.2) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(231, 176, 8, 0.25) 0%, transparent 55%), radial-gradient(ellipse at 90% 70%, rgba(231, 176, 8, 0.15) 0%, transparent 45%)',
-              animation: 'gentleMist 20s ease-in-out infinite'
-            }}
-          />
-        </div>
-
-        {/* Full-width banner with content positioned higher */}
-        <div className="absolute inset-0 flex items-center justify-center z-10" style={{ marginTop: '-120px' }}>
+        {/* Full-width banner positioned higher to align with sidebar text */}
+        <div className="absolute inset-0 flex items-center justify-center z-10" style={{ marginTop: '-200px' }}>
           <div 
             style={{ backgroundColor: '#403514' }} 
-            className="w-screen h-[200px] flex items-center justify-center relative overflow-hidden"
+            className="w-screen h-[160px] flex items-center justify-center relative overflow-hidden"
           >
             <div className="max-w-4xl mx-auto text-center relative z-10 px-4">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up" style={{
@@ -61,7 +50,7 @@ const HeroSection = () => {
         </div>
 
         {/* Button positioned below the banner with proper spacing */}
-        <div className="relative z-20 mt-[140px] space-y-4 animate-fade-in-up animate-delay-400">
+        <div className="relative z-20 mt-[80px] space-y-4 animate-fade-in-up animate-delay-400">
           <Button 
             size="lg" 
             className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 

@@ -54,7 +54,7 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
             </div>
           </div>
 
-          <div className="border border-purple-400/40 rounded-lg p-6" style={{ backgroundColor: '#6023C8' }}>
+          <div className="border border-[#9868E8]/50 rounded-lg p-6" style={{ backgroundColor: '#6023C8' }}>
             <h3 className="font-bold text-lg mb-3" style={{ color: '#9868E8' }}>Next Room Member</h3>
             <p className="text-sm mb-4" style={{ color: '#9868E8' }}>
               Upgrade to Next Room Member status by booking your first paranormal adventure and unlock even more exclusive benefits!
@@ -67,7 +67,11 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
 
           <div className="text-center space-y-4">
             <Link to="/login" onClick={onClose}>
-              <Button size="lg" className="text-base px-6 py-4">
+              <Button 
+                size="lg" 
+                className="text-base px-6 py-4"
+                style={{ backgroundColor: '#403514', color: '#E7B008' }}
+              >
                 <Crown className="w-5 h-5 mr-2" />
                 Join Paranormal Community
               </Button>
