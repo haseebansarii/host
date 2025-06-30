@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Search, Users, Mail, Phone, Calendar, FileText, Save, Edit3, Copy } from "lucide-react";
+import { ArrowLeft, Search, Users, Mail, Phone, Calendar, FileText, Save, Edit3, Copy, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -31,7 +31,9 @@ const AdminWaitlist = () => {
   const [waitlistEntries, setWaitlistEntries] = useState<WaitlistEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingNotes, setEditingNotes] = useState<{ id: string; notes: string; } | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [viewingNotes, setViewingNotes] = useState<{ id: string; notes: string; name: string; } | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
 
   useEffect(() => {
     fetchWaitlistEntries();
@@ -76,7 +78,7 @@ const AdminWaitlist = () => {
       });
 
       setEditingNotes(null);
-      setIsDialogOpen(false);
+      setIsEditDialogOpen(false);
       fetchWaitlistEntries();
     } catch (error) {
       console.error('Error saving notes:', error);
@@ -90,7 +92,16 @@ const AdminWaitlist = () => {
 
   const handleCancelNotes = () => {
     setEditingNotes(null);
-    setIsDialogOpen(false);
+    setIsEditDialogOpen(false);
+  };
+
+  const handleViewNotes = (entry: WaitlistEntry) => {
+    setViewingNotes({
+      id: entry.id,
+      notes: entry.admin_notes || 'No notes available',
+      name: entry.full_name
+    });
+    setIsViewDialogOpen(true);
   };
 
   const copyEmailToClipboard = async (email: string) => {
@@ -236,8 +247,19 @@ const AdminWaitlist = () => {
                           </TableCell>
                           <TableCell>
                             <div className="flex items-center space-x-2">
-                              {entry.admin_notes && <FileText className="w-4 h-4 text-blue-500" />}
-                              <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                              {entry.admin_notes && (
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  onClick={() => handleViewNotes(entry)}
+                                  className="text-blue-500 hover:text-blue-600"
+                                >
+                                  <Eye className="w-4 h-4" />
+                                </Button>
+                              )}
+                              
+                              {/* Edit Notes Dialog */}
+                              <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
                                 <DialogTrigger asChild>
                                   <Button 
                                     size="sm" 
@@ -247,7 +269,7 @@ const AdminWaitlist = () => {
                                         id: entry.id,
                                         notes: entry.admin_notes || ''
                                       });
-                                      setIsDialogOpen(true);
+                                      setIsEditDialogOpen(true);
                                     }}
                                     className="text-left"
                                   >
@@ -260,14 +282,6 @@ const AdminWaitlist = () => {
                                     <DialogTitle>Admin Notes - {entry.full_name}</DialogTitle>
                                   </DialogHeader>
                                   <div className="space-y-4">
-                                    {entry.admin_notes && (
-                                      <div>
-                                        <label className="text-sm font-medium">Current Notes:</label>
-                                        <div className="p-3 bg-muted rounded-md text-sm">
-                                          {entry.admin_notes}
-                                        </div>
-                                      </div>
-                                    )}
                                     <div>
                                       <label className="text-sm font-medium">Notes for {entry.full_name}</label>
                                       <Textarea
@@ -301,6 +315,25 @@ const AdminWaitlist = () => {
               )}
             </CardContent>
           </Card>
+
+          {/* View Notes Dialog */}
+          <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Admin Notes - {viewingNotes?.name}</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div className="p-4 bg-muted/50 rounded-lg">
+                  <p className="text-sm whitespace-pre-wrap">{viewingNotes?.notes}</p>
+                </div>
+                <div className="flex justify-end">
+                  <Button onClick={() => setIsViewDialogOpen(false)}>
+                    Close
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
       

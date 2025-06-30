@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
-import { ArrowLeft, Search, Calendar, CreditCard, MapPin, Mail, Phone } from "lucide-react";
+import { ArrowLeft, Search, Mail, Phone, Check, RotateCw, AlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -80,13 +80,13 @@ const AdminPaymentPlans = () => {
   const getStatusIcon = (status: string) => {
     switch (status) {
       case 'completed':
-        return '✅';
+        return <Check className="w-4 h-4" />;
       case 'active':
-        return '🔄';
+        return <RotateCw className="w-4 h-4" />;
       case 'overdue':
-        return '❌';
+        return <AlertTriangle className="w-4 h-4" />;
       default:
-        return '';
+        return null;
     }
   };
 
@@ -95,13 +95,6 @@ const AdminPaymentPlans = () => {
       style: 'currency',
       currency: 'AUD'
     }).format(amount);
-  };
-
-  const getPaymentMethodIcon = (method: string) => {
-    if (method === 'bank-transfer') {
-      return <MapPin className="w-4 h-4 mr-1" />;
-    }
-    return <CreditCard className="w-4 h-4 mr-1" />;
   };
 
   const calculateProgressPercentage = (amountPaid: number, totalAmount: number) => {
@@ -165,7 +158,7 @@ const AdminPaymentPlans = () => {
           {filteredPaymentPlans.length === 0 ? (
             <Card className="bg-card border-border">
               <CardContent className="p-12 text-center">
-                <CreditCard className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                <div className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-xl font-semibold mb-2">No Payment Plans Found</h3>
                 <p className="text-muted-foreground mb-4">
                   {searchTerm || eventFilter !== "all" 
@@ -180,20 +173,31 @@ const AdminPaymentPlans = () => {
                 {filteredPaymentPlans.map((plan) => (
                   <Card key={plan.id} className="bg-card border-border">
                     <CardContent className="p-6">
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="space-y-2">
-                          <h3 className="text-lg font-semibold text-foreground text-left">{plan.guest_name}</h3>
-                          <div className="space-y-1 text-left">
-                            <p className="text-muted-foreground">{plan.event_name}</p>
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex-1">
+                          {/* Event name at top center */}
+                          <div className="text-center mb-4">
+                            <p className="text-lg font-semibold text-muted-foreground">{plan.event_name}</p>
+                          </div>
+                          
+                          {/* Guest details - left aligned */}
+                          <div className="space-y-2 text-left">
+                            <h3 className="text-lg font-semibold text-foreground">{plan.guest_name}</h3>
                             <div className="flex items-center text-sm text-muted-foreground">
-                              <Mail className="w-3 h-3 mr-1" />
+                              <Mail className="w-3 h-3 mr-2" />
                               <span>{plan.email}</span>
+                            </div>
+                            <div className="flex items-center text-sm text-muted-foreground">
+                              <Phone className="w-3 h-3 mr-2" />
+                              <span>Phone not available</span>
                             </div>
                           </div>
                         </div>
+                        
+                        {/* Status bubble */}
                         <div className="flex items-center space-x-2">
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1 ${getStatusColor(plan.status)}`}>
-                            <span>{getStatusIcon(plan.status)}</span>
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-2 ${getStatusColor(plan.status)}`}>
+                            {getStatusIcon(plan.status)}
                             {plan.status.charAt(0).toUpperCase() + plan.status.slice(1)}
                           </span>
                         </div>
@@ -202,7 +206,7 @@ const AdminPaymentPlans = () => {
                       {/* Payment Progress Bar */}
                       <div className="mb-4">
                         <div className="flex justify-between items-center mb-2">
-                          <span className="text-sm text-muted-foreground">Payment Progress</span>
+                          <span className="text-sm text-muted-foreground text-left">Payment Progress</span>
                           <span className="text-sm font-medium">
                             {formatCurrency(plan.amount_paid)} / {formatCurrency(plan.total_amount)}
                           </span>
@@ -210,22 +214,19 @@ const AdminPaymentPlans = () => {
                         <Progress 
                           value={calculateProgressPercentage(plan.amount_paid, plan.total_amount)}
                           className="h-2"
-                          style={{
-                            backgroundColor: '#371E1E'
-                          }}
                         />
                       </div>
                       
                       <div className="grid md:grid-cols-5 gap-4 text-sm">
                         <div>
                           <p className="text-muted-foreground text-left">Amount Paid</p>
-                          <p className="font-semibold text-green-500 text-left">{formatCurrency(plan.amount_paid)}</p>
+                          <p className="font-semibold text-left" style={{ color: '#183A2F' }}>{formatCurrency(plan.amount_paid)}</p>
                         </div>
                         <div>
                           <p className="text-muted-foreground text-left">Amount Remaining</p>
-                          <p className="font-semibold text-foreground text-left">
+                          <p className="font-semibold text-left">
                             {plan.amount_remaining > 0 ? (
-                              formatCurrency(plan.amount_remaining)
+                              <span style={{ color: '#BA1F1F' }}>{formatCurrency(plan.amount_remaining)}</span>
                             ) : (
                               <span className="text-green-500">Paid in Full ✅</span>
                             )}
@@ -233,23 +234,17 @@ const AdminPaymentPlans = () => {
                         </div>
                         <div>
                           <p className="text-muted-foreground text-left">Next Payment Due</p>
-                          <p className="font-semibold text-foreground flex items-center text-left">
-                            {plan.next_payment_due ? (
-                              <>
-                                <Calendar className="w-4 h-4 mr-1" />
-                                {formatAustralianDate(plan.next_payment_due)}
-                              </>
-                            ) : 'N/A'}
+                          <p className="font-semibold text-foreground text-left">
+                            {plan.next_payment_due ? formatAustralianDate(plan.next_payment_due) : 'N/A'}
                           </p>
                         </div>
                         <div>
                           <p className="text-muted-foreground text-left">Payment Method</p>
-                          <p className="font-semibold text-foreground capitalize flex items-center text-left">
-                            {getPaymentMethodIcon(plan.payment_method)}
+                          <p className="font-semibold text-foreground capitalize text-left">
                             {plan.payment_method === 'recurring' 
                               ? 'Auto Recurring' 
                               : plan.payment_method === 'bank-transfer' 
-                                ? 'Bank Transfer 🏦' 
+                                ? 'Bank Transfer' 
                                 : plan.payment_method.replace('-', ' ')
                             }
                           </p>
