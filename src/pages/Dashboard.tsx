@@ -1,14 +1,12 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Switch } from "@/components/ui/switch";
+import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar, CreditCard, MapPin, Clock, Users, CheckCircle, Heart, MessageCircle, ChevronRight, Eye } from "lucide-react";
+import { Calendar, Users, CheckCircle, Heart, ChevronRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { BookingCard } from "@/components/dashboard/BookingCard";
 
 const Dashboard = () => {
   const { profile } = useAuth();
@@ -74,7 +72,7 @@ const Dashboard = () => {
             <p className="text-muted-foreground">Manage your paranormal adventures and payment plans</p>
           </div>
 
-          {/* Statistics Cards - Reordered */}
+          {/* Statistics Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors group">
               <Link to="/events" state={{ from: '/dashboard' }} className="block">
@@ -148,128 +146,15 @@ const Dashboard = () => {
                 Your Bookings
               </h2>
               
-              {mockBookings.map((booking) => {
-                const isPaymentPlan = bookingToggles[booking.id] || false;
-                
-                return (
-                  <Card key={booking.id} className="bg-card border-border animate-slide-in">
-                    <CardHeader>
-                      <div className="flex items-center justify-between mb-4">
-                        <CardTitle className="text-xl text-foreground">{booking.event}</CardTitle>
-                        <div className="flex items-center text-sm text-muted-foreground">
-                          <MapPin className="w-4 h-4 mr-1" />
-                          {booking.date}
-                        </div>
-                      </div>
-                      
-                      {/* Toggle Switch */}
-                      <div className="flex items-center space-x-4 bg-muted/20 p-3 rounded-lg">
-                        <span className={`text-sm font-medium transition-colors ${!isPaymentPlan ? 'text-foreground' : 'text-muted-foreground'}`}>
-                          Event Details
-                        </span>
-                        <Switch
-                          checked={isPaymentPlan}
-                          onCheckedChange={(checked) => handleToggleChange(booking.id, checked)}
-                          className="data-[state=checked]:bg-primary"
-                        />
-                        <span className={`text-sm font-medium transition-colors ${isPaymentPlan ? 'text-foreground' : 'text-muted-foreground'}`}>
-                          Payment Plan
-                        </span>
-                      </div>
-                    </CardHeader>
-                    
-                    <CardContent className="space-y-4">
-                      {!isPaymentPlan ? (
-                        // Event Details View
-                        <div className="space-y-4">
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div className="space-y-2">
-                              <span className="text-muted-foreground text-sm">Total Price</span>
-                              <p className="font-semibold text-foreground text-lg">{formatCurrency(booking.totalPrice)}</p>
-                            </div>
-                            <div className="space-y-2">
-                              <span className="text-muted-foreground text-sm">Amount Paid</span>
-                              <p className="font-semibold text-green-500 text-lg">{formatCurrency(booking.paid)}</p>
-                            </div>
-                            <div className="space-y-2">
-                              <span className="text-muted-foreground text-sm">Remaining Balance</span>
-                              <p className="font-semibold text-yellow-500 text-lg">{formatCurrency(booking.totalPrice - booking.paid)}</p>
-                            </div>
-                          </div>
-                          
-                          <Progress value={(booking.paid / booking.totalPrice) * 100} className="w-full [&>div]:bg-green-500" />
-                          
-                          <div className="flex justify-center pt-4">
-                            <Button variant="outline" className="flex items-center space-x-2">
-                              <Eye className="w-4 h-4" />
-                              <span>View Event Details</span>
-                            </Button>
-                          </div>
-                        </div>
-                      ) : (
-                        // Payment Plan View
-                        <div className="space-y-6">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                              <div className="flex justify-between items-center mb-2">
-                                <span className="text-muted-foreground">Invoice:</span>
-                                <span className="font-semibold text-foreground">{booking.invoiceNumber}</span>
-                              </div>
-                              <div className="flex justify-between items-center mb-2">
-                                <span className="text-muted-foreground">Total Price:</span>
-                                <span className="font-semibold text-foreground">{formatCurrency(booking.totalPrice)}</span>
-                              </div>
-                              <div className="flex justify-between items-center mb-2">
-                                <span className="text-muted-foreground">Total Paid:</span>
-                                <span className="font-semibold text-green-500">{formatCurrency(booking.paid)}</span>
-                              </div>
-                              <div className="flex justify-between items-center mb-4">
-                                <span className="text-muted-foreground">Remaining:</span>
-                                <span className="font-semibold text-yellow-500">{formatCurrency(booking.totalPrice - booking.paid)}</span>
-                              </div>
-                            </div>
-                            
-                            <div>
-                              <h3 className="text-lg font-semibold text-foreground mb-3 flex items-center">
-                                <CreditCard className="w-5 h-5 mr-2" />
-                                Payment Schedule
-                              </h3>
-                              <div className="space-y-2">
-                                {booking.installments.map((installment, index) => (
-                                  <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
-                                    <div className="flex items-center space-x-3">
-                                      <div className={`w-3 h-3 rounded-full ${installment.paid ? 'bg-green-500' : 'bg-muted'}`} />
-                                      <div>
-                                        <span className="text-sm font-medium text-foreground">{installment.date}</span>
-                                        <div className="flex items-center text-xs text-muted-foreground">
-                                          <Clock className="w-3 h-3 mr-1" />
-                                          {installment.paid ? `Paid ${installment.paidDate}` : 'Pending'}
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <span className={`font-semibold ${installment.paid ? 'text-green-500' : 'text-foreground'}`}>
-                                      {formatCurrency(installment.amount)}
-                                    </span>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          </div>
-                          
-                          <div className="flex justify-center pt-4">
-                            <Button 
-                              className="bg-primary text-primary-foreground hover:bg-primary/90"
-                              disabled={false}
-                            >
-                              Make an Extra Payment
-                            </Button>
-                          </div>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                );
-              })}
+              {mockBookings.map((booking) => (
+                <BookingCard
+                  key={booking.id}
+                  booking={booking}
+                  isPaymentPlan={bookingToggles[booking.id] || false}
+                  onToggleChange={(isPaymentPlan) => handleToggleChange(booking.id, isPaymentPlan)}
+                  formatCurrency={formatCurrency}
+                />
+              ))}
             </div>
           </div>
         </div>
