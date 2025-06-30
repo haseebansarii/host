@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import EventReactions from "./EventReactions";
@@ -103,6 +102,7 @@ const EventCard = ({
           eventId={event.id}
           commentCounts={commentCounts}
           onCommentUpdate={onCommentUpdate}
+          eventLocation={event.location}
         />
       </CardContent>
     </Card>

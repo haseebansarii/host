@@ -1,10 +1,9 @@
-
 import { MessageCircle, Send, Reply } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useToast } from "@/hooks/use-toast";
 
 interface CommentCounts {
@@ -32,9 +31,10 @@ interface EventCommentsProps {
   eventId: string;
   commentCounts: CommentCounts;
   onCommentUpdate: () => void;
+  eventLocation?: string;
 }
 
-const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventCommentsProps) => {
+const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation }: EventCommentsProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
   const [newComment, setNewComment] = useState('');
@@ -43,6 +43,41 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
   const [replies, setReplies] = useState<CommentReply[]>([]);
+
+  // Tagline pools for different events
+  const taglinePools = {
+    usa: [
+      "Investigate America's darkest secrets, from haunted ships to ghost towns lost in time.",
+      "Where the dead still whisper, sleep inside America's most haunted hotels.",
+      "From desert cemeteries to abandoned opera houses, fear has many rooms.",
+      "Experience the paranormal firsthand, if you dare to stay the night."
+    ],
+    tasmania: [
+      "Australia's most haunted state, where echoes of the past never sleep.",
+      "History clings to every stone, Tasmania hides what others fear.",
+      "Haunted by stories long buried, uncover Tasmania's darker truth.",
+      "Ghosts of convicts past still linger in the Tasmanian mist."
+    ],
+    default: [
+      "Join the discussion with other paranormal enthusiasts!",
+      "Share your supernatural experiences with fellow investigators.",
+      "Connect with others who explore the unknown.",
+      "Discuss the mysteries that await in the darkness."
+    ]
+  };
+
+  // Randomly select a tagline based on event location
+  const randomTagline = useMemo(() => {
+    let pool = taglinePools.default;
+    
+    if (eventLocation?.toLowerCase().includes('usa') || eventLocation?.toLowerCase().includes('america')) {
+      pool = taglinePools.usa;
+    } else if (eventLocation?.toLowerCase().includes('tasmania')) {
+      pool = taglinePools.tasmania;
+    }
+    
+    return pool[Math.floor(Math.random() * pool.length)];
+  }, [eventLocation]);
 
   const fetchComments = async () => {
     const { data, error } = await supabase
@@ -271,7 +306,11 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
                 size="sm" 
                 onClick={handleCommentSubmit}
                 disabled={!newComment.trim() || isSubmitting}
-                className="flex items-center space-x-1"
+                className={`flex items-center space-x-1 ${
+                  newComment.trim() 
+                    ? 'bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90' 
+                    : ''
+                }`}
               >
                 <Send className="w-4 h-4" />
                 <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
@@ -280,7 +319,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate }: EventComment
           </div>
           
           <div className="text-sm text-muted-foreground">
-            Join the discussion with other paranormal enthusiasts!
+            {randomTagline}
           </div>
         </div>
       ) : (
