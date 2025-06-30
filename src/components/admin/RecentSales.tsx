@@ -47,7 +47,7 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
     // TODO: Update payment status in database
   };
 
-  const handleIssueRefund = (paymentId: string, amount: number) => {
+  const handleIssueRefund = (paymentId: string, amount: string) => {
     console.log(`Issuing refund for payment ${paymentId}, amount: $${amount}`);
     // TODO: Implement actual refund logic
   };
@@ -189,7 +189,7 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                                 <AlertDialogFooter>
                                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                                   <AlertDialogAction
-                                    onClick={() => handleIssueRefund(payment.id, payment.amount)}
+                                    onClick={() => handleIssueRefund(payment.id, payment.amount.toString())}
                                     className="bg-red-600 hover:bg-red-700"
                                   >
                                     Issue Refund
