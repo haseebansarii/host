@@ -15,6 +15,17 @@ const USAEventSection = () => {
     "/lovable-uploads/fa16fee3-8ff4-4e74-87de-a8cdf31b6d76.png"
   ];
 
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    const month = date.toLocaleString('en-AU', { month: 'long' });
+    const year = date.getFullYear();
+    return `${day}${suffix} ${month}, ${year}`;
+  };
+
   return (
     <section className="py-16 px-6 bg-muted/20">
       <div className="max-w-6xl mx-auto">
@@ -80,7 +91,7 @@ const USAEventSection = () => {
               <div className="bg-card border border-border rounded-lg p-4 text-center">
                 <Calendar className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Date</p>
-                <p className="text-xs text-muted-foreground">6th November, 2026</p>
+                <p className="text-xs text-muted-foreground">{formatDate("2026-11-06")}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 text-center">
                 <Moon className="w-6 h-6 text-[#403514] mx-auto mb-2" />

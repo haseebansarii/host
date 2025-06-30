@@ -15,7 +15,18 @@ const AdminEventManagement = () => {
   const [editingEvent, setEditingEvent] = useState(null);
   const { toast } = useToast();
 
-  // Mock draft events data
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    const month = date.toLocaleString('en-AU', { month: 'long' });
+    const year = date.getFullYear();
+    return `${day}${suffix} ${month}, ${year}`;
+  };
+
+  // Mock draft events data with Australian date formatting
   const [draftEvents, setDraftEvents] = useState([
     {
       id: 1,
@@ -149,11 +160,11 @@ const AdminEventManagement = () => {
                         <div className="grid md:grid-cols-3 gap-4 text-sm">
                           <div>
                             <p className="text-muted-foreground">Start Date</p>
-                            <p className="text-foreground">{new Date(event.startDate).toLocaleDateString()}</p>
+                            <p className="text-foreground">{formatDate(event.startDate)}</p>
                           </div>
                           <div>
                             <p className="text-muted-foreground">End Date</p>
-                            <p className="text-foreground">{new Date(event.endDate).toLocaleDateString()}</p>
+                            <p className="text-foreground">{formatDate(event.endDate)}</p>
                           </div>
                           <div>
                             <p className="text-muted-foreground">Max Registrations</p>
@@ -161,7 +172,7 @@ const AdminEventManagement = () => {
                           </div>
                         </div>
                         <div className="pt-2 border-t">
-                          <p className="text-sm text-muted-foreground">Last modified: {new Date(event.lastModified).toLocaleDateString()}</p>
+                          <p className="text-sm text-muted-foreground">Last modified: {formatDate(event.lastModified)}</p>
                         </div>
                       </CardContent>
                     </Card>
