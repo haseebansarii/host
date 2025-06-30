@@ -222,6 +222,44 @@ export type Database = {
           },
         ]
       }
+      event_images: {
+        Row: {
+          created_at: string | null
+          event_id: string | null
+          id: string
+          image_name: string
+          image_url: string
+          sort_order: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          event_id?: string | null
+          id?: string
+          image_name: string
+          image_url: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          event_id?: string | null
+          id?: string
+          image_name?: string
+          image_url?: string
+          sort_order?: number | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_images_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_itineraries: {
         Row: {
           created_at: string
@@ -260,35 +298,97 @@ export type Database = {
           },
         ]
       }
+      event_registrations: {
+        Row: {
+          amount_paid: number | null
+          created_at: string | null
+          custom_data: Json | null
+          event_id: string | null
+          id: string
+          payment_status: string | null
+          registration_date: string | null
+          stripe_payment_intent_id: string | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          amount_paid?: number | null
+          created_at?: string | null
+          custom_data?: Json | null
+          event_id?: string | null
+          id?: string
+          payment_status?: string | null
+          registration_date?: string | null
+          stripe_payment_intent_id?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          amount_paid?: number | null
+          created_at?: string | null
+          custom_data?: Json | null
+          event_id?: string | null
+          id?: string
+          payment_status?: string | null
+          registration_date?: string | null
+          stripe_payment_intent_id?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_registrations_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           created_at: string | null
+          currency: string | null
+          custom_fields: Json | null
           description: string | null
           end_date: string | null
           event_type: string | null
           id: string
           location: string | null
+          max_registrations: number | null
+          price: number | null
           start_date: string | null
+          status: string | null
           title: string
         }
         Insert: {
           created_at?: string | null
+          currency?: string | null
+          custom_fields?: Json | null
           description?: string | null
           end_date?: string | null
           event_type?: string | null
           id?: string
           location?: string | null
+          max_registrations?: number | null
+          price?: number | null
           start_date?: string | null
+          status?: string | null
           title: string
         }
         Update: {
           created_at?: string | null
+          currency?: string | null
+          custom_fields?: Json | null
           description?: string | null
           end_date?: string | null
           event_type?: string | null
           id?: string
           location?: string | null
+          max_registrations?: number | null
+          price?: number | null
           start_date?: string | null
+          status?: string | null
           title?: string
         }
         Relationships: []

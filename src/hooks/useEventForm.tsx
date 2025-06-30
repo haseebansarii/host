@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { addDays } from "date-fns";
+import { addDays, format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -11,6 +11,9 @@ export interface EventFormData {
   maxRegistrations: string;
   description?: string;
   location?: string;
+  price?: string;
+  currency?: string;
+  customFields?: Record<string, any>;
 }
 
 export interface Activity {
@@ -46,6 +49,9 @@ export const useEventForm = () => {
     maxRegistrations: "",
     description: "",
     location: "",
+    price: "",
+    currency: "AUD",
+    customFields: {},
   });
 
   const [itinerary, setItinerary] = useState<ItineraryDay[]>([]);
@@ -56,7 +62,11 @@ export const useEventForm = () => {
   // Save event mutation
   const saveEventMutation = useMutation({
     mutationFn: async ({ eventData, publish }: { eventData: EventFormData; publish: boolean }) => {
-      const { data, error } = await supabase
+      // Upload images first
+      const uploadedImages = await uploadEventImages();
+      
+      // Create event in database
+      const { data: event, error } = await supabase
         .from('events')
         .insert({
           title: eventData.title,
@@ -64,13 +74,81 @@ export const useEventForm = () => {
           location: eventData.location,
           start_date: eventData.startDate?.toISOString().split('T')[0],
           end_date: eventData.endDate?.toISOString().split('T')[0],
+          max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
+          price: eventData.price ? parseFloat(eventData.price) : null,
+          currency: eventData.currency || 'AUD',
+          status: publish ? 'published' : 'draft',
+          custom_fields: eventData.customFields || {},
           event_type: 'paranormal_trip'
         })
         .select()
         .single();
 
       if (error) throw error;
-      return data;
+
+      // Save itinerary data
+      if (itinerary.length > 0) {
+        const itineraryData = itinerary.map(day => ({
+          event_id: event.id,
+          day_number: day.dayNumber,
+          title: day.title,
+          date: day.date.toISOString().split('T')[0],
+          description: day.activities.map(a => `${a.title}: ${a.description}`).join('\n')
+        }));
+
+        const { error: itineraryError } = await supabase
+          .from('event_itineraries')
+          .insert(itineraryData);
+
+        if (itineraryError) throw itineraryError;
+
+        // Save activities
+        for (const day of itinerary) {
+          if (day.activities.length > 0) {
+            const { data: dayData } = await supabase
+              .from('event_itineraries')
+              .select('id')
+              .eq('event_id', event.id)
+              .eq('day_number', day.dayNumber)
+              .single();
+
+            if (dayData) {
+              const activitiesData = day.activities.map(activity => ({
+                itinerary_id: dayData.id,
+                title: activity.title,
+                description: activity.description,
+                start_time: activity.startTime || null,
+                end_time: activity.endTime || null,
+                item_type: 'activity'
+              }));
+
+              const { error: activitiesError } = await supabase
+                .from('itinerary_items')
+                .insert(activitiesData);
+
+              if (activitiesError) throw activitiesError;
+            }
+          }
+        }
+      }
+
+      // Save uploaded images
+      if (uploadedImages.length > 0) {
+        const imageData = uploadedImages.map((img, index) => ({
+          event_id: event.id,
+          image_url: img.url,
+          image_name: img.name,
+          sort_order: index
+        }));
+
+        const { error: imageError } = await supabase
+          .from('event_images')
+          .insert(imageData);
+
+        if (imageError) throw imageError;
+      }
+
+      return event;
     },
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['admin-events'] });
@@ -78,7 +156,6 @@ export const useEventForm = () => {
       
       if (variables.publish) {
         setIsPublished(true);
-        // Ghost confetti animation
         triggerGhostConfetti();
         
         toast({
@@ -101,6 +178,37 @@ export const useEventForm = () => {
       });
     }
   });
+
+  const uploadEventImages = async () => {
+    const uploadedImages = [];
+    
+    for (const day of itinerary) {
+      for (const photo of day.photos) {
+        if (photo.file) {
+          const fileName = `${Date.now()}-${photo.file.name}`;
+          const { data, error } = await supabase.storage
+            .from('event-images')
+            .upload(fileName, photo.file);
+
+          if (error) {
+            console.error('Image upload error:', error);
+            continue;
+          }
+
+          const { data: { publicUrl } } = supabase.storage
+            .from('event-images')
+            .getPublicUrl(fileName);
+
+          uploadedImages.push({
+            url: publicUrl,
+            name: photo.name
+          });
+        }
+      }
+    }
+    
+    return uploadedImages;
+  };
 
   const triggerGhostConfetti = () => {
     const confettiCount = 50;
@@ -140,6 +248,14 @@ export const useEventForm = () => {
       `;
       document.head.appendChild(style);
     }
+  };
+
+  const formatAustralianDate = (date: Date) => {
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    return format(date, `d'${suffix}' MMMM, yyyy`);
   };
 
   const handleDateSelect = (date: Date | undefined, field: 'startDate' | 'endDate') => {
@@ -284,6 +400,9 @@ export const useEventForm = () => {
       maxRegistrations: "",
       description: "",
       location: "",
+      price: "",
+      currency: "AUD",
+      customFields: {},
     });
     setItinerary([]);
     setIsPublished(false);
@@ -305,6 +424,7 @@ export const useEventForm = () => {
     removePhoto,
     saveEvent,
     resetForm,
+    formatAustralianDate,
     isLoading: saveEventMutation.isPending
   };
 };

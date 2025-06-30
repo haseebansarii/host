@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,6 +26,7 @@ import AdminMerchandise from "./pages/AdminMerchandise";
 import AdminEventManagement from "./pages/AdminEventManagement";
 import AdminWaitlist from "./pages/AdminWaitlist";
 import AdminActiveEvents from "./pages/AdminActiveEvents";
+import AdminStripeSettings from "./pages/AdminStripeSettings";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
@@ -63,6 +63,7 @@ function App() {
                 <Route path="/admin/event-management" element={<AdminEventManagement />} />
                 <Route path="/admin/waitlist" element={<AdminWaitlist />} />
                 <Route path="/admin/active-events" element={<AdminActiveEvents />} />
+                <Route path="/admin/stripe-settings" element={<AdminStripeSettings />} />
                 <Route path="/customer/:id" element={<CustomerDetail />} />
                 <Route path="/customer-favorites" element={<CustomerFavorites />} />
                 <Route path="/customer-management" element={<CustomerManagement />} />

@@ -1,7 +1,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { CreditCard, ChevronUp, ChevronDown, MoreVertical, Check, RefreshCw } from "lucide-react";
+import { CreditCard, ChevronUp, ChevronDown, MoreVertical, Check, RefreshCw, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Payment } from "@/hooks/useAdminData";
 import {
@@ -41,9 +41,18 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
       : <ChevronDown className="w-4 h-4 text-primary" />;
   };
 
-  const handleMarkAsFulfilled = (paymentId: string) => {
-    setFulfilledPayments(prev => new Set([...prev, paymentId]));
-    console.log(`Marked payment ${paymentId} as fulfilled`);
+  const handleToggleFulfillment = (paymentId: string) => {
+    setFulfilledPayments(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(paymentId)) {
+        newSet.delete(paymentId);
+        console.log(`Marked payment ${paymentId} as unfulfilled`);
+      } else {
+        newSet.add(paymentId);
+        console.log(`Marked payment ${paymentId} as fulfilled`);
+      }
+      return newSet;
+    });
     // TODO: Update payment status in database
   };
 
@@ -128,7 +137,7 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                 {payments.map((payment) => {
                   const isFulfilled = fulfilledPayments.has(payment.id.toString());
                   return (
-                    <tr key={payment.id} className={`border-b border-border hover:bg-muted/30 ${isFulfilled ? 'opacity-50' : ''}`}>
+                    <tr key={payment.id} className={`border-b border-border hover:bg-muted/30 transition-colors ${isFulfilled ? 'bg-green-50 dark:bg-green-950/20' : ''}`}>
                       <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
                       <td className="p-4 text-foreground">{payment.dateDisplay}</td>
                       <td className="p-4">
@@ -161,12 +170,20 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem
-                              onClick={() => handleMarkAsFulfilled(payment.id.toString())}
-                              disabled={isFulfilled}
+                              onClick={() => handleToggleFulfillment(payment.id.toString())}
                               className="cursor-pointer"
                             >
-                              <Check className="mr-2 h-4 w-4" />
-                              {isFulfilled ? 'Already Fulfilled' : 'Mark as Fulfilled'}
+                              {isFulfilled ? (
+                                <>
+                                  <X className="mr-2 h-4 w-4" />
+                                  Mark as Unfulfilled
+                                </>
+                              ) : (
+                                <>
+                                  <Check className="mr-2 h-4 w-4" />
+                                  Mark as Fulfilled
+                                </>
+                              )}
                             </DropdownMenuItem>
                             <AlertDialog>
                               <AlertDialogTrigger asChild>
