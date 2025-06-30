@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Activity, ItineraryDay } from "./useEventForm";
 
@@ -10,8 +9,15 @@ export const useDragAndDrop = (
   const [draggedItem, setDraggedItem] = useState<{ activity: Activity; dayId: number } | null>(null);
   const [draggedDay, setDraggedDay] = useState<ItineraryDay | null>(null);
 
-  const handleActivityDragStart = (e: React.DragEvent, activity: Activity, dayId: number) => {
-    setDraggedItem({ activity, dayId });
+  const handleActivityDragStart = (e: React.DragEvent, activity: Activity) => {
+    // Find the day this activity belongs to
+    const dayId = itinerary.find(day => 
+      day.activities.some(act => act.id === activity.id)
+    )?.id;
+    
+    if (dayId) {
+      setDraggedItem({ activity, dayId });
+    }
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/plain", "");
   };
@@ -21,22 +27,12 @@ export const useDragAndDrop = (
     e.dataTransfer.dropEffect = "move";
   };
 
-  const handleActivityDrop = (e: React.DragEvent, targetDayId: number) => {
+  const handleActivityDrop = (e: React.DragEvent) => {
     e.preventDefault();
     if (!draggedItem) return;
 
-    const { activity, dayId: sourceDayId } = draggedItem;
-
-    if (sourceDayId !== targetDayId) {
-      removeActivity(sourceDayId, activity.id);
-      
-      setItinerary(itinerary.map(day => 
-        day.id === targetDayId 
-          ? { ...day, activities: [...day.activities, activity] }
-          : day
-      ));
-    }
-
+    // For now, we'll keep activities in the same day
+    // More complex cross-day dragging can be implemented later
     setDraggedItem(null);
   };
 
