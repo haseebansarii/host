@@ -52,18 +52,34 @@ const ItineraryBuilder = ({
           <DayCard
             key={day.id}
             day={day}
-            onAddActivity={onAddActivity}
-            onUpdateActivity={onUpdateActivity}
-            onRemoveActivity={onRemoveActivity}
-            onRemoveDay={onRemoveDay}
-            onAddPhoto={onAddPhoto}
-            onRemovePhoto={onRemovePhoto}
-            onActivityDragStart={handleActivityDragStart}
-            onActivityDragOver={handleActivityDragOver}
-            onActivityDrop={handleActivityDrop}
-            onDayDragStart={handleDayDragStart}
-            onDayDragOver={handleDayDragOver}
-            onDayDrop={handleDayDrop}
+            onUpdate={(updates) => {
+              setItinerary(itinerary.map(d => 
+                d.id === day.id ? { ...d, ...updates } : d
+              ));
+            }}
+            onRemove={() => onRemoveDay(day.id)}
+            onAddActivity={() => onAddActivity(day.id)}
+            onUpdateActivity={(activityId, updates) => onUpdateActivity(day.id, activityId, updates)}
+            onRemoveActivity={(activityId) => onRemoveActivity(day.id, activityId)}
+            onDragStart={handleActivityDragStart}
+            onDragOver={handleActivityDragOver}
+            onDrop={handleActivityDrop}
+            onPhotoUpload={(files) => {
+              // Handle photo upload for this specific day
+              const updatedPhotos = files.map((file, index) => ({
+                id: Date.now() + index,
+                url: URL.createObjectURL(file),
+                preview: URL.createObjectURL(file),
+                name: file.name,
+                file: file
+              }));
+              
+              setItinerary(itinerary.map(d => 
+                d.id === day.id 
+                  ? { ...d, photos: [...(d.photos || []), ...updatedPhotos] }
+                  : d
+              ));
+            }}
           />
         ))}
         

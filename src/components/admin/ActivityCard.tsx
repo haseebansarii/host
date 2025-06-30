@@ -42,13 +42,13 @@ const ActivityCard = ({ activity, onUpdate, onRemove, onDragStart }: ActivityCar
       <div className="grid grid-cols-2 gap-3">
         <Input
           type="time"
-          value={activity.startTime}
+          value={activity.startTime || ''}
           onChange={(e) => onUpdate({ startTime: e.target.value })}
           placeholder="Start time"
         />
         <Input
           type="time"
-          value={activity.endTime}
+          value={activity.endTime || ''}
           onChange={(e) => onUpdate({ endTime: e.target.value })}
           placeholder="End time"
         />

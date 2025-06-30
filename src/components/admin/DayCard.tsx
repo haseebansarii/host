@@ -56,7 +56,7 @@ const DayCard = ({
           </Button>
         </div>
         <Input
-          value={day.title}
+          value={day.title || ''}
           onChange={(e) => onUpdate({ title: e.target.value })}
           placeholder="Day title (e.g., Arrival Day)"
           className="mt-2"
@@ -97,7 +97,7 @@ const DayCard = ({
             {day.photos.map((photo, index) => (
               <div key={index} className="relative">
                 <img
-                  src={photo.preview}
+                  src={photo.preview || photo.url}
                   alt={`Day ${day.dayNumber} photo ${index + 1}`}
                   className="w-full h-16 object-cover rounded border"
                 />

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { addDays } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -18,11 +17,14 @@ export interface Activity {
   id: number;
   title: string;
   description: string;
+  startTime: string;
+  endTime: string;
 }
 
 export interface Photo {
   id: number;
   url: string;
+  preview: string;
   name: string;
   file?: File;
 }
@@ -30,6 +32,7 @@ export interface Photo {
 export interface ItineraryDay {
   id: number;
   dayNumber: number;
+  title: string;
   date: Date;
   activities: Activity[];
   photos: Photo[];
@@ -158,6 +161,7 @@ export const useEventForm = () => {
     const newDay: ItineraryDay = {
       id: Date.now(),
       dayNumber: itinerary.length + 1,
+      title: "",
       date: formData.startDate ? addDays(formData.startDate, itinerary.length) : new Date(),
       activities: [],
       photos: []
@@ -169,7 +173,9 @@ export const useEventForm = () => {
     const newActivity: Activity = {
       id: Date.now(),
       title: "",
-      description: ""
+      description: "",
+      startTime: "",
+      endTime: ""
     };
 
     setItinerary(itinerary.map(day => 
@@ -232,6 +238,7 @@ export const useEventForm = () => {
           const newPhoto: Photo = {
             id: Date.now() + index,
             url: URL.createObjectURL(file),
+            preview: URL.createObjectURL(file),
             name: file.name,
             file: file
           };
