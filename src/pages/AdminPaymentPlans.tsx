@@ -3,64 +3,68 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Search, User, Calendar, CreditCard } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, Search, User, Calendar, CreditCard, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { formatAustralianDate } from "@/utils/dateFormat";
 
 interface PaymentPlan {
   id: string;
-  guestName: string;
-  eventName: string;
-  amountPaid: number;
-  amountRemaining: number;
-  nextPaymentDue: string;
-  paymentMethod: 'one-off' | 'recurring';
-  status: 'active' | 'completed' | 'overdue';
+  guest_name: string;
+  email: string;
+  event_name: string;
+  total_amount: number;
+  amount_paid: number;
+  amount_remaining: number;
+  next_payment_due: string | null;
+  payment_method: string;
+  status: string;
 }
 
 const AdminPaymentPlans = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [eventFilter, setEventFilter] = useState("all");
+  const [paymentPlans, setPaymentPlans] = useState<PaymentPlan[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [uniqueEvents, setUniqueEvents] = useState<string[]>([]);
 
-  // Mock payment plan data - TODO: Replace with real Supabase data
-  const mockPaymentPlans: PaymentPlan[] = [
-    {
-      id: "1",
-      guestName: "John Smith",
-      eventName: "Tasmania Paranormal Getaway",
-      amountPaid: 800,
-      amountRemaining: 1600,
-      nextPaymentDue: "2025-01-15",
-      paymentMethod: "recurring",
-      status: "active"
-    },
-    {
-      id: "2",
-      guestName: "Sarah Johnson",
-      eventName: "USA Paranormal Road Trip",
-      amountPaid: 1200,
-      amountRemaining: 2000,
-      nextPaymentDue: "2025-01-20",
-      paymentMethod: "recurring",
-      status: "active"
-    },
-    {
-      id: "3",
-      guestName: "Mike Wilson",
-      eventName: "Tasmania Paranormal Getaway",
-      amountPaid: 2400,
-      amountRemaining: 0,
-      nextPaymentDue: "",
-      paymentMethod: "one-off",
-      status: "completed"
+  useEffect(() => {
+    fetchPaymentPlans();
+  }, []);
+
+  const fetchPaymentPlans = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('payment_plans')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      setPaymentPlans(data || []);
+      
+      // Extract unique event names for filter
+      const events = [...new Set((data || []).map(plan => plan.event_name))];
+      setUniqueEvents(events);
+    } catch (error) {
+      console.error('Error fetching payment plans:', error);
+    } finally {
+      setLoading(false);
     }
-  ];
+  };
 
-  const filteredPaymentPlans = mockPaymentPlans.filter(plan =>
-    plan.guestName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    plan.eventName.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredPaymentPlans = paymentPlans.filter(plan => {
+    const matchesSearch = plan.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         plan.event_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         plan.email.toLowerCase().includes(searchTerm.toLowerCase());
+    
+    const matchesEvent = eventFilter === "all" || plan.event_name === eventFilter;
+    
+    return matchesSearch && matchesEvent;
+  });
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -82,13 +86,28 @@ const AdminPaymentPlans = () => {
     }).format(amount);
   };
 
+  const getPaymentMethodIcon = (method: string) => {
+    if (method === 'bank-transfer') {
+      return <MapPin className="w-4 h-4 mr-1" />;
+    }
+    return <CreditCard className="w-4 h-4 mr-1" />;
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground">Loading...</div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8 animate-fade-in-up">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 animate-fade-in-up space-y-4 lg:space-y-0">
             <div className="flex items-center">
               <Link to="/admin" className="mr-4">
                 <Button variant="outline" size="sm">
@@ -102,16 +121,29 @@ const AdminPaymentPlans = () => {
               </div>
             </div>
             
-            <div className="flex items-center space-x-2">
-              <Input 
-                placeholder="Search guests or events..." 
-                className="w-64"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <Button size="sm" variant="outline">
-                <Search className="w-4 h-4" />
-              </Button>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-2">
+              <Select value={eventFilter} onValueChange={setEventFilter}>
+                <SelectTrigger className="w-full sm:w-64">
+                  <SelectValue placeholder="Filter by event" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Events</SelectItem>
+                  {uniqueEvents.map((event) => (
+                    <SelectItem key={event} value={event}>{event}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <div className="flex items-center space-x-2">
+                <Input 
+                  placeholder="Search guests or events..." 
+                  className="w-full sm:w-64"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <Button size="sm" variant="outline">
+                  <Search className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
           </div>
 
@@ -119,9 +151,9 @@ const AdminPaymentPlans = () => {
             <Card className="bg-card border-border">
               <CardContent className="p-12 text-center">
                 <CreditCard className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-2">No Payment Plans</h3>
+                <h3 className="text-xl font-semibold mb-2">No Payment Plans Found</h3>
                 <p className="text-muted-foreground mb-4">
-                  {searchTerm ? 'No payment plans match your search criteria.' : 'Payment plans will appear here when guests set up installment payments.'}
+                  {searchTerm || eventFilter !== "all" ? 'No payment plans match your search criteria.' : 'Payment plans will appear here when guests set up installment payments.'}
                 </p>
               </CardContent>
             </Card>
@@ -135,8 +167,9 @@ const AdminPaymentPlans = () => {
                         <div className="flex items-center space-x-4">
                           <User className="w-8 h-8 text-blue-500" />
                           <div>
-                            <h3 className="text-lg font-semibold text-foreground">{plan.guestName}</h3>
-                            <p className="text-muted-foreground">{plan.eventName}</p>
+                            <h3 className="text-lg font-semibold text-foreground">{plan.guest_name}</h3>
+                            <p className="text-muted-foreground">{plan.event_name}</p>
+                            <p className="text-sm text-muted-foreground">{plan.email}</p>
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
@@ -149,21 +182,23 @@ const AdminPaymentPlans = () => {
                       <div className="grid md:grid-cols-5 gap-4 text-sm">
                         <div>
                           <p className="text-muted-foreground">Amount Paid</p>
-                          <p className="font-semibold text-green-500">{formatCurrency(plan.amountPaid)}</p>
+                          <p className="font-semibold text-green-500">{formatCurrency(plan.amount_paid)}</p>
                         </div>
                         <div>
                           <p className="text-muted-foreground">Amount Remaining</p>
                           <p className="font-semibold text-foreground">
-                            {plan.amountRemaining > 0 ? formatCurrency(plan.amountRemaining) : 'Paid in Full'}
+                            {plan.amount_remaining > 0 ? formatCurrency(plan.amount_remaining) : (
+                              <span className="text-green-500">Paid in Full ✅</span>
+                            )}
                           </p>
                         </div>
                         <div>
                           <p className="text-muted-foreground">Next Payment Due</p>
                           <p className="font-semibold text-foreground flex items-center">
-                            {plan.nextPaymentDue ? (
+                            {plan.next_payment_due ? (
                               <>
                                 <Calendar className="w-4 h-4 mr-1" />
-                                {formatAustralianDate(plan.nextPaymentDue)}
+                                {formatAustralianDate(plan.next_payment_due)}
                               </>
                             ) : (
                               'N/A'
@@ -173,14 +208,18 @@ const AdminPaymentPlans = () => {
                         <div>
                           <p className="text-muted-foreground">Payment Method</p>
                           <p className="font-semibold text-foreground capitalize flex items-center">
-                            <CreditCard className="w-4 h-4 mr-1" />
-                            {plan.paymentMethod === 'recurring' ? 'Auto Recurring' : 'One-off'}
+                            {getPaymentMethodIcon(plan.payment_method)}
+                            {plan.payment_method === 'recurring' ? 'Auto Recurring' : 
+                             plan.payment_method === 'bank-transfer' ? 'Bank Transfer 🏦' :
+                             plan.payment_method.replace('-', ' ')}
                           </p>
                         </div>
                         <div className="flex items-end">
-                          <Button size="sm" variant="outline" className="w-full">
-                            Manage Plan
-                          </Button>
+                          <Link to={`/admin/payment-plans/${plan.id}`} className="w-full">
+                            <Button size="sm" variant="outline" className="w-full">
+                              Manage Plan
+                            </Button>
+                          </Link>
                         </div>
                       </div>
                     </CardContent>

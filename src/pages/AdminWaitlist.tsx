@@ -4,184 +4,105 @@ import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeft, Search, Edit, Trash2, Copy, Check } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { ArrowLeft, Search, Users, Mail, Phone, Calendar, FileText, Save, Edit3 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+
+interface WaitlistEntry {
+  id: string;
+  created_at: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  event_name: string;
+  notes: string | null;
+  admin_notes: string | null;
+}
 
 const AdminWaitlist = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [editingEntry, setEditingEntry] = useState<any>(null);
-  const [copiedEmails, setCopiedEmails] = useState<Set<string>>(new Set());
   const { toast } = useToast();
-  const queryClient = useQueryClient();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [waitlistEntries, setWaitlistEntries] = useState<WaitlistEntry[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [editingNotes, setEditingNotes] = useState<{id: string, notes: string} | null>(null);
 
-  const { data: waitlistEntries = [], isLoading } = useQuery({
-    queryKey: ['waitlist-entries'],
-    queryFn: async () => {
+  useEffect(() => {
+    fetchWaitlistEntries();
+  }, []);
+
+  const fetchWaitlistEntries = async () => {
+    try {
       const { data, error } = await supabase
         .from('waitlist_submissions')
         .select('*')
         .order('created_at', { ascending: false });
-      
-      if (error) throw error;
-      return data || [];
-    }
-  });
 
-  const deleteEntryMutation = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('waitlist_submissions')
-        .delete()
-        .eq('id', id);
-      
       if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['waitlist-entries'] });
-      toast({
-        title: "Entry Deleted",
-        description: "Waitlist entry has been successfully deleted.",
-      });
-      setDeletingId(null);
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: "Failed to delete entry. Please try again.",
-        variant: "destructive",
-      });
-    }
-  });
-
-  const updateEntryMutation = useMutation({
-    mutationFn: async (entry: any) => {
-      const { error } = await supabase
-        .from('waitlist_submissions')
-        .update({
-          full_name: entry.full_name,
-          email: entry.email,
-          phone: entry.phone,
-          event_name: entry.event_name,
-          notes: entry.notes,
-        })
-        .eq('id', entry.id);
-      
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['waitlist-entries'] });
-      toast({
-        title: "Entry Updated",
-        description: "Waitlist entry has been successfully updated.",
-      });
-      setEditingEntry(null);
-    },
-    onError: (error) => {
-      toast({
-        title: "Error",
-        description: "Failed to update entry. Please try again.",
-        variant: "destructive",
-      });
-    }
-  });
-
-  const handleCopyEmail = async (email: string) => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopiedEmails(prev => new Set([...prev, email]));
-      toast({
-        title: "Email Copied",
-        description: "Email address has been copied to clipboard.",
-      });
-      
-      // Reset copied state after 2 seconds
-      setTimeout(() => {
-        setCopiedEmails(prev => {
-          const newSet = new Set(prev);
-          newSet.delete(email);
-          return newSet;
-        });
-      }, 2000);
+      setWaitlistEntries(data || []);
     } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to copy email address.",
-        variant: "destructive",
-      });
+      console.error('Error fetching waitlist entries:', error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  const handleDeleteEntry = (id: string) => {
-    setDeletingId(id);
-  };
-
-  const confirmDelete = () => {
-    if (deletingId) {
-      deleteEntryMutation.mutate(deletingId);
-    }
-  };
-
-  const handleEditEntry = (entry: any) => {
-    setEditingEntry({ ...entry });
-  };
-
-  const handleSaveEdit = () => {
-    if (editingEntry) {
-      updateEntryMutation.mutate(editingEntry);
-    }
-  };
-
-  const filteredEntries = waitlistEntries.filter(entry => 
+  const filteredEntries = waitlistEntries.filter(entry =>
     entry.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     entry.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
     entry.event_name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const handleSaveNotes = async () => {
+    if (!editingNotes) return;
+
+    try {
+      const { error } = await supabase
+        .from('waitlist_submissions')
+        .update({ admin_notes: editingNotes.notes })
+        .eq('id', editingNotes.id);
+
+      if (error) throw error;
+
+      toast({
+        title: "Success",
+        description: "Notes saved successfully.",
+      });
+
+      setEditingNotes(null);
+      fetchWaitlistEntries();
+    } catch (error) {
+      console.error('Error saving notes:', error);
+      toast({
+        title: "Error",
+        description: "Failed to save notes.",
+        variant: "destructive",
+      });
+    }
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
     return date.toLocaleDateString('en-AU', {
       day: 'numeric',
       month: 'long',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
+      year: 'numeric'
+    }).replace(/\d+/, `${day}${suffix}`);
   };
 
-  if (isLoading) {
+  if (loading) {
     return (
-      <div className="min-h-screen bg-background text-foreground">
-        <Navigation />
-        <div className="px-6 py-16">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center">Loading waitlist entries...</div>
-          </div>
-        </div>
-        <Footer />
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground">Loading...</div>
       </div>
     );
   }
@@ -192,7 +113,7 @@ const AdminWaitlist = () => {
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8 animate-fade-in-up">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 animate-fade-in-up space-y-4 lg:space-y-0">
             <div className="flex items-center">
               <Link to="/admin" className="mr-4">
                 <Button variant="outline" size="sm">
@@ -202,14 +123,14 @@ const AdminWaitlist = () => {
               </Link>
               <div>
                 <h1 className="text-3xl font-bold text-foreground mb-2">Waitlist Management</h1>
-                <p className="text-muted-foreground">Manage event waitlist submissions</p>
+                <p className="text-muted-foreground">Manage event waitlist and follow up with interested guests</p>
               </div>
             </div>
             
             <div className="flex items-center space-x-2">
               <Input 
-                placeholder="Search entries..." 
-                className="w-64"
+                placeholder="Search waitlist entries..." 
+                className="w-full sm:w-64"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -221,166 +142,120 @@ const AdminWaitlist = () => {
 
           <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle>Waitlist Entries ({filteredEntries.length})</CardTitle>
+              <CardTitle className="flex items-center">
+                <Users className="w-5 h-5 mr-2" />
+                Waitlist Entries ({filteredEntries.length})
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              {filteredEntries.length > 0 ? (
-                <div className="space-y-4">
-                  {filteredEntries.map((entry) => (
-                    <div key={entry.id} className="border border-border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center space-x-4">
-                          <h3 className="font-semibold text-foreground">{entry.full_name}</h3>
-                          <div className="flex items-center space-x-2">
-                            <span className="text-muted-foreground">{entry.email}</span>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              onClick={() => handleCopyEmail(entry.email)}
-                              className="h-6 w-6 p-0"
-                            >
-                              {copiedEmails.has(entry.email) ? (
-                                <Check className="h-3 w-3 text-green-500" />
-                              ) : (
-                                <Copy className="h-3 w-3" />
-                              )}
-                            </Button>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => handleEditEntry(entry)}
-                          >
-                            <Edit className="w-4 h-4 mr-2" />
-                            Edit
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
-                            onClick={() => handleDeleteEntry(entry.id)}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                      <div className="grid md:grid-cols-3 gap-4 text-sm">
-                        <div>
-                          <p className="text-muted-foreground">Event Interest</p>
-                          <p className="text-foreground">{entry.event_name}</p>
-                        </div>
-                        <div>
-                          <p className="text-muted-foreground">Phone</p>
-                          <p className="text-foreground">{entry.phone || 'Not provided'}</p>
-                        </div>
-                        <div>
-                          <p className="text-muted-foreground">Submitted</p>
-                          <p className="text-foreground">{formatDate(entry.created_at)}</p>
-                        </div>
-                      </div>
-                      {entry.notes && (
-                        <div className="mt-3 pt-3 border-t">
-                          <p className="text-muted-foreground text-sm">Notes</p>
-                          <p className="text-foreground text-sm mt-1">{entry.notes}</p>
-                        </div>
-                      )}
-                    </div>
-                  ))}
+              {filteredEntries.length === 0 ? (
+                <div className="text-center py-12">
+                  <Users className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold mb-2">No Waitlist Entries Found</h3>
+                  <p className="text-muted-foreground">
+                    {searchTerm ? 'No entries match your search criteria.' : 'No one has joined the waitlist yet.'}
+                  </p>
                 </div>
               ) : (
-                <div className="text-center py-12 text-muted-foreground">
-                  <p>No waitlist entries found.</p>
+                <div className="overflow-x-auto">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Guest Details</TableHead>
+                        <TableHead>Event Interest</TableHead>
+                        <TableHead>Submission Date</TableHead>
+                        <TableHead>Guest Notes</TableHead>
+                        <TableHead>Admin Notes</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredEntries.map((entry) => (
+                        <TableRow key={entry.id}>
+                          <TableCell>
+                            <div className="space-y-1">
+                              <p className="font-medium">{entry.full_name}</p>
+                              <p className="text-sm text-muted-foreground flex items-center">
+                                <Mail className="w-3 h-3 mr-1" />
+                                {entry.email}
+                              </p>
+                              {entry.phone && (
+                                <p className="text-sm text-muted-foreground flex items-center">
+                                  <Phone className="w-3 h-3 mr-1" />
+                                  {entry.phone}
+                                </p>
+                              )}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Badge variant="outline">
+                              {entry.event_name}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>
+                            <p className="flex items-center text-sm">
+                              <Calendar className="w-4 h-4 mr-1 text-muted-foreground" />
+                              {formatDate(entry.created_at)}
+                            </p>
+                          </TableCell>
+                          <TableCell>
+                            <p className="text-sm text-muted-foreground max-w-xs">
+                              {entry.notes || 'No notes provided'}
+                            </p>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex items-center space-x-2">
+                              {entry.admin_notes && (
+                                <FileText className="w-4 h-4 text-blue-500" />
+                              )}
+                              <Dialog>
+                                <DialogTrigger asChild>
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline"
+                                    onClick={() => setEditingNotes({id: entry.id, notes: entry.admin_notes || ''})}
+                                  >
+                                    <Edit3 className="w-4 h-4 mr-1" />
+                                    {entry.admin_notes ? 'Edit' : 'Add'} Notes
+                                  </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                  <DialogHeader>
+                                    <DialogTitle>Admin Notes - {entry.full_name}</DialogTitle>
+                                  </DialogHeader>
+                                  <div className="space-y-4">
+                                    <div>
+                                      <label className="text-sm font-medium">Notes for {entry.full_name}</label>
+                                      <Textarea
+                                        value={editingNotes?.notes || ''}
+                                        onChange={(e) => setEditingNotes(prev => prev ? {...prev, notes: e.target.value} : null)}
+                                        placeholder="Add notes about follow-up calls, special requests, etc..."
+                                        rows={4}
+                                      />
+                                    </div>
+                                    <div className="flex justify-end space-x-2">
+                                      <Button variant="outline" onClick={() => setEditingNotes(null)}>
+                                        Cancel
+                                      </Button>
+                                      <Button onClick={handleSaveNotes}>
+                                        <Save className="w-4 h-4 mr-2" />
+                                        Save Notes
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </DialogContent>
+                              </Dialog>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
                 </div>
               )}
             </CardContent>
           </Card>
         </div>
       </div>
-
-      {/* Delete Confirmation Dialog */}
-      <AlertDialog open={!!deletingId} onOpenChange={() => setDeletingId(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete Waitlist Entry</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to delete this waitlist entry? This action cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction 
-              onClick={confirmDelete}
-              className="bg-red-600 hover:bg-red-700"
-            >
-              Delete Entry
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      {/* Edit Entry Dialog */}
-      <Dialog open={!!editingEntry} onOpenChange={() => setEditingEntry(null)}>
-        <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>Edit Waitlist Entry</DialogTitle>
-          </DialogHeader>
-          {editingEntry && (
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="fullName">Full Name</Label>
-                <Input
-                  id="fullName"
-                  value={editingEntry.full_name}
-                  onChange={(e) => setEditingEntry({...editingEntry, full_name: e.target.value})}
-                />
-              </div>
-              <div>
-                <Label htmlFor="email">Email</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  value={editingEntry.email}
-                  onChange={(e) => setEditingEntry({...editingEntry, email: e.target.value})}
-                />
-              </div>
-              <div>
-                <Label htmlFor="phone">Phone</Label>
-                <Input
-                  id="phone"
-                  value={editingEntry.phone || ''}
-                  onChange={(e) => setEditingEntry({...editingEntry, phone: e.target.value})}
-                />
-              </div>
-              <div>
-                <Label htmlFor="eventName">Event Interest</Label>
-                <Input
-                  id="eventName"
-                  value={editingEntry.event_name}
-                  onChange={(e) => setEditingEntry({...editingEntry, event_name: e.target.value})}
-                />
-              </div>
-              <div>
-                <Label htmlFor="notes">Notes</Label>
-                <Textarea
-                  id="notes"
-                  value={editingEntry.notes || ''}
-                  onChange={(e) => setEditingEntry({...editingEntry, notes: e.target.value})}
-                />
-              </div>
-            </div>
-          )}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setEditingEntry(null)}>
-              Cancel
-            </Button>
-            <Button onClick={handleSaveEdit}>
-              Save Changes
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
       
       <Footer />
     </div>
