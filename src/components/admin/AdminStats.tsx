@@ -1,6 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
-import { Users, Calendar, DollarSign, CreditCard, ArrowRight } from "lucide-react";
+import { Users, Calendar, CreditCard, FileText, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const AdminStats = () => {
@@ -11,7 +11,7 @@ const AdminStats = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-muted-foreground text-sm">Total Customers</p>
+                <p className="text-muted-foreground text-sm">Member Management</p>
                 <p className="text-2xl font-bold text-foreground">156</p>
               </div>
               <div className="flex items-center space-x-2">
@@ -23,13 +23,13 @@ const AdminStats = () => {
         </Card>
       </Link>
       
-      <Link to="/admin/bookings">
+      <Link to="/admin/event-management">
         <Card className="bg-card border-border animate-slide-in animate-delay-200 hover:bg-muted/30 transition-colors cursor-pointer group">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-muted-foreground text-sm">Active Bookings</p>
-                <p className="text-2xl font-bold text-foreground">42</p>
+                <p className="text-muted-foreground text-sm">Events</p>
+                <p className="text-2xl font-bold text-foreground">12</p>
               </div>
               <div className="flex items-center space-x-2">
                 <Calendar className="w-8 h-8 text-primary" />
@@ -40,20 +40,8 @@ const AdminStats = () => {
         </Card>
       </Link>
       
-      <Card className="bg-card border-border animate-slide-in animate-delay-400">
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-muted-foreground text-sm">Total Revenue</p>
-              <p className="text-2xl font-bold text-foreground">$127,400</p>
-            </div>
-            <DollarSign className="w-8 h-8 text-primary" />
-          </div>
-        </CardContent>
-      </Card>
-      
       <Link to="/admin/payment-plans">
-        <Card className="bg-card border-border animate-slide-in animate-delay-600 hover:bg-muted/30 transition-colors cursor-pointer group">
+        <Card className="bg-card border-border animate-slide-in animate-delay-400 hover:bg-muted/30 transition-colors cursor-pointer group">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
@@ -62,6 +50,23 @@ const AdminStats = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <CreditCard className="w-8 h-8 text-primary" />
+                <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </Link>
+
+      <Link to="/admin/waitlist">
+        <Card className="bg-card border-border animate-slide-in animate-delay-600 hover:bg-muted/30 transition-colors cursor-pointer group">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-muted-foreground text-sm">Waitlist</p>
+                <p className="text-2xl font-bold text-foreground">24</p>
+              </div>
+              <div className="flex items-center space-x-2">
+                <FileText className="w-8 h-8 text-primary" />
                 <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </div>
             </div>

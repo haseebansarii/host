@@ -3,18 +3,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
-import EventImageCarousel from "./EventImageCarousel";
 
 const TasmaniaEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
-  
-  // Sample images for Tasmania event
-  const tasmaniaImages = [
-    "/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png",
-    "/lovable-uploads/4b6bf533-d28a-4222-8356-d4f21e908dc6.png",
-    "/lovable-uploads/4c00d34b-5cbc-4b56-bb40-0c8532977dfe.png",
-    "/lovable-uploads/52ba1b63-5dea-4f26-8a5c-16d496c2a433.png"
-  ];
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -46,12 +37,12 @@ const TasmaniaEventSection = () => {
 
         {/* Event Details Grid */}
         <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Left Column - Image Carousel */}
+          {/* Left Column - Single Image */}
           <div className="relative order-2 md:order-1">
-            <EventImageCarousel 
-              images={tasmaniaImages}
-              eventName="Tasmania Paranormal Getaway"
-              className="w-full h-[400px] shadow-lg"
+            <img 
+              src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png" 
+              alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
+              className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
             <div className="absolute bottom-4 left-4 text-white pointer-events-none">

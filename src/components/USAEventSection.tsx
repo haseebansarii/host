@@ -3,17 +3,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
-import EventImageCarousel from "./EventImageCarousel";
 
 const USAEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
-  
-  // Sample images for USA event
-  const usaImages = [
-    "/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png",
-    "/lovable-uploads/65276865-9bdf-4c95-83f9-909bbcea53cb.png",
-    "/lovable-uploads/fa16fee3-8ff4-4e74-87de-a8cdf31b6d76.png"
-  ];
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -45,12 +37,12 @@ const USAEventSection = () => {
 
         {/* Event Details Grid */}
         <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Left Column - Image Carousel */}
+          {/* Left Column - Single Image */}
           <div className="relative order-2 md:order-1">
-            <EventImageCarousel 
-              images={usaImages}
-              eventName="American Haunted Road Trip"
-              className="w-full h-[400px] shadow-lg"
+            <img 
+              src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png" 
+              alt="American Haunted Road Trip - Alcatraz Prison" 
+              className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
             <div className="absolute bottom-4 left-4 text-white pointer-events-none">
