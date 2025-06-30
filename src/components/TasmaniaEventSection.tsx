@@ -39,6 +39,7 @@ const TasmaniaEventSection = () => {
               src="/lovable-uploads/7d3cdaad-8ce7-4a65-8436-2e2ed42a4757.png" 
               alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
               className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
+              style={{ imageRendering: 'crisp-edges' }}
             />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
             <div className="absolute bottom-4 left-4 text-white pointer-events-none text-left">
@@ -79,7 +80,7 @@ const TasmaniaEventSection = () => {
               <div className="bg-card border border-border rounded-lg p-4 text-center">
                 <Calendar className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Date</p>
-                <p className="text-xs text-muted-foreground">{formatDate("2026-05-15")}</p>
+                <p className="text-xs text-muted-foreground">{formatDate("2026-02-12")}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 text-center">
                 <Moon className="w-6 h-6 text-[#403514] mx-auto mb-2" />

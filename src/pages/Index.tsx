@@ -17,16 +17,18 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <VerticalSidebar />
-      <div className="md:ml-16">
+      <div>
         <Navigation />
-        <HeroSection />
-        <ContentBlocks />
-        
-        {/* Event Sections */}
-        <TasmaniaEventSection />
-        <USAEventSection />
-        
-        <Footer />
+        <div className="pt-20">
+          <HeroSection />
+          <ContentBlocks />
+          
+          {/* Event Sections */}
+          <TasmaniaEventSection />
+          <USAEventSection />
+          
+          <Footer />
+        </div>
       </div>
 
       {/* Interest Forms */}
