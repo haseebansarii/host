@@ -1,9 +1,10 @@
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -18,29 +19,45 @@ interface EventBasicInfoProps {
 const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicInfoProps) => {
   return (
     <div className="space-y-6">
+      <h3 className="text-lg font-semibold">Event Details</h3>
+      
       <div className="grid md:grid-cols-2 gap-6">
         <div>
-          <Label htmlFor="eventTitle">Event Title</Label>
+          <Label htmlFor="title">Event Title *</Label>
           <Input
-            id="eventTitle"
+            id="title"
             value={formData.title}
-            onChange={(e) => setFormData({...formData, title: e.target.value})}
-            placeholder="Enter event title (e.g., Tasmania Ghost Hunt)"
+            onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+            placeholder="Enter event title"
+            className="mt-1"
           />
         </div>
+        
         <div>
-          <Label htmlFor="maxRegistrations">Maximum Registrations (Optional)</Label>
+          <Label htmlFor="location">Location</Label>
           <Input
-            id="maxRegistrations"
-            type="number"
-            value={formData.maxRegistrations}
-            onChange={(e) => setFormData({...formData, maxRegistrations: e.target.value})}
-            placeholder="Leave blank for unlimited"
+            id="location"
+            value={formData.location || ""}
+            onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+            placeholder="Enter event location"
+            className="mt-1"
           />
         </div>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div>
+        <Label htmlFor="description">Description</Label>
+        <Textarea
+          id="description"
+          value={formData.description || ""}
+          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+          placeholder="Enter event description"
+          className="mt-1"
+          rows={4}
+        />
+      </div>
+
+      <div className="grid md:grid-cols-3 gap-6">
         <div>
           <Label>Start Date</Label>
           <Popover>
@@ -48,7 +65,7 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
               <Button
                 variant="outline"
                 className={cn(
-                  "w-full justify-start text-left font-normal",
+                  "w-full justify-start text-left font-normal mt-1",
                   !formData.startDate && "text-muted-foreground"
                 )}
               >
@@ -62,7 +79,6 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
                 selected={formData.startDate}
                 onSelect={(date) => handleDateSelect(date, 'startDate')}
                 initialFocus
-                className="pointer-events-auto"
               />
             </PopoverContent>
           </Popover>
@@ -75,7 +91,7 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
               <Button
                 variant="outline"
                 className={cn(
-                  "w-full justify-start text-left font-normal",
+                  "w-full justify-start text-left font-normal mt-1",
                   !formData.endDate && "text-muted-foreground"
                 )}
               >
@@ -89,12 +105,22 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
                 selected={formData.endDate}
                 onSelect={(date) => handleDateSelect(date, 'endDate')}
                 initialFocus
-                className="pointer-events-auto"
                 defaultMonth={formData.startDate || new Date()}
-                disabled={(date) => formData.startDate && date < formData.startDate}
               />
             </PopoverContent>
           </Popover>
+        </div>
+        
+        <div>
+          <Label htmlFor="maxRegistrations">Max Registrations</Label>
+          <Input
+            id="maxRegistrations"
+            type="number"
+            value={formData.maxRegistrations}
+            onChange={(e) => setFormData({ ...formData, maxRegistrations: e.target.value })}
+            placeholder="e.g., 20"
+            className="mt-1"
+          />
         </div>
       </div>
     </div>

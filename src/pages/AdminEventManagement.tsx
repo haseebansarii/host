@@ -9,11 +9,25 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import EventFormDialog from "@/components/admin/EventFormDialog";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const AdminEventManagement = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [editingEvent, setEditingEvent] = useState(null);
+  const [deletingEventId, setDeletingEventId] = useState(null);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -26,52 +40,88 @@ const AdminEventManagement = () => {
     return `${day}${suffix} ${month}, ${year}`;
   };
 
-  // Mock draft events data with Australian date formatting
-  const [draftEvents, setDraftEvents] = useState([
-    {
-      id: 1,
-      title: "Tasmania Ghost Hunt Weekend",
-      startDate: "2026-03-15",
-      endDate: "2026-03-17",
-      maxRegistrations: "15",
-      lastModified: "2025-06-20",
-      itinerary: []
-    },
-    {
-      id: 2,
-      title: "Haunted Historic Walking Tour",
-      startDate: "2026-04-10",
-      endDate: "2026-04-10",
-      maxRegistrations: "25",
-      lastModified: "2025-06-18",
-      itinerary: []
+  // Fetch events from Supabase
+  const { data: events = [], isLoading } = useQuery({
+    queryKey: ['admin-events'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('events')
+        .select('*')
+        .order('created_at', { ascending: false });
+      
+      if (error) throw error;
+      return data || [];
     }
-  ]);
+  });
 
-  const handleEditDraft = (event) => {
+  // Delete event mutation
+  const deleteEventMutation = useMutation({
+    mutationFn: async (eventId: string) => {
+      const { error } = await supabase
+        .from('events')
+        .delete()
+        .eq('id', eventId);
+      
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-events'] });
+      queryClient.invalidateQueries({ queryKey: ['events-count'] });
+      toast({
+        title: "Event Deleted",
+        description: "The event has been successfully deleted.",
+      });
+      setDeletingEventId(null);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to delete the event. Please try again.",
+        variant: "destructive",
+      });
+      console.error('Delete error:', error);
+    }
+  });
+
+  const handleEditEvent = (event) => {
     setEditingEvent(event);
     setShowCreateDialog(true);
   };
 
-  const handleDeleteDraft = (eventId) => {
-    setDraftEvents(draftEvents.filter(event => event.id !== eventId));
-    toast({
-      title: "Draft Deleted",
-      description: "The draft event has been removed.",
-    });
+  const handleDeleteEvent = (eventId) => {
+    setDeletingEventId(eventId);
   };
 
-  const handlePublishDraft = (eventId) => {
-    const event = draftEvents.find(e => e.id === eventId);
+  const confirmDelete = () => {
+    if (deletingEventId) {
+      deleteEventMutation.mutate(deletingEventId);
+    }
+  };
+
+  const handlePublishEvent = (eventId) => {
+    const event = events.find(e => e.id === eventId);
     if (event) {
       console.log("Publishing event:", event);
-      setDraftEvents(draftEvents.filter(e => e.id !== eventId));
       toast({
         title: "Event Published! 👻",
         description: `${event.title} is now live on the public site.`,
       });
     }
   };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-background text-foreground">
+        <Navigation />
+        <div className="px-6 py-16">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center">Loading events...</div>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -117,12 +167,12 @@ const AdminEventManagement = () => {
             <TabsContent value="drafts" className="space-y-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-2xl font-semibold">Draft Events</h2>
-                <p className="text-muted-foreground">{draftEvents.length} draft{draftEvents.length !== 1 ? 's' : ''}</p>
+                <p className="text-muted-foreground">{events.length} draft{events.length !== 1 ? 's' : ''}</p>
               </div>
               
-              {draftEvents.length > 0 ? (
+              {events.length > 0 ? (
                 <div className="grid gap-6">
-                  {draftEvents.map((event) => (
+                  {events.map((event) => (
                     <Card key={event.id} className="bg-card border-border">
                       <CardHeader>
                         <div className="flex items-center justify-between">
@@ -134,7 +184,7 @@ const AdminEventManagement = () => {
                             <Button 
                               size="sm" 
                               variant="outline"
-                              onClick={() => handleEditDraft(event)}
+                              onClick={() => handleEditEvent(event)}
                             >
                               <Edit className="w-4 h-4 mr-2" />
                               Edit
@@ -142,14 +192,15 @@ const AdminEventManagement = () => {
                             <Button 
                               size="sm" 
                               variant="outline"
-                              onClick={() => handlePublishDraft(event.id)}
+                              onClick={() => handlePublishEvent(event.id)}
                             >
                               Publish
                             </Button>
                             <Button 
                               size="sm" 
                               variant="outline"
-                              onClick={() => handleDeleteDraft(event.id)}
+                              className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
+                              onClick={() => handleDeleteEvent(event.id)}
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>
@@ -160,20 +211,27 @@ const AdminEventManagement = () => {
                         <div className="grid md:grid-cols-3 gap-4 text-sm">
                           <div>
                             <p className="text-muted-foreground">Start Date</p>
-                            <p className="text-foreground">{formatDate(event.startDate)}</p>
+                            <p className="text-foreground">
+                              {event.start_date ? formatDate(event.start_date) : 'Not set'}
+                            </p>
                           </div>
                           <div>
                             <p className="text-muted-foreground">End Date</p>
-                            <p className="text-foreground">{formatDate(event.endDate)}</p>
+                            <p className="text-foreground">
+                              {event.end_date ? formatDate(event.end_date) : 'Not set'}
+                            </p>
                           </div>
                           <div>
-                            <p className="text-muted-foreground">Max Registrations</p>
-                            <p className="text-foreground">{event.maxRegistrations}</p>
+                            <p className="text-muted-foreground">Location</p>
+                            <p className="text-foreground">{event.location || 'Not specified'}</p>
                           </div>
                         </div>
-                        <div className="pt-2 border-t">
-                          <p className="text-sm text-muted-foreground">Last modified: {formatDate(event.lastModified)}</p>
-                        </div>
+                        {event.description && (
+                          <div className="pt-2 border-t">
+                            <p className="text-sm text-muted-foreground">Description</p>
+                            <p className="text-sm text-foreground mt-1">{event.description}</p>
+                          </div>
+                        )}
                       </CardContent>
                     </Card>
                   ))}
@@ -199,6 +257,27 @@ const AdminEventManagement = () => {
           </Tabs>
         </div>
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={!!deletingEventId} onOpenChange={() => setDeletingEventId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure you want to delete this event?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the event and all associated data.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction 
+              onClick={confirmDelete}
+              className="bg-red-600 hover:bg-red-700"
+            >
+              Delete Event
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       
       <Footer />
     </div>
