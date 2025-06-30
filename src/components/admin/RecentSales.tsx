@@ -126,7 +126,7 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
               </thead>
               <tbody>
                 {payments.map((payment) => {
-                  const isFulfilled = fulfilledPayments.has(payment.id);
+                  const isFulfilled = fulfilledPayments.has(payment.id.toString());
                   return (
                     <tr key={payment.id} className={`border-b border-border hover:bg-muted/30 ${isFulfilled ? 'opacity-50' : ''}`}>
                       <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
@@ -161,7 +161,7 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem
-                              onClick={() => handleMarkAsFulfilled(payment.id)}
+                              onClick={() => handleMarkAsFulfilled(payment.id.toString())}
                               disabled={isFulfilled}
                               className="cursor-pointer"
                             >
@@ -189,7 +189,7 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                                 <AlertDialogFooter>
                                   <AlertDialogCancel>Cancel</AlertDialogCancel>
                                   <AlertDialogAction
-                                    onClick={() => handleIssueRefund(payment.id, payment.amount.toString())}
+                                    onClick={() => handleIssueRefund(payment.id.toString(), payment.amount.toString())}
                                     className="bg-red-600 hover:bg-red-700"
                                   >
                                     Issue Refund
