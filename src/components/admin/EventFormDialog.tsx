@@ -27,17 +27,22 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
     addPhoto,
     removePhoto,
     saveEvent,
-    resetForm
+    resetForm,
+    isLoading
   } = useEventForm();
 
   useEffect(() => {
     if (editingEvent && open) {
       // Load the editing event data into the form
       setFormData({
-        title: editingEvent.title,
-        startDate: editingEvent.startDate ? new Date(editingEvent.startDate) : null,
-        endDate: editingEvent.endDate ? new Date(editingEvent.endDate) : null,
-        maxRegistrations: editingEvent.maxRegistrations,
+        title: editingEvent.title || '',
+        startDate: editingEvent.start_date ? new Date(editingEvent.start_date) : null,
+        endDate: editingEvent.end_date ? new Date(editingEvent.end_date) : null,
+        maxRegistrations: editingEvent.max_registrations?.toString() || '',
+        description: editingEvent.description || '',
+        location: editingEvent.location || '',
+        price: editingEvent.price?.toString() || '',
+        currency: editingEvent.currency || 'AUD',
       });
       setItinerary(editingEvent.itinerary || []);
     }
@@ -52,6 +57,10 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
   const handleClose = () => {
     onOpenChange(false);
     resetForm();
+  };
+
+  const handlePublish = () => {
+    handleSave(true);
   };
 
   return (
@@ -80,17 +89,19 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
             onRemoveDay={removeDay}
             onAddPhoto={addPhoto}
             onRemovePhoto={removePhoto}
+            onPublish={handlePublish}
           />
 
           <div className="flex justify-end space-x-4 pt-6 border-t">
-            <Button variant="outline" onClick={handleClose}>
+            <Button variant="outline" onClick={handleClose} disabled={isLoading}>
               Cancel
             </Button>
-            <Button variant="outline" onClick={() => handleSave(false)}>
-              Save Draft
-            </Button>
-            <Button onClick={() => handleSave(true)}>
-              Save & Publish to Public Site
+            <Button 
+              variant="outline" 
+              onClick={() => handleSave(false)}
+              disabled={isLoading}
+            >
+              {isLoading ? 'Saving...' : 'Save Draft'}
             </Button>
           </div>
         </div>

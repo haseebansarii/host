@@ -20,8 +20,10 @@ export interface Activity {
   id: number;
   title: string;
   description: string;
-  startTime: string;
-  endTime: string;
+  startTime?: string;
+  endTime?: string;
+  imageUrl?: string;
+  imageFile?: File;
 }
 
 export interface Photo {
@@ -39,6 +41,7 @@ export interface ItineraryDay {
   date: Date;
   activities: Activity[];
   photos: Photo[];
+  isSaved?: boolean;
 }
 
 export const useEventForm = () => {
@@ -280,7 +283,8 @@ export const useEventForm = () => {
       title: "",
       date: formData.startDate ? addDays(formData.startDate, itinerary.length) : new Date(),
       activities: [],
-      photos: []
+      photos: [],
+      isSaved: false
     };
     setItinerary([...itinerary, newDay]);
   };
@@ -289,9 +293,7 @@ export const useEventForm = () => {
     const newActivity: Activity = {
       id: Date.now(),
       title: "",
-      description: "",
-      startTime: "",
-      endTime: ""
+      description: ""
     };
 
     setItinerary(itinerary.map(day => 

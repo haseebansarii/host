@@ -45,9 +45,9 @@ const AdminDashboard = () => {
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
-            <div>
-              <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
-              <p className="text-muted-foreground">Manage customers, bookings, and payments</p>
+            <div className="text-left">
+              <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Admin Dashboard</h1>
+              <p className="text-muted-foreground text-left">Manage customers, bookings, and payments</p>
             </div>
             
             {/* Active search functionality */}
@@ -71,12 +71,12 @@ const AdminDashboard = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Link to="/admin/customers">
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
-                  <CardContent className="p-6">
+                  <CardContent className="p-6 text-left">
                     <div className="flex items-center space-x-4">
                       <Users className="w-8 h-8 text-white" />
-                      <div>
-                        <h3 className="text-xl font-semibold text-foreground">Customer Management</h3>
-                        <p className="text-muted-foreground">View and manage customer profiles</p>
+                      <div className="text-left">
+                        <h3 className="text-xl font-semibold text-foreground text-left">Customer Management</h3>
+                        <p className="text-muted-foreground text-left">View and manage customer profiles</p>
                       </div>
                     </div>
                   </CardContent>
@@ -85,12 +85,12 @@ const AdminDashboard = () => {
 
               <Link to="/admin/event-management">
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
-                  <CardContent className="p-6">
+                  <CardContent className="p-6 text-left">
                     <div className="flex items-center space-x-4">
                       <ListChecks className="w-8 h-8 text-white" />
-                      <div>
-                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
-                        <p className="text-muted-foreground">Create and manage events with itineraries</p>
+                      <div className="text-left">
+                        <h3 className="text-xl font-semibold text-foreground text-left">Event Management</h3>
+                        <p className="text-muted-foreground text-left">Create and manage events with itineraries</p>
                       </div>
                     </div>
                   </CardContent>

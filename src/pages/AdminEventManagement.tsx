@@ -11,6 +11,7 @@ import EventFormDialog from "@/components/admin/EventFormDialog";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { formatDateAustralian } from "@/utils/dateFormat";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,17 +29,6 @@ const AdminEventManagement = () => {
   const [deletingEventId, setDeletingEventId] = useState(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
-                   day === 2 || day === 22 ? 'nd' : 
-                   day === 3 || day === 23 ? 'rd' : 'th';
-    const month = date.toLocaleString('en-AU', { month: 'long' });
-    const year = date.getFullYear();
-    return `${day}${suffix} ${month}, ${year}`;
-  };
 
   // Fetch events from Supabase
   const { data: events = [], isLoading } = useQuery({
@@ -130,16 +120,16 @@ const AdminEventManagement = () => {
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
-            <div className="flex items-center">
+            <div className="flex items-center text-left">
               <Link to="/admin" className="mr-4">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back to Dashboard
                 </Button>
               </Link>
-              <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">Event Management</h1>
-                <p className="text-muted-foreground">Create and manage paranormal events with detailed itineraries</p>
+              <div className="text-left">
+                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Event Management</h1>
+                <p className="text-muted-foreground text-left">Create and manage paranormal events with detailed itineraries</p>
               </div>
             </div>
             
@@ -166,7 +156,7 @@ const AdminEventManagement = () => {
             
             <TabsContent value="drafts" className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-semibold">Draft Events</h2>
+                <h2 className="text-2xl font-semibold text-left">Draft Events</h2>
                 <p className="text-muted-foreground">{events.length} draft{events.length !== 1 ? 's' : ''}</p>
               </div>
               
@@ -176,7 +166,7 @@ const AdminEventManagement = () => {
                     <Card key={event.id} className="bg-card border-border">
                       <CardHeader>
                         <div className="flex items-center justify-between">
-                          <CardTitle className="text-xl text-foreground flex items-center">
+                          <CardTitle className="text-xl text-foreground flex items-center text-left">
                             <Calendar className="w-5 h-5 mr-2" />
                             {event.title}
                           </CardTitle>
@@ -198,7 +188,7 @@ const AdminEventManagement = () => {
                             </Button>
                             <Button 
                               size="sm" 
-                              variant="outline"
+                              variant="ghost"
                               className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
                               onClick={() => handleDeleteEvent(event.id)}
                             >
@@ -208,28 +198,28 @@ const AdminEventManagement = () => {
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-4">
-                        <div className="grid md:grid-cols-3 gap-4 text-sm">
-                          <div>
-                            <p className="text-muted-foreground">Start Date</p>
-                            <p className="text-foreground">
-                              {event.start_date ? formatDate(event.start_date) : 'Not set'}
+                        <div className="grid md:grid-cols-3 gap-4 text-sm text-left">
+                          <div className="text-left">
+                            <p className="text-muted-foreground text-left">Start Date</p>
+                            <p className="text-foreground text-left">
+                              {event.start_date ? formatDateAustralian(event.start_date) : 'Not set'}
                             </p>
                           </div>
-                          <div>
-                            <p className="text-muted-foreground">End Date</p>
-                            <p className="text-foreground">
-                              {event.end_date ? formatDate(event.end_date) : 'Not set'}
+                          <div className="text-left">
+                            <p className="text-muted-foreground text-left">End Date</p>
+                            <p className="text-foreground text-left">
+                              {event.end_date ? formatDateAustralian(event.end_date) : 'Not set'}
                             </p>
                           </div>
-                          <div>
-                            <p className="text-muted-foreground">Location</p>
-                            <p className="text-foreground">{event.location || 'Not specified'}</p>
+                          <div className="text-left">
+                            <p className="text-muted-foreground text-left">Location</p>
+                            <p className="text-foreground text-left">{event.location || 'Not specified'}</p>
                           </div>
                         </div>
                         {event.description && (
-                          <div className="pt-2 border-t">
-                            <p className="text-sm text-muted-foreground">Description</p>
-                            <p className="text-sm text-foreground mt-1">{event.description}</p>
+                          <div className="pt-2 border-t text-left">
+                            <p className="text-sm text-muted-foreground text-left">Description</p>
+                            <p className="text-sm text-foreground mt-1 text-left">{event.description}</p>
                           </div>
                         )}
                       </CardContent>
@@ -246,7 +236,7 @@ const AdminEventManagement = () => {
             
             <TabsContent value="published" className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-semibold">Published Events</h2>
+                <h2 className="text-2xl font-semibold text-left">Published Events</h2>
                 <p className="text-muted-foreground">0 published events</p>
               </div>
               <div className="text-center py-12 text-muted-foreground">
