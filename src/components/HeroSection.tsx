@@ -28,29 +28,8 @@ const HeroSection = () => {
       </section>
       
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
-        {/* Full-width banner positioned higher to align with sidebar text */}
-        <div className="absolute inset-0 flex items-center justify-center z-10" style={{ marginTop: '-200px' }}>
-          <div 
-            style={{ backgroundColor: '#403514' }} 
-            className="w-screen h-[160px] flex items-center justify-center relative overflow-hidden"
-          >
-            <div className="max-w-4xl mx-auto text-center relative z-10 px-4">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up" style={{
-                color: '#E7B008'
-              }}>
-                Paranormal Holiday
-              </h1>
-              <p style={{
-                color: '#E7B008'
-              }} className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
-                Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Button positioned below the banner with proper spacing */}
-        <div className="relative z-20 mt-[80px] space-y-4 animate-fade-in-up animate-delay-400">
+        {/* Button positioned in center */}
+        <div className="relative z-20 space-y-4 animate-fade-in-up animate-delay-400">
           <Button 
             size="lg" 
             className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 

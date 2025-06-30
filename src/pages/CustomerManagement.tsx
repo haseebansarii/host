@@ -112,13 +112,21 @@ const CustomerManagement = () => {
     }
   };
 
-  const handleViewEventDetails = (eventId) => {
-    // Navigate to event details page
-    console.log("Viewing event details for:", eventId);
+  const handleViewProfile = (customerId) => {
+    // Navigate to customer profile page
     toast({
-      title: "Event Details",
-      description: "Opening event details...",
+      title: "View Profile",
+      description: `Opening profile for customer ${customerId}...`,
     });
+    // For now, just show a toast - in a real app this would navigate to the profile page
+  };
+
+  const handleEmailReceipt = (customer) => {
+    toast({
+      title: "Email Receipt",
+      description: `Sending receipt to ${customer.email}...`,
+    });
+    // In a real app, this would trigger email sending functionality
   };
 
   return (
@@ -136,8 +144,8 @@ const CustomerManagement = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">Customer Management</h1>
-                <p className="text-muted-foreground">Manage all customer accounts and details</p>
+                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Customer Management</h1>
+                <p className="text-muted-foreground text-left">Manage all customer accounts and details</p>
               </div>
             </div>
             
@@ -171,7 +179,7 @@ const CustomerManagement = () => {
               <Card key={customer.id} className="bg-card border-border hover:bg-muted/30 transition-colors">
                 <CardHeader className="pb-3">
                   <div className="flex items-center justify-between">
-                    <CardTitle className="text-lg text-foreground flex items-center">
+                    <CardTitle className="text-lg text-foreground flex items-center text-left">
                       <Users className="w-4 h-4 mr-2" />
                       {customer.name}
                     </CardTitle>
@@ -197,16 +205,18 @@ const CustomerManagement = () => {
                       >
                         <Edit className="w-4 h-4" />
                       </Button>
-                      <Link to={`/admin/customer/${customer.id}`}>
-                        <Button size="sm" variant="outline">
-                          <Eye className="w-4 h-4" />
-                        </Button>
-                      </Link>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleViewProfile(customer.id)}
+                      >
+                        <Eye className="w-4 h-4" />
+                      </Button>
                     </div>
                   </div>
                 </CardHeader>
                 <CardContent className="pt-0 space-y-3">
-                  <div className="grid md:grid-cols-4 gap-3 text-sm">
+                  <div className="grid md:grid-cols-4 gap-3 text-sm text-left">
                     <div>
                       <p className="text-muted-foreground text-xs">Contact</p>
                       <p className="text-foreground truncate">{customer.email}</p>
@@ -225,7 +235,7 @@ const CustomerManagement = () => {
                       <p className="text-foreground">{customer.lastActivity}</p>
                     </div>
                   </div>
-                  <div>
+                  <div className="text-left">
                     <p className="text-muted-foreground text-xs mb-2">Event History</p>
                     <div className="flex flex-wrap gap-2">
                       {customer.eventHistory.map((event) => (
@@ -237,13 +247,25 @@ const CustomerManagement = () => {
                             size="sm" 
                             variant="ghost" 
                             className="h-6 px-2 text-xs"
-                            onClick={() => handleViewEventDetails(event.id)}
+                            onClick={() => handleViewProfile(customer.id)}
                           >
                             View Details
                           </Button>
                         </div>
                       ))}
                     </div>
+                  </div>
+                  <div className="flex justify-between items-center pt-4 border-t">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Total Events: {customer.events}</p>
+                      <p className="text-sm text-muted-foreground">Total Spent: ${customer.totalSpent}</p>
+                    </div>
+                    <Button 
+                      variant="outline"
+                      onClick={() => handleEmailReceipt(customer)}
+                    >
+                      Email Receipt
+                    </Button>
                   </div>
                 </CardContent>
               </Card>

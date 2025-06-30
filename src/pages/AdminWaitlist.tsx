@@ -1,3 +1,4 @@
+
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -7,11 +8,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Search, Users, Mail, Phone, Calendar, FileText, Save, Edit3 } from "lucide-react";
+import { ArrowLeft, Search, Users, Mail, Phone, Calendar, FileText, Save, Edit3, Copy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+
 interface WaitlistEntry {
   id: string;
   created_at: string;
@@ -22,28 +24,26 @@ interface WaitlistEntry {
   notes: string | null;
   admin_notes: string | null;
 }
+
 const AdminWaitlist = () => {
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
   const [waitlistEntries, setWaitlistEntries] = useState<WaitlistEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [editingNotes, setEditingNotes] = useState<{
-    id: string;
-    notes: string;
-  } | null>(null);
+  const [editingNotes, setEditingNotes] = useState<{ id: string; notes: string; } | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   useEffect(() => {
     fetchWaitlistEntries();
   }, []);
+
   const fetchWaitlistEntries = async () => {
     try {
-      const {
-        data,
-        error
-      } = await supabase.from('waitlist_submissions').select('*').order('created_at', {
-        ascending: false
-      });
+      const { data, error } = await supabase
+        .from('waitlist_submissions')
+        .select('*')
+        .order('created_at', { ascending: false });
+
       if (error) throw error;
       setWaitlistEntries(data || []);
     } catch (error) {
@@ -52,21 +52,31 @@ const AdminWaitlist = () => {
       setLoading(false);
     }
   };
-  const filteredEntries = waitlistEntries.filter(entry => entry.full_name.toLowerCase().includes(searchTerm.toLowerCase()) || entry.email.toLowerCase().includes(searchTerm.toLowerCase()) || entry.event_name.toLowerCase().includes(searchTerm.toLowerCase()));
+
+  const filteredEntries = waitlistEntries.filter(entry =>
+    entry.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    entry.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    entry.event_name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   const handleSaveNotes = async () => {
     if (!editingNotes) return;
+
     try {
-      const {
-        error
-      } = await supabase.from('waitlist_submissions').update({
-        admin_notes: editingNotes.notes
-      }).eq('id', editingNotes.id);
+      const { error } = await supabase
+        .from('waitlist_submissions')
+        .update({ admin_notes: editingNotes.notes })
+        .eq('id', editingNotes.id);
+
       if (error) throw error;
+
       toast({
         title: "Success",
         description: "Notes saved successfully."
       });
+
       setEditingNotes(null);
+      setIsDialogOpen(false);
       fetchWaitlistEntries();
     } catch (error) {
       console.error('Error saving notes:', error);
@@ -77,22 +87,50 @@ const AdminWaitlist = () => {
       });
     }
   };
+
+  const handleCancelNotes = () => {
+    setEditingNotes(null);
+    setIsDialogOpen(false);
+  };
+
+  const copyEmailToClipboard = async (email: string) => {
+    try {
+      await navigator.clipboard.writeText(email);
+      toast({
+        title: "Email Copied",
+        description: `${email} has been copied to your clipboard.`
+      });
+    } catch (error) {
+      toast({
+        title: "Copy Failed",
+        description: "Unable to copy email to clipboard."
+      });
+    }
+  };
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
     return date.toLocaleDateString('en-AU', {
       day: 'numeric',
       month: 'long',
       year: 'numeric'
     }).replace(/\d+/, `${day}${suffix}`);
   };
+
   if (loading) {
-    return <div className="min-h-screen bg-background flex items-center justify-center">
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Loading...</div>
-      </div>;
+      </div>
+    );
   }
-  return <div className="min-h-screen bg-background text-foreground">
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -112,7 +150,12 @@ const AdminWaitlist = () => {
             </div>
             
             <div className="flex items-center space-x-2">
-              <Input placeholder="Search waitlist entries..." className="w-full sm:w-64" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+              <Input 
+                placeholder="Search waitlist entries..." 
+                className="w-full sm:w-64"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
               <Button size="sm" variant="outline">
                 <Search className="w-4 h-4" />
               </Button>
@@ -127,42 +170,58 @@ const AdminWaitlist = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {filteredEntries.length === 0 ? <div className="text-center py-12">
+              {filteredEntries.length === 0 ? (
+                <div className="text-center py-12">
                   <Users className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                   <h3 className="text-xl font-semibold mb-2">No Waitlist Entries Found</h3>
                   <p className="text-muted-foreground">
                     {searchTerm ? 'No entries match your search criteria.' : 'No one has joined the waitlist yet.'}
                   </p>
-                </div> : <div className="overflow-x-auto">
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow>
                         <TableHead>Guest Details</TableHead>
-                        <TableHead>Event Interest</TableHead>
+                        <TableHead className="text-left">Event Interest</TableHead>
                         <TableHead>Submission Date</TableHead>
                         <TableHead>Guest Notes</TableHead>
                         <TableHead>Admin Notes</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredEntries.map(entry => <TableRow key={entry.id}>
+                      {filteredEntries.map((entry) => (
+                        <TableRow key={entry.id}>
                           <TableCell>
                             <div className="space-y-1">
                               <p className="font-medium text-left">{entry.full_name}</p>
-                              <p className="text-sm text-muted-foreground flex items-center">
+                              <div className="flex items-center text-sm text-muted-foreground">
                                 <Mail className="w-3 h-3 mr-1" />
-                                {entry.email}
-                              </p>
-                              {entry.phone && <p className="text-sm text-muted-foreground flex items-center">
+                                <span className="mr-2">{entry.email}</span>
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  className="h-6 w-6 p-0"
+                                  onClick={() => copyEmailToClipboard(entry.email)}
+                                >
+                                  <Copy className="w-3 h-3" />
+                                </Button>
+                              </div>
+                              {entry.phone && (
+                                <p className="text-sm text-muted-foreground flex items-center">
                                   <Phone className="w-3 h-3 mr-1" />
                                   {entry.phone}
-                                </p>}
+                                </p>
+                              )}
                             </div>
                           </TableCell>
                           <TableCell>
-                            <Badge variant="outline">
-                              {entry.event_name}
-                            </Badge>
+                            <div className="text-left">
+                              <Badge variant="outline">
+                                {entry.event_name}
+                              </Badge>
+                            </div>
                           </TableCell>
                           <TableCell>
                             <p className="flex items-center text-sm">
@@ -178,12 +237,20 @@ const AdminWaitlist = () => {
                           <TableCell>
                             <div className="flex items-center space-x-2">
                               {entry.admin_notes && <FileText className="w-4 h-4 text-blue-500" />}
-                              <Dialog>
+                              <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                                 <DialogTrigger asChild>
-                                  <Button size="sm" variant="outline" onClick={() => setEditingNotes({
-                              id: entry.id,
-                              notes: entry.admin_notes || ''
-                            })} className="text-left">
+                                  <Button 
+                                    size="sm" 
+                                    variant="outline" 
+                                    onClick={() => {
+                                      setEditingNotes({
+                                        id: entry.id,
+                                        notes: entry.admin_notes || ''
+                                      });
+                                      setIsDialogOpen(true);
+                                    }}
+                                    className="text-left"
+                                  >
                                     <Edit3 className="w-4 h-4 mr-1" />
                                     {entry.admin_notes ? 'Edit' : 'Add'} Notes
                                   </Button>
@@ -193,15 +260,27 @@ const AdminWaitlist = () => {
                                     <DialogTitle>Admin Notes - {entry.full_name}</DialogTitle>
                                   </DialogHeader>
                                   <div className="space-y-4">
+                                    {entry.admin_notes && (
+                                      <div>
+                                        <label className="text-sm font-medium">Current Notes:</label>
+                                        <div className="p-3 bg-muted rounded-md text-sm">
+                                          {entry.admin_notes}
+                                        </div>
+                                      </div>
+                                    )}
                                     <div>
                                       <label className="text-sm font-medium">Notes for {entry.full_name}</label>
-                                      <Textarea value={editingNotes?.notes || ''} onChange={e => setEditingNotes(prev => prev ? {
-                                  ...prev,
-                                  notes: e.target.value
-                                } : null)} placeholder="Add notes about follow-up calls, special requests, etc..." rows={4} />
+                                      <Textarea
+                                        value={editingNotes?.notes || ''}
+                                        onChange={(e) => setEditingNotes(prev => 
+                                          prev ? { ...prev, notes: e.target.value } : null
+                                        )}
+                                        placeholder="Add notes about follow-up calls, special requests, etc..."
+                                        rows={4}
+                                      />
                                     </div>
                                     <div className="flex justify-end space-x-2">
-                                      <Button variant="outline" onClick={() => setEditingNotes(null)}>
+                                      <Button variant="outline" onClick={handleCancelNotes}>
                                         Cancel
                                       </Button>
                                       <Button onClick={handleSaveNotes}>
@@ -214,16 +293,20 @@ const AdminWaitlist = () => {
                               </Dialog>
                             </div>
                           </TableCell>
-                        </TableRow>)}
+                        </TableRow>
+                      ))}
                     </TableBody>
                   </Table>
-                </div>}
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
       </div>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default AdminWaitlist;
