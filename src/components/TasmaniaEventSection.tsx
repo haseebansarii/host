@@ -77,7 +77,7 @@ const TasmaniaEventSection = () => {
         <div className="bg-card border border-border rounded-lg p-8 text-center">
           <div className="mb-6">
             <p className="text-3xl font-bold text-foreground mb-2">Coming Soon</p>
-            <p className="text-muted-foreground">Registration will open in early 2025</p>
+            <p className="text-muted-foreground">Registration will open in mid 2025</p>
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
