@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
+import LearnMoreModal from "./LearnMoreModal";
 
 const USAEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+  const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -97,7 +99,7 @@ const USAEventSection = () => {
             <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white" onClick={() => setShowWaitlistModal(true)}>
               Express Interest
             </Button>
-            <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white">
+            <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white" onClick={() => setShowLearnMoreModal(true)}>
               View Locations
             </Button>
           </div>
@@ -105,6 +107,7 @@ const USAEventSection = () => {
       </div>
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="American Haunted Road Trip" />
+      <LearnMoreModal isOpen={showLearnMoreModal} onClose={() => setShowLearnMoreModal(false)} eventType="usa" />
     </section>
   );
 };

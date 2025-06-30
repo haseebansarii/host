@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
+import LearnMoreModal from "./LearnMoreModal";
 
 const TasmaniaEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+  const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -36,10 +38,10 @@ const TasmaniaEventSection = () => {
           {/* Left Column - Single Image */}
           <div className="relative order-2 md:order-1">
             <img 
-              src="/lovable-uploads/7d3cdaad-8ce7-4a65-8436-2e2ed42a4757.png" 
+              src="/lovable-uploads/dc6830c2-673d-44ae-babf-9420c6ef35f3.png" 
               alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
               className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
-              style={{ imageRendering: 'crisp-edges' }}
+              style={{ imageRendering: 'auto' }}
             />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
             <div className="absolute bottom-4 left-4 text-white pointer-events-none text-left">
@@ -102,7 +104,7 @@ const TasmaniaEventSection = () => {
             <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white" onClick={() => setShowWaitlistModal(true)}>
               Join Waitlist
             </Button>
-            <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white">
+            <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white" onClick={() => setShowLearnMoreModal(true)}>
               Learn More
             </Button>
           </div>
@@ -110,6 +112,7 @@ const TasmaniaEventSection = () => {
       </div>
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="Tasmania Paranormal Getaway" />
+      <LearnMoreModal isOpen={showLearnMoreModal} onClose={() => setShowLearnMoreModal(false)} eventType="tasmania" />
     </section>
   );
 };

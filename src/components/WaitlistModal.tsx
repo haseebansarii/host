@@ -81,7 +81,12 @@ const WaitlistModal = ({ isOpen, onClose, eventName }: WaitlistModalProps) => {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Join Waitlist - {eventName}</DialogTitle>
+          <DialogTitle className="text-center">
+            <div className="space-y-1">
+              <div>Join Waitlist</div>
+              <div className="text-sm font-normal">{eventName}</div>
+            </div>
+          </DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -131,7 +136,12 @@ const WaitlistModal = ({ isOpen, onClose, eventName }: WaitlistModalProps) => {
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting} className="flex-1">
+            <Button 
+              type="submit" 
+              disabled={isSubmitting} 
+              className="flex-1 text-[#F5C938]"
+              style={{ backgroundColor: '#6B572A' }}
+            >
               {isSubmitting ? "Adding..." : "Join Waitlist"}
             </Button>
           </div>

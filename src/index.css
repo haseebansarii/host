@@ -163,15 +163,18 @@
   }
 }
 
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
+@keyframes mistFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.2;
   }
-  50% {
-    transform: translateX(0%);
+  33% {
+    transform: translate(30px, -20px) scale(1.1);
+    opacity: 0.15;
   }
-  100% {
-    transform: translateX(100%);
+  66% {
+    transform: translate(-20px, 10px) scale(0.9);
+    opacity: 0.25;
   }
 }
 
