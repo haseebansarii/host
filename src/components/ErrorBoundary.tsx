@@ -2,7 +2,7 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Shield } from 'lucide-react';
 
 interface Props {
   children: ReactNode;
@@ -30,6 +30,11 @@ class ErrorBoundary extends Component<Props, State> {
     window.location.reload();
   };
 
+  private handleSafeMode = () => {
+    // Navigate to a safe mode version without auth
+    window.location.href = '/?safe=true';
+  };
+
   public render() {
     if (this.state.hasError) {
       return (
@@ -43,7 +48,7 @@ class ErrorBoundary extends Component<Props, State> {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-sm text-muted-foreground text-center">
-                The application encountered an unexpected error. This is likely due to a recent update.
+                The application encountered an unexpected error. This might be due to authentication issues or recent updates.
               </p>
               {this.state.error && (
                 <details className="text-xs bg-muted p-2 rounded">
@@ -57,6 +62,14 @@ class ErrorBoundary extends Component<Props, State> {
                 <Button onClick={this.handleReload} className="w-full">
                   <RefreshCw className="w-4 h-4 mr-2" />
                   Reload Application
+                </Button>
+                <Button 
+                  variant="outline" 
+                  onClick={this.handleSafeMode} 
+                  className="w-full"
+                >
+                  <Shield className="w-4 h-4 mr-2" />
+                  Try Safe Mode
                 </Button>
                 <Button 
                   variant="outline" 

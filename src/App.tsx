@@ -57,17 +57,42 @@ const queryClient = new QueryClient({
 function AppContent() {
   const { loading } = useAuth();
   const [isInitialized, setIsInitialized] = useState(false);
+  const [isSafeMode, setIsSafeMode] = useState(false);
 
   useEffect(() => {
-    // Add a small delay to ensure all providers are ready
+    // Check for safe mode parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('safe') === 'true') {
+      setIsSafeMode(true);
+      console.log('Running in safe mode');
+    }
+
+    // Reduce initialization delay and add timeout protection
     const timer = setTimeout(() => {
       setIsInitialized(true);
-    }, 100);
+    }, 50);
 
-    return () => clearTimeout(timer);
-  }, []);
+    // Failsafe timeout to prevent infinite loading
+    const failsafeTimer = setTimeout(() => {
+      if (!isInitialized) {
+        console.warn('Initialization timeout, forcing app to load');
+        setIsInitialized(true);
+      }
+    }, 5000);
 
-  if (loading || !isInitialized) {
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(failsafeTimer);
+    };
+  }, [isInitialized]);
+
+  // In safe mode, skip auth loading
+  if (isSafeMode && !isInitialized) {
+    return <LoadingFallback message="Starting in safe mode..." />;
+  }
+
+  // Normal mode - wait for auth unless taking too long
+  if (!isSafeMode && (loading || !isInitialized)) {
     return <LoadingFallback message="Initializing application..." />;
   }
 

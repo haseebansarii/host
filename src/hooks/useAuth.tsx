@@ -32,45 +32,72 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
 
+  // Function to fetch user profile (separate from auth state handler)
+  const fetchUserProfile = async (userId: string) => {
+    try {
+      const { data: profileData, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .single();
+      
+      if (error) {
+        console.error('Error fetching profile:', error);
+      } else {
+        setProfile(profileData);
+        setIsAdmin(!!profileData?.is_admin);
+      }
+    } catch (err) {
+      console.error('Profile fetch error:', err);
+    }
+  };
+
   useEffect(() => {
     let isMounted = true;
+    let timeoutId: NodeJS.Timeout;
 
     const initializeAuth = async () => {
       try {
-        // Set up auth state listener
+        console.log('Initializing auth...');
+        
+        // Set up timeout protection (10 seconds)
+        timeoutId = setTimeout(() => {
+          if (isMounted && loading) {
+            console.warn('Auth initialization timeout, proceeding without auth');
+            setLoading(false);
+          }
+        }, 10000);
+
+        // Set up auth state listener FIRST
         const { data: { subscription } } = supabase.auth.onAuthStateChange(
-          async (event, session) => {
+          (event, session) => {
             if (!isMounted) return;
             
             console.log('Auth state changed:', event, session?.user?.email);
+            
+            // Update state synchronously to prevent deadlock
             setSession(session);
             setUser(session?.user ?? null);
             
             if (session?.user) {
-              // Fetch user profile with error handling
-              try {
-                const { data: profileData, error } = await supabase
-                  .from('profiles')
-                  .select('*')
-                  .eq('id', session.user.id)
-                  .single();
-                
-                if (error) {
-                  console.error('Error fetching profile:', error);
-                  // Don't throw, just continue with null profile
-                } else {
-                  setProfile(profileData);
-                  setIsAdmin(!!profileData?.is_admin);
+              // Defer profile fetching to prevent deadlock
+              setTimeout(() => {
+                if (isMounted) {
+                  fetchUserProfile(session.user.id);
                 }
-              } catch (err) {
-                console.error('Profile fetch error:', err);
-              }
+              }, 0);
             } else {
               setProfile(null);
               setIsAdmin(false);
             }
             
+            // Always set loading to false synchronously
             setLoading(false);
+            
+            // Clear timeout since auth is working
+            if (timeoutId) {
+              clearTimeout(timeoutId);
+            }
           }
         );
 
@@ -79,35 +106,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         
         if (error) {
           console.error('Error getting session:', error);
-          setLoading(false);
+          if (isMounted) {
+            setLoading(false);
+          }
           return;
         }
 
         if (!isMounted) return;
 
+        // Update state synchronously
         setSession(session);
         setUser(session?.user ?? null);
         
         if (session?.user) {
-          try {
-            const { data: profileData, error: profileError } = await supabase
-              .from('profiles')
-              .select('*')
-              .eq('id', session.user.id)
-              .single();
-            
-            if (profileError) {
-              console.error('Error fetching initial profile:', profileError);
-            } else {
-              setProfile(profileData);
-              setIsAdmin(!!profileData?.is_admin);
+          // Defer profile fetching
+          setTimeout(() => {
+            if (isMounted) {
+              fetchUserProfile(session.user.id);
             }
-          } catch (err) {
-            console.error('Initial profile fetch error:', err);
-          }
+          }, 0);
         }
         
-        setLoading(false);
+        // Set loading to false if no session
+        if (!session) {
+          setLoading(false);
+        }
 
         return () => {
           subscription.unsubscribe();
@@ -124,6 +147,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => {
       isMounted = false;
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
     };
   }, []);
 
