@@ -1,7 +1,22 @@
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Users } from "lucide-react";
+import { Calendar, MapPin, Moon } from "lucide-react";
+import WaitlistModal from "./WaitlistModal";
+import EventImageCarousel from "./EventImageCarousel";
+
 const USAEventSection = () => {
-  return <section className="py-16 px-6 bg-muted/20">
+  const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+  
+  // Sample images for USA event
+  const usaImages = [
+    "/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png",
+    "/lovable-uploads/65276865-9bdf-4c95-83f9-909bbcea53cb.png",
+    "/lovable-uploads/fa16fee3-8ff4-4e74-87de-a8cdf31b6d76.png"
+  ];
+
+  return (
+    <section className="py-16 px-6 bg-muted/20">
       <div className="max-w-6xl mx-auto">
         {/* Event Header */}
         <div className="text-center mb-12">
@@ -10,20 +25,26 @@ const USAEventSection = () => {
             <span className="text-sm font-medium text-[#403514]">United States</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            American Haunted History Tour
+            American Haunted Road Trip
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">Explore America's most legendary haunted destinations on this journey through the country's darkest paranormal hotspots.</p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Explore America's most legendary haunted destinations on this journey through the country's darkest paranormal hotspots.
+          </p>
         </div>
 
         {/* Event Details Grid */}
         <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Left Column - Image */}
+          {/* Left Column - Image Carousel */}
           <div className="relative order-2 md:order-1">
-            <img src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png" alt="American Haunted Location" className="w-full h-[400px] object-cover rounded-lg shadow-lg" />
-            <div className="absolute inset-0 bg-black/20 rounded-lg"></div>
-            <div className="absolute bottom-4 left-4 text-white">
+            <EventImageCarousel 
+              images={usaImages}
+              eventName="American Haunted Road Trip"
+              className="w-full h-[400px] shadow-lg"
+            />
+            <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
+            <div className="absolute bottom-4 left-4 text-white pointer-events-none">
               <p className="text-sm font-medium">Alcatraz Prison</p>
-              <p className="text-xs opacity-80">Philadelphia's most haunted prison</p>
+              <p className="text-xs opacity-80">San Francisco's most haunted prison</p>
             </div>
           </div>
 
@@ -34,23 +55,23 @@ const USAEventSection = () => {
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Eastern State Penitentiary, Philadelphia
+                  USS Hornet (Overnight)
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Gettysburg Battlefield, Pennsylvania
+                  Old Washoe Club, Virginia City (Overnight)
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Waverly Hills Sanatorium, Kentucky
+                  Mizpah Hotel, Tonopah (2 nights)
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  The Stanley Hotel, Colorado
+                  Goldfield High School
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Alcatraz Island, San Francisco
+                  Alcatraz Prison, San Francisco
                 </li>
               </ul>
             </div>
@@ -62,7 +83,7 @@ const USAEventSection = () => {
                 <p className="text-xs text-muted-foreground">6th November, 2026</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 text-center">
-                <Users className="w-6 h-6 text-[#403514] mx-auto mb-2" />
+                <Moon className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Duration</p>
                 <p className="text-xs text-muted-foreground">12 Nights</p>
               </div>
@@ -78,7 +99,11 @@ const USAEventSection = () => {
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white">
+            <Button 
+              size="lg" 
+              className="bg-[#403514] hover:bg-[#403514]/90 text-white"
+              onClick={() => setShowWaitlistModal(true)}
+            >
               Express Interest
             </Button>
             <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white">
@@ -87,6 +112,14 @@ const USAEventSection = () => {
           </div>
         </div>
       </div>
-    </section>;
+
+      <WaitlistModal 
+        isOpen={showWaitlistModal}
+        onClose={() => setShowWaitlistModal(false)}
+        eventName="American Haunted Road Trip"
+      />
+    </section>
+  );
 };
+
 export default USAEventSection;

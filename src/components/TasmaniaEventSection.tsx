@@ -1,7 +1,22 @@
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Users, Clock } from "lucide-react";
+import { Calendar, MapPin, Moon } from "lucide-react";
+import WaitlistModal from "./WaitlistModal";
+import EventImageCarousel from "./EventImageCarousel";
+
 const TasmaniaEventSection = () => {
-  return <section className="py-16 px-6 bg-background">
+  const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+  
+  // Sample images for Tasmania event
+  const tasmaniaImages = [
+    "/lovable-uploads/d385394e-cea5-4a7f-bc0a-c0de71204322.png",
+    "/lovable-uploads/75bad374-f637-42a4-8e46-4c2586f5e6ef.png",
+    "/lovable-uploads/fa16fee3-8ff4-4e74-87de-a8cdf31b6d76.png"
+  ];
+
+  return (
+    <section className="py-16 px-6 bg-background">
       <div className="max-w-6xl mx-auto">
         {/* Event Header */}
         <div className="text-center mb-12">
@@ -27,23 +42,23 @@ const TasmaniaEventSection = () => {
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Port Arthur Historic Site night investigation
+                  Port Arthur Historic Site Ghost Tour
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Willow Court Asylum exploration
+                  Willow Court Asylum Investigation
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Cascades Female Factory ghost tour
+                  Richmond Jail Exploration
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Old Hobart Gaol paranormal investigation
+                  Paranormal Equipment & Workshop
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
-                  Professional paranormal equipment provided
+                  Celebration Group Dinner
                 </li>
               </ul>
             </div>
@@ -55,18 +70,22 @@ const TasmaniaEventSection = () => {
                 <p className="text-xs text-muted-foreground">12th February, 2025</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 text-center">
-                <Users className="w-6 h-6 text-[#403514] mx-auto mb-2" />
+                <Moon className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Duration</p>
                 <p className="text-xs text-muted-foreground">4 Nights</p>
               </div>
             </div>
           </div>
 
-          {/* Right Column - Image */}
+          {/* Right Column - Image Carousel */}
           <div className="relative">
-            <img src="/lovable-uploads/d385394e-cea5-4a7f-bc0a-c0de71204322.png" alt="Tasmania Paranormal Location" className="w-full h-[400px] object-cover rounded-lg shadow-lg" />
-            <div className="absolute inset-0 bg-black/20 rounded-lg"></div>
-            <div className="absolute bottom-4 left-4 text-white">
+            <EventImageCarousel 
+              images={tasmaniaImages}
+              eventName="Tasmania Paranormal Getaway"
+              className="w-full h-[400px] shadow-lg"
+            />
+            <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
+            <div className="absolute bottom-4 left-4 text-white pointer-events-none">
               <p className="text-sm font-medium">Port Arthur Historic Site</p>
               <p className="text-xs opacity-80">Tasman Peninsula</p>
             </div>
@@ -81,7 +100,11 @@ const TasmaniaEventSection = () => {
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white">
+            <Button 
+              size="lg" 
+              className="bg-[#403514] hover:bg-[#403514]/90 text-white"
+              onClick={() => setShowWaitlistModal(true)}
+            >
               Join Waitlist
             </Button>
             <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white">
@@ -90,6 +113,14 @@ const TasmaniaEventSection = () => {
           </div>
         </div>
       </div>
-    </section>;
+
+      <WaitlistModal 
+        isOpen={showWaitlistModal}
+        onClose={() => setShowWaitlistModal(false)}
+        eventName="Tasmania Paranormal Getaway"
+      />
+    </section>
+  );
 };
+
 export default TasmaniaEventSection;
