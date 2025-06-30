@@ -1,4 +1,3 @@
-
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +10,6 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { formatAustralianDate } from "@/utils/dateFormat";
-
 interface PaymentPlan {
   id: string;
   guest_name: string;
@@ -25,7 +23,6 @@ interface PaymentPlan {
   status: string;
   notes: string | null;
 }
-
 interface PaymentEntry {
   id: string;
   amount: number;
@@ -34,10 +31,13 @@ interface PaymentEntry {
   notes: string | null;
   status: string;
 }
-
 const AdminManagePaymentPlan = () => {
-  const { id } = useParams();
-  const { toast } = useToast();
+  const {
+    id
+  } = useParams();
+  const {
+    toast
+  } = useToast();
   const [paymentPlan, setPaymentPlan] = useState<PaymentPlan | null>(null);
   const [paymentEntries, setPaymentEntries] = useState<PaymentEntry[]>([]);
   const [newPayment, setNewPayment] = useState({
@@ -48,22 +48,18 @@ const AdminManagePaymentPlan = () => {
   });
   const [planNotes, setPlanNotes] = useState('');
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     if (id) {
       fetchPaymentPlan();
       fetchPaymentEntries();
     }
   }, [id]);
-
   const fetchPaymentPlan = async () => {
     try {
-      const { data, error } = await supabase
-        .from('payment_plans')
-        .select('*')
-        .eq('id', id)
-        .single();
-
+      const {
+        data,
+        error
+      } = await supabase.from('payment_plans').select('*').eq('id', id).single();
       if (error) throw error;
       setPaymentPlan(data);
       setPlanNotes(data.notes || '');
@@ -72,71 +68,66 @@ const AdminManagePaymentPlan = () => {
       toast({
         title: "Error",
         description: "Failed to load payment plan details.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setLoading(false);
     }
   };
-
   const fetchPaymentEntries = async () => {
     try {
-      const { data, error } = await supabase
-        .from('payment_entries')
-        .select('*')
-        .eq('payment_plan_id', id)
-        .order('payment_date', { ascending: false });
-
+      const {
+        data,
+        error
+      } = await supabase.from('payment_entries').select('*').eq('payment_plan_id', id).order('payment_date', {
+        ascending: false
+      });
       if (error) throw error;
       setPaymentEntries(data || []);
     } catch (error) {
       console.error('Error fetching payment entries:', error);
     }
   };
-
   const addPaymentEntry = async () => {
     if (!newPayment.amount || !newPayment.payment_date) {
       toast({
         title: "Error",
         description: "Please fill in amount and payment date.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
-
     try {
-      const { error } = await supabase
-        .from('payment_entries')
-        .insert({
-          payment_plan_id: id,
-          amount: parseFloat(newPayment.amount),
-          payment_date: newPayment.payment_date,
-          payment_method: newPayment.payment_method,
-          notes: newPayment.notes || null,
-          status: 'completed'
-        });
-
+      const {
+        error
+      } = await supabase.from('payment_entries').insert({
+        payment_plan_id: id,
+        amount: parseFloat(newPayment.amount),
+        payment_date: newPayment.payment_date,
+        payment_method: newPayment.payment_method,
+        notes: newPayment.notes || null,
+        status: 'completed'
+      });
       if (error) throw error;
 
       // Update payment plan amounts
       const newAmountPaid = (paymentPlan?.amount_paid || 0) + parseFloat(newPayment.amount);
       const newAmountRemaining = (paymentPlan?.total_amount || 0) - newAmountPaid;
-
-      await supabase
-        .from('payment_plans')
-        .update({
-          amount_paid: newAmountPaid,
-          amount_remaining: newAmountRemaining,
-          status: newAmountRemaining <= 0 ? 'completed' : 'active'
-        })
-        .eq('id', id);
-
+      await supabase.from('payment_plans').update({
+        amount_paid: newAmountPaid,
+        amount_remaining: newAmountRemaining,
+        status: newAmountRemaining <= 0 ? 'completed' : 'active'
+      }).eq('id', id);
       toast({
         title: "Success",
-        description: "Payment entry added successfully.",
+        description: "Payment entry added successfully."
       });
-
-      setNewPayment({ amount: '', payment_date: '', payment_method: 'card', notes: '' });
+      setNewPayment({
+        amount: '',
+        payment_date: '',
+        payment_method: 'card',
+        notes: ''
+      });
       fetchPaymentPlan();
       fetchPaymentEntries();
     } catch (error) {
@@ -144,59 +135,48 @@ const AdminManagePaymentPlan = () => {
       toast({
         title: "Error",
         description: "Failed to add payment entry.",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const updatePlanNotes = async () => {
     try {
-      const { error } = await supabase
-        .from('payment_plans')
-        .update({ notes: planNotes })
-        .eq('id', id);
-
+      const {
+        error
+      } = await supabase.from('payment_plans').update({
+        notes: planNotes
+      }).eq('id', id);
       if (error) throw error;
-
       toast({
         title: "Success",
-        description: "Notes updated successfully.",
+        description: "Notes updated successfully."
       });
     } catch (error) {
       console.error('Error updating notes:', error);
       toast({
         title: "Error",
         description: "Failed to update notes.",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-AU', {
       style: 'currency',
       currency: 'AUD'
     }).format(amount);
   };
-
   if (loading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+    return <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Loading...</div>
-      </div>
-    );
+      </div>;
   }
-
   if (!paymentPlan) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+    return <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Payment plan not found</div>
-      </div>
-    );
+      </div>;
   }
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -225,51 +205,46 @@ const AdminManagePaymentPlan = () => {
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-muted-foreground text-sm">Guest Name</p>
-                    <p className="font-semibold">{paymentPlan.guest_name}</p>
+                    <p className="text-muted-foreground text-sm text-left">Guest Name</p>
+                    <p className="font-semibold text-left">{paymentPlan.guest_name}</p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Email</p>
-                    <p className="font-semibold">{paymentPlan.email}</p>
+                    <p className="text-muted-foreground text-sm text-left">Email</p>
+                    <p className="font-semibold text-left">{paymentPlan.email}</p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Total Amount</p>
-                    <p className="font-semibold">{formatCurrency(paymentPlan.total_amount)}</p>
+                    <p className="text-muted-foreground text-sm text-left">Total Amount</p>
+                    <p className="font-semibold text-left">{formatCurrency(paymentPlan.total_amount)}</p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Amount Paid</p>
-                    <p className="font-semibold text-green-500">{formatCurrency(paymentPlan.amount_paid)}</p>
+                    <p className="text-muted-foreground text-sm text-left">Amount Paid</p>
+                    <p className="font-semibold text-green-500 text-left">{formatCurrency(paymentPlan.amount_paid)}</p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Amount Remaining</p>
-                    <p className="font-semibold text-orange-500">
+                    <p className="text-muted-foreground text-sm text-left">Amount Remaining</p>
+                    <p className="font-semibold text-orange-500 text-left">
                       {paymentPlan.amount_remaining > 0 ? formatCurrency(paymentPlan.amount_remaining) : 'Paid in Full ✅'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Next Payment Due</p>
-                    <p className="font-semibold">
+                    <p className="text-muted-foreground text-sm text-left">Next Payment Due</p>
+                    <p className="font-semibold text-left">
                       {paymentPlan.next_payment_due ? formatAustralianDate(paymentPlan.next_payment_due) : 'N/A'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Payment Method</p>
-                    <p className="font-semibold capitalize">{paymentPlan.payment_method.replace('-', ' ')}</p>
+                    <p className="text-muted-foreground text-sm text-left">Payment Method</p>
+                    <p className="font-semibold capitalize text-left">{paymentPlan.payment_method.replace('-', ' ')}</p>
                   </div>
                   <div>
-                    <p className="text-muted-foreground text-sm">Status</p>
-                    <p className="font-semibold capitalize">{paymentPlan.status}</p>
+                    <p className="text-muted-foreground text-sm text-left">Status</p>
+                    <p className="font-semibold capitalize text-left">{paymentPlan.status}</p>
                   </div>
                 </div>
 
                 <div>
-                  <p className="text-muted-foreground text-sm mb-2">Plan Notes</p>
-                  <Textarea
-                    value={planNotes}
-                    onChange={(e) => setPlanNotes(e.target.value)}
-                    placeholder="Add notes about this payment plan..."
-                    rows={3}
-                  />
+                  <p className="text-muted-foreground text-sm mb-2 text-left">Plan Notes</p>
+                  <Textarea value={planNotes} onChange={e => setPlanNotes(e.target.value)} placeholder="Add notes about this payment plan..." rows={3} />
                   <Button onClick={updatePlanNotes} className="mt-2" size="sm">
                     <Save className="w-4 h-4 mr-2" />
                     Save Notes
@@ -286,28 +261,24 @@ const AdminManagePaymentPlan = () => {
               <CardContent className="space-y-4">
                 <div>
                   <label className="text-sm font-medium">Amount</label>
-                  <Input
-                    type="number"
-                    value={newPayment.amount}
-                    onChange={(e) => setNewPayment({...newPayment, amount: e.target.value})}
-                    placeholder="0.00"
-                  />
+                  <Input type="number" value={newPayment.amount} onChange={e => setNewPayment({
+                  ...newPayment,
+                  amount: e.target.value
+                })} placeholder="0.00" />
                 </div>
                 <div>
                   <label className="text-sm font-medium">Payment Date</label>
-                  <Input
-                    type="date"
-                    value={newPayment.payment_date}
-                    onChange={(e) => setNewPayment({...newPayment, payment_date: e.target.value})}
-                  />
+                  <Input type="date" value={newPayment.payment_date} onChange={e => setNewPayment({
+                  ...newPayment,
+                  payment_date: e.target.value
+                })} />
                 </div>
                 <div>
                   <label className="text-sm font-medium">Payment Method</label>
-                  <select 
-                    className="w-full p-2 border border-border rounded-md bg-background"
-                    value={newPayment.payment_method}
-                    onChange={(e) => setNewPayment({...newPayment, payment_method: e.target.value})}
-                  >
+                  <select className="w-full p-2 border border-border rounded-md bg-background" value={newPayment.payment_method} onChange={e => setNewPayment({
+                  ...newPayment,
+                  payment_method: e.target.value
+                })}>
                     <option value="card">Card</option>
                     <option value="bank-transfer">Bank Transfer</option>
                     <option value="cash">Cash</option>
@@ -315,12 +286,10 @@ const AdminManagePaymentPlan = () => {
                 </div>
                 <div>
                   <label className="text-sm font-medium">Notes</label>
-                  <Textarea
-                    value={newPayment.notes}
-                    onChange={(e) => setNewPayment({...newPayment, notes: e.target.value})}
-                    placeholder="Optional notes about this payment..."
-                    rows={2}
-                  />
+                  <Textarea value={newPayment.notes} onChange={e => setNewPayment({
+                  ...newPayment,
+                  notes: e.target.value
+                })} placeholder="Optional notes about this payment..." rows={2} />
                 </div>
                 <Button onClick={addPaymentEntry} className="w-full">
                   <Plus className="w-4 h-4 mr-2" />
@@ -336,12 +305,8 @@ const AdminManagePaymentPlan = () => {
               <CardTitle>Payment History</CardTitle>
             </CardHeader>
             <CardContent>
-              {paymentEntries.length === 0 ? (
-                <p className="text-muted-foreground text-center py-8">No payment entries yet.</p>
-              ) : (
-                <div className="space-y-4">
-                  {paymentEntries.map((entry) => (
-                    <div key={entry.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+              {paymentEntries.length === 0 ? <p className="text-muted-foreground text-center py-8">No payment entries yet.</p> : <div className="space-y-4">
+                  {paymentEntries.map(entry => <div key={entry.id} className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
                       <div className="flex items-center space-x-4">
                         <div className="p-2 bg-green-500/20 rounded-full">
                           <DollarSign className="w-4 h-4 text-green-500" />
@@ -351,26 +316,20 @@ const AdminManagePaymentPlan = () => {
                           <p className="text-sm text-muted-foreground">
                             {formatAustralianDate(entry.payment_date)} • {entry.payment_method}
                           </p>
-                          {entry.notes && (
-                            <p className="text-sm text-muted-foreground mt-1">{entry.notes}</p>
-                          )}
+                          {entry.notes && <p className="text-sm text-muted-foreground mt-1">{entry.notes}</p>}
                         </div>
                       </div>
                       <div className="text-sm text-green-500 font-medium capitalize">
                         {entry.status}
                       </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    </div>)}
+                </div>}
             </CardContent>
           </Card>
         </div>
       </div>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default AdminManagePaymentPlan;
