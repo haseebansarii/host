@@ -1,10 +1,11 @@
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Search } from "lucide-react";
-import { Navigate } from "react-router-dom";
+import { Search, Users, ListChecks } from "lucide-react";
+import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdminData } from "@/hooks/useAdminData";
 import AdminStats from "@/components/admin/AdminStats";
@@ -64,6 +65,38 @@ const AdminDashboard = () => {
           </div>
 
           <AdminStats />
+
+          {/* Large Action Buttons */}
+          <div className="mb-8 space-y-4">
+            <Link to="/admin/customers">
+              <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <Users className="w-8 h-8 text-blue-500" />
+                    <div>
+                      <h3 className="text-xl font-semibold text-foreground">Customer Management</h3>
+                      <p className="text-muted-foreground">View and manage customer profiles</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+
+            <Link to="/admin/event-management">
+              <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <ListChecks className="w-8 h-8 text-orange-500" />
+                    <div>
+                      <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
+                      <p className="text-muted-foreground">Create and manage events with itineraries</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          </div>
+
           <ManagementTools />
           <CustomerSearch 
             searchTerm={searchTerm}

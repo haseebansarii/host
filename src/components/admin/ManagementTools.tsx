@@ -2,28 +2,18 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
-  Users, 
   Calendar, 
   CreditCard, 
   ShoppingCart, 
   Package, 
   Settings,
-  UserCheck,
   CalendarCheck,
-  ListChecks,
   DollarSign
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ManagementTools = () => {
   const tools = [
-    {
-      title: "Customer Management",
-      description: "View and manage customer profiles",
-      icon: Users,
-      href: "/admin/customers",
-      color: "text-blue-500"
-    },
     {
       title: "Bookings",
       description: "Manage event bookings and reservations",
@@ -39,20 +29,6 @@ const ManagementTools = () => {
       color: "text-purple-500"
     },
     {
-      title: "Event Management",
-      description: "Create and manage events with itineraries",
-      icon: ListChecks,
-      href: "/admin/event-management",
-      color: "text-orange-500"
-    },
-    {
-      title: "Payment Plans",
-      description: "Manage payment plans and pricing",
-      icon: CreditCard,
-      href: "/admin/payment-plans",
-      color: "text-red-500"
-    },
-    {
       title: "Store Management",
       description: "Manage online store and products",
       icon: ShoppingCart,
@@ -65,20 +41,6 @@ const ManagementTools = () => {
       icon: Package,
       href: "/admin/merchandise",
       color: "text-pink-500"
-    },
-    {
-      title: "Waitlist",
-      description: "Manage event waitlists",
-      icon: UserCheck,
-      href: "/admin/waitlist",
-      color: "text-teal-500"
-    },
-    {
-      title: "Active Events",
-      description: "Monitor active events and registrations",
-      icon: CalendarCheck,
-      href: "/admin/active-events",
-      color: "text-amber-500"
     },
     {
       title: "Stripe Settings",
