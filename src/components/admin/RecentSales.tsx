@@ -1,8 +1,27 @@
 
 import { Card, CardContent } from "@/components/ui/card";
-import { CreditCard, ChevronUp, ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CreditCard, ChevronUp, ChevronDown, MoreVertical, Check, RefreshCw } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Payment } from "@/hooks/useAdminData";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useState } from "react";
 
 interface RecentSalesProps {
   payments: Payment[];
@@ -11,6 +30,8 @@ interface RecentSalesProps {
 }
 
 const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
+  const [fulfilledPayments, setFulfilledPayments] = useState<Set<string>>(new Set());
+
   const getSortIcon = (columnKey: string) => {
     if (sortConfig.key !== columnKey) {
       return <ChevronUp className="w-4 h-4 text-muted-foreground opacity-50" />;
@@ -18,6 +39,17 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
     return sortConfig.direction === 'asc' 
       ? <ChevronUp className="w-4 h-4 text-primary" />
       : <ChevronDown className="w-4 h-4 text-primary" />;
+  };
+
+  const handleMarkAsFulfilled = (paymentId: string) => {
+    setFulfilledPayments(prev => new Set([...prev, paymentId]));
+    console.log(`Marked payment ${paymentId} as fulfilled`);
+    // TODO: Update payment status in database
+  };
+
+  const handleIssueRefund = (paymentId: string, amount: number) => {
+    console.log(`Issuing refund for payment ${paymentId}, amount: $${amount}`);
+    // TODO: Implement actual refund logic
   };
 
   return (
@@ -87,34 +119,90 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                       {getSortIcon('status')}
                     </button>
                   </th>
+                  <th className="text-left p-4 text-muted-foreground text-sm w-12">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {payments.map((payment) => (
-                  <tr key={payment.id} className="border-b border-border hover:bg-muted/30">
-                    <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
-                    <td className="p-4 text-foreground">{payment.dateDisplay}</td>
-                    <td className="p-4">
-                      <Link 
-                        to={`/admin/customer/${payment.customerId}`}
-                        className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
-                      >
-                        {payment.customer}
-                      </Link>
-                    </td>
-                    <td className="p-4 text-muted-foreground text-sm">{payment.event}</td>
-                    <td className="p-4 text-foreground font-semibold">${payment.amount}</td>
-                    <td className="p-4">
-                      <span className={`px-2 py-1 rounded-full text-xs ${
-                        payment.status === 'Completed' 
-                          ? 'bg-green-500/20 text-green-500' 
-                          : 'bg-yellow/20 text-yellow'
-                      }`}>
-                        {payment.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                {payments.map((payment) => {
+                  const isFulfilled = fulfilledPayments.has(payment.id);
+                  return (
+                    <tr key={payment.id} className={`border-b border-border hover:bg-muted/30 ${isFulfilled ? 'opacity-50' : ''}`}>
+                      <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
+                      <td className="p-4 text-foreground">{payment.dateDisplay}</td>
+                      <td className="p-4">
+                        <Link 
+                          to={`/admin/customer/${payment.customerId}`}
+                          className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                        >
+                          {payment.customer}
+                        </Link>
+                      </td>
+                      <td className="p-4 text-muted-foreground text-sm">{payment.event}</td>
+                      <td className="p-4 text-foreground font-semibold">${payment.amount}</td>
+                      <td className="p-4">
+                        <span className={`px-2 py-1 rounded-full text-xs ${
+                          isFulfilled 
+                            ? 'bg-green-500/20 text-green-500'
+                            : payment.status === 'Completed' 
+                              ? 'bg-green-500/20 text-green-500' 
+                              : 'bg-yellow/20 text-yellow'
+                        }`}>
+                          {isFulfilled ? 'Fulfilled' : payment.status}
+                        </span>
+                      </td>
+                      <td className="p-4">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                              <MoreVertical className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuItem
+                              onClick={() => handleMarkAsFulfilled(payment.id)}
+                              disabled={isFulfilled}
+                              className="cursor-pointer"
+                            >
+                              <Check className="mr-2 h-4 w-4" />
+                              {isFulfilled ? 'Already Fulfilled' : 'Mark as Fulfilled'}
+                            </DropdownMenuItem>
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <DropdownMenuItem
+                                  onSelect={(e) => e.preventDefault()}
+                                  className="cursor-pointer text-red-600 focus:text-red-600"
+                                >
+                                  <RefreshCw className="mr-2 h-4 w-4" />
+                                  Issue Refund
+                                </DropdownMenuItem>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Issue Refund</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Are you sure you want to issue a refund for ${payment.amount} to {payment.customer}? 
+                                    This action cannot be undone.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction
+                                    onClick={() => handleIssueRefund(payment.id, payment.amount)}
+                                    className="bg-red-600 hover:bg-red-700"
+                                  >
+                                    Issue Refund
+                                  </AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

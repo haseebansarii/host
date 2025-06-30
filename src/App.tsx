@@ -26,6 +26,7 @@ import AdminStoreManagement from "./pages/AdminStoreManagement";
 import AdminMerchandise from "./pages/AdminMerchandise";
 import AdminEventManagement from "./pages/AdminEventManagement";
 import AdminWaitlist from "./pages/AdminWaitlist";
+import AdminActiveEvents from "./pages/AdminActiveEvents";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
@@ -61,6 +62,7 @@ function App() {
                 <Route path="/admin/merchandise" element={<AdminMerchandise />} />
                 <Route path="/admin/event-management" element={<AdminEventManagement />} />
                 <Route path="/admin/waitlist" element={<AdminWaitlist />} />
+                <Route path="/admin/active-events" element={<AdminActiveEvents />} />
                 <Route path="/customer/:id" element={<CustomerDetail />} />
                 <Route path="/customer-favorites" element={<CustomerFavorites />} />
                 <Route path="/customer-management" element={<CustomerManagement />} />
