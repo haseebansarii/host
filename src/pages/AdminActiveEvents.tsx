@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,14 +11,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { formatAustralianDate } from "@/utils/dateFormat";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 const AdminActiveEvents = () => {
-  const { user, loading, isAdmin } = useAuth();
+  const {
+    user,
+    loading,
+    isAdmin
+  } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   const [expandedEvents, setExpandedEvents] = useState<Set<string>>(new Set());
 
@@ -30,32 +28,30 @@ const AdminActiveEvents = () => {
 
   // Show loading state while checking auth
   if (loading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+    return <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Loading...</div>
-      </div>
-    );
+      </div>;
   }
 
   // Fetch active events (non-draft events)
-  const { data: activeEvents = [] } = useQuery({
+  const {
+    data: activeEvents = []
+  } = useQuery({
     queryKey: ['active-events'],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('events')
-        .select('*')
-        .not('title', 'ilike', '%draft%')
-        .order('start_date', { ascending: true });
-      
+      const {
+        data,
+        error
+      } = await supabase.from('events').select('*').not('title', 'ilike', '%draft%').order('start_date', {
+        ascending: true
+      });
       if (error) {
         console.error('Error fetching active events:', error);
         return [];
       }
-      
       return data || [];
     }
   });
-
   const toggleEventExpansion = (eventId: string) => {
     const newExpanded = new Set(expandedEvents);
     if (newExpanded.has(eventId)) {
@@ -65,13 +61,14 @@ const AdminActiveEvents = () => {
     }
     setExpandedEvents(newExpanded);
   };
-
   const exportGuestList = (eventName: string) => {
     // Create CSV content
     const csvContent = `Event Name,Guest Name,Email,Registration Date,Payment Status\n${eventName},Sample Guest,guest@example.com,${new Date().toLocaleDateString()},Confirmed`;
-    
+
     // Create and download file
-    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const blob = new Blob([csvContent], {
+      type: 'text/csv'
+    });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -81,14 +78,8 @@ const AdminActiveEvents = () => {
     document.body.removeChild(a);
     window.URL.revokeObjectURL(url);
   };
-
-  const filteredEvents = activeEvents.filter(event =>
-    event.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    event.location?.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  const filteredEvents = activeEvents.filter(event => event.title.toLowerCase().includes(searchTerm.toLowerCase()) || event.location?.toLowerCase().includes(searchTerm.toLowerCase()));
+  return <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -102,26 +93,20 @@ const AdminActiveEvents = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">Active Events</h1>
+                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Active Events</h1>
                 <p className="text-muted-foreground">Manage live events and bookings</p>
               </div>
             </div>
             
             <div className="flex items-center space-x-2">
-              <Input 
-                placeholder="Search events..." 
-                className="w-64"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+              <Input placeholder="Search events..." className="w-64" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
               <Button size="sm" variant="outline">
                 <Search className="w-4 h-4" />
               </Button>
             </div>
           </div>
 
-          {filteredEvents.length === 0 ? (
-            <Card className="bg-card border-border">
+          {filteredEvents.length === 0 ? <Card className="bg-card border-border">
               <CardContent className="p-12 text-center">
                 <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-xl font-semibold mb-2">No Active Events</h3>
@@ -132,15 +117,12 @@ const AdminActiveEvents = () => {
                   <Button>Create Event</Button>
                 </Link>
               </CardContent>
-            </Card>
-          ) : (
-            <div className="space-y-6">
-              {filteredEvents.map((event) => (
-                <Card key={event.id} className="bg-card border-border">
+            </Card> : <div className="space-y-6">
+              {filteredEvents.map(event => <Card key={event.id} className="bg-card border-border">
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <div>
-                        <CardTitle className="text-xl">{event.title}</CardTitle>
+                        <CardTitle className="text-xl text-left">{event.title}</CardTitle>
                         <div className="flex items-center space-x-4 text-sm text-muted-foreground mt-2">
                           <span className="flex items-center">
                             <MapPin className="w-4 h-4 mr-1" />
@@ -157,21 +139,13 @@ const AdminActiveEvents = () => {
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => exportGuestList(event.title)}
-                        >
+                        <Button size="sm" variant="outline" onClick={() => exportGuestList(event.title)}>
                           <Download className="w-4 h-4 mr-2" />
                           Export
                         </Button>
                         <Collapsible>
                           <CollapsibleTrigger asChild>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => toggleEventExpansion(event.id)}
-                            >
+                            <Button size="sm" variant="outline" onClick={() => toggleEventExpansion(event.id)}>
                               {expandedEvents.has(event.id) ? 'Hide' : 'Show'} Guests
                             </Button>
                           </CollapsibleTrigger>
@@ -195,16 +169,12 @@ const AdminActiveEvents = () => {
                       </CardContent>
                     </CollapsibleContent>
                   </Collapsible>
-                </Card>
-              ))}
-            </div>
-          )}
+                </Card>)}
+            </div>}
         </div>
       </div>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default AdminActiveEvents;
