@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { User, LogOut, ShoppingCart, Shield, Moon, Sun } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useTheme } from "@/components/ThemeProvider";
+import { useTheme } from "next-themes";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
 import {
@@ -18,13 +18,17 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 
 const Navigation = () => {
   const isMobile = useIsMobile();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const { user, profile, signOut, isAdmin } = useAuth();
   const [cartItems, setCartItems] = useState(0);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
+  };
+
+  const toggleTheme = () => {
+    setTheme(theme === "light" ? "dark" : "light");
   };
 
   return (
