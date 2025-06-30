@@ -51,13 +51,57 @@ export type Database = {
           },
         ]
       }
+      comment_reactions: {
+        Row: {
+          comment_id: string | null
+          created_at: string
+          id: string
+          reaction_type: string
+          reply_id: string | null
+          user_id: string
+        }
+        Insert: {
+          comment_id?: string | null
+          created_at?: string
+          id?: string
+          reaction_type: string
+          reply_id?: string | null
+          user_id: string
+        }
+        Update: {
+          comment_id?: string | null
+          created_at?: string
+          id?: string
+          reaction_type?: string
+          reply_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comment_reactions_comment_id_fkey"
+            columns: ["comment_id"]
+            isOneToOne: false
+            referencedRelation: "comments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comment_reactions_reply_id_fkey"
+            columns: ["reply_id"]
+            isOneToOne: false
+            referencedRelation: "comment_replies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comment_replies: {
         Row: {
           content: string
           created_at: string
           event_id: string
           id: string
+          is_deleted: boolean | null
           parent_comment_id: string
+          updated_at: string | null
           user_id: string
         }
         Insert: {
@@ -65,7 +109,9 @@ export type Database = {
           created_at?: string
           event_id: string
           id?: string
+          is_deleted?: boolean | null
           parent_comment_id: string
+          updated_at?: string | null
           user_id: string
         }
         Update: {
@@ -73,7 +119,9 @@ export type Database = {
           created_at?: string
           event_id?: string
           id?: string
+          is_deleted?: boolean | null
           parent_comment_id?: string
+          updated_at?: string | null
           user_id?: string
         }
         Relationships: [
@@ -92,6 +140,8 @@ export type Database = {
           created_at: string | null
           event_id: string | null
           id: string
+          is_deleted: boolean | null
+          updated_at: string | null
           user_id: string | null
         }
         Insert: {
@@ -99,6 +149,8 @@ export type Database = {
           created_at?: string | null
           event_id?: string | null
           id?: string
+          is_deleted?: boolean | null
+          updated_at?: string | null
           user_id?: string | null
         }
         Update: {
@@ -106,6 +158,8 @@ export type Database = {
           created_at?: string | null
           event_id?: string | null
           id?: string
+          is_deleted?: boolean | null
+          updated_at?: string | null
           user_id?: string | null
         }
         Relationships: [

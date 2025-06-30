@@ -1,5 +1,5 @@
 
-import { Heart, Ghost, Flame, Eye } from "lucide-react";
+import { Heart, Ghost, Flame, Zap } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -88,16 +88,23 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
 
   const reactions = [
     { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400', tooltip: 'Love this event' },
-    { type: 'ghost', icon: Ghost, color: 'text-purple-400', hoverColor: 'group-hover:text-purple-300', tooltip: 'Haunted!' },
+    { 
+      type: 'ghost', 
+      icon: Ghost, 
+      color: 'text-purple-400', 
+      hoverColor: 'group-hover:text-purple-300', 
+      tooltip: 'Haunted!',
+      customStyle: (selected: boolean) => selected ? 'text-purple-400 fill-purple-400' : 'text-purple-400'
+    },
     { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400', tooltip: 'Hot event' },
-    { type: 'eye', icon: Eye, color: 'text-blue-400', hoverColor: 'group-hover:text-blue-300', tooltip: 'Watching this' },
+    { type: 'eye', icon: Zap, color: 'text-yellow-400', hoverColor: 'group-hover:text-yellow-300', tooltip: 'Interested' },
   ];
 
   return (
     <div className="border-t border-border pt-4">
       <TooltipProvider>
         <div className="flex items-center justify-center space-x-6">
-          {reactions.map(({ type, icon: Icon, color, hoverColor, tooltip }) => (
+          {reactions.map(({ type, icon: Icon, color, hoverColor, tooltip, customStyle }) => (
             <Tooltip key={type}>
               <TooltipTrigger asChild>
                 <button
@@ -108,8 +115,10 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
                   }`}
                 >
                   <Icon 
-                    className={`w-5 h-5 ${color} ${hoverColor} ${
-                      isReactionSelected(type) ? `fill-current` : ''
+                    className={`w-5 h-5 ${
+                      customStyle 
+                        ? customStyle(isReactionSelected(type))
+                        : `${color} ${hoverColor} ${isReactionSelected(type) ? 'fill-current' : ''}`
                     }`} 
                   />
                   <span className="text-sm font-medium">{getReactionCount(type)}</span>

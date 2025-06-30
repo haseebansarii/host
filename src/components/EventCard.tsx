@@ -1,8 +1,9 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import EventReactions from "./EventReactions";
 import EventComments from "./EventComments";
-import { Heart } from "lucide-react";
+import { Heart, MapPin, Calendar } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -12,6 +13,7 @@ interface Event {
   title: string;
   description: string;
   location: string;
+  start_date?: string;
 }
 
 interface ReactionCounts {
@@ -57,6 +59,17 @@ const EventCard = ({
   const { toast } = useToast();
   const [isSaved, setIsSaved] = useState(false);
 
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    const month = date.toLocaleString('en-AU', { month: 'long' });
+    const year = date.getFullYear();
+    return `${day}${suffix} ${month}, ${year}`;
+  };
+
   const handleSaveEvent = async () => {
     if (!user) return;
 
@@ -73,8 +86,21 @@ const EventCard = ({
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <CardTitle className="text-2xl text-foreground">{event.title}</CardTitle>
-            <p className="text-lg font-semibold text-[#E7B008]">{event.location}</p>
+            <CardTitle className="text-2xl text-foreground mb-3">{event.title}</CardTitle>
+            
+            {/* Location with icon */}
+            <div className="flex items-center mb-2">
+              <MapPin className="w-4 h-4 mr-2 text-[#E7B008]" />
+              <p className="text-lg font-semibold text-[#E7B008]">{event.location}</p>
+            </div>
+            
+            {/* Date with icon */}
+            {event.start_date && (
+              <div className="flex items-center">
+                <Calendar className="w-4 h-4 mr-2 text-muted-foreground" />
+                <p className="text-muted-foreground">{formatDate(event.start_date)}</p>
+              </div>
+            )}
           </div>
           {user && (
             <Button
