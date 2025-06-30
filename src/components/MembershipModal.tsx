@@ -24,7 +24,13 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
         </DialogHeader>
         
         <div className="space-y-8 mt-6">
-          <div className="border border-[#E7B008]/30 rounded-lg p-6" style={{ backgroundColor: '#403514' }}>
+          <div 
+            className="border border-[#E7B008]/30 rounded-lg p-6" 
+            style={{ 
+              backgroundColor: 'rgba(64, 53, 20, 0.8)',
+              backdropFilter: 'blur(8px)'
+            }}
+          >
             <h3 className="font-bold text-lg mb-4" style={{ color: '#E7B008' }}>VIP Member Benefits</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="flex items-center space-x-3">
@@ -54,14 +60,20 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
             </div>
           </div>
 
-          <div className="border border-[#9868E8]/50 rounded-lg p-6" style={{ backgroundColor: '#6023C8' }}>
-            <h3 className="font-bold text-lg mb-3" style={{ color: '#9868E8' }}>Next Room Member</h3>
-            <p className="text-sm mb-4" style={{ color: '#9868E8' }}>
+          <div 
+            className="border border-[#BB6EFF]/50 rounded-lg p-6" 
+            style={{ 
+              backgroundColor: 'rgba(96, 35, 200, 0.3)',
+              backdropFilter: 'blur(8px)'
+            }}
+          >
+            <h3 className="font-bold text-lg mb-3" style={{ color: '#BB6EFF' }}>Next Room Member</h3>
+            <p className="text-sm mb-4" style={{ color: '#BB6EFF' }}>
               Upgrade to Next Room Member status by booking your first paranormal adventure and unlock even more exclusive benefits!
             </p>
             <div className="flex items-center space-x-3">
-              <Check className="w-5 h-5" style={{ color: '#9868E8' }} />
-              <span className="text-sm font-medium" style={{ color: '#9868E8' }}>Priority booking for limited events</span>
+              <Check className="w-5 h-5" style={{ color: '#BB6EFF' }} />
+              <span className="text-sm font-medium" style={{ color: '#BB6EFF' }}>Priority booking for limited events</span>
             </div>
           </div>
 
@@ -69,7 +81,7 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
             <Link to="/login" onClick={onClose}>
               <Button 
                 size="lg" 
-                className="text-base px-6 py-4"
+                className="text-sm px-6 py-3"
                 style={{ backgroundColor: '#403514', color: '#E7B008' }}
               >
                 <Crown className="w-5 h-5 mr-2" />

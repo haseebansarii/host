@@ -163,6 +163,50 @@
   }
 }
 
+/* Gentle fog animation */
+@keyframes fog {
+  0% {
+    transform: translateX(-100px) translateY(0px);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(100px) translateY(-20px);
+    opacity: 0.3;
+  }
+}
+
+.hero-fog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse 300px 200px at 30% 50%, rgba(231, 176, 8, 0.15) 0%, transparent 50%),
+              radial-gradient(ellipse 400px 150px at 70% 30%, rgba(231, 176, 8, 0.1) 0%, transparent 50%),
+              radial-gradient(ellipse 250px 180px at 20% 80%, rgba(231, 176, 8, 0.12) 0%, transparent 50%);
+  animation: fog 20s ease-in-out infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-fog::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse 350px 180px at 80% 70%, rgba(231, 176, 8, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse 200px 220px at 40% 20%, rgba(231, 176, 8, 0.1) 0%, transparent 50%);
+  animation: fog 25s ease-in-out infinite reverse;
+  z-index: 1;
+  pointer-events: none;
+}
+
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }

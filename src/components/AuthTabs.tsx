@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Star, LogIn } from "lucide-react";
+import { Star, LogIn, ArrowRight } from "lucide-react";
 import MembershipModal from "./MembershipModal";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
@@ -19,7 +19,7 @@ const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
     <>
       <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl text-foreground">Access the Paranormal Holiday Portal</CardTitle>
+          <CardTitle className="text-xl text-foreground">Access the Paranormal Holiday Portal</CardTitle>
           <p className="text-muted-foreground">Join our paranormal community and unlock exclusive benefits.</p>
         </CardHeader>
         <CardContent>
@@ -46,11 +46,12 @@ const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
           
           <div className="mt-6 text-center">
             <Button 
-              variant="link" 
+              variant="outline" 
               onClick={() => setShowMembershipModal(true)} 
-              className="text-primary hover:text-primary/80"
+              className="text-primary hover:text-primary/80 border-primary/30 hover:border-primary/50 flex items-center gap-2"
             >
               Learn more about membership benefits
+              <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         </CardContent>

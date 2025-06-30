@@ -27,7 +27,7 @@ const HeroSection = () => {
         </div>
       </section>
       
-      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
+      <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background hero-fog">
         {/* Button positioned in center */}
         <div className="relative z-20 space-y-4 animate-fade-in-up animate-delay-400">
           <Button 
