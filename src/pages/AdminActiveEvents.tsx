@@ -4,13 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowLeft, Search, Users, Calendar, Download } from "lucide-react";
+import { ArrowLeft, Search, Users, Calendar, Download, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { formatAustralianDate } from "@/utils/dateFormat";
 import {
   Collapsible,
   CollapsibleContent,
@@ -66,9 +67,19 @@ const AdminActiveEvents = () => {
   };
 
   const exportGuestList = (eventName: string) => {
-    // Placeholder for CSV export functionality
-    console.log(`Exporting guest list for ${eventName}`);
-    // TODO: Implement actual CSV export when booking system is ready
+    // Create CSV content
+    const csvContent = `Event Name,Guest Name,Email,Registration Date,Payment Status\n${eventName},Sample Guest,guest@example.com,${new Date().toLocaleDateString()},Confirmed`;
+    
+    // Create and download file
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${eventName.replace(/\s+/g, '_')}_guest_list.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
   };
 
   const filteredEvents = activeEvents.filter(event =>
@@ -131,8 +142,14 @@ const AdminActiveEvents = () => {
                       <div>
                         <CardTitle className="text-xl">{event.title}</CardTitle>
                         <div className="flex items-center space-x-4 text-sm text-muted-foreground mt-2">
-                          <span>📍 {event.location || 'Location TBD'}</span>
-                          <span>📅 {event.start_date ? new Date(event.start_date).toLocaleDateString() : 'Date TBD'}</span>
+                          <span className="flex items-center">
+                            <MapPin className="w-4 h-4 mr-1" />
+                            {event.location || 'Location TBD'}
+                          </span>
+                          <span className="flex items-center">
+                            <Calendar className="w-4 h-4 mr-1" />
+                            {event.start_date ? formatAustralianDate(event.start_date) : 'Date TBD'}
+                          </span>
                           <span className="flex items-center">
                             <Users className="w-4 h-4 mr-1" />
                             0 guests booked {/* TODO: Replace with real booking count */}

@@ -2,12 +2,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { 
-  Calendar, 
-  CreditCard, 
+  CalendarCheck, 
   ShoppingCart, 
   Package, 
-  Settings,
-  CalendarCheck,
   DollarSign
 } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -17,16 +14,9 @@ const ManagementTools = () => {
     {
       title: "Bookings",
       description: "Manage event bookings and reservations",
-      icon: Calendar,
+      icon: CalendarCheck,
       href: "/admin/bookings",
       color: "text-green-500"
-    },
-    {
-      title: "Events",
-      description: "View public events page",
-      icon: CalendarCheck,
-      href: "/events",
-      color: "text-purple-500"
     },
     {
       title: "Store Management",

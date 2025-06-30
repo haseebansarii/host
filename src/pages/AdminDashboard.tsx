@@ -66,35 +66,37 @@ const AdminDashboard = () => {
 
           <AdminStats />
 
-          {/* Large Action Buttons */}
-          <div className="mb-8 space-y-4">
-            <Link to="/admin/customers">
-              <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-4">
-                    <Users className="w-8 h-8 text-blue-500" />
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground">Customer Management</h3>
-                      <p className="text-muted-foreground">View and manage customer profiles</p>
+          {/* Large Action Buttons - Side by Side Layout */}
+          <div className="mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Link to="/admin/customers">
+                <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardContent className="p-6">
+                    <div className="flex items-center space-x-4">
+                      <Users className="w-8 h-8 text-white" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground">Customer Management</h3>
+                        <p className="text-muted-foreground">View and manage customer profiles</p>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+                  </CardContent>
+                </Card>
+              </Link>
 
-            <Link to="/admin/event-management">
-              <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-4">
-                    <ListChecks className="w-8 h-8 text-orange-500" />
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
-                      <p className="text-muted-foreground">Create and manage events with itineraries</p>
+              <Link to="/admin/event-management">
+                <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardContent className="p-6">
+                    <div className="flex items-center space-x-4">
+                      <ListChecks className="w-8 h-8 text-white" />
+                      <div>
+                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
+                        <p className="text-muted-foreground">Create and manage events with itineraries</p>
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
           </div>
 
           <ManagementTools />
