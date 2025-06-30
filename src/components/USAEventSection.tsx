@@ -1,20 +1,23 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
+
 const USAEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
     const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
-    const month = date.toLocaleString('en-AU', {
-      month: 'long'
-    });
+    const month = date.toLocaleString('en-AU', { month: 'long' });
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
   };
-  return <section className="py-16 px-6 bg-muted/20">
+
+  return (
+    <section className="py-16 px-6 bg-muted/20">
       <div className="max-w-6xl mx-auto">
         {/* Event Header */}
         <div className="text-center mb-12">
@@ -34,7 +37,7 @@ const USAEventSection = () => {
           <div className="relative order-2 md:order-1">
             <img src="/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png" alt="American Haunted Road Trip - Alcatraz Prison" className="w-full h-[400px] object-cover rounded-lg shadow-lg" />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
-            <div className="absolute bottom-4 left-4 text-white pointer-events-none">
+            <div className="absolute bottom-4 left-4 text-white pointer-events-none text-left">
               <p className="text-sm font-medium">Alcatraz Prison</p>
               <p className="text-xs opacity-80">San Francisco's most haunted prison</p>
             </div>
@@ -102,6 +105,8 @@ const USAEventSection = () => {
       </div>
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="American Haunted Road Trip" />
-    </section>;
+    </section>
+  );
 };
+
 export default USAEventSection;

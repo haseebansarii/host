@@ -100,11 +100,16 @@ const Navigation = () => {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={toggleTheme}>
                   {theme === 'dark' ? (
-                    <Sun className="w-4 h-4 mr-2" />
+                    <>
+                      <Sun className="w-4 h-4 mr-2" />
+                      Light Theme
+                    </>
                   ) : (
-                    <Moon className="w-4 h-4 mr-2" />
+                    <>
+                      <Moon className="w-4 h-4 mr-2" />
+                      Dark Theme
+                    </>
                   )}
-                  Toggle Theme
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={handleSignOut}>

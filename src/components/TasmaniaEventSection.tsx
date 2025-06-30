@@ -1,20 +1,23 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
+
 const TasmaniaEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
     const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
-    const month = date.toLocaleString('en-AU', {
-      month: 'long'
-    });
+    const month = date.toLocaleString('en-AU', { month: 'long' });
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
   };
-  return <section className="py-16 px-6 bg-background">
+
+  return (
+    <section className="py-16 px-6 bg-background">
       <div className="max-w-6xl mx-auto">
         {/* Event Header */}
         <div className="text-center mb-12">
@@ -32,9 +35,13 @@ const TasmaniaEventSection = () => {
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           {/* Left Column - Single Image */}
           <div className="relative order-2 md:order-1">
-            <img src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png" alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" className="w-full h-[400px] object-cover rounded-lg shadow-lg" />
+            <img 
+              src="/lovable-uploads/7d3cdaad-8ce7-4a65-8436-2e2ed42a4757.png" 
+              alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
+              className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
+            />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
-            <div className="absolute bottom-4 left-4 text-white pointer-events-none">
+            <div className="absolute bottom-4 left-4 text-white pointer-events-none text-left">
               <p className="text-sm font-medium">Port Arthur Historic Site</p>
               <p className="text-xs opacity-80">Tasmania's most haunted location</p>
             </div>
@@ -102,6 +109,8 @@ const TasmaniaEventSection = () => {
       </div>
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="Tasmania Paranormal Getaway" />
-    </section>;
+    </section>
+  );
 };
+
 export default TasmaniaEventSection;
