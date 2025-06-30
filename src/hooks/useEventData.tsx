@@ -8,6 +8,8 @@ interface Event {
   title: string;
   description: string;
   location: string;
+  start_date?: string;
+  end_date?: string;
 }
 
 interface ReactionCounts {
@@ -102,7 +104,8 @@ export const useEventData = () => {
   const fetchCommentCounts = async () => {
     const { data, error } = await supabase
       .from('comments')
-      .select('event_id');
+      .select('event_id')
+      .eq('is_deleted', false);
 
     if (error) {
       console.error('Error fetching comments:', error);

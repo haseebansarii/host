@@ -1,12 +1,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import EventReactions from "./EventReactions";
 import EventComments from "./EventComments";
-import { Heart, MapPin, Calendar } from "lucide-react";
+import EventFollowButton from "./EventFollowButton";
+import { MapPin, Calendar, Moon } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
 
 interface Event {
   id: string;
@@ -14,6 +12,7 @@ interface Event {
   description: string;
   location: string;
   start_date?: string;
+  end_date?: string;
 }
 
 interface ReactionCounts {
@@ -56,8 +55,6 @@ const EventCard = ({
   onCommentUpdate 
 }: EventCardProps) => {
   const { user } = useAuth();
-  const { toast } = useToast();
-  const [isSaved, setIsSaved] = useState(false);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -70,15 +67,18 @@ const EventCard = ({
     return `${day}${suffix} ${month}, ${year}`;
   };
 
-  const handleSaveEvent = async () => {
-    if (!user) return;
+  const calculateNights = (startDate: string, endDate: string) => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const timeDiff = end.getTime() - start.getTime();
+    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+    return daysDiff;
+  };
 
-    // Temporarily disabled - favorites table not available
-    toast({
-      title: "Feature temporarily unavailable",
-      description: "Favorites functionality is being restored.",
-      variant: "destructive",
-    });
+  const getTotalReactions = () => {
+    const eventReactions = reactionCounts[event.id];
+    if (!eventReactions) return 0;
+    return Object.values(eventReactions).reduce((sum, count) => sum + count, 0);
   };
 
   return (
@@ -88,30 +88,33 @@ const EventCard = ({
           <div className="flex-1">
             <CardTitle className="text-2xl text-foreground mb-3">{event.title}</CardTitle>
             
-            {/* Location with icon */}
-            <div className="flex items-center mb-2">
-              <MapPin className="w-4 h-4 mr-2 text-[#E7B008]" />
-              <p className="text-lg font-semibold text-[#E7B008]">{event.location}</p>
-            </div>
-            
-            {/* Date with icon */}
-            {event.start_date && (
+            {/* Horizontal metadata row */}
+            <div className="flex flex-wrap items-center gap-4 text-muted-foreground text-sm mb-2">
+              {/* Location */}
               <div className="flex items-center">
-                <Calendar className="w-4 h-4 mr-2 text-muted-foreground" />
-                <p className="text-muted-foreground">{formatDate(event.start_date)}</p>
+                <MapPin className="w-4 h-4 mr-1" />
+                <span>{event.location}</span>
               </div>
-            )}
+              
+              {/* Date */}
+              {event.start_date && (
+                <div className="flex items-center">
+                  <Calendar className="w-4 h-4 mr-1" />
+                  <span>{formatDate(event.start_date)}</span>
+                </div>
+              )}
+              
+              {/* Duration */}
+              {event.start_date && event.end_date && (
+                <div className="flex items-center">
+                  <Moon className="w-4 h-4 mr-1" />
+                  <span>{calculateNights(event.start_date, event.end_date)} nights</span>
+                </div>
+              )}
+            </div>
           </div>
-          {user && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleSaveEvent}
-              className={`ml-4 ${isSaved ? 'text-red-500 hover:text-red-600' : 'text-muted-foreground hover:text-[#403514]'}`}
-            >
-              <Heart className={`w-5 h-5 ${isSaved ? 'fill-current' : ''}`} />
-            </Button>
-          )}
+          
+          <EventFollowButton eventId={event.id} />
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -129,6 +132,7 @@ const EventCard = ({
           commentCounts={commentCounts}
           onCommentUpdate={onCommentUpdate}
           eventLocation={event.location}
+          reactionCount={getTotalReactions()}
         />
       </CardContent>
     </Card>

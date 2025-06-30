@@ -1,4 +1,3 @@
-
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -9,6 +8,7 @@ import CommentReplyItem from "./comments/CommentReplyItem";
 import CommentForm from "./comments/CommentForm";
 import ReplyForm from "./comments/ReplyForm";
 import TaglineDisplay from "./comments/TaglineDisplay";
+import ActivitySummary from "./comments/ActivitySummary";
 
 interface CommentCounts {
   [eventId: string]: number;
@@ -22,6 +22,8 @@ interface Comment {
   user_id: string;
   user_name?: string;
   is_deleted?: boolean;
+  is_pinned?: boolean;
+  is_flagged?: boolean;
 }
 
 interface CommentReply {
@@ -33,6 +35,7 @@ interface CommentReply {
   parent_comment_id: string;
   user_name?: string;
   is_deleted?: boolean;
+  is_flagged?: boolean;
 }
 
 interface EventCommentsProps {
@@ -40,19 +43,50 @@ interface EventCommentsProps {
   commentCounts: CommentCounts;
   onCommentUpdate: () => void;
   eventLocation?: string;
+  reactionCount?: number;
 }
 
-const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation }: EventCommentsProps) => {
+const EventComments = ({ 
+  eventId, 
+  commentCounts, 
+  onCommentUpdate, 
+  eventLocation,
+  reactionCount = 0 
+}: EventCommentsProps) => {
   const { user } = useAuth();
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
   const [replies, setReplies] = useState<CommentReply[]>([]);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      fetchComments();
+      fetchReplies();
+      checkAdminStatus();
+    }
+  }, [eventId, user]);
+
+  const checkAdminStatus = async () => {
+    if (!user) return;
+    
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('is_admin')
+      .eq('id', user.id)
+      .single();
+
+    if (!error && data) {
+      setIsAdmin(data.is_admin || false);
+    }
+  };
 
   const fetchComments = async () => {
     const { data, error } = await supabase
       .from('comments')
-      .select('id, content, created_at, updated_at, user_id, is_deleted')
+      .select('id, content, created_at, updated_at, user_id, is_deleted, is_pinned, is_flagged')
       .eq('event_id', eventId)
+      .order('is_pinned', { ascending: false })
       .order('created_at', { ascending: true });
 
     if (error) {
@@ -65,7 +99,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation 
   const fetchReplies = async () => {
     const { data, error } = await supabase
       .from('comment_replies')
-      .select('id, content, created_at, updated_at, user_id, parent_comment_id, is_deleted')
+      .select('id, content, created_at, updated_at, user_id, parent_comment_id, is_deleted, is_flagged')
       .eq('event_id', eventId)
       .order('created_at', { ascending: true });
 
@@ -75,13 +109,6 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation 
       setReplies(data || []);
     }
   };
-
-  useEffect(() => {
-    if (user) {
-      fetchComments();
-      fetchReplies();
-    }
-  }, [eventId, user]);
 
   const handleCommentAdded = () => {
     fetchComments();
@@ -115,14 +142,22 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation 
   const getRepliesForComment = (commentId: string) => 
     replies.filter(reply => reply.parent_comment_id === commentId && !reply.is_deleted);
 
+  const visibleComments = comments.filter(c => !c.is_deleted);
+  const totalComments = visibleComments.length;
+
   return (
     <div className="border-t border-border pt-4">
       {user ? (
         <div className="space-y-4">
-          {comments.length > 0 && (
+          <ActivitySummary 
+            reactionCount={reactionCount} 
+            commentCount={totalComments} 
+          />
+          
+          {visibleComments.length > 0 && (
             <div className="space-y-3">
-              <h4 className="font-semibold text-foreground">Comments ({comments.filter(c => !c.is_deleted).length})</h4>
-              {comments.filter(c => !c.is_deleted).map((comment) => (
+              <h4 className="font-semibold text-foreground">Comments ({totalComments})</h4>
+              {visibleComments.map((comment) => (
                 <div key={comment.id} className="space-y-2">
                   <CommentItem
                     comment={comment}
@@ -130,6 +165,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation 
                     onDelete={handleCommentDelete}
                     onReply={setReplyingTo}
                     isReplying={replyingTo === comment.id}
+                    isAdmin={isAdmin}
                   />
                   
                   {/* Replies */}
@@ -139,6 +175,7 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation 
                       reply={reply}
                       onEdit={handleReplyEdit}
                       onDelete={handleReplyDelete}
+                      isAdmin={isAdmin}
                     />
                   ))}
                   
@@ -165,6 +202,10 @@ const EventComments = ({ eventId, commentCounts, onCommentUpdate, eventLocation 
         </div>
       ) : (
         <div className="space-y-4">
+          <ActivitySummary 
+            reactionCount={reactionCount} 
+            commentCount={totalComments} 
+          />
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2 text-muted-foreground">
               <MessageCircle className="w-4 h-4" />

@@ -1,5 +1,5 @@
 
-import { Heart, Ghost, Flame, Zap } from "lucide-react";
+import { Heart, Ghost, Flame, Lightning } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -97,7 +97,7 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
       customStyle: (selected: boolean) => selected ? 'text-purple-400 fill-purple-400' : 'text-purple-400'
     },
     { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400', tooltip: 'Hot event' },
-    { type: 'eye', icon: Zap, color: 'text-yellow-400', hoverColor: 'group-hover:text-yellow-300', tooltip: 'Interested' },
+    { type: 'eye', icon: Lightning, color: 'text-yellow-400', hoverColor: 'group-hover:text-yellow-300', tooltip: 'Interested' },
   ];
 
   return (

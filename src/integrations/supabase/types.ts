@@ -95,31 +95,40 @@ export type Database = {
       }
       comment_replies: {
         Row: {
+          attachment_name: string | null
+          attachment_url: string | null
           content: string
           created_at: string
           event_id: string
           id: string
           is_deleted: boolean | null
+          is_flagged: boolean | null
           parent_comment_id: string
           updated_at: string | null
           user_id: string
         }
         Insert: {
+          attachment_name?: string | null
+          attachment_url?: string | null
           content: string
           created_at?: string
           event_id: string
           id?: string
           is_deleted?: boolean | null
+          is_flagged?: boolean | null
           parent_comment_id: string
           updated_at?: string | null
           user_id: string
         }
         Update: {
+          attachment_name?: string | null
+          attachment_url?: string | null
           content?: string
           created_at?: string
           event_id?: string
           id?: string
           is_deleted?: boolean | null
+          is_flagged?: boolean | null
           parent_comment_id?: string
           updated_at?: string | null
           user_id?: string
@@ -136,35 +145,76 @@ export type Database = {
       }
       comments: {
         Row: {
+          attachment_name: string | null
+          attachment_url: string | null
           content: string
           created_at: string | null
           event_id: string | null
           id: string
           is_deleted: boolean | null
+          is_flagged: boolean | null
+          is_pinned: boolean | null
           updated_at: string | null
           user_id: string | null
         }
         Insert: {
+          attachment_name?: string | null
+          attachment_url?: string | null
           content: string
           created_at?: string | null
           event_id?: string | null
           id?: string
           is_deleted?: boolean | null
+          is_flagged?: boolean | null
+          is_pinned?: boolean | null
           updated_at?: string | null
           user_id?: string | null
         }
         Update: {
+          attachment_name?: string | null
+          attachment_url?: string | null
           content?: string
           created_at?: string | null
           event_id?: string | null
           id?: string
           is_deleted?: boolean | null
+          is_flagged?: boolean | null
+          is_pinned?: boolean | null
           updated_at?: string | null
           user_id?: string | null
         }
         Relationships: [
           {
             foreignKeyName: "comments_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_follows: {
+        Row: {
+          created_at: string
+          event_id: string
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          event_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_follows_event_id_fkey"
             columns: ["event_id"]
             isOneToOne: false
             referencedRelation: "events"
