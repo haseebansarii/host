@@ -12,7 +12,10 @@ interface LearnMoreModalProps {
 const LearnMoreModal = ({ isOpen, onClose, eventType }: LearnMoreModalProps) => {
   const renderUSAContent = () => (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold mb-4">American Paranormal Road Trip – Haunted Highlights</h3>
+      <div className="text-center">
+        <h3 className="text-lg font-semibold mb-1">American Paranormal Road Trip</h3>
+        <h4 className="text-md font-medium text-muted-foreground mb-4">Destinations</h4>
+      </div>
       <div className="space-y-2">
         {[
           'Clown Motel',
@@ -28,10 +31,10 @@ const LearnMoreModal = ({ isOpen, onClose, eventType }: LearnMoreModalProps) => 
           'The Mob Museum, Las Vegas',
           "Zak Bagans' Haunted Museum",
           'Golden Gate Bridge',
-          '...and more to come.'
+          '...and more.'
         ].map((location, index) => (
           <div key={index} className="flex items-center gap-2">
-            <ChevronRight className="w-4 h-4 text-[#403514] flex-shrink-0" />
+            <ChevronRight className="w-4 h-4 text-white flex-shrink-0" />
             <span className="text-sm">{location}</span>
           </div>
         ))}
@@ -43,8 +46,8 @@ const LearnMoreModal = ({ isOpen, onClose, eventType }: LearnMoreModalProps) => 
     <div className="space-y-4 text-center">
       <h3 className="text-lg font-semibold mb-4">Tasmania Paranormal Getaway</h3>
       <div className="space-y-3 text-muted-foreground">
-        <p>This adventure is currently in the planning phase. We're excited to reveal more soon.</p>
-        <p>Join the waitlist now to be the first to know when bookings go live, especially as places will be strictly limited.</p>
+        <p>This paranormal adventure is currently in development. We're looking forward to revealing full details soon.</p>
+        <p>Join the waitlist to be the first to know when bookings open — places will be limited.</p>
       </div>
     </div>
   );
