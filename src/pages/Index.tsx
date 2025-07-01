@@ -8,9 +8,11 @@ import USAEventSection from "@/components/USAEventSection";
 import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
 import USAInterestForm from "@/components/USAInterestForm";
 import EventCard from "@/components/EventCard";
+import EventInteractionCard from "@/components/EventInteractionCard";
 import { useEventData } from "@/hooks/useEventData";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+
 const Index = () => {
   const [showTasmaniaForm, setShowTasmaniaForm] = useState(false);
   const [showUSAForm, setShowUSAForm] = useState(false);
@@ -72,7 +74,8 @@ const Index = () => {
     };
     addMockEvents();
   }, [refreshData]);
-  return <div className="min-h-screen bg-background text-foreground">
+  return (
+    <div className="min-h-screen bg-background text-foreground">
       <VerticalSidebar />
       <div>
         <Navigation />
@@ -81,18 +84,70 @@ const Index = () => {
           <ContentBlocks />
           
           {/* Display Events if any exist */}
-          {events.length > 0 && <section className="py-16 px-6">
+          {events.length > 0 && (
+            <section className="py-16 px-6">
               <div className="max-w-6xl mx-auto">
                 <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
                 <div className="grid gap-8 max-w-4xl mx-auto">
-                  {events.map(event => <EventCard key={event.id} event={event} reactionCounts={reactionCounts} userReactions={userReactions} commentCounts={commentCounts} onReactionUpdate={refreshData} onCommentUpdate={refreshData} />)}
+                  {events.map(event => (
+                    <div key={event.id} className="space-y-4">
+                      <EventCard 
+                        event={event} 
+                        reactionCounts={reactionCounts} 
+                        userReactions={userReactions} 
+                        commentCounts={commentCounts} 
+                        onReactionUpdate={refreshData} 
+                        onCommentUpdate={refreshData} 
+                      />
+                      <EventInteractionCard 
+                        event={event}
+                        reactionCounts={reactionCounts}
+                        userReactions={userReactions}
+                        commentCounts={commentCounts}
+                        onReactionUpdate={refreshData}
+                        onCommentUpdate={refreshData}
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
-            </section>}
+            </section>
+          )}
           
           {/* Event Sections */}
-          <TasmaniaEventSection />
-          <USAEventSection />
+          <div className="space-y-4">
+            <TasmaniaEventSection />
+            <EventInteractionCard 
+              event={{
+                id: 'tasmania-event',
+                title: 'Tasmania Paranormal Getaway',
+                description: 'Dive deep into Tasmania\'s historic and haunted past',
+                location: 'Tasmania, Australia'
+              }}
+              reactionCounts={reactionCounts}
+              userReactions={userReactions}
+              commentCounts={commentCounts}
+              onReactionUpdate={refreshData}
+              onCommentUpdate={refreshData}
+            />
+          </div>
+
+          <div className="space-y-4">
+            <USAEventSection />
+            <EventInteractionCard 
+              event={{
+                id: 'usa-event',
+                title: 'American Paranormal Road Trip',
+                description: 'Explore America\'s most legendary haunted destinations',
+                location: 'United States'
+              }}
+              reactionCounts={reactionCounts}
+              userReactions={userReactions}
+              commentCounts={commentCounts}
+              onReactionUpdate={refreshData}
+              onCommentUpdate={refreshData}
+            />
+          </div>
           
           <Footer />
         </div>
@@ -101,6 +156,8 @@ const Index = () => {
       {/* Interest Forms */}
       <TasmaniaInterestForm isOpen={showTasmaniaForm} onClose={() => setShowTasmaniaForm(false)} />
       <USAInterestForm isOpen={showUSAForm} onClose={() => setShowUSAForm(false)} />
-    </div>;
+    </div>
+  );
 };
+
 export default Index;

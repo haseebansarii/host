@@ -1,63 +1,76 @@
 
-import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Star, LogIn, ArrowRight } from "lucide-react";
-import MembershipModal from "./MembershipModal";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
+import MembershipModal from "./MembershipModal";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 interface AuthTabsProps {
   defaultTab?: string;
 }
 
-const AuthTabs = ({ defaultTab = 'login' }: AuthTabsProps) => {
+const AuthTabs = ({ defaultTab = "login" }: AuthTabsProps) => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
+  const [activeTab, setActiveTab] = useState(defaultTab);
 
   return (
     <>
-      <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
-        <CardHeader className="text-center">
-          <CardTitle className="text-xl text-foreground">Access the Paranormal Holiday Portal</CardTitle>
-          <p className="text-muted-foreground">Join our paranormal community and unlock exclusive benefits.</p>
-        </CardHeader>
-        <CardContent>
-          <Tabs defaultValue={defaultTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="login" className="flex items-center gap-2">
-                <LogIn className="w-4 h-4" />
-                Login
-              </TabsTrigger>
-              <TabsTrigger value="register" className="flex items-center gap-2">
-                <Star className="w-4 h-4" />
-                Register
-              </TabsTrigger>
-            </TabsList>
-            
-            <TabsContent value="login" className="space-y-4 mt-6">
-              <LoginForm />
-            </TabsContent>
-            
-            <TabsContent value="register" className="space-y-4 mt-6">
-              <RegisterForm />
-            </TabsContent>
-          </Tabs>
+      <div className="max-w-md mx-auto">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="login">Login</TabsTrigger>
+            <TabsTrigger value="register">Register</TabsTrigger>
+          </TabsList>
           
-          <div className="mt-6 text-center">
-            <Button 
-              variant="outline" 
-              onClick={() => setShowMembershipModal(true)} 
-              className="text-primary hover:text-primary/80 border-primary/30 hover:border-primary/50 flex items-center gap-2"
-            >
-              Learn more about membership benefits
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+          <TabsContent value="login">
+            <Card>
+              <CardHeader className="text-center">
+                <CardTitle>Welcome Back</CardTitle>
+                <CardDescription>
+                  Sign in to your Paranormal Holiday account
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <LoginForm />
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          <TabsContent value="register">
+            <Card>
+              <CardHeader className="text-center">
+                <CardTitle>Join the Community</CardTitle>
+                <CardDescription>
+                  Create your account to start your paranormal journey
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <RegisterForm />
+                
+                {/* Show membership benefits link only on register tab */}
+                <div className="pt-4 border-t border-border">
+                  <Button
+                    variant="outline"
+                    className="w-full border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white"
+                    onClick={() => setShowMembershipModal(true)}
+                  >
+                    Learn more about membership benefits
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
 
-      <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
+      <MembershipModal 
+        isOpen={showMembershipModal} 
+        onClose={() => setShowMembershipModal(false)} 
+      />
     </>
   );
 };
