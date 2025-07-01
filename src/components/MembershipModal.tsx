@@ -17,7 +17,7 @@ const MembershipModal = ({
             <Crown className="w-8 h-8 mr-3" style={{
             color: '#403514'
           }} />
-            <DialogTitle className="text-3xl text-foreground">Become a VIP Member</DialogTitle>
+            <DialogTitle className="text-foreground text-2xl">Become a VIP Member</DialogTitle>
           </div>
           <p className="text-muted-foreground text-center text-base">
             Join our Paranormal Community and Unlock Exclusive Benefits
