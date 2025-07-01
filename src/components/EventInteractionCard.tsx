@@ -61,15 +61,27 @@ const EventInteractionCard = ({
     return Object.values(eventReactions).reduce((sum, count) => sum + count, 0);
   };
 
+  // Only render if user is logged in
+  if (!user) {
+    return null;
+  }
+
   return (
-    <Card className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
-      <CardHeader>
-        <div className="flex items-start justify-between">
-          <div className="flex-1">
-            <CardTitle className="text-2xl text-foreground mb-3 text-left">{event.title}</CardTitle>
-            <p className="text-muted-foreground leading-relaxed text-left">{event.description}</p>
+    <Card className="bg-card border-border">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-lg text-foreground flex items-center justify-between">
+          <span className="flex items-center">
+            <Heart className="w-5 h-5 mr-2 text-red-500" />
+            Community Engagement
+          </span>
+          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+            <span>{getTotalReactions()} reactions</span>
+            <span className="flex items-center">
+              <MessageCircle className="w-4 h-4 mr-1" />
+              {commentCounts[event.id] || 0} comments
+            </span>
           </div>
-        </div>
+        </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <EventReactions 
@@ -83,7 +95,7 @@ const EventInteractionCard = ({
           eventId={event.id} 
           commentCounts={commentCounts} 
           onCommentUpdate={onCommentUpdate} 
-          eventLocation={event.location} 
+          eventLocation={event.location}
           reactionCount={getTotalReactions()} 
         />
       </CardContent>

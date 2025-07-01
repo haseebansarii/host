@@ -22,13 +22,12 @@ const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
     if (!user || !newComment.trim()) return;
 
     setIsSubmitting(true);
-
     const { error } = await supabase
       .from('comments')
       .insert({
         user_id: user.id,
         event_id: eventId,
-        content: newComment.trim()
+        content: newComment.trim(),
       });
 
     if (error) {
@@ -46,7 +45,6 @@ const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
         description: "Your comment has been added successfully.",
       });
     }
-
     setIsSubmitting(false);
   };
 
@@ -59,17 +57,16 @@ const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
 
   return (
     <div className="w-full space-y-2">
-      <Input
-        placeholder="Add a comment..."
+      <Input 
+        placeholder="Share your thoughts about this event... (use @username to mention someone)" 
         value={newComment}
         onChange={(e) => setNewComment(e.target.value)}
-        onKeyPress={handleKeyPress}
         className="w-full"
+        onKeyPress={handleKeyPress}
       />
-      
       <div className="flex justify-end">
-        <Button
-          size="sm"
+        <Button 
+          size="sm" 
           onClick={handleSubmit}
           disabled={!newComment.trim() || isSubmitting}
           className={`flex items-center space-x-1 ${

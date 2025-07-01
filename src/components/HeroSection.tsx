@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import MembershipModal from "@/components/MembershipModal";
-import { Construction, Ghost } from "lucide-react";
+import { Construction } from "lucide-react";
 import { useState } from "react";
 
 const HeroSection = () => {
@@ -17,8 +17,8 @@ const HeroSection = () => {
           </h1>
         </div>
         
-        {/* Button centered below heading */}
-        <div className="relative z-20 animate-fade-in-up animate-delay-400 mb-16">
+        {/* Button positioned in center */}
+        <div className="relative z-20 space-y-4 animate-fade-in-up animate-delay-400">
           <Button 
             size="lg" 
             className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 
@@ -26,16 +26,13 @@ const HeroSection = () => {
           >
             Join Our Community
           </Button>
-        </div>
-        
-        {/* Fun Construction Notice */}
-        <div className="relative z-20 animate-fade-in-up animate-delay-600 mb-32">
-          <div className="flex items-center justify-center bg-[#700000] px-8 py-4 rounded-lg shadow-lg max-w-2xl mx-auto">
-            <Ghost className="w-6 h-6 mr-3 text-white animate-pulse" />
-            <p className="text-lg font-medium text-white text-center">
-              Website under construction — even the ghosts are working overtime to make it better than ever!
+          
+          {/* Construction Notice */}
+          <div className="flex items-center justify-center mt-4">
+            <Construction className="w-5 h-5 mr-2" style={{ color: '#BA1F1F' }} />
+            <p className="text-sm" style={{ color: '#BA1F1F' }}>
+              Website Under Construction - Check back soon for updates!
             </p>
-            <Construction className="w-6 h-6 ml-3 text-white" />
           </div>
         </div>
       </section>

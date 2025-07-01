@@ -13,9 +13,7 @@ const TasmaniaEventSectionWithEngagement = () => {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
-                   day === 2 || day === 22 ? 'nd' : 
-                   day === 3 || day === 23 ? 'rd' : 'th';
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
     const month = date.toLocaleString('en-AU', { month: 'long' });
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
@@ -26,8 +24,8 @@ const TasmaniaEventSectionWithEngagement = () => {
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border rounded-lg p-8 relative">
           {/* Community Engagement in bottom-left corner */}
-          <div className="absolute bottom-4 left-4 flex items-center text-muted-foreground">
-            <Heart className="w-4 h-4 mr-2 text-red-500" />
+          <div className="absolute bottom-6 left-6 flex items-center text-red-500">
+            <Heart className="w-5 h-5 mr-2" />
             <span className="text-sm font-medium">Community Engagement</span>
           </div>
 
@@ -50,7 +48,7 @@ const TasmaniaEventSectionWithEngagement = () => {
               <img 
                 src="/lovable-uploads/dc6830c2-673d-44ae-babf-9420c6ef35f3.png" 
                 alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
-                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
                 style={{ imageRendering: 'auto' }}
               />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
@@ -111,19 +109,10 @@ const TasmaniaEventSectionWithEngagement = () => {
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg" 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-white" 
-                onClick={() => setShowWaitlistModal(true)}
-              >
+              <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-white" onClick={() => setShowWaitlistModal(true)}>
                 Join Waitlist
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white" 
-                onClick={() => setShowLearnMoreModal(true)}
-              >
+              <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white" onClick={() => setShowLearnMoreModal(true)}>
                 Learn More
               </Button>
             </div>
@@ -131,16 +120,8 @@ const TasmaniaEventSectionWithEngagement = () => {
         </Card>
       </div>
 
-      <WaitlistModal 
-        isOpen={showWaitlistModal} 
-        onClose={() => setShowWaitlistModal(false)} 
-        eventName="Tasmania Paranormal Getaway" 
-      />
-      <LearnMoreModal 
-        isOpen={showLearnMoreModal} 
-        onClose={() => setShowLearnMoreModal(false)} 
-        eventType="tasmania" 
-      />
+      <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="Tasmania Paranormal Getaway" />
+      <LearnMoreModal isOpen={showLearnMoreModal} onClose={() => setShowLearnMoreModal(false)} eventType="tasmania" />
     </section>
   );
 };
