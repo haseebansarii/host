@@ -5,8 +5,8 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="bg-muted/30 dark:bg-sidebar text-foreground py-8 w-full border-t border-border mt-auto">
-      <div className="w-full px-6">
-        <div className="grid grid-cols-4 gap-8 max-w-6xl mx-auto">
+      <div className="w-full max-w-none px-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
           <div>
             <h3 className="text-lg font-semibold mb-4 text-left">Paranormal Holiday</h3>
             <p className="text-muted-foreground text-sm text-left">
