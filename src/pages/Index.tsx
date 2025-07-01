@@ -145,10 +145,10 @@ const Index = () => {
             </div>
           </section>
           
-          {/* Tasmania Event Section */}
+          {/* Tasmania Event Section - First */}
           <TasmaniaEventSectionWithEngagement />
           
-          {/* USA Event Section */}
+          {/* USA Event Section - Second */}
           <div className="mt-16">
             <USAEventSectionWithEngagement />
           </div>
