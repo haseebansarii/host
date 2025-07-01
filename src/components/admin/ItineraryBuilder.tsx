@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Plus, Send } from "lucide-react";
-import { ItineraryDay } from "@/hooks/useEventForm";
+import { ItineraryDay } from "@/types/eventForm";
 import { useDragAndDrop } from "@/hooks/useDragAndDrop";
 import DayCard from "./DayCard";
 

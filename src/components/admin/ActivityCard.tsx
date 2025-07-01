@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Trash2, GripVertical, Upload } from "lucide-react";
-import { Activity } from "@/hooks/useEventForm";
+import { Activity } from "@/types/eventForm";
 import {
   AlertDialog,
   AlertDialogAction,

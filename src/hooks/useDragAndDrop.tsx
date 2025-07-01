@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, ItineraryDay } from "./useEventForm";
+import { Activity, ItineraryDay } from "@/types/eventForm";
 
 export const useDragAndDrop = (
   itinerary: ItineraryDay[],
