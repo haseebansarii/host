@@ -14,7 +14,7 @@ const ContentBlocks = () => {
                 <Clock className="w-6 h-6 text-primary mr-3" />
                 <h3 className="text-2xl font-bold text-foreground">History</h3>
               </div>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-left">
                 Exploring historical locations can be a fascinating way to learn about history, hear the stories and immerse oneself in the past.
               </p>
             </CardContent>
@@ -30,7 +30,7 @@ const ContentBlocks = () => {
                 <Ghost className="w-6 h-6 text-primary mr-3" />
                 <h3 className="text-2xl font-bold text-foreground">Paranormal</h3>
               </div>
-              <p className="text-muted-foreground">Paranormal investigations with local guides to ensure that your investigation is conducted in a professional and respectful manner.</p>
+              <p className="text-muted-foreground text-left">Paranormal investigations with local guides to ensure that your investigation is conducted in a professional and respectful manner.</p>
             </CardContent>
           </Card>
 
@@ -44,7 +44,7 @@ const ContentBlocks = () => {
                 <Users className="w-6 h-6 text-primary mr-3" />
                 <h3 className="text-2xl font-bold text-foreground">Travel</h3>
               </div>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-left">
                 Group travel is a great way to bond with others and create lasting memories, while experiencing likeminded interest in history and paranormal.
               </p>
             </CardContent>
