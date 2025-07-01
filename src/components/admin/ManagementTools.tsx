@@ -29,9 +29,9 @@ const ManagementTools = () => {
               <CardContent className="p-4">
                 <div className="flex items-center space-x-3 mb-2">
                   <tool.icon className={`w-5 h-5 ${tool.color}`} />
-                  <h3 className="font-medium text-foreground">{tool.title}</h3>
+                  <h3 className="font-medium text-foreground text-left">{tool.title}</h3>
                 </div>
-                <p className="text-sm text-muted-foreground">{tool.description}</p>
+                <p className="text-sm text-muted-foreground text-left">{tool.description}</p>
               </CardContent>
             </Card>
           </Link>)}
