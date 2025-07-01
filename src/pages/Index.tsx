@@ -127,7 +127,8 @@ const Index = () => {
                   id: 'tasmania-event',
                   title: 'Tasmania Paranormal Getaway',
                   description: 'Dive deep into Tasmania\'s historic and haunted past',
-                  location: 'Tasmania, Australia'
+                  location: 'Tasmania, Australia',
+                  start_date: '2026-02-12'
                 }}
                 reactionCounts={reactionCounts}
                 userReactions={userReactions}
@@ -151,7 +152,8 @@ const Index = () => {
                   id: 'usa-event',
                   title: 'American Paranormal Road Trip',
                   description: 'Explore America\'s most legendary haunted destinations',
-                  location: 'United States'
+                  location: 'United States',
+                  start_date: '2026-11-06'
                 }}
                 reactionCounts={reactionCounts}
                 userReactions={userReactions}

@@ -10,16 +10,16 @@ const HeroSection = () => {
   return (
     <>
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background hero-fog">
-        {/* Construction Notice - moved above main heading */}
-        <div className="relative z-20 text-center mb-6 animate-fade-in-up">
+        {/* Construction Notice - moved higher and updated punctuation */}
+        <div className="relative z-20 text-center mb-12 animate-fade-in-up">
           <div className="flex items-center justify-center mb-2">
             <Ghost className="w-6 h-6 mr-3" style={{ color: '#BA1F1F' }} />
             <p className="text-lg font-medium" style={{ color: '#BA1F1F' }}>
-              Website under construction – check back soon for updates!
+              Website under construction, check back soon for updates!
             </p>
           </div>
           <p className="text-base text-muted-foreground">
-            Even the ghosts are helping us rebuild — expect spooky good updates soon!
+            Even the ghosts are helping us rebuild, expect spooky good updates soon!
           </p>
         </div>
         
