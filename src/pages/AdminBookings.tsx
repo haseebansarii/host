@@ -11,7 +11,6 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatAustralianDate } from "@/utils/dateFormat";
-
 interface Booking {
   id: string;
   guest_name: string;
@@ -22,24 +21,22 @@ interface Booking {
   amount_paid: number | null;
   notes: string | null;
 }
-
 const AdminBookings = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("booking_date");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
-
   useEffect(() => {
     fetchBookings();
   }, [sortBy]);
-
   const fetchBookings = async () => {
     try {
-      const { data, error } = await supabase
-        .from('bookings')
-        .select('*')
-        .order(sortBy, { ascending: false });
-
+      const {
+        data,
+        error
+      } = await supabase.from('bookings').select('*').order(sortBy, {
+        ascending: false
+      });
       if (error) throw error;
       setBookings(data || []);
     } catch (error) {
@@ -48,13 +45,7 @@ const AdminBookings = () => {
       setLoading(false);
     }
   };
-
-  const filteredBookings = bookings.filter(booking =>
-    booking.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    booking.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    booking.event_name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
+  const filteredBookings = bookings.filter(booking => booking.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) || booking.email.toLowerCase().includes(searchTerm.toLowerCase()) || booking.event_name.toLowerCase().includes(searchTerm.toLowerCase()));
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'confirmed':
@@ -67,7 +58,6 @@ const AdminBookings = () => {
         return 'bg-gray-500/20 text-gray-500';
     }
   };
-
   const formatCurrency = (amount: number | null) => {
     if (!amount) return 'N/A';
     return new Intl.NumberFormat('en-AU', {
@@ -75,17 +65,12 @@ const AdminBookings = () => {
       currency: 'AUD'
     }).format(amount);
   };
-
   if (loading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+    return <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Loading...</div>
-      </div>
-    );
+      </div>;
   }
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -117,12 +102,7 @@ const AdminBookings = () => {
                 </SelectContent>
               </Select>
               <div className="flex items-center space-x-2">
-                <Input 
-                  placeholder="Search bookings..." 
-                  className="w-full sm:w-64"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
+                <Input placeholder="Search bookings..." className="w-full sm:w-64" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
                 <Button size="sm" variant="outline">
                   <Search className="w-4 h-4" />
                 </Button>
@@ -138,16 +118,13 @@ const AdminBookings = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {filteredBookings.length === 0 ? (
-                <div className="text-center py-12">
+              {filteredBookings.length === 0 ? <div className="text-center py-12">
                   <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                   <h3 className="text-xl font-semibold mb-2">No Bookings Found</h3>
                   <p className="text-muted-foreground">
                     {searchTerm ? 'No bookings match your search criteria.' : 'No bookings have been made yet.'}
                   </p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
+                </div> : <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow>
@@ -160,14 +137,13 @@ const AdminBookings = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredBookings.map((booking) => (
-                        <TableRow key={booking.id}>
+                      {filteredBookings.map(booking => <TableRow key={booking.id}>
                           <TableCell>
                             <div className="flex items-center space-x-3">
                               <User className="w-4 h-4 text-blue-500" />
                               <div>
-                                <p className="font-medium">{booking.guest_name}</p>
-                                <p className="text-sm text-muted-foreground flex items-center">
+                                <p className="font-medium text-left">{booking.guest_name}</p>
+                                <p className="text-sm text-muted-foreground flex items-center text-left">
                                   <Mail className="w-3 h-3 mr-1" />
                                   {booking.email}
                                 </p>
@@ -175,10 +151,10 @@ const AdminBookings = () => {
                             </div>
                           </TableCell>
                           <TableCell>
-                            <p className="font-medium">{booking.event_name}</p>
+                            <p className="font-medium text-left">{booking.event_name}</p>
                           </TableCell>
                           <TableCell>
-                            <p className="flex items-center">
+                            <p className="flex items-center text-left">
                               <Calendar className="w-4 h-4 mr-1 text-muted-foreground" />
                               {formatAustralianDate(booking.booking_date)}
                             </p>
@@ -189,30 +165,26 @@ const AdminBookings = () => {
                             </Badge>
                           </TableCell>
                           <TableCell>
-                            <p className="flex items-center font-medium">
+                            <p className="flex items-center font-medium text-left">
                               <DollarSign className="w-4 h-4 mr-1 text-green-500" />
                               {formatCurrency(booking.amount_paid)}
                             </p>
                           </TableCell>
                           <TableCell>
-                            <p className="text-sm text-muted-foreground max-w-xs truncate">
+                            <p className="text-sm text-muted-foreground max-w-xs truncate text-left">
                               {booking.notes || 'No notes'}
                             </p>
                           </TableCell>
-                        </TableRow>
-                      ))}
+                        </TableRow>)}
                     </TableBody>
                   </Table>
-                </div>
-              )}
+                </div>}
             </CardContent>
           </Card>
         </div>
       </div>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default AdminBookings;
