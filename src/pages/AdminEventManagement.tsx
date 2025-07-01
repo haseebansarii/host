@@ -1,4 +1,3 @@
-
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -11,7 +10,7 @@ import EventFormDialog from "@/components/admin/EventFormDialog";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { formatDateAustralian } from "@/utils/dateFormat";
+import { formatAustralianDate } from "@/utils/dateFormat";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -249,13 +248,13 @@ const AdminEventManagement = () => {
                           <div className="text-left">
                             <p className="text-muted-foreground text-left">Start Date</p>
                             <p className="text-foreground text-left">
-                              {event.start_date ? formatDateAustralian(event.start_date) : 'Not set'}
+                              {event.start_date ? formatAustralianDate(event.start_date) : 'Not set'}
                             </p>
                           </div>
                           <div className="text-left">
                             <p className="text-muted-foreground text-left">End Date</p>
                             <p className="text-foreground text-left">
-                              {event.end_date ? formatDateAustralian(event.end_date) : 'Not set'}
+                              {event.end_date ? formatAustralianDate(event.end_date) : 'Not set'}
                             </p>
                           </div>
                           <div className="text-left">
@@ -325,13 +324,13 @@ const AdminEventManagement = () => {
                           <div className="text-left">
                             <p className="text-muted-foreground text-left">Start Date</p>
                             <p className="text-foreground text-left">
-                              {event.start_date ? formatDateAustralian(event.start_date) : 'Not set'}
+                              {event.start_date ? formatAustralianDate(event.start_date) : 'Not set'}
                             </p>
                           </div>
                           <div className="text-left">
                             <p className="text-muted-foreground text-left">End Date</p>
                             <p className="text-foreground text-left">
-                              {event.end_date ? formatDateAustralian(event.end_date) : 'Not set'}
+                              {event.end_date ? formatAustralianDate(event.end_date) : 'Not set'}
                             </p>
                           </div>
                           <div className="text-left">
