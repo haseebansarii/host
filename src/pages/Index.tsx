@@ -4,12 +4,10 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import ContentBlocks from "@/components/ContentBlocks";
 import VerticalSidebar from "@/components/VerticalSidebar";
-import TasmaniaEventSectionWithEngagement from "@/components/TasmaniaEventSectionWithEngagement";
-import USAEventSectionWithEngagement from "@/components/USAEventSectionWithEngagement";
 import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
 import USAInterestForm from "@/components/USAInterestForm";
-import EventCard from "@/components/EventCard";
-import EventInteractionCard from "@/components/EventInteractionCard";
+import UnifiedEventCard from "@/components/UnifiedEventCard";
+import GroupTravelCard from "@/components/GroupTravelCard";
 import { useEventData } from "@/hooks/useEventData";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -90,75 +88,88 @@ const Index = () => {
         <Navigation />
         <div className="pt-20">
           <HeroSection />
+          
+          {/* Group Travel Card */}
+          <GroupTravelCard />
+          
           <ContentBlocks />
           
-          {/* Upcoming Events Section with correct chronological order */}
+          {/* Upcoming Events Section with Unified Cards */}
           <section className="py-16 px-6">
             <div className="max-w-6xl mx-auto">
               <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
               <div className="grid gap-8 max-w-4xl mx-auto">
-                {/* Tasmania Event Interaction Card - First (Feb 12, 2026) */}
-                <EventInteractionCard 
+                {/* Tasmania Event - First (Feb 12, 2026) */}
+                <UnifiedEventCard 
                   event={{
                     id: 'tasmania-event',
                     title: 'Tasmania Paranormal Getaway',
-                    description: 'Dive deep into Tasmania\'s historic and haunted past',
-                    location: 'Tasmania, Australia'
+                    description: 'Dive deep into Tasmania\'s historic and haunted past with overnight stays and investigations at some of Australia\'s most notorious paranormal locations.',
+                    location: 'Tasmania, Australia',
+                    start_date: '2026-02-12',
+                    end_date: '2026-02-16',
+                    image_url: '/lovable-uploads/dc6830c2-673d-44ae-babf-9420c6ef35f3.png',
+                    highlights: [
+                      'Port Arthur Historic Site Ghost Tour',
+                      'Willow Court Asylum Investigation',
+                      'Richmond Gaol Exploration',
+                      'Hobart Penitentiary Investigation',
+                      'Celebration Group Dinner'
+                    ]
                   }}
                   reactionCounts={reactionCounts}
                   userReactions={userReactions}
                   commentCounts={commentCounts}
                   onReactionUpdate={refreshData}
                   onCommentUpdate={refreshData}
+                  onWaitlistClick={() => setShowTasmaniaForm(true)}
                 />
                 
-                {/* USA Event Interaction Card - Second (Nov 6, 2026) */}
-                <EventInteractionCard 
+                {/* USA Event - Second (Nov 6, 2026) */}
+                <UnifiedEventCard 
                   event={{
                     id: 'usa-event',
                     title: 'American Paranormal Road Trip',
-                    description: 'Explore America\'s most legendary haunted destinations',
-                    location: 'United States'
+                    description: 'Explore America\'s most legendary haunted destinations on this journey through the country\'s darkest paranormal hotspots.',
+                    location: 'United States',
+                    start_date: '2026-11-06',
+                    end_date: '2026-11-18',
+                    image_url: '/lovable-uploads/8eb07609-de9a-4995-ba0f-7abd0f77a8a9.png',
+                    highlights: [
+                      'USS Hornet (Overnight)',
+                      'Old Washoe Club, Virginia City (Overnight)',
+                      'Mizpah Hotel, Tonopah (2 nights)',
+                      'Goldfield High School',
+                      'Alcatraz Prison, San Francisco'
+                    ]
                   }}
                   reactionCounts={reactionCounts}
                   userReactions={userReactions}
                   commentCounts={commentCounts}
                   onReactionUpdate={refreshData}
                   onCommentUpdate={refreshData}
+                  onWaitlistClick={() => setShowUSAForm(true)}
                 />
                 
                 {/* Display database events if any exist */}
                 {events.map(event => (
-                  <div key={event.id} className="space-y-4">
-                    <EventCard 
-                      event={event} 
-                      reactionCounts={reactionCounts} 
-                      userReactions={userReactions} 
-                      commentCounts={commentCounts} 
-                      onReactionUpdate={refreshData} 
-                      onCommentUpdate={refreshData} 
-                    />
-                    <EventInteractionCard 
-                      event={event}
-                      reactionCounts={reactionCounts}
-                      userReactions={userReactions}
-                      commentCounts={commentCounts}
-                      onReactionUpdate={refreshData}
-                      onCommentUpdate={refreshData}
-                    />
-                  </div>
+                  <UnifiedEventCard 
+                    key={event.id}
+                    event={{
+                      ...event,
+                      highlights: []
+                    }}
+                    reactionCounts={reactionCounts}
+                    userReactions={userReactions}
+                    commentCounts={commentCounts}
+                    onReactionUpdate={refreshData}
+                    onCommentUpdate={refreshData}
+                    onWaitlistClick={() => {}}
+                  />
                 ))}
               </div>
             </div>
           </section>
-          
-          {/* Tasmania Event Section - First */}
-          <TasmaniaEventSectionWithEngagement />
-          
-          {/* USA Event Section - Second */}
-          <div className="mt-16">
-            <USAEventSectionWithEngagement />
-          </div>
           
           <Footer />
         </div>

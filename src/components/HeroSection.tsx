@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import MembershipModal from "@/components/MembershipModal";
-import { Construction } from "lucide-react";
+import { Construction, Ghost } from "lucide-react";
 import { useState } from "react";
 
 const HeroSection = () => {
@@ -28,13 +28,14 @@ const HeroSection = () => {
           </Button>
         </div>
         
-        {/* Construction Notice - positioned halfway between button and images */}
+        {/* Fun Construction Notice */}
         <div className="relative z-20 animate-fade-in-up animate-delay-600 mb-32">
-          <div className="flex items-center justify-center bg-[#8B0000] px-6 py-3 rounded-lg shadow-lg">
-            <Construction className="w-6 h-6 mr-3 text-white" />
-            <p className="text-lg font-medium text-white">
-              Website under construction. Check back soon for updates!
+          <div className="flex items-center justify-center bg-[#700000] px-8 py-4 rounded-lg shadow-lg max-w-2xl mx-auto">
+            <Ghost className="w-6 h-6 mr-3 text-white animate-pulse" />
+            <p className="text-lg font-medium text-white text-center">
+              Website under construction — even the ghosts are working overtime to make it better than ever!
             </p>
+            <Construction className="w-6 h-6 ml-3 text-white" />
           </div>
         </div>
       </section>
