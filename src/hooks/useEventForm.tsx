@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { addDays, format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -96,16 +97,19 @@ export const useEventForm = () => {
         if (error) throw error;
         event = data;
 
-        // Delete existing itinerary data
-        await supabase
-          .from('itinerary_items')
-          .delete()
-          .in('itinerary_id', 
-            supabase
-              .from('event_itineraries')
-              .select('id')
-              .eq('event_id', eventId)
-          );
+        // Delete existing itinerary data - fix the query issue
+        const { data: itineraryIds } = await supabase
+          .from('event_itineraries')
+          .select('id')
+          .eq('event_id', eventId);
+
+        if (itineraryIds && itineraryIds.length > 0) {
+          const ids = itineraryIds.map(item => item.id);
+          await supabase
+            .from('itinerary_items')
+            .delete()
+            .in('itinerary_id', ids);
+        }
 
         await supabase
           .from('event_itineraries')
