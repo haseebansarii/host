@@ -1,3 +1,4 @@
+
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
@@ -74,6 +75,7 @@ const Index = () => {
     };
     addMockEvents();
   }, [refreshData]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <VerticalSidebar />
@@ -114,39 +116,48 @@ const Index = () => {
             </section>
           )}
           
-          {/* Event Sections */}
+          {/* Tasmania Event Section with Interaction Card directly below */}
           <div className="space-y-4">
             <TasmaniaEventSection />
-            <EventInteractionCard 
-              event={{
-                id: 'tasmania-event',
-                title: 'Tasmania Paranormal Getaway',
-                description: 'Dive deep into Tasmania\'s historic and haunted past',
-                location: 'Tasmania, Australia'
-              }}
-              reactionCounts={reactionCounts}
-              userReactions={userReactions}
-              commentCounts={commentCounts}
-              onReactionUpdate={refreshData}
-              onCommentUpdate={refreshData}
-            />
+            <div className="px-6">
+              <div className="max-w-6xl mx-auto">
+                <EventInteractionCard 
+                  event={{
+                    id: 'tasmania-event',
+                    title: 'Tasmania Paranormal Getaway',
+                    description: 'Dive deep into Tasmania\'s historic and haunted past',
+                    location: 'Tasmania, Australia'
+                  }}
+                  reactionCounts={reactionCounts}
+                  userReactions={userReactions}
+                  commentCounts={commentCounts}
+                  onReactionUpdate={refreshData}
+                  onCommentUpdate={refreshData}
+                />
+              </div>
+            </div>
           </div>
 
+          {/* USA Event Section with Interaction Card directly below */}
           <div className="space-y-4">
             <USAEventSection />
-            <EventInteractionCard 
-              event={{
-                id: 'usa-event',
-                title: 'American Paranormal Road Trip',
-                description: 'Explore America\'s most legendary haunted destinations',
-                location: 'United States'
-              }}
-              reactionCounts={reactionCounts}
-              userReactions={userReactions}
-              commentCounts={commentCounts}
-              onReactionUpdate={refreshData}
-              onCommentUpdate={refreshData}
-            />
+            <div className="px-6">
+              <div className="max-w-6xl mx-auto">
+                <EventInteractionCard 
+                  event={{
+                    id: 'usa-event',
+                    title: 'American Paranormal Road Trip',
+                    description: 'Explore America\'s most legendary haunted destinations',
+                    location: 'United States'
+                  }}
+                  reactionCounts={reactionCounts}
+                  userReactions={userReactions}
+                  commentCounts={commentCounts}
+                  onReactionUpdate={refreshData}
+                  onCommentUpdate={refreshData}
+                />
+              </div>
+            </div>
           </div>
           
           <Footer />

@@ -27,7 +27,7 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
           <div 
             className="border border-[#E7B008]/30 rounded-lg p-6" 
             style={{
-              backgroundColor: 'rgba(64, 53, 20, 0.98)',
+              backgroundColor: 'rgba(64, 53, 20, 0.95)',
               backdropFilter: 'blur(8px)'
             }}
           >
@@ -63,21 +63,21 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
           </div>
 
           <div 
-            className="border border-[#BB6EFF]/50 rounded-lg p-6" 
+            className="border border-[#9868E8]/50 rounded-lg p-6" 
             style={{
-              backgroundColor: 'rgba(96, 35, 200, 0.95)',
+              backgroundColor: '#2D0947',
               backdropFilter: 'blur(8px)'
             }}
           >
-            <h3 className="font-bold text-lg mb-3" style={{ color: '#BB6EFF' }}>
+            <h3 className="font-bold text-lg mb-3" style={{ color: '#9868E8' }}>
               Next Room Member
             </h3>
-            <p className="text-sm mb-4" style={{ color: '#BB6EFF' }}>
+            <p className="text-sm mb-4" style={{ color: '#9868E8' }}>
               Upgrade to Next Room Member status by booking your first paranormal adventure and unlock even more exclusive benefits!
             </p>
             <div className="flex items-center space-x-3">
-              <Check className="w-5 h-5" style={{ color: '#BB6EFF' }} />
-              <span className="text-sm font-medium" style={{ color: '#BB6EFF' }}>
+              <Check className="w-5 h-5" style={{ color: '#9868E8' }} />
+              <span className="text-sm font-medium" style={{ color: '#9868E8' }}>
                 Priority booking for limited events
               </span>
             </div>
