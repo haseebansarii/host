@@ -1,7 +1,10 @@
+
 import { useMemo } from "react";
+
 interface TaglineDisplayProps {
   eventLocation?: string;
 }
+
 const TaglineDisplay = ({
   eventLocation
 }: TaglineDisplayProps) => {
@@ -10,6 +13,7 @@ const TaglineDisplay = ({
     tasmania: ["Australia's most haunted state, where echoes of the past never sleep.", "History clings to every stone, Tasmania hides what others fear.", "Haunted by stories long buried, uncover Tasmania's darker truth.", "Convict footsteps still echo through Hobart and Port Arthur, where history never rests."],
     default: ["Join the discussion with other paranormal enthusiasts!", "Share your supernatural experiences with fellow investigators.", "Connect with others who explore the unknown.", "Discuss the mysteries that await in the darkness."]
   };
+
   const randomTagline = useMemo(() => {
     let pool = taglinePools.default;
     if (eventLocation?.toLowerCase().includes('usa') || eventLocation?.toLowerCase().includes('america') || eventLocation?.toLowerCase().includes('california') || eventLocation?.toLowerCase().includes('nevada')) {
@@ -19,6 +23,14 @@ const TaglineDisplay = ({
     }
     return pool[Math.floor(Math.random() * pool.length)];
   }, [eventLocation]);
-  return;
+
+  return (
+    <div className="mt-4 p-3 bg-muted/20 rounded-lg border border-border">
+      <p className="text-sm text-muted-foreground italic text-center">
+        {randomTagline}
+      </p>
+    </div>
+  );
 };
+
 export default TaglineDisplay;
