@@ -82,7 +82,7 @@ const Events = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Live Events</h1>
+                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Events</h1>
                 <p className="text-muted-foreground">Discover our upcoming paranormal experiences</p>
               </div>
             </div>
@@ -105,7 +105,7 @@ const Events = () => {
           ) : (
             <div className="text-center py-12 text-muted-foreground">
               <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
-              <p>No live events available at the moment.</p>
+              <p>No events available at the moment.</p>
               <p className="text-sm mt-2">Check back soon for upcoming paranormal experiences!</p>
             </div>
           )}

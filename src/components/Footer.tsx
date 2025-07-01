@@ -10,41 +10,40 @@ const Footer = () => {
           <div className="md:col-span-2">
             <h3 className="text-lg font-semibold mb-4 text-left">Paranormal Holiday</h3>
             <p className="text-muted-foreground text-sm text-left">
-              Experience the unexplained with expert guides and exclusive access to haunted locations.
+              Step into a time capsule at some of the world's most haunted destinations.
             </p>
           </div>
           
           <div>
             <h4 className="font-semibold mb-3 text-left">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="/events" className="text-muted-foreground hover:text-foreground transition-colors">Live Events</a></li>
+              <li><a href="/events" className="text-muted-foreground hover:text-foreground transition-colors">Events</a></li>
               <li><a href="/store" className="text-muted-foreground hover:text-foreground transition-colors">Store</a></li>
-              <li><a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact Us</a></li>
+              <li><a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</a></li>
             </ul>
             
-            <h4 className="font-semibold mb-3 mt-6 text-left">Legal</h4>
+            <h4 className="font-semibold mb-3 mt-6 text-left">Terms and Conditions</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms of Service</a></li>
               <li><a href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms & Conditions</a></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-3 text-left">Contact Info</h4>
+            <h4 className="font-semibold mb-3 text-left">Contact Information</h4>
             <div className="text-sm text-muted-foreground space-y-1 mb-4">
-              <p className="text-left">Email: info@paranormalholiday.com</p>
-              <p className="text-left">Phone: +61 (0) 123 456 789</p>
+              <p className="text-left">Email: rob@athleticahq.com.au</p>
+              <p className="text-left">Phone: +61 400 015 030</p>
             </div>
             
-            <h4 className="font-semibold mb-3 text-left">Follow Us</h4>
             <div className="flex space-x-4">
-              <a href="https://instagram.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="https://www.instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
               <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="https://youtube.com/robcoadadventures" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="https://www.youtube.com/@RobCoadAdventures" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
                 <Youtube className="w-5 h-5" />
               </a>
             </div>
