@@ -17,8 +17,8 @@ const HeroSection = () => {
           </h1>
         </div>
         
-        {/* Button positioned in center */}
-        <div className="relative z-20 space-y-4 animate-fade-in-up animate-delay-400">
+        {/* Button centered below heading */}
+        <div className="relative z-20 animate-fade-in-up animate-delay-400 mb-16">
           <Button 
             size="lg" 
             className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal text-lg px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514]" 
@@ -26,11 +26,13 @@ const HeroSection = () => {
           >
             Join Our Community
           </Button>
-          
-          {/* Construction Notice - moved down and styled */}
-          <div className="flex items-center justify-center mt-8 bg-[#8B0000] px-6 py-3 rounded-lg shadow-lg">
+        </div>
+        
+        {/* Construction Notice - positioned halfway between button and images */}
+        <div className="relative z-20 animate-fade-in-up animate-delay-600 mb-32">
+          <div className="flex items-center justify-center bg-[#8B0000] px-6 py-3 rounded-lg shadow-lg">
             <Construction className="w-6 h-6 mr-3 text-white" />
-            <p className="text-base font-medium text-white">
+            <p className="text-lg font-medium text-white">
               Website under construction. Check back soon for updates!
             </p>
           </div>

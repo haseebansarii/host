@@ -7,9 +7,9 @@ const Footer = () => {
   const { theme } = useTheme();
   
   return (
-    <footer className={`w-full ${theme === 'light' ? 'bg-muted/10 border-t border-border' : 'bg-matt-black'} text-ivory py-12`}>
-      <div className="max-w-none px-6">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
+    <footer className={`w-full ${theme === 'light' ? 'bg-muted/10 border-t border-border' : 'bg-black'} text-ivory py-12`}>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-foreground' : 'text-white'} text-left`}>Paranormal Holiday</h3>
             <p className={`text-sm ${theme === 'light' ? 'text-muted-foreground' : 'text-ivory/80'} text-left`}>Step into a time capsule at some of the world's most haunted destinations.</p>
