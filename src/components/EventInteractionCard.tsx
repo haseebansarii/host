@@ -3,9 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import EventReactions from "./EventReactions";
 import EventComments from "./EventComments";
 import { useAuth } from "@/hooks/useAuth";
-import { Button } from "@/components/ui/button";
 import { MessageCircle, Heart } from "lucide-react";
-import { Link } from "react-router-dom";
 
 interface Event {
   id: string;
@@ -63,6 +61,11 @@ const EventInteractionCard = ({
     return Object.values(eventReactions).reduce((sum, count) => sum + count, 0);
   };
 
+  // Only render if user is logged in
+  if (!user) {
+    return null;
+  }
+
   return (
     <Card className="bg-card border-border">
       <CardHeader className="pb-4">
@@ -81,38 +84,20 @@ const EventInteractionCard = ({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        {user ? (
-          <>
-            <EventReactions 
-              eventId={event.id} 
-              reactionCounts={reactionCounts} 
-              userReactions={userReactions} 
-              onReactionUpdate={onReactionUpdate} 
-            />
-            
-            <EventComments 
-              eventId={event.id} 
-              commentCounts={commentCounts} 
-              onCommentUpdate={onCommentUpdate} 
-              eventLocation={event.location}
-              reactionCount={getTotalReactions()} 
-            />
-          </>
-        ) : (
-          <div className="bg-muted/20 rounded-lg p-6 text-center space-y-4">
-            <div className="space-y-2">
-              <h3 className="font-semibold text-foreground">Join the Conversation</h3>
-              <p className="text-muted-foreground text-sm">
-                Sign in to react to events, leave comments, and connect with fellow paranormal enthusiasts.
-              </p>
-            </div>
-            <Link to="/login">
-              <Button className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
-                Sign In to Participate
-              </Button>
-            </Link>
-          </div>
-        )}
+        <EventReactions 
+          eventId={event.id} 
+          reactionCounts={reactionCounts} 
+          userReactions={userReactions} 
+          onReactionUpdate={onReactionUpdate} 
+        />
+        
+        <EventComments 
+          eventId={event.id} 
+          commentCounts={commentCounts} 
+          onCommentUpdate={onCommentUpdate} 
+          eventLocation={event.location}
+          reactionCount={getTotalReactions()} 
+        />
       </CardContent>
     </Card>
   );

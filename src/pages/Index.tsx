@@ -4,8 +4,8 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import ContentBlocks from "@/components/ContentBlocks";
 import VerticalSidebar from "@/components/VerticalSidebar";
-import TasmaniaEventSection from "@/components/TasmaniaEventSection";
-import USAEventSection from "@/components/USAEventSection";
+import TasmaniaEventSectionWithEngagement from "@/components/TasmaniaEventSectionWithEngagement";
+import USAEventSectionWithEngagement from "@/components/USAEventSectionWithEngagement";
 import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
 import USAInterestForm from "@/components/USAInterestForm";
 import EventCard from "@/components/EventCard";
@@ -116,47 +116,49 @@ const Index = () => {
             </section>
           )}
           
-          {/* Tasmania Event Section with Interaction Card directly below */}
-          <div className="space-y-4">
-            <TasmaniaEventSection />
-            <div className="px-6">
-              <div className="max-w-6xl mx-auto">
-                <EventInteractionCard 
-                  event={{
-                    id: 'tasmania-event',
-                    title: 'Tasmania Paranormal Getaway',
-                    description: 'Dive deep into Tasmania\'s historic and haunted past',
-                    location: 'Tasmania, Australia'
-                  }}
-                  reactionCounts={reactionCounts}
-                  userReactions={userReactions}
-                  commentCounts={commentCounts}
-                  onReactionUpdate={refreshData}
-                  onCommentUpdate={refreshData}
-                />
-              </div>
+          {/* Tasmania Event Section with Community Engagement */}
+          <TasmaniaEventSectionWithEngagement />
+          
+          {/* Tasmania Event Interaction Card */}
+          <div className="px-6 -mt-8">
+            <div className="max-w-6xl mx-auto">
+              <EventInteractionCard 
+                event={{
+                  id: 'tasmania-event',
+                  title: 'Tasmania Paranormal Getaway',
+                  description: 'Dive deep into Tasmania\'s historic and haunted past',
+                  location: 'Tasmania, Australia'
+                }}
+                reactionCounts={reactionCounts}
+                userReactions={userReactions}
+                commentCounts={commentCounts}
+                onReactionUpdate={refreshData}
+                onCommentUpdate={refreshData}
+              />
             </div>
           </div>
 
-          {/* USA Event Section with Interaction Card directly below */}
-          <div className="space-y-4">
-            <USAEventSection />
-            <div className="px-6">
-              <div className="max-w-6xl mx-auto">
-                <EventInteractionCard 
-                  event={{
-                    id: 'usa-event',
-                    title: 'American Paranormal Road Trip',
-                    description: 'Explore America\'s most legendary haunted destinations',
-                    location: 'United States'
-                  }}
-                  reactionCounts={reactionCounts}
-                  userReactions={userReactions}
-                  commentCounts={commentCounts}
-                  onReactionUpdate={refreshData}
-                  onCommentUpdate={refreshData}
-                />
-              </div>
+          {/* USA Event Section with Community Engagement */}
+          <div className="mt-16">
+            <USAEventSectionWithEngagement />
+          </div>
+          
+          {/* USA Event Interaction Card */}
+          <div className="px-6 -mt-8">
+            <div className="max-w-6xl mx-auto">
+              <EventInteractionCard 
+                event={{
+                  id: 'usa-event',
+                  title: 'American Paranormal Road Trip',
+                  description: 'Explore America\'s most legendary haunted destinations',
+                  location: 'United States'
+                }}
+                reactionCounts={reactionCounts}
+                userReactions={userReactions}
+                commentCounts={commentCounts}
+                onReactionUpdate={refreshData}
+                onCommentUpdate={refreshData}
+              />
             </div>
           </div>
           
