@@ -1,15 +1,12 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon, Heart } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import WaitlistModal from "./WaitlistModal";
 import LearnMoreModal from "./LearnMoreModal";
-
 const USAEventSectionWithEngagement = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
   const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
-
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
@@ -20,9 +17,7 @@ const USAEventSectionWithEngagement = () => {
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
   };
-
-  return (
-    <section className="py-16 px-6">
+  return <section className="py-16 px-6">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border rounded-lg p-8 relative">
           {/* Event Header */}
@@ -31,7 +26,7 @@ const USAEventSectionWithEngagement = () => {
               <MapPin className="w-4 h-4 text-[#403514]" />
               <span className="text-sm font-medium text-[#403514]">United States</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">American Paranormal Road Trip</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">USA Paranormal Road Trip</h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               Explore America's most legendary haunted destinations on this journey through the country's darkest paranormal hotspots.
             </p>
@@ -113,8 +108,6 @@ const USAEventSectionWithEngagement = () => {
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="American Haunted Road Trip" />
       <LearnMoreModal isOpen={showLearnMoreModal} onClose={() => setShowLearnMoreModal(false)} eventType="usa" />
-    </section>
-  );
+    </section>;
 };
-
 export default USAEventSectionWithEngagement;
