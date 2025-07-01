@@ -33,6 +33,7 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
 
   useEffect(() => {
     if (editingEvent && open) {
+      console.log('Loading editing event data:', editingEvent);
       // Load the editing event data into the form
       setFormData({
         title: editingEvent.title || '',
@@ -45,16 +46,23 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
         currency: editingEvent.currency || 'AUD',
       });
       setItinerary(editingEvent.itinerary || []);
+    } else if (!editingEvent && open) {
+      console.log('Resetting form for new event');
+      resetForm();
     }
-  }, [editingEvent, open, setFormData, setItinerary]);
+  }, [editingEvent, open, setFormData, setItinerary, resetForm]);
 
-  const handleSave = (publish = false) => {
-    saveEvent(publish);
-    onOpenChange(false);
-    resetForm();
+  const handleSave = async (publish = false) => {
+    console.log('Saving event, publish:', publish, 'editingEvent:', editingEvent);
+    const success = await saveEvent(publish, editingEvent?.id);
+    if (success) {
+      onOpenChange(false);
+      resetForm();
+    }
   };
 
   const handleClose = () => {
+    console.log('Closing dialog');
     onOpenChange(false);
     resetForm();
   };
@@ -101,7 +109,7 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
               onClick={() => handleSave(false)}
               disabled={isLoading}
             >
-              {isLoading ? 'Saving...' : 'Save Draft'}
+              {isLoading ? 'Saving...' : editingEvent ? 'Update Draft' : 'Save Draft'}
             </Button>
           </div>
         </div>

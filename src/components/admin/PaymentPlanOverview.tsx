@@ -2,7 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Save } from "lucide-react";
+import { Save, Mail, Phone, Check } from "lucide-react";
 import { formatAustralianDate } from "@/utils/dateFormat";
 
 interface PaymentPlan {
@@ -45,22 +45,29 @@ export const PaymentPlanOverview = ({
         <CardTitle className="text-center">Payment Plan Overview</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Guest details moved to top left */}
+        <div className="space-y-3 text-left mb-6">
+          <h3 className="text-lg font-semibold text-foreground">{paymentPlan.guest_name}</h3>
+          <div className="space-y-1">
+            <div className="flex items-center text-sm text-muted-foreground">
+              <Mail className="w-3 h-3 mr-2" />
+              <span>{paymentPlan.email}</span>
+            </div>
+            <div className="flex items-center text-sm text-muted-foreground">
+              <Phone className="w-3 h-3 mr-2" />
+              <span>Phone not available</span>
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 gap-4">
-          <div>
-            <p className="text-muted-foreground text-sm text-left">Guest Name</p>
-            <p className="font-semibold text-left">{paymentPlan.guest_name}</p>
-          </div>
-          <div>
-            <p className="text-muted-foreground text-sm text-left">Email</p>
-            <p className="font-semibold text-left">{paymentPlan.email}</p>
-          </div>
           <div>
             <p className="text-muted-foreground text-sm text-left">Total Amount</p>
             <p className="font-semibold text-left">{formatCurrency(paymentPlan.total_amount)}</p>
           </div>
           <div>
             <p className="text-muted-foreground text-sm text-left">Amount Paid</p>
-            <p className="font-semibold text-left" style={{ color: '#183A2F' }}>{formatCurrency(paymentPlan.amount_paid)}</p>
+            <p className="font-semibold text-left" style={{ color: '#12B974' }}>{formatCurrency(paymentPlan.amount_paid)}</p>
           </div>
           <div>
             <p className="text-muted-foreground text-sm text-left">Amount Remaining</p>
@@ -68,7 +75,10 @@ export const PaymentPlanOverview = ({
               {paymentPlan.amount_remaining > 0 ? (
                 <span style={{ color: '#BA1F1F' }}>{formatCurrency(paymentPlan.amount_remaining)}</span>
               ) : (
-                <span className="text-green-500">Paid in Full ✅</span>
+                <span className="flex items-center gap-1" style={{ color: '#12B974' }}>
+                  <Check className="w-4 h-4" />
+                  Paid in Full
+                </span>
               )}
             </p>
           </div>

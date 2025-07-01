@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus } from "lucide-react";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Phone } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -32,7 +32,7 @@ const CustomerManagement = () => {
     );
   }
 
-  // Mock data for demonstration
+  // Mock data for demonstration with Australian date formatting
   const mockCustomers = [
     { 
       id: 1, 
@@ -42,8 +42,13 @@ const CustomerManagement = () => {
       totalSpent: 5600, 
       status: "Active",
       phone: "+1 555-0123",
-      joinDate: "15 January, 2025",
-      lastActivity: "20 December, 2025",
+      joinDate: "15th January, 2025",
+      lastActivity: "20th December, 2025",
+      emergencyContact: {
+        name: "Jane Smith",
+        phone: "+1 555-0124",
+        relationship: "Spouse"
+      },
       eventHistory: [
         { id: 1, name: "Tasmania Getaway", date: "2025-12-15", status: "Completed" },
         { id: 2, name: "USA Road Trip", date: "2025-12-20", status: "Upcoming" }
@@ -57,8 +62,13 @@ const CustomerManagement = () => {
       totalSpent: 2400, 
       status: "Active",
       phone: "+1 555-0456",
-      joinDate: "22 March, 2025",
-      lastActivity: "18 December, 2025",
+      joinDate: "22nd March, 2025",
+      lastActivity: "18th December, 2025",
+      emergencyContact: {
+        name: "Mike Johnson",
+        phone: "+1 555-0457",
+        relationship: "Brother"
+      },
       eventHistory: [
         { id: 3, name: "Tasmania Getaway", date: "2025-12-14", status: "Completed" }
       ]
@@ -71,8 +81,13 @@ const CustomerManagement = () => {
       totalSpent: 3200, 
       status: "Pending",
       phone: "+1 555-0789",
-      joinDate: "10 May, 2025",
-      lastActivity: "15 December, 2025",
+      joinDate: "10th May, 2025",
+      lastActivity: "15th December, 2025",
+      emergencyContact: {
+        name: "Lisa Wilson",
+        phone: "+1 555-0790",
+        relationship: "Wife"
+      },
       eventHistory: [
         { id: 4, name: "USA Road Trip", date: "2025-12-16", status: "Pending" }
       ]
@@ -216,23 +231,37 @@ const CustomerManagement = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="pt-0 space-y-3">
-                  <div className="grid md:grid-cols-4 gap-3 text-sm text-left">
+                  <div className="grid md:grid-cols-3 gap-4 text-sm text-left">
                     <div>
-                      <p className="text-muted-foreground text-xs">Contact</p>
-                      <p className="text-foreground truncate">{customer.email}</p>
-                      <p className="text-foreground">{customer.phone}</p>
+                      <p className="text-muted-foreground text-xs mb-2">Contact Information</p>
+                      <div className="space-y-1">
+                        <div className="flex items-center">
+                          <Mail className="w-3 h-3 mr-2 text-muted-foreground" />
+                          <p className="text-foreground truncate">{customer.email}</p>
+                        </div>
+                        <div className="flex items-center">
+                          <Phone className="w-3 h-3 mr-2 text-muted-foreground" />
+                          <p className="text-foreground">{customer.phone}</p>
+                        </div>
+                      </div>
                     </div>
                     <div>
-                      <p className="text-muted-foreground text-xs">Joined</p>
-                      <p className="text-foreground">{customer.joinDate}</p>
+                      <p className="text-muted-foreground text-xs mb-2">Account Details</p>
+                      <div className="space-y-1">
+                        <p className="text-foreground">Joined: {customer.joinDate}</p>
+                        <p className="text-foreground">Last Activity: {customer.lastActivity}</p>
+                      </div>
                     </div>
                     <div>
-                      <p className="text-muted-foreground text-xs">Events / Spent</p>
-                      <p className="text-foreground">{customer.events} events / ${customer.totalSpent}</p>
-                    </div>
-                    <div>
-                      <p className="text-muted-foreground text-xs">Last Activity</p>
-                      <p className="text-foreground">{customer.lastActivity}</p>
+                      <p className="text-muted-foreground text-xs mb-2">Emergency Contact</p>
+                      <div className="space-y-1">
+                        <p className="text-foreground">{customer.emergencyContact.name}</p>
+                        <div className="flex items-center">
+                          <Phone className="w-3 h-3 mr-2 text-muted-foreground" />
+                          <p className="text-foreground">{customer.emergencyContact.phone}</p>
+                        </div>
+                        <p className="text-muted-foreground text-xs">({customer.emergencyContact.relationship})</p>
+                      </div>
                     </div>
                   </div>
                   <div className="text-left">
@@ -256,7 +285,7 @@ const CustomerManagement = () => {
                     </div>
                   </div>
                   <div className="flex justify-between items-center pt-4 border-t">
-                    <div>
+                    <div className="text-left">
                       <p className="text-sm text-muted-foreground">Total Events: {customer.events}</p>
                       <p className="text-sm text-muted-foreground">Total Spent: ${customer.totalSpent}</p>
                     </div>

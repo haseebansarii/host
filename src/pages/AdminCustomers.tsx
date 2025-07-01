@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,10 +7,11 @@ import Footer from "@/components/Footer";
 import { Users, Search, Mail, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+
 const AdminCustomers = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
-  // Mock data for demonstration
+  // Mock data for demonstration with Australian date formatting
   const mockCustomers = [{
     id: 1,
     name: "John Smith",
@@ -18,8 +20,8 @@ const AdminCustomers = () => {
     totalSpent: 5600,
     status: "Active",
     phone: "+1 555-0123",
-    joinDate: "2024-01-15",
-    lastActivity: "2024-12-20",
+    joinDate: "15th January, 2025",
+    lastActivity: "20th December, 2025",
     eventHistory: ["Tasmania Getaway", "USA Road Trip"]
   }, {
     id: 2,
@@ -29,8 +31,8 @@ const AdminCustomers = () => {
     totalSpent: 2400,
     status: "Active",
     phone: "+1 555-0456",
-    joinDate: "2024-03-22",
-    lastActivity: "2024-12-18",
+    joinDate: "22nd March, 2025",
+    lastActivity: "18th December, 2025",
     eventHistory: ["Tasmania Getaway"]
   }, {
     id: 3,
@@ -40,11 +42,13 @@ const AdminCustomers = () => {
     totalSpent: 3200,
     status: "Pending",
     phone: "+1 555-0789",
-    joinDate: "2024-05-10",
-    lastActivity: "2024-12-15",
+    joinDate: "10th May, 2025",
+    lastActivity: "15th December, 2025",
     eventHistory: ["USA Road Trip"]
   }];
+
   const filteredCustomers = mockCustomers.filter(customer => customer.name.toLowerCase().includes(searchTerm.toLowerCase()) || customer.email.toLowerCase().includes(searchTerm.toLowerCase()));
+
   return <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
@@ -130,4 +134,5 @@ const AdminCustomers = () => {
       <Footer />
     </div>;
 };
+
 export default AdminCustomers;

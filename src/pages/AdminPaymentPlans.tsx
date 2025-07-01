@@ -173,16 +173,11 @@ const AdminPaymentPlans = () => {
                 {filteredPaymentPlans.map((plan) => (
                   <Card key={plan.id} className="bg-card border-border">
                     <CardContent className="p-6">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex-1">
-                          {/* Event name at top center */}
-                          <div className="text-center mb-4">
-                            <p className="text-lg font-semibold text-muted-foreground">{plan.event_name}</p>
-                          </div>
-                          
-                          {/* Guest details - left aligned */}
-                          <div className="space-y-2 text-left">
-                            <h3 className="text-lg font-semibold text-foreground">{plan.guest_name}</h3>
+                      <div className="flex items-start justify-between mb-6">
+                        {/* Guest details moved to top left */}
+                        <div className="space-y-3 text-left">
+                          <h3 className="text-lg font-semibold text-foreground">{plan.guest_name}</h3>
+                          <div className="space-y-1">
                             <div className="flex items-center text-sm text-muted-foreground">
                               <Mail className="w-3 h-3 mr-2" />
                               <span>{plan.email}</span>
@@ -202,6 +197,11 @@ const AdminPaymentPlans = () => {
                           </span>
                         </div>
                       </div>
+
+                      {/* Event name */}
+                      <div className="text-center mb-4">
+                        <p className="text-lg font-semibold text-muted-foreground">{plan.event_name}</p>
+                      </div>
                       
                       {/* Payment Progress Bar */}
                       <div className="mb-4">
@@ -220,7 +220,7 @@ const AdminPaymentPlans = () => {
                       <div className="grid md:grid-cols-5 gap-4 text-sm">
                         <div>
                           <p className="text-muted-foreground text-left">Amount Paid</p>
-                          <p className="font-semibold text-left" style={{ color: '#183A2F' }}>{formatCurrency(plan.amount_paid)}</p>
+                          <p className="font-semibold text-left" style={{ color: '#12B974' }}>{formatCurrency(plan.amount_paid)}</p>
                         </div>
                         <div>
                           <p className="text-muted-foreground text-left">Amount Remaining</p>
@@ -228,7 +228,10 @@ const AdminPaymentPlans = () => {
                             {plan.amount_remaining > 0 ? (
                               <span style={{ color: '#BA1F1F' }}>{formatCurrency(plan.amount_remaining)}</span>
                             ) : (
-                              <span className="text-green-500">Paid in Full ✅</span>
+                              <span className="flex items-center gap-1" style={{ color: '#12B974' }}>
+                                <Check className="w-4 h-4" />
+                                Paid in Full
+                              </span>
                             )}
                           </p>
                         </div>
