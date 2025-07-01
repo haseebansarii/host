@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Search, Calendar, Mail, DollarSign, Phone } from "lucide-react";
+import { ArrowLeft, Search, Calendar, Mail, DollarSign, Phone, Edit, ChevronUp, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -30,6 +30,7 @@ interface Booking {
 const AdminBookings = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("booking_date");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingBookingId, setEditingBookingId] = useState<string | null>(null);
@@ -37,14 +38,14 @@ const AdminBookings = () => {
 
   useEffect(() => {
     fetchBookings();
-  }, [sortBy]);
+  }, [sortBy, sortOrder]);
 
   const fetchBookings = async () => {
     try {
       const { data, error } = await supabase
         .from('bookings')
         .select('*')
-        .order(sortBy, { ascending: false });
+        .order(sortBy, { ascending: sortOrder === "asc" });
 
       if (error) throw error;
       setBookings(data || []);
@@ -91,6 +92,15 @@ const AdminBookings = () => {
     setEditingNotes("");
   };
 
+  const handleSort = (field: string) => {
+    if (sortBy === field) {
+      setSortOrder(sortOrder === "asc" ? "desc" : "asc");
+    } else {
+      setSortBy(field);
+      setSortOrder("asc");
+    }
+  };
+
   const filteredBookings = bookings.filter(booking =>
     booking.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
     booking.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -110,6 +120,17 @@ const AdminBookings = () => {
     }
   };
 
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case 'confirmed':
+        return 'Paid';
+      case 'pending':
+        return 'Deposit';
+      default:
+        return status.charAt(0).toUpperCase() + status.slice(1);
+    }
+  };
+
   const formatCurrency = (amount: number | null) => {
     if (!amount) return 'N/A';
     return new Intl.NumberFormat('en-AU', {
@@ -117,6 +138,20 @@ const AdminBookings = () => {
       currency: 'AUD'
     }).format(amount);
   };
+
+  const SortableHeader = ({ field, children }: { field: string; children: React.ReactNode }) => (
+    <TableHead 
+      className="text-left cursor-pointer hover:bg-muted/50 transition-colors" 
+      onClick={() => handleSort(field)}
+    >
+      <div className="flex items-center space-x-1">
+        <span>{children}</span>
+        {sortBy === field && (
+          sortOrder === "asc" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />
+        )}
+      </div>
+    </TableHead>
+  );
 
   if (loading) {
     return (
@@ -193,12 +228,12 @@ const AdminBookings = () => {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="text-left">Guest</TableHead>
-                        <TableHead className="text-left">Event</TableHead>
-                        <TableHead className="text-left">Room Type</TableHead>
-                        <TableHead className="text-left">Booking Date</TableHead>
-                        <TableHead className="text-left">Status</TableHead>
-                        <TableHead className="text-left">Amount Paid</TableHead>
+                        <SortableHeader field="guest_name">Guest</SortableHeader>
+                        <SortableHeader field="event_name">Event</SortableHeader>
+                        <SortableHeader field="room_type">Room Type</SortableHeader>
+                        <SortableHeader field="booking_date">Booking Date</SortableHeader>
+                        <SortableHeader field="amount_paid">Amount Paid</SortableHeader>
+                        <SortableHeader field="status">Status</SortableHeader>
                         <TableHead className="text-left">Notes</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -236,17 +271,25 @@ const AdminBookings = () => {
                             </p>
                           </TableCell>
                           <TableCell>
-                            <Badge className={`${getStatusColor(booking.status)}`}>
-                              {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
                             <p className="flex items-center font-medium text-left" style={{ color: '#12B974' }}>
                               <DollarSign className="w-4 h-4 mr-1" />
                               {formatCurrency(booking.amount_paid)}
                             </p>
                           </TableCell>
                           <TableCell>
+                            <Badge className={`${getStatusColor(booking.status)}`}>
+                              {getStatusText(booking.status)}
+                            </Badge>
+                          </TableCell>
+                          <TableCell>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleEditNotes(booking)}
+                              className="h-8 w-8 p-0"
+                            >
+                              <Edit className="h-4 w-4" />
+                            </Button>
                             <AdminNotesDialog
                               isOpen={editingBookingId === booking.id}
                               onOpenChange={(open) => !open && handleCancelEdit()}

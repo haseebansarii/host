@@ -176,10 +176,8 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
                   <SelectValue placeholder="Select category" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Apparel">Apparel</SelectItem>
-                  <SelectItem value="Equipment">Equipment</SelectItem>
-                  <SelectItem value="Accessories">Accessories</SelectItem>
-                  <SelectItem value="Books">Books</SelectItem>
+                  <SelectItem value="Merch">Merch</SelectItem>
+                  <SelectItem value="Events">Events</SelectItem>
                 </SelectContent>
               </Select>
             </div>

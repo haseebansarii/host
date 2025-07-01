@@ -144,7 +144,7 @@ const AdminStoreManagement = () => {
               </Link>
               <div>
                 <h1 className="text-3xl font-bold text-foreground mb-2">Store Management</h1>
-                <p className="text-muted-foreground">Manage products, pricing, and inventory</p>
+                <p className="text-muted-foreground text-left">Manage products, pricing, and inventory</p>
               </div>
             </div>
             
@@ -207,7 +207,7 @@ const AdminStoreManagement = () => {
                     </div>
                     
                     {product.description && (
-                      <p className="text-sm text-muted-foreground line-clamp-2">
+                      <p className="text-sm text-muted-foreground line-clamp-2 text-left">
                         {product.description}
                       </p>
                     )}
@@ -235,18 +235,13 @@ const AdminStoreManagement = () => {
                       </div>
                       
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-muted-foreground">
+                        <span className="text-muted-foreground text-left">
                           Stock: {product.inventory_quantity}
                         </span>
-                        {product.category && (
-                          <Badge variant="outline" className="text-xs">
-                            {product.category}
-                          </Badge>
-                        )}
                       </div>
 
                       {product.product_options?.sizes && product.product_options.sizes.length > 0 && (
-                        <div className="text-xs text-muted-foreground">
+                        <div className="text-xs text-muted-foreground text-left">
                           Sizes: {product.product_options.sizes.join(', ')}
                         </div>
                       )}
@@ -257,14 +252,14 @@ const AdminStoreManagement = () => {
                         size="sm"
                         variant="outline"
                         onClick={() => handleEdit(product)}
-                        className="flex-1"
+                        className="flex-1 flex items-center justify-center"
                       >
                         <Edit className="w-4 h-4 mr-2" />
                         Edit
                       </Button>
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
-                          <Button size="sm" variant="outline" className="text-red-500 hover:text-red-600 hover:bg-red-50">
+                          <Button size="sm" variant="outline" className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors">
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </AlertDialogTrigger>
