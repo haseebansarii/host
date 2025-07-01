@@ -1,28 +1,28 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Moon, Heart } from "lucide-react";
+import { Calendar, MapPin, Moon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import WaitlistModal from "./WaitlistModal";
 import LearnMoreModal from "./LearnMoreModal";
+
 const TasmaniaEventSectionWithEngagement = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
   const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
     const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
-    const month = date.toLocaleString('en-AU', {
-      month: 'long'
-    });
+    const month = date.toLocaleString('en-AU', { month: 'long' });
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
   };
-  return <section className="py-16 px-6 bg-background">
+
+  return (
+    <section className="py-16 px-6 bg-background">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border rounded-lg p-8 relative">
-          {/* Community Engagement in bottom-left corner */}
-          
-
           {/* Event Header */}
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-[#403514]/10 dark:bg-[#403514]/20 px-4 py-2 rounded-full mb-4">
@@ -39,9 +39,12 @@ const TasmaniaEventSectionWithEngagement = () => {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
-              <img src="/lovable-uploads/dc6830c2-673d-44ae-babf-9420c6ef35f3.png" alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" className="w-full h-[400px] object-cover rounded-lg shadow-lg" style={{
-              imageRendering: 'auto'
-            }} />
+              <img 
+                src="/lovable-uploads/dc6830c2-673d-44ae-babf-9420c6ef35f3.png" 
+                alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg" 
+                style={{ imageRendering: 'auto' }} 
+              />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none text-left">
                 <p className="text-sm font-medium">Port Arthur Historic Site</p>
@@ -113,6 +116,8 @@ const TasmaniaEventSectionWithEngagement = () => {
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="Tasmania Paranormal Getaway" />
       <LearnMoreModal isOpen={showLearnMoreModal} onClose={() => setShowLearnMoreModal(false)} eventType="tasmania" />
-    </section>;
+    </section>
+  );
 };
+
 export default TasmaniaEventSectionWithEngagement;

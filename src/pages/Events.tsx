@@ -2,9 +2,8 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import EventCard from "@/components/EventCard";
-import EventInteractionCard from "@/components/EventInteractionCard";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, MapPin, Users } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -54,17 +53,6 @@ const Events = () => {
 
   const allEvents = [...publishedEvents, ...specialEvents];
 
-  const formatAustralianDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
-    return date.toLocaleDateString('en-AU', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    }).replace(/(\d+)/, `$1${suffix}`);
-  };
-
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background text-foreground">
@@ -103,24 +91,15 @@ const Events = () => {
           {allEvents.length > 0 ? (
             <div className="grid gap-8 max-w-4xl mx-auto">
               {allEvents.map(event => (
-                <div key={event.id} className="space-y-4">
-                  <EventCard 
-                    event={event} 
-                    reactionCounts={reactionCounts} 
-                    userReactions={userReactions} 
-                    commentCounts={commentCounts} 
-                    onReactionUpdate={refreshData} 
-                    onCommentUpdate={refreshData} 
-                  />
-                  <EventInteractionCard 
-                    event={event}
-                    reactionCounts={reactionCounts}
-                    userReactions={userReactions}
-                    commentCounts={commentCounts}
-                    onReactionUpdate={refreshData}
-                    onCommentUpdate={refreshData}
-                  />
-                </div>
+                <EventCard 
+                  key={event.id}
+                  event={event} 
+                  reactionCounts={reactionCounts} 
+                  userReactions={userReactions} 
+                  commentCounts={commentCounts} 
+                  onReactionUpdate={refreshData} 
+                  onCommentUpdate={refreshData} 
+                />
               ))}
             </div>
           ) : (
