@@ -62,32 +62,66 @@ export const useEventForm = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Save event mutation
+  // Save event mutation - updated to handle both create and update
   const saveEventMutation = useMutation({
-    mutationFn: async ({ eventData, publish }: { eventData: EventFormData; publish: boolean }) => {
+    mutationFn: async ({ eventData, publish, eventId }: { eventData: EventFormData; publish: boolean; eventId?: string }) => {
       // Upload images first
       const uploadedImages = await uploadEventImages();
       
-      // Create event in database
-      const { data: event, error } = await supabase
-        .from('events')
-        .insert({
-          title: eventData.title,
-          description: eventData.description,
-          location: eventData.location,
-          start_date: eventData.startDate?.toISOString().split('T')[0],
-          end_date: eventData.endDate?.toISOString().split('T')[0],
-          max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
-          price: eventData.price ? parseFloat(eventData.price) : null,
-          currency: eventData.currency || 'AUD',
-          status: publish ? 'published' : 'draft',
-          custom_fields: eventData.customFields || {},
-          event_type: 'paranormal_trip'
-        })
-        .select()
-        .single();
+      const eventPayload = {
+        title: eventData.title,
+        description: eventData.description,
+        location: eventData.location,
+        start_date: eventData.startDate?.toISOString().split('T')[0],
+        end_date: eventData.endDate?.toISOString().split('T')[0],
+        max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
+        price: eventData.price ? parseFloat(eventData.price) : null,
+        currency: eventData.currency || 'AUD',
+        status: publish ? 'published' : 'draft',
+        custom_fields: eventData.customFields || {},
+        event_type: 'paranormal_trip'
+      };
 
-      if (error) throw error;
+      let event;
+      
+      if (eventId) {
+        // Update existing event
+        const { data, error } = await supabase
+          .from('events')
+          .update(eventPayload)
+          .eq('id', eventId)
+          .select()
+          .single();
+
+        if (error) throw error;
+        event = data;
+
+        // Delete existing itinerary data
+        await supabase
+          .from('itinerary_items')
+          .delete()
+          .in('itinerary_id', 
+            supabase
+              .from('event_itineraries')
+              .select('id')
+              .eq('event_id', eventId)
+          );
+
+        await supabase
+          .from('event_itineraries')
+          .delete()
+          .eq('event_id', eventId);
+      } else {
+        // Create new event
+        const { data, error } = await supabase
+          .from('events')
+          .insert(eventPayload)
+          .select()
+          .single();
+
+        if (error) throw error;
+        event = data;
+      }
 
       // Save itinerary data
       if (itinerary.length > 0) {
@@ -137,6 +171,14 @@ export const useEventForm = () => {
 
       // Save uploaded images
       if (uploadedImages.length > 0) {
+        // Delete existing images if updating
+        if (eventId) {
+          await supabase
+            .from('event_images')
+            .delete()
+            .eq('event_id', eventId);
+        }
+
         const imageData = uploadedImages.map((img, index) => ({
           event_id: event.id,
           image_url: img.url,
@@ -167,8 +209,8 @@ export const useEventForm = () => {
         });
       } else {
         toast({
-          title: "Draft Saved! 👻",
-          description: "Your event draft has been saved successfully.",
+          title: variables.eventId ? "Event Updated! 👻" : "Draft Saved! 👻",
+          description: variables.eventId ? "Your event has been updated successfully." : "Your event draft has been saved successfully.",
         });
       }
     },
@@ -381,17 +423,23 @@ export const useEventForm = () => {
     ));
   };
 
-  const saveEvent = (publish = false) => {
+  const saveEvent = async (publish = false, eventId?: string): Promise<boolean> => {
     if (!formData.title.trim()) {
       toast({
         title: "Title Required",
         description: "Please enter a title for your event.",
         variant: "destructive",
       });
-      return;
+      return false;
     }
 
-    saveEventMutation.mutate({ eventData: formData, publish });
+    try {
+      await saveEventMutation.mutateAsync({ eventData: formData, publish, eventId });
+      return true;
+    } catch (error) {
+      console.error('Save event error:', error);
+      return false;
+    }
   };
 
   const resetForm = () => {
