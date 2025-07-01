@@ -5,7 +5,7 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 const Footer = () => {
   return (
     <footer className="bg-muted/30 dark:bg-sidebar text-foreground py-8 w-full border-t border-border mt-auto">
-      <div className="max-w-none mx-0 px-6">
+      <div className="w-full px-6">
         <div className="grid grid-cols-4 gap-8 max-w-6xl mx-auto">
           <div>
             <h3 className="text-lg font-semibold mb-4 text-left">Paranormal Holiday</h3>
@@ -17,17 +17,17 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-3 text-left">Quick Links</h4>
             <ul className="space-y-2 text-sm text-left">
-              <li><a href="/events" className="text-muted-foreground hover:text-foreground transition-colors">Events</a></li>
-              <li><a href="/store" className="text-muted-foreground hover:text-foreground transition-colors">Store</a></li>
-              <li><a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</a></li>
+              <li><a href="/events" className="text-muted-foreground hover:text-[#403514] transition-colors">Events</a></li>
+              <li><a href="/store" className="text-muted-foreground hover:text-[#403514] transition-colors">Store</a></li>
+              <li><a href="/contact" className="text-muted-foreground hover:text-[#403514] transition-colors">Contact</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-semibold mb-3 text-left">Legal</h4>
             <ul className="space-y-2 text-sm text-left">
-              <li><a href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms & Conditions</a></li>
+              <li><a href="/privacy" className="text-muted-foreground hover:text-[#403514] transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms" className="text-muted-foreground hover:text-[#403514] transition-colors">Terms & Conditions</a></li>
             </ul>
           </div>
           
@@ -39,13 +39,13 @@ const Footer = () => {
             </div>
             
             <div className="flex space-x-4">
-              <a href="https://www.instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="https://www.instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="https://www.youtube.com/@RobCoadAdventures" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="https://www.youtube.com/@RobCoadAdventures" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                 <Youtube className="w-5 h-5" />
               </a>
             </div>
