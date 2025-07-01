@@ -4,10 +4,10 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-muted/50 dark:bg-card text-foreground py-8 w-full border-t border-border">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
+    <footer className="bg-muted/30 dark:bg-sidebar text-foreground py-8 w-full border-t border-border mt-auto">
+      <div className="max-w-none mx-0 px-6">
+        <div className="grid grid-cols-4 gap-8 max-w-6xl mx-auto">
+          <div>
             <h3 className="text-lg font-semibold mb-4 text-left">Paranormal Holiday</h3>
             <p className="text-muted-foreground text-sm text-left">
               Step into a time capsule at some of the world's most haunted destinations.
@@ -16,24 +16,26 @@ const Footer = () => {
           
           <div>
             <h4 className="font-semibold mb-3 text-left">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-sm text-left">
               <li><a href="/events" className="text-muted-foreground hover:text-foreground transition-colors">Events</a></li>
               <li><a href="/store" className="text-muted-foreground hover:text-foreground transition-colors">Store</a></li>
               <li><a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">Contact</a></li>
             </ul>
-            
-            <h4 className="font-semibold mb-3 mt-6 text-left">Terms and Conditions</h4>
-            <ul className="space-y-2 text-sm">
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-3 text-left">Legal</h4>
+            <ul className="space-y-2 text-sm text-left">
               <li><a href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a></li>
               <li><a href="/terms" className="text-muted-foreground hover:text-foreground transition-colors">Terms & Conditions</a></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-3 text-left">Contact Information</h4>
-            <div className="text-sm text-muted-foreground space-y-1 mb-4">
-              <p className="text-left">Email: rob@athleticahq.com.au</p>
-              <p className="text-left">Phone: +61 400 015 030</p>
+            <h4 className="font-semibold mb-3 text-left">Contact Info</h4>
+            <div className="text-sm text-muted-foreground space-y-1 mb-4 text-left">
+              <p>Email: rob@athleticahq.com.au</p>
+              <p>Phone: +61 400 015 030</p>
             </div>
             
             <div className="flex space-x-4">
