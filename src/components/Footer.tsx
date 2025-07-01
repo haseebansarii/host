@@ -4,8 +4,8 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-16 bg-sidebar dark:bg-sidebar z-10">
-      <footer className="w-full h-full flex items-center justify-center">
+    <div className="w-full bg-sidebar dark:bg-sidebar ml-16">
+      <footer className="w-full py-12">
         <div className="max-w-6xl mx-auto px-6 w-full">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>

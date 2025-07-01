@@ -1,4 +1,3 @@
-
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -141,13 +140,15 @@ const AdminBookings = () => {
 
   const SortableHeader = ({ field, children }: { field: string; children: React.ReactNode }) => (
     <TableHead 
-      className="text-left cursor-pointer hover:bg-muted/50 transition-colors" 
+      className="text-left cursor-pointer hover:bg-muted/50 transition-colors whitespace-nowrap" 
       onClick={() => handleSort(field)}
     >
       <div className="flex items-center space-x-1">
         <span>{children}</span>
-        {sortBy === field && (
+        {sortBy === field ? (
           sortOrder === "asc" ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />
+        ) : (
+          <ChevronUp className="w-4 h-4 opacity-30" />
         )}
       </div>
     </TableHead>
@@ -165,7 +166,7 @@ const AdminBookings = () => {
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
-      <div className="px-6 py-16">
+      <div className="px-6 py-16 pb-32">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 animate-fade-in-up space-y-4 lg:space-y-0">
             <div className="flex items-center">
@@ -266,7 +267,7 @@ const AdminBookings = () => {
                             </p>
                           </TableCell>
                           <TableCell>
-                            <p className="text-left">
+                            <p className="text-left whitespace-nowrap">
                               {formatAustralianDate(booking.booking_date)}
                             </p>
                           </TableCell>
