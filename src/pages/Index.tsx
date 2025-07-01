@@ -9,7 +9,6 @@ import USAEventSectionWithEngagement from "@/components/USAEventSectionWithEngag
 import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
 import USAInterestForm from "@/components/USAInterestForm";
 import EventCard from "@/components/EventCard";
-import EventInteractionCard from "@/components/EventInteractionCard";
 import { useEventData } from "@/hooks/useEventData";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -92,24 +91,15 @@ const Index = () => {
                 <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
                 <div className="grid gap-8 max-w-4xl mx-auto">
                   {events.map(event => (
-                    <div key={event.id} className="space-y-4">
-                      <EventCard 
-                        event={event} 
-                        reactionCounts={reactionCounts} 
-                        userReactions={userReactions} 
-                        commentCounts={commentCounts} 
-                        onReactionUpdate={refreshData} 
-                        onCommentUpdate={refreshData} 
-                      />
-                      <EventInteractionCard 
-                        event={event}
-                        reactionCounts={reactionCounts}
-                        userReactions={userReactions}
-                        commentCounts={commentCounts}
-                        onReactionUpdate={refreshData}
-                        onCommentUpdate={refreshData}
-                      />
-                    </div>
+                    <EventCard 
+                      key={event.id}
+                      event={event} 
+                      reactionCounts={reactionCounts} 
+                      userReactions={userReactions} 
+                      commentCounts={commentCounts} 
+                      onReactionUpdate={refreshData} 
+                      onCommentUpdate={refreshData} 
+                    />
                   ))}
                 </div>
               </div>
@@ -119,49 +109,9 @@ const Index = () => {
           {/* Tasmania Event Section with Community Engagement */}
           <TasmaniaEventSectionWithEngagement />
           
-          {/* Tasmania Event Interaction Card */}
-          <div className="px-6 -mt-8">
-            <div className="max-w-6xl mx-auto">
-              <EventInteractionCard 
-                event={{
-                  id: 'tasmania-event',
-                  title: 'Tasmania Paranormal Getaway',
-                  description: 'Dive deep into Tasmania\'s historic and haunted past',
-                  location: 'Tasmania, Australia',
-                  start_date: '2026-02-12'
-                }}
-                reactionCounts={reactionCounts}
-                userReactions={userReactions}
-                commentCounts={commentCounts}
-                onReactionUpdate={refreshData}
-                onCommentUpdate={refreshData}
-              />
-            </div>
-          </div>
-
           {/* USA Event Section with Community Engagement */}
           <div className="mt-16">
             <USAEventSectionWithEngagement />
-          </div>
-          
-          {/* USA Event Interaction Card */}
-          <div className="px-6 -mt-8">
-            <div className="max-w-6xl mx-auto">
-              <EventInteractionCard 
-                event={{
-                  id: 'usa-event',
-                  title: 'American Paranormal Road Trip',
-                  description: 'Explore America\'s most legendary haunted destinations',
-                  location: 'United States',
-                  start_date: '2026-11-06'
-                }}
-                reactionCounts={reactionCounts}
-                userReactions={userReactions}
-                commentCounts={commentCounts}
-                onReactionUpdate={refreshData}
-                onCommentUpdate={refreshData}
-              />
-            </div>
           </div>
           
           <Footer />
