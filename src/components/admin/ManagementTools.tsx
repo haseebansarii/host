@@ -1,43 +1,30 @@
-
 import { Card, CardContent } from "@/components/ui/card";
-import { 
-  CalendarCheck, 
-  ShoppingCart, 
-  DollarSign
-} from "lucide-react";
+import { CalendarCheck, ShoppingCart, DollarSign } from "lucide-react";
 import { Link } from "react-router-dom";
-
 const ManagementTools = () => {
-  const tools = [
-    {
-      title: "Bookings",
-      description: "Manage event bookings and reservations",
-      icon: CalendarCheck,
-      href: "/admin/bookings",
-      color: "text-green-500"
-    },
-    {
-      title: "Store Management", 
-      description: "Manage online store and products",
-      icon: ShoppingCart,
-      href: "/admin/store",
-      color: "text-indigo-500"
-    },
-    {
-      title: "Stripe Settings",
-      description: "Configure payment processing",
-      icon: DollarSign,
-      href: "/admin/stripe-settings",
-      color: "text-emerald-500"
-    }
-  ];
-
-  return (
-    <div className="mb-8">
-      <h2 className="text-2xl font-semibold text-foreground mb-6">Management Tools</h2>
+  const tools = [{
+    title: "Bookings",
+    description: "Manage event bookings and reservations",
+    icon: CalendarCheck,
+    href: "/admin/bookings",
+    color: "text-green-500"
+  }, {
+    title: "Store Management",
+    description: "Manage online store and products",
+    icon: ShoppingCart,
+    href: "/admin/store",
+    color: "text-indigo-500"
+  }, {
+    title: "Stripe Settings",
+    description: "Configure payment processing",
+    icon: DollarSign,
+    href: "/admin/stripe-settings",
+    color: "text-emerald-500"
+  }];
+  return <div className="mb-8">
+      <h2 className="text-2xl font-semibold text-foreground mb-6 text-left">Management Tools</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {tools.map((tool) => (
-          <Link key={tool.href} to={tool.href}>
+        {tools.map(tool => <Link key={tool.href} to={tool.href}>
             <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer h-full">
               <CardContent className="p-4">
                 <div className="flex items-center space-x-3 mb-2">
@@ -47,11 +34,8 @@ const ManagementTools = () => {
                 <p className="text-sm text-muted-foreground">{tool.description}</p>
               </CardContent>
             </Card>
-          </Link>
-        ))}
+          </Link>)}
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default ManagementTools;
