@@ -12,7 +12,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatAustralianDate } from "@/utils/dateFormat";
-import { BookingNotesDialog } from "@/components/admin/BookingNotesDialog";
+import { AdminNotesDialog } from "@/components/admin/AdminNotesDialog";
 
 interface Booking {
   id: string;
@@ -32,6 +32,8 @@ const AdminBookings = () => {
   const [sortBy, setSortBy] = useState("booking_date");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editingBookingId, setEditingBookingId] = useState<string | null>(null);
+  const [editingNotes, setEditingNotes] = useState("");
 
   useEffect(() => {
     fetchBookings();
@@ -51,6 +53,42 @@ const AdminBookings = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const updateBookingNotes = async (bookingId: string, notes: string) => {
+    try {
+      const { error } = await supabase
+        .from('bookings')
+        .update({ notes })
+        .eq('id', bookingId);
+
+      if (error) throw error;
+      
+      // Update local state
+      setBookings(prev => prev.map(booking => 
+        booking.id === bookingId ? { ...booking, notes } : booking
+      ));
+    } catch (error) {
+      console.error('Error updating notes:', error);
+    }
+  };
+
+  const handleEditNotes = (booking: Booking) => {
+    setEditingBookingId(booking.id);
+    setEditingNotes(booking.notes || "");
+  };
+
+  const handleSaveNotes = async () => {
+    if (!editingBookingId) return;
+    
+    await updateBookingNotes(editingBookingId, editingNotes);
+    setEditingBookingId(null);
+    setEditingNotes("");
+  };
+
+  const handleCancelEdit = () => {
+    setEditingBookingId(null);
+    setEditingNotes("");
   };
 
   const filteredBookings = bookings.filter(booking =>
@@ -157,10 +195,10 @@ const AdminBookings = () => {
                       <TableRow>
                         <TableHead className="text-left">Guest</TableHead>
                         <TableHead className="text-left">Event</TableHead>
+                        <TableHead className="text-left">Room Type</TableHead>
                         <TableHead className="text-left">Booking Date</TableHead>
                         <TableHead className="text-left">Status</TableHead>
                         <TableHead className="text-left">Amount Paid</TableHead>
-                        <TableHead className="text-left">Room Type</TableHead>
                         <TableHead className="text-left">Notes</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -188,8 +226,12 @@ const AdminBookings = () => {
                             <p className="font-medium text-left">{booking.event_name}</p>
                           </TableCell>
                           <TableCell>
-                            <p className="flex items-center text-left">
-                              <Calendar className="w-4 h-4 mr-1 text-muted-foreground" />
+                            <p className="text-sm text-foreground text-left">
+                              {booking.room_type || 'Not specified'}
+                            </p>
+                          </TableCell>
+                          <TableCell>
+                            <p className="text-left">
                               {formatAustralianDate(booking.booking_date)}
                             </p>
                           </TableCell>
@@ -205,18 +247,17 @@ const AdminBookings = () => {
                             </p>
                           </TableCell>
                           <TableCell>
-                            <p className="text-sm text-foreground text-left">
-                              {booking.room_type || 'Not specified'}
-                            </p>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center">
-                              {booking.notes ? (
-                                <BookingNotesDialog notes={booking.notes} />
-                              ) : (
-                                <span className="text-sm text-muted-foreground">No notes</span>
-                              )}
-                            </div>
+                            <AdminNotesDialog
+                              isOpen={editingBookingId === booking.id}
+                              onOpenChange={(open) => !open && handleCancelEdit()}
+                              guestName={booking.guest_name}
+                              existingNotes={booking.notes || ""}
+                              editingNotes={editingNotes}
+                              onNotesChange={setEditingNotes}
+                              onSave={handleSaveNotes}
+                              onCancel={handleCancelEdit}
+                              onTriggerClick={() => handleEditNotes(booking)}
+                            />
                           </TableCell>
                         </TableRow>
                       ))}

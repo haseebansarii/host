@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Phone } from "lucide-react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +17,7 @@ const CustomerManagement = () => {
   const [editingCustomer, setEditingCustomer] = useState(null);
   const [showEditDialog, setShowEditDialog] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
   
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
@@ -128,20 +129,26 @@ const CustomerManagement = () => {
   };
 
   const handleViewProfile = (customerId) => {
-    // Navigate to customer profile page
-    toast({
-      title: "View Profile",
-      description: `Opening profile for customer ${customerId}...`,
-    });
-    // For now, just show a toast - in a real app this would navigate to the profile page
+    navigate(`/admin/customer/${customerId}`);
   };
 
   const handleEmailReceipt = (customer) => {
+    // Mock receipt data - in a real app, this would come from the database
+    const receiptData = {
+      customerName: customer.name,
+      email: customer.email,
+      eventName: "Tasmania Paranormal Getaway",
+      roomType: "Private Room",
+      amountPaid: 2800,
+      outstandingAmount: 0,
+      bookingConfirmation: "PAR-2025-001"
+    };
+
+    // For now, show a toast. In a real implementation, this would trigger an email
     toast({
-      title: "Email Receipt",
-      description: `Sending receipt to ${customer.email}...`,
+      title: "Email Receipt Sent",
+      description: `Receipt sent to ${customer.email} for ${receiptData.eventName}`,
     });
-    // In a real app, this would trigger email sending functionality
   };
 
   return (
@@ -206,6 +213,13 @@ const CustomerManagement = () => {
                       }`}>
                         {customer.status}
                       </span>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleEmailReceipt(customer)}
+                      >
+                        Email Receipt
+                      </Button>
                       <Button 
                         size="sm" 
                         variant="outline"
@@ -291,9 +305,9 @@ const CustomerManagement = () => {
                     </div>
                     <Button 
                       variant="outline"
-                      onClick={() => handleEmailReceipt(customer)}
+                      onClick={() => handleViewProfile(customer.id)}
                     >
-                      Email Receipt
+                      View Profile
                     </Button>
                   </div>
                 </CardContent>

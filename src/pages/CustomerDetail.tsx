@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { User, Mail, Calendar, DollarSign, Ghost, Star, ArrowLeft, Edit } from "lucide-react";
+import { User, Mail, Calendar, DollarSign, Ghost, Star, ArrowLeft, Edit, Phone } from "lucide-react";
 import { useState } from "react";
 
 const CustomerDetail = () => {
@@ -27,17 +27,24 @@ const CustomerDetail = () => {
     );
   }
 
-  // Mock customer data
+  // Mock customer data with Australian date formatting
   const mockCustomer = {
     id: 1,
     name: "John Smith",
     email: "john@example.com",
-    joinDate: "15 January, 2025",
+    phone: "+1 555-0123",
+    joinDate: "15th January, 2025",
+    lastActivity: "20th December, 2025",
     totalSpent: 5600,
     memberStatus: "VIP Member",
+    emergencyContact: {
+      name: "Jane Smith",
+      phone: "+1 555-0124",
+      relationship: "Spouse"
+    },
     eventsAttended: [
-      { id: 1, name: "Tasmania Paranormal Investigation", date: "15 December, 2024", cost: 2800 },
-      { id: 2, name: "USA Paranormal Road Trip", date: "20 March, 2025", cost: 2800 },
+      { id: 1, name: "Tasmania Paranormal Investigation", date: "15th December, 2024", cost: 2800, roomType: "Private Room" },
+      { id: 2, name: "USA Paranormal Road Trip", date: "20th March, 2025", cost: 2800, roomType: "Twin Share" },
     ],
     favoriteLocations: ["Port Arthur Historic Site", "The Stanley Hotel"],
   };
@@ -50,13 +57,13 @@ const CustomerDetail = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-4">
-              <Link to="/admin">
+              <Link to="/admin/customers">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
+                  Back to Customers
                 </Button>
               </Link>
-              <h1 className="text-3xl font-bold text-foreground">Customer Details</h1>
+              <h1 className="text-3xl font-bold text-foreground">Customer Profile</h1>
             </div>
             <Button variant="outline" onClick={() => setIsEditing(!isEditing)}>
               <Edit className="w-4 h-4 mr-2" />
@@ -87,11 +94,22 @@ const CustomerDetail = () => {
                     </div>
                   </div>
                   <div>
+                    <p className="text-sm text-muted-foreground">Phone</p>
+                    <div className="flex items-center space-x-2">
+                      <Phone className="w-4 h-4 text-muted-foreground" />
+                      <p className="text-foreground">{mockCustomer.phone}</p>
+                    </div>
+                  </div>
+                  <div>
                     <p className="text-sm text-muted-foreground">Join Date</p>
                     <div className="flex items-center space-x-2">
                       <Calendar className="w-4 h-4 text-muted-foreground" />
                       <p className="text-foreground">{mockCustomer.joinDate}</p>
                     </div>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Last Activity</p>
+                    <p className="text-foreground">{mockCustomer.lastActivity}</p>
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Total Spent</p>
@@ -107,6 +125,19 @@ const CustomerDetail = () => {
                       <p className="text-foreground font-medium">{mockCustomer.memberStatus}</p>
                     </div>
                   </div>
+                  
+                  {/* Emergency Contact */}
+                  <div className="pt-4 border-t">
+                    <p className="text-sm text-muted-foreground mb-2">Emergency Contact</p>
+                    <div className="space-y-2">
+                      <p className="text-foreground font-medium">{mockCustomer.emergencyContact.name}</p>
+                      <div className="flex items-center space-x-2">
+                        <Phone className="w-4 h-4 text-muted-foreground" />
+                        <p className="text-foreground">{mockCustomer.emergencyContact.phone}</p>
+                      </div>
+                      <p className="text-sm text-muted-foreground">({mockCustomer.emergencyContact.relationship})</p>
+                    </div>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -116,7 +147,7 @@ const CustomerDetail = () => {
               <CardHeader>
                 <CardTitle className="flex items-center space-x-2">
                   <Ghost className="w-5 h-5" />
-                  <span>Event History</span>
+                  <span>Event Booking History</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -133,6 +164,9 @@ const CustomerDetail = () => {
                           <div className="flex items-center text-sm text-muted-foreground">
                             <DollarSign className="w-4 h-4 mr-1" />
                             ${event.cost}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            Room: {event.roomType}
                           </div>
                         </div>
                       </div>
