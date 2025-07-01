@@ -1,49 +1,19 @@
 
 import { useState } from "react";
-import { addDays, format } from "date-fns";
+import { addDays } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-
-export interface EventFormData {
-  title: string;
-  startDate: Date | null;
-  endDate: Date | null;
-  maxRegistrations: string;
-  description?: string;
-  location?: string;
-  price?: string;
-  currency?: string;
-  customFields?: Record<string, any>;
-}
-
-export interface Activity {
-  id: number;
-  title: string;
-  description: string;
-  startTime?: string;
-  endTime?: string;
-  imageUrl?: string;
-  imageFile?: File;
-}
-
-export interface Photo {
-  id: number;
-  url: string;
-  preview: string;
-  name: string;
-  file?: File;
-}
-
-export interface ItineraryDay {
-  id: number;
-  dayNumber: number;
-  title: string;
-  date: Date;
-  activities: Activity[];
-  photos: Photo[];
-  isSaved?: boolean;
-}
+import { EventFormData, ItineraryDay, Activity, Photo } from "@/types/eventForm";
+import { 
+  formatAustralianDate, 
+  createNewDay, 
+  createNewActivity, 
+  createNewPhoto, 
+  renumberItinerary 
+} from "@/utils/eventFormUtils";
+import { uploadEventImages } from "@/utils/imageUpload";
+import { triggerGhostConfetti } from "@/utils/ghostConfetti";
 
 export const useEventForm = () => {
   const [formData, setFormData] = useState<EventFormData>({
@@ -67,7 +37,7 @@ export const useEventForm = () => {
   const saveEventMutation = useMutation({
     mutationFn: async ({ eventData, publish, eventId }: { eventData: EventFormData; publish: boolean; eventId?: string }) => {
       // Upload images first
-      const uploadedImages = await uploadEventImages();
+      const uploadedImages = await uploadEventImages(itinerary);
       
       const eventPayload = {
         title: eventData.title,
@@ -228,85 +198,6 @@ export const useEventForm = () => {
     }
   });
 
-  const uploadEventImages = async () => {
-    const uploadedImages = [];
-    
-    for (const day of itinerary) {
-      for (const photo of day.photos) {
-        if (photo.file) {
-          const fileName = `${Date.now()}-${photo.file.name}`;
-          const { data, error } = await supabase.storage
-            .from('event-images')
-            .upload(fileName, photo.file);
-
-          if (error) {
-            console.error('Image upload error:', error);
-            continue;
-          }
-
-          const { data: { publicUrl } } = supabase.storage
-            .from('event-images')
-            .getPublicUrl(fileName);
-
-          uploadedImages.push({
-            url: publicUrl,
-            name: photo.name
-          });
-        }
-      }
-    }
-    
-    return uploadedImages;
-  };
-
-  const triggerGhostConfetti = () => {
-    const confettiCount = 50;
-    
-    for (let i = 0; i < confettiCount; i++) {
-      const confetti = document.createElement('div');
-      confetti.innerHTML = '👻';
-      confetti.style.position = 'fixed';
-      confetti.style.left = Math.random() * 100 + 'vw';
-      confetti.style.top = '-20px';
-      confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
-      confetti.style.zIndex = '9999';
-      confetti.style.pointerEvents = 'none';
-      confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
-      
-      document.body.appendChild(confetti);
-      
-      setTimeout(() => {
-        confetti.remove();
-      }, 5000);
-    }
-    
-    if (!document.querySelector('#ghost-confetti-style')) {
-      const style = document.createElement('style');
-      style.id = 'ghost-confetti-style';
-      style.textContent = `
-        @keyframes fall {
-          from {
-            transform: translateY(-20px) rotate(0deg);
-            opacity: 1;
-          }
-          to {
-            transform: translateY(100vh) rotate(360deg);
-            opacity: 0;
-          }
-        }
-      `;
-      document.head.appendChild(style);
-    }
-  };
-
-  const formatAustralianDate = (date: Date) => {
-    const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
-                   day === 2 || day === 22 ? 'nd' : 
-                   day === 3 || day === 23 ? 'rd' : 'th';
-    return format(date, `d'${suffix}' MMMM, yyyy`);
-  };
-
   const handleDateSelect = (date: Date | undefined, field: 'startDate' | 'endDate') => {
     if (field === 'startDate' && date) {
       setFormData(prev => ({
@@ -323,24 +214,12 @@ export const useEventForm = () => {
   };
 
   const addDay = () => {
-    const newDay: ItineraryDay = {
-      id: Date.now(),
-      dayNumber: itinerary.length + 1,
-      title: "",
-      date: formData.startDate ? addDays(formData.startDate, itinerary.length) : new Date(),
-      activities: [],
-      photos: [],
-      isSaved: false
-    };
+    const newDay = createNewDay(itinerary, formData.startDate);
     setItinerary([...itinerary, newDay]);
   };
 
   const addActivity = (dayId: number) => {
-    const newActivity: Activity = {
-      id: Date.now(),
-      title: "",
-      description: ""
-    };
+    const newActivity = createNewActivity();
 
     setItinerary(itinerary.map(day => 
       day.id === dayId 
@@ -372,10 +251,7 @@ export const useEventForm = () => {
 
   const removeDay = (dayId: number) => {
     const updatedItinerary = itinerary.filter(day => day.id !== dayId);
-    const renumberedItinerary = updatedItinerary.map((day, index) => ({
-      ...day,
-      dayNumber: index + 1
-    }));
+    const renumberedItinerary = renumberItinerary(updatedItinerary);
     setItinerary(renumberedItinerary);
   };
 
@@ -399,13 +275,7 @@ export const useEventForm = () => {
         }
 
         Array.from(files).forEach((file, index) => {
-          const newPhoto: Photo = {
-            id: Date.now() + index,
-            url: URL.createObjectURL(file),
-            preview: URL.createObjectURL(file),
-            name: file.name,
-            file: file
-          };
+          const newPhoto = createNewPhoto(file, index);
 
           setItinerary(itinerary.map(day => 
             day.id === dayId 
