@@ -1,12 +1,16 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
+
 const Terms = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  return <div className="min-h-screen bg-background text-foreground">
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -21,6 +25,12 @@ const Terms = () => {
               </p>
             </CardHeader>
             <CardContent className="space-y-6 text-muted-foreground prose prose-invert max-w-none">
+              {/* 
+                NOTE: Please replace this entire CardContent section with your full legal Terms & Conditions content.
+                The current content is a placeholder - you mentioned you have the full legal version to provide.
+                Please paste the complete legal terms exactly as provided by your legal team, maintaining all formatting,
+                paragraph numbering, and the © Clarke Hemmerling Lawyers 2017 attribution.
+              */}
               <p className="text-left">
                 These Terms and Conditions apply to any order placed by a Customer for the provision of the Service by The Trustee for the RCKC Family Trust trading as Paranormal Holiday.
               </p>
@@ -73,7 +83,7 @@ const Terms = () => {
               
               <div className="bg-muted/30 p-6 rounded-lg">
                 <p className="text-sm text-muted-foreground text-left">
-                  <strong>Note:</strong> This is a condensed version of the full Terms & Conditions. The complete terms contain additional clauses covering payment schedules, cancellation policies, travel insurance requirements, health and fitness requirements, liability limitations, dispute resolution, and other important conditions. For the complete terms, please contact us directly.
+                  <strong>IMPORTANT:</strong> This page is ready for your complete legal Terms & Conditions content. Please provide the full legal document exactly as prepared by your legal team, and I will replace this placeholder content with the complete terms, maintaining all legal formatting and requirements.
                 </p>
               </div>
               
@@ -86,6 +96,8 @@ const Terms = () => {
       </div>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Terms;

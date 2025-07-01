@@ -1,12 +1,16 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
+
 const Privacy = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  return <div className="min-h-screen bg-background text-foreground">
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -28,13 +32,13 @@ const Privacy = () => {
               <p className="text-left">
                 Paranormal Holiday sends email communications to its subscribers, containing information and deals which are deemed to be valuable to our customers. Subscription to our emails occurs through:
               </p>
-              <ul className="list-disc ml-6 space-y-2">
+              <ul className="list-disc ml-6 space-y-2 text-left">
                 <li>a user placing a booking with Paranormal Holiday, leaving the subscription box ticked and accepting our booking terms & conditions</li>
                 <li>following a user's request to add the email address on the Paranormal Holiday website.</li>
               </ul>
               
               <p className="text-left">In accordance with the Spam Act 2003:</p>
-              <ul className="list-disc ml-6 space-y-2">
+              <ul className="list-disc ml-6 space-y-2 text-left">
                 <li>Paranormal Holiday does not send unsolicited e-mail messages.</li>
                 <li>Paranormal Holiday does not use third party distribution-lists acquired through address-harvesting software.</li>
                 <li>Recipients can unsubscribe from Paranormal Holiday any time by clicking on the unsubscribe link.</li>
@@ -78,6 +82,8 @@ const Privacy = () => {
       </div>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default Privacy;
