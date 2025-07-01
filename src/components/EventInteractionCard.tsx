@@ -92,6 +92,7 @@ const EventInteractionCard = ({
           <EventComments
             eventId={event.id}
             eventLocation={event.location}
+            commentCounts={commentCounts}
             onCommentUpdate={onCommentUpdate}
           />
         </div>
