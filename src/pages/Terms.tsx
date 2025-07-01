@@ -19,15 +19,14 @@ const Terms = () => {
             <CardHeader>
               <CardTitle className="text-3xl text-foreground text-left">Terms & Conditions</CardTitle>
               <p className="text-muted-foreground mt-2 text-left">
-                The Trustee for the RCKC Family Trust trading as Athletica<br />
+                The Trustee for the RCKC Family Trust trading as Paranormal Holiday<br />
                 ABN: 85 601 135 707<br />
-                PO Box 360 NORTH ADELAIDE SA 5006<br />
-                hello@athleticahq.com.au
+                rob@athleticahq.com.au
               </p>
             </CardHeader>
             <CardContent className="space-y-6 text-muted-foreground prose prose-invert max-w-none">
               <p className="text-left">
-                These Terms and Conditions apply to any order placed by a Customer for the provision of the Service by The Trustee for the RCKC Family Trust trading as Athletica.
+                These Terms and Conditions apply to any order placed by a Customer for the provision of the Service by The Trustee for the RCKC Family Trust trading as Paranormal Holiday.
               </p>
               
               <div className="space-y-4">
@@ -48,7 +47,7 @@ const Terms = () => {
                   
                   <p className="text-left"><strong>"Service"</strong> means the organisation of the fitness trip to an overseas location, including but not limited to travel to the overseas location, daily fitness sessions and other fitness events and participation in other activities to be conducted by third parties;</p>
                   
-                  <p className="text-left"><strong>"Service Provider"</strong> means The Trustee for RCKC Family Trust trading as Athletica (ABN 85 601 135 707); and</p>
+                  <p className="text-left"><strong>"Service Provider"</strong> means The Trustee for RCKC Family Trust trading as Paranormal Holiday (ABN 85 601 135 707); and</p>
                   
                   <p className="text-left"><strong>"Third Party Provider"</strong> means a third party who the Service Provider organises a Service and/or activity through for the provision of the Service.</p>
                 </div>
@@ -57,7 +56,7 @@ const Terms = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-foreground text-left">1. Acceptance</h3>
                 <p className="text-left">1.1. The following shall be deemed acceptance by the Customer of the Agreement:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>1.1.1. the Customer completing an Application Form with the Customer's signature, or acceptance in the case of an online form;</li>
                   <li>1.1.2. a written acceptance, whether by post, email correspondence, fax or other means which states that the Customer accepts the Application Form;</li>
                   <li>1.1.3. payment of the deposit specified in the Application Form; or</li>
@@ -88,7 +87,7 @@ const Terms = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-foreground text-left">5. Exclusions</h3>
                 <p className="text-left">5.1. The following costs and expenses are payable by the Customer and are not included in the total cost listed on the Application Form:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>5.1.1. Any visas required to enter the overseas location where the Service is being held;</li>
                   <li>5.1.2. The cost of passport applications or passport renewals;</li>
                   <li>5.1.3. Laundry costs;</li>
@@ -109,7 +108,7 @@ const Terms = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-foreground text-left">6. Default in payment</h3>
                 <p className="text-left">6.1. If the Customer fails to make payments for the Service when payment falls due, then the Service Provider may, without prejudice to any other right or remedy of the Service Provider:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>6.1.1. Charge the Customer interest at a rate of 2% per month on a cumulative basis calculated on a day to day basis on any monies owed to the Service Provider. The parties agree that such amounts are not a penalty but a true measure of the damages incurred by the Service Provider; and</li>
                   <li>6.1.2. Require the Customer to pay the Service Provider for any costs, expenses or losses incurred by the Service Provider as a result of the Customer's failure to pay the Service Provider including but not limited to debt collection and legal costs incurred in enforcing payment on a solicitor and own client basis.</li>
                 </ul>
@@ -131,13 +130,13 @@ const Terms = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-foreground text-left">9. Cancellation of services</h3>
                 <p className="text-left">9.1. The Service Provider:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>9.1.1. May, in its absolute discretion, cancel its obligation to provide the Service by giving either verbal or written notice to the Customer, at any time before the deposit is paid by the Customer pursuant to clause 3.1 or at any other time for a breach of this Agreement and the deposit and any other monies paid by the Customer to the Service Provider up to the time of cancellation will not be refundable to the Customer; and</li>
                   <li>9.1.2. May if it determines, in its absolute discretion, that the Customers behavior at any time during provision of the Service is inappropriate ask them to leave the accommodation or activity provided as part of the Service, in which case the Customer will be required to find and pay for their own accommodation and transport and way home and no longer participate in any of the remaining Services; and</li>
                   <li>9.1.3. Shall not be liable to the Customer for any loss or damage which may arise from the cancellation by the Service Provider.</li>
                 </ul>
                 <p className="text-left">9.2. The Customer:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>9.2.1. Acknowledges and agrees that there are no refunds or cancellations after the Application Form is submitted and a deposit paid. Where the Customer cancels the Application Form after the Application Form is accepted or the deposit is paid, the Customer forfeits their deposit and the Customer must reimburse the Service Provider for all costs, expenses and losses incurred by the Service Provider as a result of the cancellation; and</li>
                   <li>9.2.2. Will make payment for such cancellation costs incurred under clause 9.2.1 herein within seven (7) days from receipt of an invoice from the Service Provider outlining such costs, expenses and losses and outstanding fees under the Application Form.</li>
                 </ul>
@@ -161,7 +160,7 @@ const Terms = () => {
                 <h3 className="text-lg font-semibold text-foreground text-left">11. Transfer of entitlement of service to a nominated third party</h3>
                 <p className="text-left">11.1. If the Customer is no longer able to attend the Service for any reason and they have paid for the Service in full then the Customer can transfer their entitlement to participate in the Service to a third party and this must be recorded in writing between the Customer and the Service Provider with the Customer giving written consent for the transfer to occur.</p>
                 <p className="text-left">11.2. If the Customer transfers their entitlement to participate in the Service to a third party the following fees will apply on top of the price for the Service:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>11.2.1. The cost of changing the name of the Customer to the nominated third party for any and all flights;</li>
                   <li>11.2.2. The cost of changing the name of the Customer to the nominated third party on any documents which incurs a fee for a name change; and</li>
                   <li>11.2.3. The Service Provider, in its sole discretion, may charge an administration fee for facilitating in transferring the entitlement to the nominated third party.</li>
@@ -177,7 +176,7 @@ const Terms = () => {
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold text-foreground text-left">13. Health and fitness</h3>
                 <p className="text-left">13.1. The Customer must:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>13.1.1. Have a moderate level of fitness and be able to participate in the physical activities required during participation in the Service;</li>
                   <li>13.1.2. Must advise the Service Provider of any pre-existing medical conditions which may impact on their ability to participate in the Service;</li>
                   <li>13.1.3. Complete a medical questionnaire provided to the Customer by the Service Provider before the date of the Service; and</li>
@@ -247,7 +246,7 @@ const Terms = () => {
                 <p className="text-left">23.2. To the extent permitted by law, all terms, conditions, warranties and representations, expressed or implied by statute or otherwise, are hereby expressly excluded.</p>
                 <p className="text-left">23.3. To the extent permitted by law, the Service Provider shall not be liable to the Customer for any injury, harm, loss, damage, cost, expense or other claim including economic loss or loss of profits however arising from the supply of the Service or arising from any breach, default or negligence of the Service Provider in connection with the provision of the Service.</p>
                 <p className="text-left">23.4. If the Customer is entitled to the benefit of any implied terms which cannot be excluded, the Supplier's liability shall be limited, at its option, in the case of the provision of the Service to:</p>
-                <ul className="list-disc ml-6 space-y-2">
+                <ul className="list-disc ml-6 space-y-2 text-left">
                   <li>23.4.1. The replacement or supply of an equivalent or similar service; and</li>
                   <li>23.4.2. The costs of redoing the Service.</li>
                 </ul>

@@ -28,6 +28,13 @@ const HeroSection = () => {
       </section>
       
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background hero-fog">
+        {/* Main heading */}
+        <div className="relative z-20 text-center mb-8 animate-fade-in-up">
+          <h1 className="text-5xl md:text-7xl font-light text-foreground tracking-wide">
+            Paranormal Holiday
+          </h1>
+        </div>
+        
         {/* Button positioned in center */}
         <div className="relative z-20 space-y-4 animate-fade-in-up animate-delay-400">
           <Button 

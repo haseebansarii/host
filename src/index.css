@@ -163,18 +163,32 @@
   }
 }
 
-/* Gentle fog animation */
+/* Refined gentle fog animation */
 @keyframes fog {
   0% {
-    transform: translateX(-100px) translateY(0px);
-    opacity: 0.3;
+    transform: translateX(-50px) translateY(0px);
+    opacity: 0.2;
   }
   50% {
-    opacity: 0.6;
+    opacity: 0.4;
   }
   100% {
-    transform: translateX(100px) translateY(-20px);
+    transform: translateX(50px) translateY(-10px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes fogSecondary {
+  0% {
+    transform: translateX(30px) translateY(10px);
+    opacity: 0.15;
+  }
+  50% {
     opacity: 0.3;
+  }
+  100% {
+    transform: translateX(-30px) translateY(-5px);
+    opacity: 0.15;
   }
 }
 
@@ -185,10 +199,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(ellipse 300px 200px at 30% 50%, rgba(231, 176, 8, 0.15) 0%, transparent 50%),
-              radial-gradient(ellipse 400px 150px at 70% 30%, rgba(231, 176, 8, 0.1) 0%, transparent 50%),
-              radial-gradient(ellipse 250px 180px at 20% 80%, rgba(231, 176, 8, 0.12) 0%, transparent 50%);
-  animation: fog 20s ease-in-out infinite;
+  background: 
+    radial-gradient(ellipse 400px 150px at 20% 40%, rgba(231, 176, 8, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 500px 200px at 60% 60%, rgba(231, 176, 8, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 300px 120px at 80% 30%, rgba(231, 176, 8, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 350px 180px at 40% 80%, rgba(231, 176, 8, 0.05) 0%, transparent 60%);
+  animation: fog 30s ease-in-out infinite;
   z-index: 1;
   pointer-events: none;
 }
@@ -200,9 +216,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: radial-gradient(ellipse 350px 180px at 80% 70%, rgba(231, 176, 8, 0.08) 0%, transparent 50%),
-              radial-gradient(ellipse 200px 220px at 40% 20%, rgba(231, 176, 8, 0.1) 0%, transparent 50%);
-  animation: fog 25s ease-in-out infinite reverse;
+  background: 
+    radial-gradient(ellipse 450px 160px at 70% 20%, rgba(231, 176, 8, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 300px 140px at 30% 70%, rgba(231, 176, 8, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 380px 190px at 90% 80%, rgba(231, 176, 8, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 250px 100px at 10% 50%, rgba(231, 176, 8, 0.04) 0%, transparent 60%);
+  animation: fogSecondary 35s ease-in-out infinite;
   z-index: 1;
   pointer-events: none;
 }
