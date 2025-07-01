@@ -7,7 +7,7 @@ const Footer = () => {
   const { theme } = useTheme();
   
   return (
-    <footer className={`${theme === 'light' ? 'bg-background border-t border-border' : 'bg-matt-black'} text-ivory py-12 px-6 w-full`}>
+    <footer className={`${theme === 'light' ? 'bg-background border-t border-border' : 'bg-background'} text-ivory py-12 px-6 w-full`}>
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">

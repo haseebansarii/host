@@ -1,12 +1,15 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon, Heart } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import WaitlistModal from "./WaitlistModal";
 import LearnMoreModal from "./LearnMoreModal";
+
 const USAEventSectionWithEngagement = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
   const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
@@ -17,12 +20,11 @@ const USAEventSectionWithEngagement = () => {
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
   };
-  return <section className="py-16 px-6 bg-muted/20">
+
+  return (
+    <section className="py-16 px-6">
       <div className="max-w-6xl mx-auto">
         <Card className="bg-card border-border rounded-lg p-8 relative">
-          {/* Community Engagement in bottom-left corner */}
-          
-
           {/* Event Header */}
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 bg-[#403514]/10 dark:bg-[#403514]/20 px-4 py-2 rounded-full mb-4">
@@ -111,6 +113,8 @@ const USAEventSectionWithEngagement = () => {
 
       <WaitlistModal isOpen={showWaitlistModal} onClose={() => setShowWaitlistModal(false)} eventName="American Haunted Road Trip" />
       <LearnMoreModal isOpen={showLearnMoreModal} onClose={() => setShowLearnMoreModal(false)} eventType="usa" />
-    </section>;
+    </section>
+  );
 };
+
 export default USAEventSectionWithEngagement;
