@@ -1,18 +1,12 @@
 
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Search, Users, Mail, Phone, Calendar, FileText, Save, Edit3, Copy, Eye } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { WaitlistHeader } from "@/components/admin/WaitlistHeader";
+import { WaitlistTable } from "@/components/admin/WaitlistTable";
+import { ViewNotesDialog } from "@/components/admin/ViewNotesDialog";
 
 interface WaitlistEntry {
   id: string;
@@ -95,6 +89,14 @@ const AdminWaitlist = () => {
     setIsEditDialogOpen(false);
   };
 
+  const handleTriggerEdit = (entry: WaitlistEntry) => {
+    setEditingNotes({
+      id: entry.id,
+      notes: entry.admin_notes || ''
+    });
+    setIsEditDialogOpen(true);
+  };
+
   const handleViewNotes = (entry: WaitlistEntry) => {
     setViewingNotes({
       id: entry.id,
@@ -146,194 +148,35 @@ const AdminWaitlist = () => {
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 animate-fade-in-up space-y-4 lg:space-y-0">
-            <div className="flex items-center">
-              <Link to="/admin" className="mr-4">
-                <Button variant="outline" size="sm">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
-                </Button>
-              </Link>
-              <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Waitlist Management</h1>
-                <p className="text-muted-foreground text-left">Manage event waitlist and follow up with interested guests</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-2">
-              <Input 
-                placeholder="Search waitlist entries..." 
-                className="w-full sm:w-64"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <Button size="sm" variant="outline">
-                <Search className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
+          <WaitlistHeader
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+            totalEntries={filteredEntries.length}
+          />
 
-          <Card className="bg-card border-border">
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <Users className="w-5 h-5 mr-2" />
-                Waitlist Entries ({filteredEntries.length})
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              {filteredEntries.length === 0 ? (
-                <div className="text-center py-12">
-                  <Users className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">No Waitlist Entries Found</h3>
-                  <p className="text-muted-foreground">
-                    {searchTerm ? 'No entries match your search criteria.' : 'No one has joined the waitlist yet.'}
-                  </p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Guest Details</TableHead>
-                        <TableHead className="text-left">Event Interest</TableHead>
-                        <TableHead>Submission Date</TableHead>
-                        <TableHead>Guest Notes</TableHead>
-                        <TableHead>Admin Notes</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {filteredEntries.map((entry) => (
-                        <TableRow key={entry.id}>
-                          <TableCell>
-                            <div className="space-y-1">
-                              <p className="font-medium text-left">{entry.full_name}</p>
-                              <div className="flex items-center text-sm text-muted-foreground">
-                                <Mail className="w-3 h-3 mr-1" />
-                                <span className="mr-2">{entry.email}</span>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  className="h-6 w-6 p-0"
-                                  onClick={() => copyEmailToClipboard(entry.email)}
-                                >
-                                  <Copy className="w-3 h-3" />
-                                </Button>
-                              </div>
-                              {entry.phone && (
-                                <p className="text-sm text-muted-foreground flex items-center">
-                                  <Phone className="w-3 h-3 mr-1" />
-                                  {entry.phone}
-                                </p>
-                              )}
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="text-left">
-                              <Badge variant="outline">
-                                {entry.event_name}
-                              </Badge>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <p className="flex items-center text-sm">
-                              <Calendar className="w-4 h-4 mr-1 text-muted-foreground" />
-                              {formatDate(entry.created_at)}
-                            </p>
-                          </TableCell>
-                          <TableCell>
-                            <p className="text-sm text-muted-foreground max-w-xs text-left">
-                              {entry.notes || 'No notes provided'}
-                            </p>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center space-x-2">
-                              {entry.admin_notes && (
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  onClick={() => handleViewNotes(entry)}
-                                  className="text-blue-500 hover:text-blue-600"
-                                >
-                                  <Eye className="w-4 h-4" />
-                                </Button>
-                              )}
-                              
-                              {/* Edit Notes Dialog */}
-                              <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-                                <DialogTrigger asChild>
-                                  <Button 
-                                    size="sm" 
-                                    variant="outline" 
-                                    onClick={() => {
-                                      setEditingNotes({
-                                        id: entry.id,
-                                        notes: entry.admin_notes || ''
-                                      });
-                                      setIsEditDialogOpen(true);
-                                    }}
-                                    className="text-left"
-                                  >
-                                    <Edit3 className="w-4 h-4 mr-1" />
-                                    {entry.admin_notes ? 'Edit' : 'Add'} Notes
-                                  </Button>
-                                </DialogTrigger>
-                                <DialogContent>
-                                  <DialogHeader>
-                                    <DialogTitle>Admin Notes - {entry.full_name}</DialogTitle>
-                                  </DialogHeader>
-                                  <div className="space-y-4">
-                                    <div>
-                                      <label className="text-sm font-medium">Notes for {entry.full_name}</label>
-                                      <Textarea
-                                        value={editingNotes?.notes || ''}
-                                        onChange={(e) => setEditingNotes(prev => 
-                                          prev ? { ...prev, notes: e.target.value } : null
-                                        )}
-                                        placeholder="Add notes about follow-up calls, special requests, etc..."
-                                        rows={4}
-                                      />
-                                    </div>
-                                    <div className="flex justify-end space-x-2">
-                                      <Button variant="outline" onClick={handleCancelNotes}>
-                                        Cancel
-                                      </Button>
-                                      <Button onClick={handleSaveNotes}>
-                                        <Save className="w-4 h-4 mr-2" />
-                                        Save Notes
-                                      </Button>
-                                    </div>
-                                  </div>
-                                </DialogContent>
-                              </Dialog>
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+          <WaitlistTable
+            entries={filteredEntries}
+            searchTerm={searchTerm}
+            isEditDialogOpen={isEditDialogOpen}
+            onEditDialogChange={setIsEditDialogOpen}
+            editingNotes={editingNotes}
+            onEditingNotesChange={(notes) => setEditingNotes(prev => 
+              prev ? { ...prev, notes } : null
+            )}
+            onSaveNotes={handleSaveNotes}
+            onCancelNotes={handleCancelNotes}
+            onTriggerEdit={handleTriggerEdit}
+            onViewNotes={handleViewNotes}
+            onCopyEmail={copyEmailToClipboard}
+            formatDate={formatDate}
+          />
 
-          {/* View Notes Dialog */}
-          <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Admin Notes - {viewingNotes?.name}</DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div className="p-4 bg-muted/50 rounded-lg">
-                  <p className="text-sm whitespace-pre-wrap">{viewingNotes?.notes}</p>
-                </div>
-                <div className="flex justify-end">
-                  <Button onClick={() => setIsViewDialogOpen(false)}>
-                    Close
-                  </Button>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
+          <ViewNotesDialog
+            isOpen={isViewDialogOpen}
+            onClose={() => setIsViewDialogOpen(false)}
+            guestName={viewingNotes?.name || ''}
+            notes={viewingNotes?.notes || ''}
+          />
         </div>
       </div>
       
