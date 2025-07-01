@@ -4,7 +4,7 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-muted/30 dark:bg-sidebar text-foreground py-8 w-full border-t border-border mt-auto">
+    <footer className="bg-muted/30 dark:bg-sidebar text-foreground py-8 w-full border-t border-border mt-auto ml-16">
       <div className="w-full max-w-none px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
           <div>
