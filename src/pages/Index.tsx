@@ -85,81 +85,72 @@ const Index = () => {
           <HeroSection />
           <ContentBlocks />
           
-          {/* Display Events if any exist */}
-          {events.length > 0 && (
-            <section className="py-16 px-6">
-              <div className="max-w-6xl mx-auto">
-                <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
-                <div className="grid gap-8 max-w-4xl mx-auto">
-                  {events.map(event => (
-                    <div key={event.id} className="space-y-4">
-                      <EventCard 
-                        event={event} 
-                        reactionCounts={reactionCounts} 
-                        userReactions={userReactions} 
-                        commentCounts={commentCounts} 
-                        onReactionUpdate={refreshData} 
-                        onCommentUpdate={refreshData} 
-                      />
-                      <EventInteractionCard 
-                        event={event}
-                        reactionCounts={reactionCounts}
-                        userReactions={userReactions}
-                        commentCounts={commentCounts}
-                        onReactionUpdate={refreshData}
-                        onCommentUpdate={refreshData}
-                      />
-                    </div>
-                  ))}
-                </div>
+          {/* Upcoming Events Section with new order */}
+          <section className="py-16 px-6">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
+              <div className="grid gap-8 max-w-4xl mx-auto">
+                {/* Tasmania Event Interaction Card - First */}
+                <EventInteractionCard 
+                  event={{
+                    id: 'tasmania-event',
+                    title: 'Tasmania Paranormal Getaway',
+                    description: 'Dive deep into Tasmania\'s historic and haunted past',
+                    location: 'Tasmania, Australia'
+                  }}
+                  reactionCounts={reactionCounts}
+                  userReactions={userReactions}
+                  commentCounts={commentCounts}
+                  onReactionUpdate={refreshData}
+                  onCommentUpdate={refreshData}
+                />
+                
+                {/* USA Event Interaction Card - Second */}
+                <EventInteractionCard 
+                  event={{
+                    id: 'usa-event',
+                    title: 'American Paranormal Road Trip',
+                    description: 'Explore America\'s most legendary haunted destinations',
+                    location: 'United States'
+                  }}
+                  reactionCounts={reactionCounts}
+                  userReactions={userReactions}
+                  commentCounts={commentCounts}
+                  onReactionUpdate={refreshData}
+                  onCommentUpdate={refreshData}
+                />
+                
+                {/* Display database events if any exist */}
+                {events.map(event => (
+                  <div key={event.id} className="space-y-4">
+                    <EventCard 
+                      event={event} 
+                      reactionCounts={reactionCounts} 
+                      userReactions={userReactions} 
+                      commentCounts={commentCounts} 
+                      onReactionUpdate={refreshData} 
+                      onCommentUpdate={refreshData} 
+                    />
+                    <EventInteractionCard 
+                      event={event}
+                      reactionCounts={reactionCounts}
+                      userReactions={userReactions}
+                      commentCounts={commentCounts}
+                      onReactionUpdate={refreshData}
+                      onCommentUpdate={refreshData}
+                    />
+                  </div>
+                ))}
               </div>
-            </section>
-          )}
+            </div>
+          </section>
           
-          {/* Tasmania Event Section with Community Engagement */}
+          {/* Tasmania Event Section */}
           <TasmaniaEventSectionWithEngagement />
           
-          {/* Tasmania Event Interaction Card */}
-          <div className="px-6 -mt-8">
-            <div className="max-w-6xl mx-auto">
-              <EventInteractionCard 
-                event={{
-                  id: 'tasmania-event',
-                  title: 'Tasmania Paranormal Getaway',
-                  description: 'Dive deep into Tasmania\'s historic and haunted past',
-                  location: 'Tasmania, Australia'
-                }}
-                reactionCounts={reactionCounts}
-                userReactions={userReactions}
-                commentCounts={commentCounts}
-                onReactionUpdate={refreshData}
-                onCommentUpdate={refreshData}
-              />
-            </div>
-          </div>
-
-          {/* USA Event Section with Community Engagement */}
+          {/* USA Event Section */}
           <div className="mt-16">
             <USAEventSectionWithEngagement />
-          </div>
-          
-          {/* USA Event Interaction Card */}
-          <div className="px-6 -mt-8">
-            <div className="max-w-6xl mx-auto">
-              <EventInteractionCard 
-                event={{
-                  id: 'usa-event',
-                  title: 'American Paranormal Road Trip',
-                  description: 'Explore America\'s most legendary haunted destinations',
-                  location: 'United States'
-                }}
-                reactionCounts={reactionCounts}
-                userReactions={userReactions}
-                commentCounts={commentCounts}
-                onReactionUpdate={refreshData}
-                onCommentUpdate={refreshData}
-              />
-            </div>
           </div>
           
           <Footer />

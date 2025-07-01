@@ -27,11 +27,11 @@ const HeroSection = () => {
             Join Our Community
           </Button>
           
-          {/* Construction Notice */}
-          <div className="flex items-center justify-center mt-4">
-            <Construction className="w-5 h-5 mr-2" style={{ color: '#BA1F1F' }} />
-            <p className="text-sm" style={{ color: '#BA1F1F' }}>
-              Website Under Construction - Check back soon for updates!
+          {/* Construction Notice - moved down and styled */}
+          <div className="flex items-center justify-center mt-8 bg-[#8B0000] px-6 py-3 rounded-lg shadow-lg">
+            <Construction className="w-6 h-6 mr-3 text-white" />
+            <p className="text-base font-medium text-white">
+              Website under construction. Check back soon for updates!
             </p>
           </div>
         </div>

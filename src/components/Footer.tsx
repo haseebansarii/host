@@ -7,9 +7,9 @@ const Footer = () => {
   const { theme } = useTheme();
   
   return (
-    <footer className={`${theme === 'light' ? 'bg-background border-t border-border' : 'bg-matt-black'} text-ivory py-12 px-6 w-full`}>
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-4 gap-8">
+    <footer className={`w-full ${theme === 'light' ? 'bg-muted/10 border-t border-border' : 'bg-matt-black'} text-ivory py-12`}>
+      <div className="max-w-none px-6">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <h3 className={`text-xl font-bold ${theme === 'light' ? 'text-foreground' : 'text-white'} text-left`}>Paranormal Holiday</h3>
             <p className={`text-sm ${theme === 'light' ? 'text-muted-foreground' : 'text-ivory/80'} text-left`}>Step into a time capsule at some of the world's most haunted destinations.</p>
@@ -57,7 +57,7 @@ const Footer = () => {
                   <Instagram className="w-5 h-5" />
                 </a>
                 <a 
-                  href="https://facebook.com/paranormalholiday" 
+                  href="https://facebook.com/paranormalgetaway" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className={`${theme === 'light' ? 'text-muted-foreground hover:text-foreground' : 'text-ivory/80 hover:text-white'} transition-colors`}
@@ -65,7 +65,7 @@ const Footer = () => {
                   <Facebook className="w-5 h-5" />
                 </a>
                 <a 
-                  href="https://youtube.com/@paranormalholiday" 
+                  href="https://youtube.com/@robcoadadventures" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className={`${theme === 'light' ? 'text-muted-foreground hover:text-foreground' : 'text-ivory/80 hover:text-white'} transition-colors`}
