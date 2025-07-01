@@ -45,7 +45,13 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
         price: editingEvent.price?.toString() || '',
         currency: editingEvent.currency || 'AUD',
       });
-      setItinerary(editingEvent.itinerary || []);
+      
+      // Load itinerary if it exists
+      if (editingEvent.itinerary && Array.isArray(editingEvent.itinerary)) {
+        setItinerary(editingEvent.itinerary);
+      } else {
+        setItinerary([]);
+      }
     } else if (!editingEvent && open) {
       console.log('Resetting form for new event');
       resetForm();
@@ -72,7 +78,7 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
