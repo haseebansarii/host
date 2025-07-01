@@ -19,7 +19,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
   return (
     <thead className="border-b border-border">
       <tr>
-        <th className="text-left p-4 text-muted-foreground text-sm">
+        <th className="text-left p-4 text-muted-foreground text-sm pl-6">
           <button 
             onClick={() => onSort('invoice')}
             className="flex items-center space-x-1 hover:text-foreground transition-colors"
@@ -28,7 +28,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
             {getSortIcon('invoice')}
           </button>
         </th>
-        <th className="text-left p-4 text-muted-foreground text-sm">
+        <th className="text-left p-4 text-muted-foreground text-sm pl-6">
           <button 
             onClick={() => onSort('date')}
             className="flex items-center space-x-1 hover:text-foreground transition-colors"
@@ -37,7 +37,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
             {getSortIcon('date')}
           </button>
         </th>
-        <th className="text-left p-4 text-muted-foreground text-sm">
+        <th className="text-left p-4 text-muted-foreground text-sm pl-6">
           <button 
             onClick={() => onSort('customer')}
             className="flex items-center space-x-1 hover:text-foreground transition-colors"
@@ -46,7 +46,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
             {getSortIcon('customer')}
           </button>
         </th>
-        <th className="text-left p-4 text-muted-foreground text-sm">
+        <th className="text-left p-4 text-muted-foreground text-sm pl-6">
           <button 
             onClick={() => onSort('event')}
             className="flex items-center space-x-1 hover:text-foreground transition-colors"
@@ -55,7 +55,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
             {getSortIcon('event')}
           </button>
         </th>
-        <th className="text-left p-4 text-muted-foreground text-sm">
+        <th className="text-left p-4 text-muted-foreground text-sm pl-6">
           <button 
             onClick={() => onSort('amount')}
             className="flex items-center space-x-1 hover:text-foreground transition-colors"
@@ -64,7 +64,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
             {getSortIcon('amount')}
           </button>
         </th>
-        <th className="text-left p-4 text-muted-foreground text-sm">
+        <th className="text-left p-4 text-muted-foreground text-sm pl-6">
           <button 
             onClick={() => onSort('status')}
             className="flex items-center space-x-1 hover:text-foreground transition-colors"
@@ -73,7 +73,7 @@ export const RecentSalesHeader = ({ sortConfig, onSort }: RecentSalesHeaderProps
             {getSortIcon('status')}
           </button>
         </th>
-        <th className="text-left p-4 text-muted-foreground text-sm w-12">
+        <th className="text-left p-4 text-muted-foreground text-sm w-12 pl-6">
           Actions
         </th>
       </tr>

@@ -1,3 +1,4 @@
+
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,11 +7,13 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ArrowLeft, Search, Calendar, User, Mail, DollarSign } from "lucide-react";
+import { ArrowLeft, Search, Calendar, Mail, DollarSign, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatAustralianDate } from "@/utils/dateFormat";
+import { BookingNotesDialog } from "@/components/admin/BookingNotesDialog";
+
 interface Booking {
   id: string;
   guest_name: string;
@@ -20,23 +23,27 @@ interface Booking {
   status: string;
   amount_paid: number | null;
   notes: string | null;
+  phone?: string;
+  room_type?: string;
 }
+
 const AdminBookings = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortBy, setSortBy] = useState("booking_date");
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     fetchBookings();
   }, [sortBy]);
+
   const fetchBookings = async () => {
     try {
-      const {
-        data,
-        error
-      } = await supabase.from('bookings').select('*').order(sortBy, {
-        ascending: false
-      });
+      const { data, error } = await supabase
+        .from('bookings')
+        .select('*')
+        .order(sortBy, { ascending: false });
+
       if (error) throw error;
       setBookings(data || []);
     } catch (error) {
@@ -45,19 +52,26 @@ const AdminBookings = () => {
       setLoading(false);
     }
   };
-  const filteredBookings = bookings.filter(booking => booking.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) || booking.email.toLowerCase().includes(searchTerm.toLowerCase()) || booking.event_name.toLowerCase().includes(searchTerm.toLowerCase()));
+
+  const filteredBookings = bookings.filter(booking =>
+    booking.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    booking.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    booking.event_name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'confirmed':
         return 'bg-green-500/20 text-green-500';
       case 'pending':
-        return 'bg-yellow-500/20 text-yellow-500';
+        return 'bg-[#403514] text-[#E7B008]';
       case 'cancelled':
         return 'bg-red-500/20 text-red-500';
       default:
         return 'bg-gray-500/20 text-gray-500';
     }
   };
+
   const formatCurrency = (amount: number | null) => {
     if (!amount) return 'N/A';
     return new Intl.NumberFormat('en-AU', {
@@ -65,12 +79,17 @@ const AdminBookings = () => {
       currency: 'AUD'
     }).format(amount);
   };
+
   if (loading) {
-    return <div className="min-h-screen bg-background flex items-center justify-center">
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Loading...</div>
-      </div>;
+      </div>
+    );
   }
-  return <div className="min-h-screen bg-background text-foreground">
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -102,7 +121,12 @@ const AdminBookings = () => {
                 </SelectContent>
               </Select>
               <div className="flex items-center space-x-2">
-                <Input placeholder="Search bookings..." className="w-full sm:w-64" value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
+                <Input
+                  placeholder="Search bookings..."
+                  className="w-full sm:w-64"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
                 <Button size="sm" variant="outline">
                   <Search className="w-4 h-4" />
                 </Button>
@@ -118,35 +142,45 @@ const AdminBookings = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {filteredBookings.length === 0 ? <div className="text-center py-12">
+              {filteredBookings.length === 0 ? (
+                <div className="text-center py-12">
                   <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                   <h3 className="text-xl font-semibold mb-2">No Bookings Found</h3>
                   <p className="text-muted-foreground">
                     {searchTerm ? 'No bookings match your search criteria.' : 'No bookings have been made yet.'}
                   </p>
-                </div> : <div className="overflow-x-auto">
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Guest</TableHead>
-                        <TableHead>Event</TableHead>
-                        <TableHead>Booking Date</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead>Amount Paid</TableHead>
-                        <TableHead>Notes</TableHead>
+                        <TableHead className="text-left">Guest</TableHead>
+                        <TableHead className="text-left">Event</TableHead>
+                        <TableHead className="text-left">Booking Date</TableHead>
+                        <TableHead className="text-left">Status</TableHead>
+                        <TableHead className="text-left">Amount Paid</TableHead>
+                        <TableHead className="text-left">Room Type</TableHead>
+                        <TableHead className="text-left">Notes</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredBookings.map(booking => <TableRow key={booking.id}>
+                      {filteredBookings.map((booking) => (
+                        <TableRow key={booking.id}>
                           <TableCell>
-                            <div className="flex items-center space-x-3">
-                              <User className="w-4 h-4 text-blue-500" />
-                              <div>
-                                <p className="font-medium text-left">{booking.guest_name}</p>
-                                <p className="text-sm text-muted-foreground flex items-center text-left">
+                            <div className="space-y-1">
+                              <p className="font-medium text-left">{booking.guest_name}</p>
+                              <div className="text-sm text-muted-foreground">
+                                <p className="flex items-center text-left">
                                   <Mail className="w-3 h-3 mr-1" />
                                   {booking.email}
                                 </p>
+                                {booking.phone && (
+                                  <p className="flex items-center text-left">
+                                    <Phone className="w-3 h-3 mr-1" />
+                                    {booking.phone}
+                                  </p>
+                                )}
                               </div>
                             </div>
                           </TableCell>
@@ -165,26 +199,39 @@ const AdminBookings = () => {
                             </Badge>
                           </TableCell>
                           <TableCell>
-                            <p className="flex items-center font-medium text-left">
-                              <DollarSign className="w-4 h-4 mr-1 text-green-500" />
+                            <p className="flex items-center font-medium text-left" style={{ color: '#12B974' }}>
+                              <DollarSign className="w-4 h-4 mr-1" />
                               {formatCurrency(booking.amount_paid)}
                             </p>
                           </TableCell>
                           <TableCell>
-                            <p className="text-sm text-muted-foreground max-w-xs truncate text-left">
-                              {booking.notes || 'No notes'}
+                            <p className="text-sm text-foreground text-left">
+                              {booking.room_type || 'Not specified'}
                             </p>
                           </TableCell>
-                        </TableRow>)}
+                          <TableCell>
+                            <div className="flex items-center">
+                              {booking.notes ? (
+                                <BookingNotesDialog notes={booking.notes} />
+                              ) : (
+                                <span className="text-sm text-muted-foreground">No notes</span>
+                              )}
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
                     </TableBody>
                   </Table>
-                </div>}
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>
       </div>
       
       <Footer />
-    </div>;
+    </div>
+  );
 };
+
 export default AdminBookings;

@@ -6,7 +6,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CalendarIcon, Plus } from "lucide-react";
-import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
 interface NewPayment {
@@ -23,6 +22,24 @@ interface AddPaymentEntryProps {
   setSelectedDate: (date: Date | undefined) => void;
   onAddPayment: () => void;
 }
+
+const formatDisplayDate = (date: Date): string => {
+  const day = date.getDate();
+  const month = date.toLocaleString('en-US', { month: 'long' });
+  const year = date.getFullYear();
+  
+  const getOrdinalSuffix = (day: number): string => {
+    if (day > 3 && day < 21) return 'th';
+    switch (day % 10) {
+      case 1: return 'st';
+      case 2: return 'nd';
+      case 3: return 'rd';
+      default: return 'th';
+    }
+  };
+  
+  return `${day}${getOrdinalSuffix(day)} ${month}, ${year}`;
+};
 
 export const AddPaymentEntry = ({
   newPayment,
@@ -59,7 +76,7 @@ export const AddPaymentEntry = ({
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {selectedDate ? format(selectedDate, "PPP") : <span>Pick a date</span>}
+                {selectedDate ? formatDisplayDate(selectedDate) : <span>Pick a date</span>}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
@@ -69,7 +86,10 @@ export const AddPaymentEntry = ({
                 onSelect={(date) => {
                   setSelectedDate(date);
                   if (date) {
-                    setNewPayment({ ...newPayment, payment_date: format(date, "yyyy-MM-dd") });
+                    const year = date.getFullYear();
+                    const month = String(date.getMonth() + 1).padStart(2, '0');
+                    const day = String(date.getDate()).padStart(2, '0');
+                    setNewPayment({ ...newPayment, payment_date: `${year}-${month}-${day}` });
                   }
                 }}
                 initialFocus

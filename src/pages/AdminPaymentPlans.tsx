@@ -174,7 +174,7 @@ const AdminPaymentPlans = () => {
                   <Card key={plan.id} className="bg-card border-border">
                     <CardContent className="p-6">
                       <div className="flex items-start justify-between mb-6">
-                        {/* Guest details moved to top left */}
+                        {/* Guest details - top left */}
                         <div className="space-y-3 text-left">
                           <h3 className="text-lg font-semibold text-foreground">{plan.guest_name}</h3>
                           <div className="space-y-1">
@@ -189,18 +189,18 @@ const AdminPaymentPlans = () => {
                           </div>
                         </div>
                         
-                        {/* Status bubble */}
+                        {/* Event name - top center */}
+                        <div className="flex-1 text-center">
+                          <p className="text-lg font-semibold text-muted-foreground">{plan.event_name}</p>
+                        </div>
+                        
+                        {/* Status bubble - top right */}
                         <div className="flex items-center space-x-2">
                           <span className={`px-3 py-1 rounded-full text-xs font-medium flex items-center gap-2 ${getStatusColor(plan.status)}`}>
                             {getStatusIcon(plan.status)}
                             {plan.status.charAt(0).toUpperCase() + plan.status.slice(1)}
                           </span>
                         </div>
-                      </div>
-
-                      {/* Event name */}
-                      <div className="text-center mb-4">
-                        <p className="text-lg font-semibold text-muted-foreground">{plan.event_name}</p>
                       </div>
                       
                       {/* Payment Progress Bar */}
