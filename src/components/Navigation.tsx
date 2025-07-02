@@ -30,6 +30,11 @@ const Navigation = () => {
     if (!name) return 'U';
     return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
+
+  const getFirstName = (name: string | null) => {
+    if (!name) return 'User';
+    return name.split(' ')[0];
+  };
   
   const navItems = [{
     name: 'Home',
@@ -52,11 +57,13 @@ const Navigation = () => {
           {/* Left side - Logo */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
-              <img 
-                src={theme === 'dark' ? '/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png' : '/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png'} 
-                alt="Paranormal Holiday Logo" 
-                className="h-8 w-8"
-              />
+              <div className="relative">
+                <img 
+                  src={theme === 'dark' ? '/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png' : '/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png'} 
+                  alt="Paranormal Holiday Logo" 
+                  className="h-8 w-8 relative z-10"
+                />
+              </div>
             </Link>
           </div>
 
@@ -85,49 +92,59 @@ const Navigation = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-10 px-3 rounded-md flex items-center space-x-2 border border-border/30 bg-sidebar hover:bg-sidebar/80">
-                    <Avatar className="h-8 w-8">
-                      <AvatarFallback className="bg-primary text-primary-foreground text-sm">
-                        {getInitials(profile?.full_name)}
-                      </AvatarFallback>
-                    </Avatar>
+                  <Button variant="ghost" className="h-10 px-3 rounded-lg flex items-center space-x-2 hover:bg-sidebar-accent/50 transition-colors">
                     <ChevronDown className="h-4 w-4 text-sidebar-foreground/70" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 bg-sidebar border-border z-50" align="end">
-                  <DropdownMenuLabel className="font-normal">
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium leading-none text-sidebar-foreground">
-                        {profile?.full_name || 'User'}
-                      </p>
-                      <p className="text-xs leading-none text-sidebar-foreground/70">
-                        {user.email}
-                      </p>
+                <DropdownMenuContent className="w-64 bg-sidebar border-border z-50 p-0" align="end">
+                  <div className="p-4 border-b border-border">
+                    <div className="flex items-center space-x-3">
+                      <Avatar className="h-10 w-10">
+                        <AvatarFallback className="bg-primary text-primary-foreground text-sm font-medium">
+                          {getInitials(profile?.full_name)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-sidebar-foreground">
+                          Hello {getFirstName(profile?.full_name)}
+                        </p>
+                        <p className="text-xs text-sidebar-foreground/60 truncate">
+                          {user.email}
+                        </p>
+                      </div>
                     </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator className="bg-border" />
-                  <DropdownMenuItem asChild>
-                    <Link to="/dashboard" className="flex items-center cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Member Dashboard</span>
-                    </Link>
-                  </DropdownMenuItem>
-                  {isAdmin && (
+                  </div>
+                  
+                  <div className="py-1">
                     <DropdownMenuItem asChild>
-                      <Link to="/admin" className="flex items-center cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
-                        <Settings className="mr-2 h-4 w-4" />
-                        <span>Admin Dashboard</span>
+                      <Link to="/dashboard" className="flex items-center px-4 py-2 text-sm cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
+                        <User className="mr-3 h-4 w-4" />
+                        <span>Member Dashboard</span>
                       </Link>
                     </DropdownMenuItem>
-                  )}
-                  <div className="px-2 py-1.5">
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/admin" className="flex items-center px-4 py-2 text-sm cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
+                          <Settings className="mr-3 h-4 w-4" />
+                          <span>Admin Dashboard</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                  </div>
+                  
+                  <div className="px-4 py-2 border-t border-border">
                     <ThemeToggle />
                   </div>
-                  <DropdownMenuSeparator className="bg-border" />
-                  <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/50">
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Logout</span>
-                  </DropdownMenuItem>
+                  
+                  <div className="py-1">
+                    <DropdownMenuItem 
+                      onClick={handleLogout} 
+                      className="flex items-center px-4 py-2 text-sm cursor-pointer text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/20"
+                    >
+                      <LogOut className="mr-3 h-4 w-4" />
+                      <span>Logout</span>
+                    </DropdownMenuItem>
+                  </div>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
