@@ -75,43 +75,13 @@ const Index = () => {
   }, [refreshData]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
       <VerticalSidebar />
-      <div>
+      <div className="flex-1 flex flex-col">
         <Navigation />
-        <div className="pt-20">
+        <main className="flex-1">
           <HeroSection />
           <ContentBlocks />
-          
-          {/* Display Events if any exist - showing only the main event cards */}
-          {events.length > 0 && (
-            <section className="py-16 px-6">
-              <div className="max-w-6xl mx-auto">
-                <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
-                <div className="grid gap-8 max-w-4xl mx-auto">
-                  {events.map(event => (
-                    <div key={event.id} className="bg-card border border-border rounded-lg p-6 shadow-sm">
-                      <h3 className="text-2xl font-bold text-foreground mb-4">{event.title}</h3>
-                      <p className="text-muted-foreground mb-4">{event.description}</p>
-                      <div className="flex flex-wrap gap-4 text-sm">
-                        <span className="text-muted-foreground">
-                          <strong>Location:</strong> {event.location}
-                        </span>
-                        <span className="text-muted-foreground">
-                          <strong>Date:</strong> {new Date(event.start_date).toLocaleDateString()}
-                        </span>
-                        {event.price && (
-                          <span className="text-muted-foreground">
-                            <strong>Price:</strong> ${event.price}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-          )}
           
           {/* Tasmania Event Section with Community Engagement */}
           <TasmaniaEventSectionWithEngagement />
@@ -120,9 +90,9 @@ const Index = () => {
           <div className="mt-16">
             <USAEventSectionWithEngagement />
           </div>
-          
-          <Footer />
-        </div>
+        </main>
+        
+        <Footer />
       </div>
 
       {/* Interest Forms */}

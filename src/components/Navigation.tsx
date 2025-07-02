@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -6,8 +7,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "./ThemeToggle";
-import { Menu, LogOut, Settings, ChevronDown } from "lucide-react";
-import { useTheme } from "next-themes";
+import { Menu, LogOut, Settings, ChevronDown, User } from "lucide-react";
+
 const Navigation = () => {
   const {
     user,
@@ -15,9 +16,6 @@ const Navigation = () => {
     signOut,
     isAdmin
   } = useAuth();
-  const {
-    theme
-  } = useTheme();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const handleLogout = async () => {
@@ -42,16 +40,13 @@ const Navigation = () => {
     href: '/contact'
   }];
 
-  // Use correct logo based on theme
-  const logoSrc = theme === 'dark' ? "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" : "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png";
   return <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Left side - Logo and brand */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
-              <img src={logoSrc} alt="Paranormal Holiday Logo" className="w-8 h-8" />
-              
+              <h1 className="text-xl font-bold text-sidebar-foreground">Paranormal Holiday</h1>
             </Link>
           </div>
 
@@ -87,6 +82,12 @@ const Navigation = () => {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator className="bg-border" />
+                  <DropdownMenuItem asChild>
+                    <Link to="/dashboard" className="flex items-center cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Member Dashboard</span>
+                    </Link>
+                  </DropdownMenuItem>
                   {isAdmin && <DropdownMenuItem asChild>
                       <Link to="/admin" className="flex items-center cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
                         <Settings className="mr-2 h-4 w-4" />
