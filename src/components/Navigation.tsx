@@ -1,142 +1,146 @@
 
-import { Link } from "react-router-dom";
-import { ThemeToggle } from "@/components/ThemeToggle";
-import { User, LogOut, ShoppingCart, Shield, Moon, Sun } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { useTheme } from "next-themes";
-import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { useAuth } from "@/hooks/useAuth";
+import { ThemeToggle } from "./ThemeToggle";
+import { Menu, User, LogOut, Settings, BarChart3 } from "lucide-react";
 
 const Navigation = () => {
-  const isMobile = useIsMobile();
-  const { theme, setTheme } = useTheme();
-  const { user, profile, signOut, isAdmin } = useAuth();
-  const [cartItems, setCartItems] = useState(0);
-  const [isCartOpen, setIsCartOpen] = useState(false);
+  const { user, profile, logout, isAdmin } = useAuth();
+  const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
 
-  const handleSignOut = async () => {
-    await signOut();
+  const handleLogout = async () => {
+    await logout();
+    navigate('/');
   };
 
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
+  const getInitials = (name: string | null) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
+
+  const navItems = [
+    { name: 'Home', href: '/' },
+    { name: 'Events', href: '/events' },
+    { name: 'Store', href: '/store' },
+    { name: 'Contact', href: '/contact' },
+  ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-30 px-4 md:px-6 py-4 bg-background border-b border-border ${isMobile ? 'ml-0' : 'ml-0'}`}>
-      <div className="max-w-full mx-auto flex items-center justify-between">
-        <Link to="/" className={`flex items-center space-x-3 ${isMobile ? 'ml-12' : 'ml-20'}`}>
-          <img 
-            src={theme === 'light' ? "/lovable-uploads/eb67f31f-6229-40de-a5d9-9ea110947060.png" : "/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png"}
-            alt="Paranormal Holiday Logo" 
-            className="h-8 md:h-10 w-auto object-contain"
-          />
-        </Link>
-        
-        {/* Right side - shopping cart and auth */}
-        <div className="flex items-center space-x-2 md:space-x-4">
-          {/* Shopping Cart */}
-          <div className="relative">
-            <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="sm" className="relative hover:bg-muted/50">
-                  <ShoppingCart className="w-4 h-4" />
-                  {cartItems > 0 && (
-                    <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full text-xs flex items-center justify-center text-white text-[10px]">
-                      {cartItems}
-                    </span>
-                  )}
+    <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16">
+          <div className="flex items-center">
+            <Link to="/" className="flex items-center space-x-2">
+              <span className="font-bold text-xl text-foreground">Paranormal Holiday</span>
+            </Link>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                to={item.href}
+                className="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="flex items-center space-x-4">
+            <ThemeToggle />
+            
+            {user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                      <AvatarFallback className="bg-primary text-primary-foreground">
+                        {getInitials(profile?.full_name)}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56 bg-background border-border" align="end" forceMount>
+                  <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none text-foreground">
+                        {profile?.full_name || 'User'}
+                      </p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {user.email}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuItem asChild>
+                      <Link to="/dashboard" className="flex items-center cursor-pointer">
+                        <BarChart3 className="mr-2 h-4 w-4" />
+                        <span>Customer Dashboard</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/admin" className="flex items-center cursor-pointer">
+                          <Settings className="mr-2 h-4 w-4" />
+                          <span>Admin Dashboard</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                  </DropdownMenuGroup>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <div className="flex items-center space-x-2">
+                <Link to="/login">
+                  <Button variant="ghost" size="sm">
+                    Login
+                  </Button>
+                </Link>
+                <Link to="/register">
+                  <Button size="sm">
+                    Sign Up
+                  </Button>
+                </Link>
+              </div>
+            )}
+
+            {/* Mobile menu */}
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild className="md:hidden">
+                <Button variant="ghost" size="sm">
+                  <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>Shopping Cart</SheetTitle>
-                </SheetHeader>
-                <div className="mt-6">
-                  {cartItems === 0 ? (
-                    <p className="text-muted-foreground">Your cart is empty</p>
-                  ) : (
-                    <div>
-                      <p>Cart functionality will be implemented here</p>
-                    </div>
-                  )}
-                </div>
+              <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+                <nav className="flex flex-col space-y-4 mt-4">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      className="text-muted-foreground hover:text-foreground transition-colors"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </nav>
               </SheetContent>
             </Sheet>
           </div>
-
-          {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="max-w-[150px] truncate">
-                  <User className="w-4 h-4 mr-2 flex-shrink-0" />
-                  <span className="truncate">{profile?.full_name || user.email}</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuItem asChild>
-                  <Link to="/dashboard">Dashboard</Link>
-                </DropdownMenuItem>
-                {isAdmin && (
-                  <>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <Link to="/admin">
-                        <Shield className="w-4 h-4 mr-2" />
-                        Admin Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                  </>
-                )}
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={toggleTheme}>
-                  {theme === 'dark' ? (
-                    <>
-                      <Sun className="w-4 h-4 mr-2" />
-                      Light Theme
-                    </>
-                  ) : (
-                    <>
-                      <Moon className="w-4 h-4 mr-2" />
-                      Dark Theme
-                    </>
-                  )}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut}>
-                  <LogOut className="w-4 h-4 mr-2" />
-                  Sign Out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <div className="flex items-center space-x-2">
-              <Button 
-                asChild 
-                variant="ghost" 
-                size="sm"
-                className="border border-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
-              >
-                <Link to="/login">Login</Link>
-              </Button>
-              
-              {/* Theme toggle for non-logged in users on desktop */}
-              {!isMobile && (
-                <div className="hover:bg-muted/50 rounded-md transition-colors">
-                  <ThemeToggle />
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </nav>

@@ -46,6 +46,10 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
     }));
   };
 
+  const handleImageUpload = (imageUrl: string) => {
+    setFormData(prev => ({ ...prev, image_url: imageUrl }));
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -69,7 +73,10 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
             onFormDataChange={handleFormDataChange}
           />
 
-          <ProductImageUpload formData={formData} />
+          <ProductImageUpload 
+            formData={formData} 
+            onImageUpload={handleImageUpload}
+          />
 
           <ProductSizeOptions 
             formData={formData}

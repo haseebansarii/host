@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Edit, Trash2, Package } from "lucide-react";
+import { Edit, Trash2, Package, Infinity } from "lucide-react";
 
 interface Product {
   id: string;
@@ -28,6 +28,18 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, onEdit, onDelete, formatCurrency, getStatusColor }: ProductCardProps) => {
+  const renderStock = () => {
+    if (product.inventory_quantity === -1) {
+      return (
+        <span className="flex items-center text-muted-foreground">
+          <Infinity className="w-4 h-4 mr-1 text-gray-500" />
+          <span className="text-gray-500">Unlimited</span>
+        </span>
+      );
+    }
+    return `Stock: ${product.inventory_quantity}`;
+  };
+
   return (
     <Card className="bg-card border-border hover:shadow-lg transition-shadow">
       <div className="aspect-square bg-muted rounded-t-lg overflow-hidden">
@@ -74,7 +86,7 @@ const ProductCard = ({ product, onEdit, onDelete, formatCurrency, getStatusColor
           
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground text-left">
-              Stock: {product.inventory_quantity === -1 ? 'Unlimited' : product.inventory_quantity}
+              {renderStock()}
             </span>
           </div>
 

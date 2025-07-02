@@ -1,6 +1,8 @@
+
 import { Card, CardContent } from "@/components/ui/card";
-import { CalendarCheck, ShoppingCart, DollarSign } from "lucide-react";
+import { CalendarCheck, ShoppingCart, DollarSign, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
+
 const ManagementTools = () => {
   const tools = [{
     title: "Bookings",
@@ -21,10 +23,16 @@ const ManagementTools = () => {
     href: "/admin/stripe-settings",
     color: "text-emerald-500"
   }];
-  return <div className="mb-8">
-      <h2 className="text-2xl font-semibold text-foreground mb-6 text-left">Management Tools</h2>
+
+  return (
+    <div className="mb-8">
+      <h2 className="text-2xl font-semibold text-foreground mb-6 text-left flex items-center">
+        <Settings className="w-6 h-6 mr-2" />
+        Management Tools
+      </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {tools.map(tool => <Link key={tool.href} to={tool.href}>
+        {tools.map(tool => (
+          <Link key={tool.href} to={tool.href}>
             <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer h-full">
               <CardContent className="p-4">
                 <div className="flex items-center space-x-3 mb-2">
@@ -34,8 +42,11 @@ const ManagementTools = () => {
                 <p className="text-sm text-muted-foreground text-left">{tool.description}</p>
               </CardContent>
             </Card>
-          </Link>)}
+          </Link>
+        ))}
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default ManagementTools;
