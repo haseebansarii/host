@@ -1,6 +1,5 @@
 
 import { Separator } from "@/components/ui/separator";
-import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -8,73 +7,40 @@ const Footer = () => {
       {/* Top horizontal line */}
       <Separator className="w-full bg-border" />
       
-      <footer className="w-full py-12">
-        <div className="w-full px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* Quick Links */}
-            <div className="text-left">
-              <h4 className="font-semibold mb-3 text-sidebar-foreground">Quick Links</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/events" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Events</a></li>
-                <li><a href="/store" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Store</a></li>
-                <li><a href="/contact" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Contact</a></li>
-              </ul>
+      <footer className="bg-matt-black text-ivory py-12 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold text-white">Paranormal Holiday</h3>
+              <p className="text-sm text-ivory/80">
+                Step into a time capsule at some of the world's most haunted destinations.
+              </p>
             </div>
-            
-            {/* Terms and Conditions */}
-            <div className="text-left">
-              <h4 className="font-semibold mb-3 text-sidebar-foreground">Terms and Conditions</h4>
-              <ul className="space-y-2 text-sm">
-                <li><a href="/privacy" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Privacy Policy</a></li>
-                <li><a href="/terms" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Terms & Conditions</a></li>
-              </ul>
-            </div>
-            
-            {/* Contact Information */}
-            <div className="text-left">
-              <h4 className="font-semibold mb-3 text-sidebar-foreground">Contact Information</h4>
-              <div className="text-sm text-sidebar-foreground/70 space-y-1 mb-4">
-                <p>rob@athleticahq.com.au</p>
-                <p>+61 400 015 030</p>
+            <div className="space-y-4">
+              <h4 className="font-semibold text-white">Quick Links</h4>
+              <div className="space-y-2">
+                <a href="/events" className="block text-sm hover:text-[#403514] transition-colors">Events</a>
+                <a href="/store" className="block text-sm hover:text-[#403514] transition-colors">Store</a>
+                <a href="/contact" className="block text-sm hover:text-[#403514] transition-colors">Contact</a>
               </div>
-              
-              {/* Social Media Icons */}
-              <div className="flex space-x-4">
-                <a 
-                  href="https://www.instagram.com/paranormalholiday" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
-                >
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a 
-                  href="https://facebook.com/paranormalgetaway" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
-                >
-                  <Facebook className="w-5 h-5" />
-                </a>
-                <a 
-                  href="https://www.youtube.com/@RobCoadAdventures" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
-                >
-                  <Youtube className="w-5 h-5" />
-                </a>
+            </div>
+            <div className="space-y-4">
+              <h4 className="font-semibold text-white">Legal</h4>
+              <div className="space-y-2">
+                <a href="/privacy" className="block text-sm hover:text-[#403514] transition-colors">Privacy Policy</a>
+                <a href="/terms" className="block text-sm hover:text-[#403514] transition-colors">Terms &amp; Conditions</a>
+              </div>
+            </div>
+            <div className="space-y-4">
+              <h4 className="font-semibold text-white">Contact Info</h4>
+              <div className="space-y-2 text-sm text-ivory/80">
+                <p>Email: rob@athleticahq.com.au</p>
+                <p>Phone: +61 400 015 030</p>
               </div>
             </div>
           </div>
-          
-          {/* Bottom horizontal line */}
-          <Separator className="my-6 w-full bg-border" />
-          
-          <div className="text-center">
-            <p className="text-sm text-sidebar-foreground/70">
-              © 2025 Paranormal Holiday. All rights reserved.
-            </p>
+          <div className="border-t border-ivory/20 mt-8 pt-8 text-center">
+            <p className="text-sm text-ivory/60">© 2025 Paranormal Holiday. All rights reserved.</p>
           </div>
         </div>
       </footer>
