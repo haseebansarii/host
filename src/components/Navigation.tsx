@@ -7,15 +7,15 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "./ThemeToggle";
-import { Menu, User, LogOut, Settings, BarChart3 } from "lucide-react";
+import { Menu, User, LogOut, Settings, BarChart3, ChevronDown } from "lucide-react";
 
 const Navigation = () => {
-  const { user, profile, logout, isAdmin } = useAuth();
+  const { user, profile, signOut, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleLogout = async () => {
-    await logout();
+    await signOut();
     navigate('/');
   };
 
@@ -37,6 +37,11 @@ const Navigation = () => {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
+              <img 
+                src="/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" 
+                alt="Paranormal Holiday Logo" 
+                className="w-8 h-8"
+              />
               <span className="font-bold text-xl text-foreground">Paranormal Holiday</span>
             </Link>
           </div>
@@ -55,20 +60,19 @@ const Navigation = () => {
           </div>
 
           <div className="flex items-center space-x-4">
-            <ThemeToggle />
-            
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                  <Button variant="ghost" className="relative h-8 w-auto px-2 rounded-full flex items-center space-x-2">
                     <Avatar className="h-8 w-8">
                       <AvatarFallback className="bg-primary text-primary-foreground">
                         {getInitials(profile?.full_name)}
                       </AvatarFallback>
                     </Avatar>
+                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 bg-background border-border" align="end" forceMount>
+                <DropdownMenuContent className="w-56 bg-background border-border z-50" align="end" forceMount>
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
                       <p className="text-sm font-medium leading-none text-foreground">
@@ -97,7 +101,14 @@ const Navigation = () => {
                     )}
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+                  <div className="px-2 py-1.5">
+                    <ThemeToggle />
+                  </div>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem 
+                    onClick={handleLogout} 
+                    className="cursor-pointer text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/50 focus:text-red-700 focus:bg-red-50 dark:focus:bg-red-950/50"
+                  >
                     <LogOut className="mr-2 h-4 w-4" />
                     <span>Log out</span>
                   </DropdownMenuItem>

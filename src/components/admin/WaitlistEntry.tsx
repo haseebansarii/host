@@ -2,7 +2,7 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Mail, Phone, Calendar, Copy, Eye } from "lucide-react";
+import { Mail, Phone, Calendar, Copy, Eye, Edit } from "lucide-react";
 import { AdminNotesDialog } from "./AdminNotesDialog";
 
 interface WaitlistEntry {
@@ -98,6 +98,15 @@ export const WaitlistEntry = ({
               <Eye className="w-4 h-4" />
             </Button>
           )}
+          
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={onTriggerEdit}
+            className="text-muted-foreground hover:text-foreground"
+          >
+            <Edit className="w-4 h-4" />
+          </Button>
           
           <AdminNotesDialog
             isOpen={isEditDialogOpen}

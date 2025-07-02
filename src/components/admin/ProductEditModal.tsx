@@ -46,8 +46,18 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
     }));
   };
 
-  const handleImageUpload = (imageUrl: string) => {
-    setFormData(prev => ({ ...prev, image_url: imageUrl }));
+  const handleImagesUpload = (imageUrls: string[]) => {
+    setFormData(prev => ({ ...prev, image_urls: imageUrls }));
+  };
+
+  const handleSizeInventoryChange = (size: string, quantity: number) => {
+    setFormData(prev => ({
+      ...prev,
+      sizeInventory: {
+        ...prev.sizeInventory,
+        [size]: quantity
+      }
+    }));
   };
 
   return (
@@ -75,12 +85,13 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
 
           <ProductImageUpload 
             formData={formData} 
-            onImageUpload={handleImageUpload}
+            onImagesUpload={handleImagesUpload}
           />
 
           <ProductSizeOptions 
             formData={formData}
             onSizeToggle={handleSizeToggle}
+            onSizeInventoryChange={handleSizeInventoryChange}
           />
 
           <div className="flex justify-end space-x-2 pt-4">

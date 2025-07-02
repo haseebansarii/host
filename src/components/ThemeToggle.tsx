@@ -15,7 +15,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="sm"
       onClick={toggleTheme}
-      className="w-full justify-start"
+      className="w-full justify-start h-8 px-2"
     >
       {theme === "light" ? (
         <>

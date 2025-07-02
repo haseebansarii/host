@@ -27,8 +27,9 @@ interface FormData {
   inventory_quantity: string;
   status: string;
   sizes: string[];
-  image_url: string;
+  image_urls: string[];
   unlimited_stock: boolean;
+  sizeInventory: { [key: string]: number };
 }
 
 export const useProductForm = (product: Product | null, onSave: () => void, onClose: () => void) => {
@@ -43,8 +44,9 @@ export const useProductForm = (product: Product | null, onSave: () => void, onCl
     inventory_quantity: '',
     status: 'active',
     sizes: [],
-    image_url: '',
-    unlimited_stock: false
+    image_urls: [],
+    unlimited_stock: false,
+    sizeInventory: {}
   });
 
   useEffect(() => {
@@ -59,8 +61,9 @@ export const useProductForm = (product: Product | null, onSave: () => void, onCl
         inventory_quantity: product.inventory_quantity.toString(),
         status: product.status,
         sizes: product.product_options?.sizes || [],
-        image_url: product.image_url || '',
-        unlimited_stock: product.inventory_quantity === -1
+        image_urls: product.image_url ? [product.image_url] : [],
+        unlimited_stock: product.inventory_quantity === -1,
+        sizeInventory: product.product_options?.sizeInventory || {}
       });
     } else {
       setFormData({
@@ -73,8 +76,9 @@ export const useProductForm = (product: Product | null, onSave: () => void, onCl
         inventory_quantity: '',
         status: 'active',
         sizes: [],
-        image_url: '',
-        unlimited_stock: false
+        image_urls: [],
+        unlimited_stock: false,
+        sizeInventory: {}
       });
     }
   }, [product]);
@@ -99,8 +103,11 @@ export const useProductForm = (product: Product | null, onSave: () => void, onCl
         category: formData.category || null,
         inventory_quantity: formData.unlimited_stock ? -1 : (parseInt(formData.inventory_quantity) || 0),
         status: formData.status,
-        product_options: formData.sizes.length > 0 ? { sizes: formData.sizes } : {},
-        image_url: formData.image_url || null,
+        product_options: {
+          sizes: formData.sizes,
+          sizeInventory: formData.sizeInventory
+        },
+        image_url: formData.image_urls.length > 0 ? formData.image_urls[0] : null,
         updated_at: new Date().toISOString()
       };
 
