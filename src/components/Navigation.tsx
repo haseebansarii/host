@@ -3,11 +3,11 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "./ThemeToggle";
-import { Menu, User, LogOut, Settings, BarChart3, ChevronDown } from "lucide-react";
+import { Menu, LogOut, Settings, ChevronDown } from "lucide-react";
 import { useTheme } from "next-themes";
 
 const Navigation = () => {
@@ -33,15 +33,16 @@ const Navigation = () => {
     { name: 'Contact', href: '/contact' },
   ];
 
-  // Use the correct logo based on theme
+  // Use correct logo based on theme - white X for dark, black X for light
   const logoSrc = theme === 'dark' 
     ? "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" 
     : "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png";
 
   return (
-    <nav className="border-b border-border bg-sidebar backdrop-blur supports-[backdrop-filter]:bg-sidebar sticky top-0 z-50 w-screen">
+    <nav className="w-screen bg-sidebar border-b border-border sticky top-0 z-50">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
+          {/* Left side - Logo and brand */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
               <img 
@@ -66,69 +67,65 @@ const Navigation = () => {
             ))}
           </div>
 
+          {/* Right side */}
           <div className="flex items-center space-x-4">
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-10 w-auto px-3 rounded-md flex items-center space-x-2 border border-border/50 bg-background/50 hover:bg-background/70">
+                  <Button 
+                    variant="ghost" 
+                    className="h-10 px-3 rounded-md flex items-center space-x-2 border border-border/50 bg-sidebar hover:bg-sidebar/80"
+                  >
                     <Avatar className="h-8 w-8">
                       <AvatarFallback className="bg-primary text-primary-foreground">
                         {getInitials(profile?.full_name)}
                       </AvatarFallback>
                     </Avatar>
-                    <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                    <ChevronDown className="h-4 w-4 text-sidebar-foreground/70" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 bg-background border-border z-50" align="end" forceMount>
+                <DropdownMenuContent className="w-56 bg-sidebar border-border z-50" align="end">
                   <DropdownMenuLabel className="font-normal">
                     <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium leading-none text-foreground">
+                      <p className="text-sm font-medium leading-none text-sidebar-foreground">
                         {profile?.full_name || 'User'}
                       </p>
-                      <p className="text-xs leading-none text-muted-foreground">
+                      <p className="text-xs leading-none text-sidebar-foreground/70">
                         {user.email}
                       </p>
                     </div>
                   </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuGroup>
+                  <DropdownMenuSeparator className="bg-border" />
+                  {isAdmin && (
                     <DropdownMenuItem asChild>
-                      <Link to="/dashboard" className="flex items-center cursor-pointer">
-                        <BarChart3 className="mr-2 h-4 w-4" />
-                        <span>Customer Dashboard</span>
+                      <Link to="/admin" className="flex items-center cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
+                        <Settings className="mr-2 h-4 w-4" />
+                        <span>Admin Dashboard</span>
                       </Link>
                     </DropdownMenuItem>
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/admin" className="flex items-center cursor-pointer">
-                          <Settings className="mr-2 h-4 w-4" />
-                          <span>Admin Dashboard</span>
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                  </DropdownMenuGroup>
+                  )}
                   <div className="px-2 py-1.5">
                     <ThemeToggle />
                   </div>
-                  <DropdownMenuSeparator />
+                  <DropdownMenuSeparator className="bg-border" />
                   <DropdownMenuItem 
                     onClick={handleLogout} 
-                    className="cursor-pointer text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/50 focus:text-red-700 focus:bg-red-50 dark:focus:bg-red-950/50"
+                    className="cursor-pointer text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/50"
                   >
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
+                    <span>Logout</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
               <div className="flex items-center space-x-2">
                 <Link to="/login">
-                  <Button variant="ghost" size="sm">
+                  <Button variant="ghost" size="sm" className="text-sidebar-foreground hover:bg-sidebar-accent">
                     Login
                   </Button>
                 </Link>
                 <Link to="/register">
-                  <Button size="sm">
+                  <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
                     Sign Up
                   </Button>
                 </Link>
@@ -138,17 +135,17 @@ const Navigation = () => {
             {/* Mobile menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild className="md:hidden">
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" className="text-sidebar-foreground">
                   <Menu className="h-5 w-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-background">
+              <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-sidebar">
                 <nav className="flex flex-col space-y-4 mt-4">
                   {navItems.map((item) => (
                     <Link
                       key={item.name}
                       to={item.href}
-                      className="text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
                       onClick={() => setIsOpen(false)}
                     >
                       {item.name}

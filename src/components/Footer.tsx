@@ -6,57 +6,70 @@ const Footer = () => {
   return (
     <div className="w-screen bg-sidebar">
       {/* Top horizontal line */}
-      <Separator className="w-full" />
+      <Separator className="w-full bg-border" />
       
       <footer className="w-full py-12">
         <div className="w-full px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            <div>
-              <h3 className="text-lg font-semibold mb-4 text-left text-sidebar-foreground">Paranormal Holiday</h3>
-              <p className="text-sidebar-foreground/70 text-sm text-left">
-                Step into a time capsule at some of the world's most haunted destinations.
-              </p>
-            </div>
-            
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Quick Links */}
             <div>
               <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Quick Links</h4>
               <ul className="space-y-2 text-sm text-left">
-                <li><a href="/events" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">Events</a></li>
-                <li><a href="/store" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">Store</a></li>
-                <li><a href="/contact" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">Contact</a></li>
+                <li><a href="/events" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Events</a></li>
+                <li><a href="/store" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Store</a></li>
+                <li><a href="/contact" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Contact</a></li>
               </ul>
             </div>
             
+            {/* Terms and Conditions */}
             <div>
-              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Legal</h4>
+              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Terms and Conditions</h4>
               <ul className="space-y-2 text-sm text-left">
-                <li><a href="/privacy" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">Privacy Policy</a></li>
-                <li><a href="/terms" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">Terms & Conditions</a></li>
+                <li><a href="/privacy" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Privacy Policy</a></li>
+                <li><a href="/terms" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Terms & Conditions</a></li>
               </ul>
             </div>
             
+            {/* Contact Information */}
             <div>
-              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Contact Info</h4>
+              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Contact Information</h4>
               <div className="text-sm text-sidebar-foreground/70 space-y-1 mb-4 text-left">
-                <p>Email: rob@athleticahq.com.au</p>
-                <p>Phone: +61 400 015 030</p>
+                <p>rob@athleticahq.com.au</p>
+                <p>+61 400 015 030</p>
               </div>
               
+              {/* Social Media Icons */}
               <div className="flex space-x-4">
-                <a href="https://www.instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">
+                <a 
+                  href="https://www.instagram.com/paranormalholiday" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
+                >
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">
+                <a 
+                  href="https://facebook.com/paranormalgetaway" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
+                >
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a href="https://www.youtube.com/@RobCoadAdventures" target="_blank" rel="noopener noreferrer" className="text-sidebar-foreground/70 hover:text-[#403514] transition-colors">
+                <a 
+                  href="https://www.youtube.com/@RobCoadAdventures" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
+                >
                   <Youtube className="w-5 h-5" />
                 </a>
               </div>
             </div>
           </div>
           
-          <Separator className="my-6 w-full" />
+          {/* Bottom horizontal line */}
+          <Separator className="my-6 w-full bg-border" />
           
           <div className="text-center">
             <p className="text-sm text-sidebar-foreground/70">
