@@ -83,7 +83,7 @@ const AdminDashboard = () => {
                 </Card>
               </Link>
 
-              <Link to="/admin/event-management">
+              <Link to="/admin/events">
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
                   <CardContent className="p-6 text-left">
                     <div className="flex items-center space-x-4">

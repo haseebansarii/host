@@ -26,11 +26,9 @@ import NotFound from "./pages/NotFound";
 
 // Admin pages
 import AdminDashboard from "./pages/AdminDashboard";
-import AdminCustomers from "./pages/AdminCustomers";
-import CustomerDetail from "./pages/CustomerDetail";
 import CustomerManagement from "./pages/CustomerManagement";
+import CustomerDetail from "./pages/CustomerDetail";
 import AdminEventManagement from "./pages/AdminEventManagement";
-import AdminEvents from "./pages/AdminEvents";
 import AdminActiveEvents from "./pages/AdminActiveEvents";
 import AdminBookings from "./pages/AdminBookings";
 import AdminStoreManagement from "./pages/AdminStoreManagement";
@@ -111,13 +109,13 @@ function AppContent() {
         <Route path="/completed-events" element={<CompletedEvents />} />
         <Route path="/favorites" element={<CustomerFavorites />} />
         
-        {/* Admin routes */}
+        {/* Admin routes - Fixed to use correct components */}
         <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/customers" element={<AdminCustomers />} />
+        <Route path="/admin/customers" element={<CustomerManagement />} />
         <Route path="/admin/customers/:id" element={<CustomerDetail />} />
         <Route path="/admin/customer-management" element={<CustomerManagement />} />
+        <Route path="/admin/events" element={<AdminEventManagement />} />
         <Route path="/admin/event-management" element={<AdminEventManagement />} />
-        <Route path="/admin/events" element={<AdminEvents />} />
         <Route path="/admin/active-events" element={<AdminActiveEvents />} />
         <Route path="/admin/bookings" element={<AdminBookings />} />
         <Route path="/admin/store" element={<AdminStoreManagement />} />

@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -20,6 +20,7 @@ const Navigation = () => {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const { theme, resolvedTheme } = useTheme();
+  const [logoLoaded, setLogoLoaded] = useState(false);
 
   const handleLogout = async () => {
     await signOut();
@@ -40,6 +41,32 @@ const Navigation = () => {
   const logoSrc = resolvedTheme === 'dark' 
     ? "/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png" 
     : "/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png";
+
+  // Preload both logos and handle loading state
+  useEffect(() => {
+    const preloadImages = () => {
+      const darkLogo = new Image();
+      const lightLogo = new Image();
+      
+      let loadedCount = 0;
+      const handleLoad = () => {
+        loadedCount++;
+        if (loadedCount === 2) {
+          setLogoLoaded(true);
+        }
+      };
+
+      darkLogo.onload = handleLoad;
+      lightLogo.onload = handleLoad;
+      darkLogo.onerror = handleLoad; // Handle errors gracefully
+      lightLogo.onerror = handleLoad;
+
+      darkLogo.src = "/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png";
+      lightLogo.src = "/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png";
+    };
+
+    preloadImages();
+  }, []);
 
   const navItems = [{
     name: 'Home',
@@ -62,13 +89,17 @@ const Navigation = () => {
           {/* Left side - Logo */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
-              <div className="relative w-8 h-8">
-                <img 
-                  src={logoSrc}
-                  alt="Logo" 
-                  className="w-8 h-8 object-contain transition-opacity duration-200"
-                  style={{ opacity: resolvedTheme ? 1 : 0 }}
-                />
+              <div className="relative w-8 h-8 flex items-center justify-center">
+                {logoLoaded ? (
+                  <img 
+                    src={logoSrc}
+                    alt="Logo" 
+                    className="w-8 h-8 object-contain transition-all duration-300 ease-in-out"
+                    key={logoSrc} // Force re-render when src changes
+                  />
+                ) : (
+                  <div className="w-8 h-8 bg-muted animate-pulse rounded" />
+                )}
               </div>
             </Link>
           </div>
