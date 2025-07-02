@@ -39,8 +39,8 @@ const Navigation = () => {
     : "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png";
 
   return (
-    <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav className="border-b border-border bg-sidebar backdrop-blur supports-[backdrop-filter]:bg-sidebar sticky top-0 z-50 w-full">
+      <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
@@ -49,7 +49,7 @@ const Navigation = () => {
                 alt="Paranormal Holiday Logo" 
                 className="w-8 h-8"
               />
-              <span className="font-bold text-xl text-foreground">Paranormal Holiday</span>
+              <span className="font-bold text-xl text-sidebar-foreground">Paranormal Holiday</span>
             </Link>
           </div>
 
@@ -59,7 +59,7 @@ const Navigation = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
               >
                 {item.name}
               </Link>
@@ -70,7 +70,7 @@ const Navigation = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-auto px-2 rounded-full flex items-center space-x-2">
+                  <Button variant="ghost" className="relative h-8 w-auto px-2 rounded-full flex items-center space-x-2 border border-border/50 bg-background/50 hover:bg-background/70">
                     <Avatar className="h-8 w-8">
                       <AvatarFallback className="bg-primary text-primary-foreground">
                         {getInitials(profile?.full_name)}
@@ -107,7 +107,6 @@ const Navigation = () => {
                       </DropdownMenuItem>
                     )}
                   </DropdownMenuGroup>
-                  <DropdownMenuSeparator />
                   <div className="px-2 py-1.5">
                     <ThemeToggle />
                   </div>
