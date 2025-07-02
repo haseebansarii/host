@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -9,7 +8,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "./ThemeToggle";
 import { Menu, LogOut, Settings, ChevronDown, User, ShoppingCart } from "lucide-react";
 import { useTheme } from "next-themes";
-
 const Navigation = () => {
   const {
     user,
@@ -19,23 +17,21 @@ const Navigation = () => {
   } = useAuth();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const { theme } = useTheme();
-  
+  const {
+    theme
+  } = useTheme();
   const handleLogout = async () => {
     await signOut();
     navigate('/');
   };
-  
   const getInitials = (name: string | null) => {
     if (!name) return 'U';
     return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
-
   const getFirstName = (name: string | null) => {
     if (!name) return 'User';
     return name.split(' ')[0];
   };
-  
   const navItems = [{
     name: 'Home',
     href: '/'
@@ -49,35 +45,23 @@ const Navigation = () => {
     name: 'Contact',
     href: '/contact'
   }];
-
-  return (
-    <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
+  return <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Left side - Logo */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
               <div className="relative">
-                <img 
-                  src={theme === 'dark' ? '/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png' : '/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png'} 
-                  alt="Paranormal Holiday Logo" 
-                  className="h-8 w-8 relative z-10"
-                />
+                
               </div>
             </Link>
           </div>
 
           {/* Desktop Navigation - Hidden on mobile */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map(item => (
-              <Link 
-                key={item.name} 
-                to={item.href} 
-                className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
-              >
+            {navItems.map(item => <Link key={item.name} to={item.href} className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">
                 {item.name}
-              </Link>
-            ))}
+              </Link>)}
           </div>
 
           {/* Right side - Cart, Profile or Auth buttons */}
@@ -89,8 +73,7 @@ const Navigation = () => {
               </Button>
             </Link>
 
-            {user ? (
-              <DropdownMenu>
+            {user ? <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="h-10 px-3 rounded-lg flex items-center space-x-2 hover:bg-sidebar-accent/50 transition-colors">
                     <ChevronDown className="h-4 w-4 text-sidebar-foreground/70" />
@@ -122,14 +105,12 @@ const Navigation = () => {
                         <span>Member Dashboard</span>
                       </Link>
                     </DropdownMenuItem>
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
+                    {isAdmin && <DropdownMenuItem asChild>
                         <Link to="/admin" className="flex items-center px-4 py-2 text-sm cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
                           <Settings className="mr-3 h-4 w-4" />
                           <span>Admin Dashboard</span>
                         </Link>
-                      </DropdownMenuItem>
-                    )}
+                      </DropdownMenuItem>}
                   </div>
                   
                   <div className="px-4 py-2 border-t border-border">
@@ -137,25 +118,19 @@ const Navigation = () => {
                   </div>
                   
                   <div className="py-1">
-                    <DropdownMenuItem 
-                      onClick={handleLogout} 
-                      className="flex items-center px-4 py-2 text-sm cursor-pointer text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/20"
-                    >
+                    <DropdownMenuItem onClick={handleLogout} className="flex items-center px-4 py-2 text-sm cursor-pointer text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 focus:text-red-600 focus:bg-red-50 dark:focus:bg-red-950/20">
                       <LogOut className="mr-3 h-4 w-4" />
                       <span>Logout</span>
                     </DropdownMenuItem>
                   </div>
                 </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <div className="flex items-center space-x-2">
+              </DropdownMenu> : <div className="flex items-center space-x-2">
                 <Link to="/login">
                   <Button variant="ghost" size="sm" className="text-sidebar-foreground hover:bg-sidebar-accent">
                     Login
                   </Button>
                 </Link>
-              </div>
-            )}
+              </div>}
 
             {/* Mobile menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -166,24 +141,15 @@ const Navigation = () => {
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-sidebar">
                 <nav className="flex flex-col space-y-4 mt-4">
-                  {navItems.map(item => (
-                    <Link 
-                      key={item.name} 
-                      to={item.href} 
-                      className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors" 
-                      onClick={() => setIsOpen(false)}
-                    >
+                  {navItems.map(item => <Link key={item.name} to={item.href} className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors" onClick={() => setIsOpen(false)}>
                       {item.name}
-                    </Link>
-                  ))}
+                    </Link>)}
                 </nav>
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </div>
-    </header>
-  );
+    </header>;
 };
-
 export default Navigation;
