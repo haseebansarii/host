@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,7 +6,6 @@ import Footer from "@/components/Footer";
 import { Users, Search, Mail, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-
 const AdminCustomers = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -46,9 +44,7 @@ const AdminCustomers = () => {
     lastActivity: "15th December, 2025",
     eventHistory: ["USA Road Trip"]
   }];
-
   const filteredCustomers = mockCustomers.filter(customer => customer.name.toLowerCase().includes(searchTerm.toLowerCase()) || customer.email.toLowerCase().includes(searchTerm.toLowerCase()));
-
   return <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
@@ -63,7 +59,7 @@ const AdminCustomers = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">All Customers</h1>
+                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">All Customers</h1>
                 <p className="text-muted-foreground">Manage customer accounts and details</p>
               </div>
             </div>
@@ -95,7 +91,7 @@ const AdminCustomers = () => {
                     </div>
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 py-0">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <p className="text-sm text-muted-foreground text-left">Contact Information</p>
@@ -122,7 +118,7 @@ const AdminCustomers = () => {
                       <p className="text-sm text-muted-foreground">Total Spent: ${customer.totalSpent}</p>
                     </div>
                     <Link to={`/admin/customer/${customer.id}`}>
-                      <Button variant="outline">View Profile</Button>
+                      
                     </Link>
                   </div>
                 </CardContent>
@@ -134,5 +130,4 @@ const AdminCustomers = () => {
       <Footer />
     </div>;
 };
-
 export default AdminCustomers;
