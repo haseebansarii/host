@@ -7,7 +7,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "./ThemeToggle";
-import { Menu, LogOut, Settings, ChevronDown, User } from "lucide-react";
+import { Menu, LogOut, Settings, ChevronDown, User, ShoppingCart } from "lucide-react";
+import { useTheme } from "next-themes";
 
 const Navigation = () => {
   const {
@@ -18,14 +19,18 @@ const Navigation = () => {
   } = useAuth();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
+  const { theme } = useTheme();
+  
   const handleLogout = async () => {
     await signOut();
     navigate('/');
   };
+  
   const getInitials = (name: string | null) => {
     if (!name) return 'U';
     return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
   };
+  
   const navItems = [{
     name: 'Home',
     href: '/'
@@ -40,26 +45,45 @@ const Navigation = () => {
     href: '/contact'
   }];
 
-  return <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
+  return (
+    <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Left side - Logo and brand */}
+          {/* Left side - Logo */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
-              <h1 className="text-xl font-bold text-sidebar-foreground">Paranormal Holiday</h1>
+              <img 
+                src={theme === 'dark' ? '/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png' : '/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png'} 
+                alt="Paranormal Holiday Logo" 
+                className="h-8 w-8"
+              />
             </Link>
           </div>
 
           {/* Desktop Navigation - Hidden on mobile */}
           <div className="hidden md:flex items-center space-x-8">
-            {navItems.map(item => <Link key={item.name} to={item.href} className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">
+            {navItems.map(item => (
+              <Link 
+                key={item.name} 
+                to={item.href} 
+                className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors"
+              >
                 {item.name}
-              </Link>)}
+              </Link>
+            ))}
           </div>
 
-          {/* Right side - Profile or Auth buttons */}
+          {/* Right side - Cart, Profile or Auth buttons */}
           <div className="flex items-center space-x-4">
-            {user ? <DropdownMenu>
+            {/* Cart Icon */}
+            <Link to="/store">
+              <Button variant="ghost" size="sm" className="text-sidebar-foreground hover:bg-sidebar-accent">
+                <ShoppingCart className="h-5 w-5" />
+              </Button>
+            </Link>
+
+            {user ? (
+              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="h-10 px-3 rounded-md flex items-center space-x-2 border border-border/30 bg-sidebar hover:bg-sidebar/80">
                     <Avatar className="h-8 w-8">
@@ -88,12 +112,14 @@ const Navigation = () => {
                       <span>Member Dashboard</span>
                     </Link>
                   </DropdownMenuItem>
-                  {isAdmin && <DropdownMenuItem asChild>
+                  {isAdmin && (
+                    <DropdownMenuItem asChild>
                       <Link to="/admin" className="flex items-center cursor-pointer text-sidebar-foreground hover:bg-sidebar-accent">
                         <Settings className="mr-2 h-4 w-4" />
                         <span>Admin Dashboard</span>
                       </Link>
-                    </DropdownMenuItem>}
+                    </DropdownMenuItem>
+                  )}
                   <div className="px-2 py-1.5">
                     <ThemeToggle />
                   </div>
@@ -103,18 +129,16 @@ const Navigation = () => {
                     <span>Logout</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
-              </DropdownMenu> : <div className="flex items-center space-x-2">
+              </DropdownMenu>
+            ) : (
+              <div className="flex items-center space-x-2">
                 <Link to="/login">
                   <Button variant="ghost" size="sm" className="text-sidebar-foreground hover:bg-sidebar-accent">
                     Login
                   </Button>
                 </Link>
-                <Link to="/register">
-                  <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                    Sign Up
-                  </Button>
-                </Link>
-              </div>}
+              </div>
+            )}
 
             {/* Mobile menu */}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -125,15 +149,24 @@ const Navigation = () => {
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-sidebar">
                 <nav className="flex flex-col space-y-4 mt-4">
-                  {navItems.map(item => <Link key={item.name} to={item.href} className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors" onClick={() => setIsOpen(false)}>
+                  {navItems.map(item => (
+                    <Link 
+                      key={item.name} 
+                      to={item.href} 
+                      className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors" 
+                      onClick={() => setIsOpen(false)}
+                    >
                       {item.name}
-                    </Link>)}
+                    </Link>
+                  ))}
                 </nav>
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </div>
-    </header>;
+    </header>
+  );
 };
+
 export default Navigation;
