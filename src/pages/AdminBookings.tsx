@@ -30,6 +30,7 @@ const AdminBookings = () => {
     sortBy,
     sortOrder,
     updateBookingNotes,
+    deleteBooking,
     handleSort
   } = useBookingsData();
 
@@ -49,6 +50,12 @@ const AdminBookings = () => {
   const handleCancelEdit = () => {
     setEditingBookingId(null);
     setEditingNotes("");
+  };
+
+  const handleDeleteBooking = async (bookingId: string) => {
+    if (confirm("Are you sure you want to delete this booking? This action cannot be undone.")) {
+      await deleteBooking(bookingId);
+    }
   };
 
   const filteredBookings = bookings.filter(booking =>
@@ -74,8 +81,6 @@ const AdminBookings = () => {
           <BookingsHeader
             searchTerm={searchTerm}
             onSearchChange={setSearchTerm}
-            sortBy={sortBy}
-            onSortChange={(value) => handleSort(value)}
             bookingsCount={filteredBookings.length}
           />
 
@@ -90,6 +95,7 @@ const AdminBookings = () => {
             onNotesChange={setEditingNotes}
             onSaveNotes={handleSaveNotes}
             onCancelEdit={handleCancelEdit}
+            onDeleteBooking={handleDeleteBooking}
           />
         </div>
       </div>

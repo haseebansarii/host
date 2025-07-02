@@ -29,6 +29,7 @@ interface BookingsTableProps {
   onNotesChange: (notes: string) => void;
   onSaveNotes: () => void;
   onCancelEdit: () => void;
+  onDeleteBooking: (bookingId: string) => void;
 }
 
 export const BookingsTable = ({
@@ -41,7 +42,8 @@ export const BookingsTable = ({
   onEditNotes,
   onNotesChange,
   onSaveNotes,
-  onCancelEdit
+  onCancelEdit,
+  onDeleteBooking
 }: BookingsTableProps) => {
   if (bookings.length === 0) {
     return (
@@ -94,7 +96,7 @@ export const BookingsTable = ({
                 <SortableHeader field="status" currentSortBy={sortBy} sortOrder={sortOrder} onSort={onSort}>
                   Status
                 </SortableHeader>
-                <th className="text-left font-medium text-muted-foreground p-4">Notes</th>
+                <th className="text-left font-medium text-muted-foreground p-4">Actions</th>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -108,6 +110,7 @@ export const BookingsTable = ({
                   onNotesChange={onNotesChange}
                   onSaveNotes={onSaveNotes}
                   onCancelEdit={onCancelEdit}
+                  onDeleteBooking={onDeleteBooking}
                 />
               ))}
             </TableBody>

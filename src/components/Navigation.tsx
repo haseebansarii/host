@@ -8,9 +8,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "./ThemeToggle";
 import { Menu, User, LogOut, Settings, BarChart3, ChevronDown } from "lucide-react";
+import { useTheme } from "next-themes";
 
 const Navigation = () => {
   const { user, profile, signOut, isAdmin } = useAuth();
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -31,6 +33,11 @@ const Navigation = () => {
     { name: 'Contact', href: '/contact' },
   ];
 
+  // Use the correct logo based on theme
+  const logoSrc = theme === 'dark' 
+    ? "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" 
+    : "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png";
+
   return (
     <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -38,7 +45,7 @@ const Navigation = () => {
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
               <img 
-                src="/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" 
+                src={logoSrc}
                 alt="Paranormal Holiday Logo" 
                 className="w-8 h-8"
               />

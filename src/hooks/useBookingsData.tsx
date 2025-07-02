@@ -58,6 +58,21 @@ export const useBookingsData = () => {
     }
   };
 
+  const deleteBooking = async (bookingId: string) => {
+    try {
+      const { error } = await supabase
+        .from('bookings')
+        .delete()
+        .eq('id', bookingId);
+
+      if (error) throw error;
+      
+      setBookings(prev => prev.filter(booking => booking.id !== bookingId));
+    } catch (error) {
+      console.error('Error deleting booking:', error);
+    }
+  };
+
   const handleSort = (field: string) => {
     if (sortBy === field) {
       setSortOrder(sortOrder === "asc" ? "desc" : "asc");
@@ -73,6 +88,7 @@ export const useBookingsData = () => {
     sortBy,
     sortOrder,
     updateBookingNotes,
+    deleteBooking,
     handleSort
   };
 };

@@ -2,7 +2,7 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Mail, Phone, DollarSign, Edit } from "lucide-react";
+import { Mail, Phone, DollarSign, Edit, Trash } from "lucide-react";
 import { formatAustralianDate } from "@/utils/dateFormat";
 import { AdminNotesDialog } from "./AdminNotesDialog";
 
@@ -27,6 +27,7 @@ interface BookingRowProps {
   onNotesChange: (notes: string) => void;
   onSaveNotes: () => void;
   onCancelEdit: () => void;
+  onDeleteBooking: (bookingId: string) => void;
 }
 
 export const BookingRow = ({
@@ -36,7 +37,8 @@ export const BookingRow = ({
   onEditNotes,
   onNotesChange,
   onSaveNotes,
-  onCancelEdit
+  onCancelEdit,
+  onDeleteBooking
 }: BookingRowProps) => {
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -114,14 +116,24 @@ export const BookingRow = ({
         </Badge>
       </TableCell>
       <TableCell>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => onEditNotes(booking)}
-          className="h-8 w-8 p-0"
-        >
-          <Edit className="h-4 w-4" />
-        </Button>
+        <div className="flex items-center space-x-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onEditNotes(booking)}
+            className="h-8 w-8 p-0"
+          >
+            <Edit className="h-4 w-4" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => onDeleteBooking(booking.id)}
+            className="h-8 w-8 p-0 text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/50"
+          >
+            <Trash className="h-4 w-4" />
+          </Button>
+        </div>
         <AdminNotesDialog
           isOpen={isEditingNotes}
           onOpenChange={(open) => !open && onCancelEdit()}

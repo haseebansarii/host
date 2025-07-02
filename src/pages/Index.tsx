@@ -8,7 +8,6 @@ import TasmaniaEventSectionWithEngagement from "@/components/TasmaniaEventSectio
 import USAEventSectionWithEngagement from "@/components/USAEventSectionWithEngagement";
 import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
 import USAInterestForm from "@/components/USAInterestForm";
-import EventCard from "@/components/EventCard";
 import { useEventData } from "@/hooks/useEventData";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -84,22 +83,30 @@ const Index = () => {
           <HeroSection />
           <ContentBlocks />
           
-          {/* Display Events if any exist */}
+          {/* Display Events if any exist - showing only the main event cards */}
           {events.length > 0 && (
             <section className="py-16 px-6">
               <div className="max-w-6xl mx-auto">
                 <h2 className="font-bold text-foreground mb-8 text-center text-4xl">Upcoming Events</h2>
                 <div className="grid gap-8 max-w-4xl mx-auto">
                   {events.map(event => (
-                    <EventCard 
-                      key={event.id}
-                      event={event} 
-                      reactionCounts={reactionCounts} 
-                      userReactions={userReactions} 
-                      commentCounts={commentCounts} 
-                      onReactionUpdate={refreshData} 
-                      onCommentUpdate={refreshData} 
-                    />
+                    <div key={event.id} className="bg-card border border-border rounded-lg p-6 shadow-sm">
+                      <h3 className="text-2xl font-bold text-foreground mb-4">{event.title}</h3>
+                      <p className="text-muted-foreground mb-4">{event.description}</p>
+                      <div className="flex flex-wrap gap-4 text-sm">
+                        <span className="text-muted-foreground">
+                          <strong>Location:</strong> {event.location}
+                        </span>
+                        <span className="text-muted-foreground">
+                          <strong>Date:</strong> {new Date(event.start_date).toLocaleDateString()}
+                        </span>
+                        {event.price && (
+                          <span className="text-muted-foreground">
+                            <strong>Price:</strong> ${event.price}
+                          </span>
+                        )}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
