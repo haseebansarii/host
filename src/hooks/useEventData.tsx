@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -10,6 +9,7 @@ interface Event {
   location: string;
   start_date?: string;
   end_date?: string;
+  price?: number;
 }
 
 interface ReactionCounts {
