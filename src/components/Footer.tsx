@@ -4,7 +4,7 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
-    <div className="w-screen bg-sidebar">
+    <div className="w-full bg-sidebar">
       {/* Top horizontal line */}
       <Separator className="w-full bg-border" />
       
@@ -12,9 +12,9 @@ const Footer = () => {
         <div className="w-full px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {/* Quick Links */}
-            <div>
-              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Quick Links</h4>
-              <ul className="space-y-2 text-sm text-left">
+            <div className="text-left">
+              <h4 className="font-semibold mb-3 text-sidebar-foreground">Quick Links</h4>
+              <ul className="space-y-2 text-sm">
                 <li><a href="/events" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Events</a></li>
                 <li><a href="/store" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Store</a></li>
                 <li><a href="/contact" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Contact</a></li>
@@ -22,18 +22,18 @@ const Footer = () => {
             </div>
             
             {/* Terms and Conditions */}
-            <div>
-              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Terms and Conditions</h4>
-              <ul className="space-y-2 text-sm text-left">
+            <div className="text-left">
+              <h4 className="font-semibold mb-3 text-sidebar-foreground">Terms and Conditions</h4>
+              <ul className="space-y-2 text-sm">
                 <li><a href="/privacy" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Privacy Policy</a></li>
                 <li><a href="/terms" className="text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors">Terms & Conditions</a></li>
               </ul>
             </div>
             
             {/* Contact Information */}
-            <div>
-              <h4 className="font-semibold mb-3 text-left text-sidebar-foreground">Contact Information</h4>
-              <div className="text-sm text-sidebar-foreground/70 space-y-1 mb-4 text-left">
+            <div className="text-left">
+              <h4 className="font-semibold mb-3 text-sidebar-foreground">Contact Information</h4>
+              <div className="text-sm text-sidebar-foreground/70 space-y-1 mb-4">
                 <p>rob@athleticahq.com.au</p>
                 <p>+61 400 015 030</p>
               </div>

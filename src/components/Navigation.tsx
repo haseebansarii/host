@@ -33,18 +33,18 @@ const Navigation = () => {
     { name: 'Contact', href: '/contact' },
   ];
 
-  // Use correct logo based on theme - white X for dark, black X for light
+  // Use correct logo based on theme
   const logoSrc = theme === 'dark' 
     ? "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png" 
     : "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png";
 
   return (
-    <nav className="w-screen bg-sidebar border-b border-border sticky top-0 z-50">
+    <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
       <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+        <div className="flex justify-between items-center h-16">
           {/* Left side - Logo and brand */}
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center space-x-2">
+          <div className="flex items-center space-x-3">
+            <Link to="/" className="flex items-center space-x-3">
               <img 
                 src={logoSrc}
                 alt="Paranormal Holiday Logo" 
@@ -54,7 +54,7 @@ const Navigation = () => {
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation - Hidden on mobile */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <Link
@@ -67,17 +67,17 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* Right side */}
+          {/* Right side - Profile or Auth buttons */}
           <div className="flex items-center space-x-4">
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button 
                     variant="ghost" 
-                    className="h-10 px-3 rounded-md flex items-center space-x-2 border border-border/50 bg-sidebar hover:bg-sidebar/80"
+                    className="h-10 px-3 rounded-md flex items-center space-x-2 border border-border/30 bg-sidebar hover:bg-sidebar/80"
                   >
                     <Avatar className="h-8 w-8">
-                      <AvatarFallback className="bg-primary text-primary-foreground">
+                      <AvatarFallback className="bg-primary text-primary-foreground text-sm">
                         {getInitials(profile?.full_name)}
                       </AvatarFallback>
                     </Avatar>
@@ -157,7 +157,7 @@ const Navigation = () => {
           </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 
