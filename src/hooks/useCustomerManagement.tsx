@@ -54,7 +54,8 @@ export const useCustomerManagement = () => {
       }
 
       // Get auth users to get email addresses
-      const { data: { users }, error: usersError } = await supabase.auth.admin.listUsers();
+      const { data: authData, error: usersError } = await supabase.auth.admin.listUsers();
+      const users = authData?.users || [];
       
       if (usersError) {
         console.error('Error fetching auth users:', usersError);
@@ -66,14 +67,14 @@ export const useCustomerManagement = () => {
       console.log('Auth users:', users);
 
       // Combine data to create customer objects
-      const customers: Customer[] = profilesData.map(profile => {
+      const customers: Customer[] = (profilesData || []).map(profile => {
         // Find corresponding auth user for email
-        const authUser = users?.find(user => user.id === profile.id);
+        const authUser = users.find(user => user.id === profile.id);
         
         // Count bookings for this user
-        const userBookings = bookingsData?.filter(booking => 
+        const userBookings = (bookingsData || []).filter(booking => 
           booking.email === authUser?.email
-        ) || [];
+        );
 
         // Calculate total spent
         const totalSpent = userBookings.reduce((sum, booking) => 
