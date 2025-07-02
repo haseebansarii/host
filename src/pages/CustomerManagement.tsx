@@ -13,7 +13,6 @@ import { useToast } from "@/hooks/use-toast";
 import { useCustomerManagement } from "@/hooks/useCustomerManagement";
 import { CustomerListTabs } from "@/components/admin/CustomerListTabs";
 import { CustomerBulkActions } from "@/components/admin/CustomerBulkActions";
-import { useState } from "react";
 
 const CustomerManagement = () => {
   const { user, loading, isAdmin } = useAuth();
@@ -37,16 +36,31 @@ const CustomerManagement = () => {
     isLoading: customersLoading
   } = useCustomerManagement();
   
+  // Show loading state while checking auth
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-foreground">Loading authentication...</div>
+      </div>
+    );
+  }
+
   // Redirect non-admin users
-  if (!loading && (!user || !isAdmin)) {
+  if (!user || !isAdmin) {
     return <Navigate to="/login" replace />;
   }
 
-  // Show loading state while checking auth or loading customers
-  if (loading || customersLoading) {
+  // Show loading state while loading customers
+  if (customersLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-foreground">Loading customers...</div>
+      <div className="min-h-screen bg-background">
+        <Navigation />
+        <div className="px-6 py-16">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center">Loading customers...</div>
+          </div>
+        </div>
+        <Footer />
       </div>
     );
   }

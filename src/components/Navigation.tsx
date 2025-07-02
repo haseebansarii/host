@@ -19,9 +19,7 @@ const Navigation = () => {
   } = useAuth();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
-  const {
-    theme
-  } = useTheme();
+  const { theme, resolvedTheme } = useTheme();
 
   const handleLogout = async () => {
     await signOut();
@@ -37,6 +35,11 @@ const Navigation = () => {
     if (!name) return 'User';
     return name.split(' ')[0];
   };
+
+  // Determine which logo to use based on resolved theme
+  const logoSrc = resolvedTheme === 'dark' 
+    ? "/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png" 
+    : "/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png";
 
   const navItems = [{
     name: 'Home',
@@ -60,19 +63,12 @@ const Navigation = () => {
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
               <div className="relative w-8 h-8">
-                {theme === 'dark' ? (
-                  <img 
-                    src="/lovable-uploads/9f1ea1de-032d-4f70-90be-e6e58d304cb7.png" 
-                    alt="Logo" 
-                    className="w-8 h-8 object-contain"
-                  />
-                ) : (
-                  <img 
-                    src="/lovable-uploads/a7ecf5df-b712-4888-b62c-2a4ace6f004b.png" 
-                    alt="Logo" 
-                    className="w-8 h-8 object-contain"
-                  />
-                )}
+                <img 
+                  src={logoSrc}
+                  alt="Logo" 
+                  className="w-8 h-8 object-contain transition-opacity duration-200"
+                  style={{ opacity: resolvedTheme ? 1 : 0 }}
+                />
               </div>
             </Link>
           </div>
