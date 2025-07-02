@@ -99,7 +99,7 @@ const AdminStoreManagement = () => {
       case 'inactive':
         return 'bg-red-500/20 text-red-500';
       case 'draft':
-        return 'bg-yellow-500/20 text-yellow-500';
+        return 'bg-[#403514] text-[#FFD700]';
       default:
         return 'bg-gray-500/20 text-gray-500';
     }
@@ -124,7 +124,7 @@ const AdminStoreManagement = () => {
               </Link>
               <div>
                 <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Store Management</h1>
-                <p className="text-muted-foreground text-left">Manage products, pricing, and inventory</p>
+                <p className="text-muted-foreground text-left">Manage Products, Services, Pricing, and Inventory</p>
               </div>
             </div>
             

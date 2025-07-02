@@ -43,7 +43,8 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
     inventory_quantity: '',
     status: 'active',
     sizes: [] as string[],
-    image_url: ''
+    image_url: '',
+    unlimited_stock: false
   });
 
   const availableSizes = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
@@ -60,7 +61,8 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
         inventory_quantity: product.inventory_quantity.toString(),
         status: product.status,
         sizes: product.product_options?.sizes || [],
-        image_url: product.image_url || ''
+        image_url: product.image_url || '',
+        unlimited_stock: product.inventory_quantity === -1
       });
     } else {
       // Reset form for new product
@@ -74,7 +76,8 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
         inventory_quantity: '',
         status: 'active',
         sizes: [],
-        image_url: ''
+        image_url: '',
+        unlimited_stock: false
       });
     }
   }, [product]);
@@ -106,7 +109,7 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
         sale_price: formData.sale_price ? parseFloat(formData.sale_price) : null,
         on_sale: formData.on_sale,
         category: formData.category || null,
-        inventory_quantity: parseInt(formData.inventory_quantity) || 0,
+        inventory_quantity: formData.unlimited_stock ? -1 : (parseInt(formData.inventory_quantity) || 0),
         status: formData.status,
         product_options: formData.sizes.length > 0 ? { sizes: formData.sizes } : {},
         image_url: formData.image_url || null,
@@ -156,7 +159,7 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{product ? 'Edit Product' : 'Add New Product'}</DialogTitle>
+          <DialogTitle>{product ? 'Edit Product or Service' : 'Add New Product or Service'}</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-6">
@@ -198,30 +201,39 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
               <label className="text-sm font-medium">Price *</label>
               <Input
                 type="number"
-                step="0.01"
+                step="1"
                 value={formData.price}
                 onChange={(e) => setFormData({...formData, price: e.target.value})}
-                placeholder="0.00"
+                placeholder="0"
               />
             </div>
             <div>
               <label className="text-sm font-medium">Sale Price</label>
               <Input
                 type="number"
-                step="0.01"
+                step="1"
                 value={formData.sale_price}
                 onChange={(e) => setFormData({...formData, sale_price: e.target.value})}
-                placeholder="0.00"
+                placeholder="0"
               />
             </div>
             <div>
               <label className="text-sm font-medium">Inventory</label>
               <Input
                 type="number"
-                value={formData.inventory_quantity}
+                value={formData.unlimited_stock ? '' : formData.inventory_quantity}
                 onChange={(e) => setFormData({...formData, inventory_quantity: e.target.value})}
                 placeholder="0"
+                disabled={formData.unlimited_stock}
               />
+              <div className="flex items-center space-x-2 mt-2">
+                <Checkbox
+                  id="unlimited_stock"
+                  checked={formData.unlimited_stock}
+                  onCheckedChange={(checked) => setFormData({...formData, unlimited_stock: checked as boolean})}
+                />
+                <label htmlFor="unlimited_stock" className="text-sm">Unlimited stock</label>
+              </div>
             </div>
           </div>
 
@@ -250,17 +262,18 @@ const ProductEditModal = ({ product, isOpen, onClose, onSave }: ProductEditModal
           </div>
 
           <div>
-            <label className="text-sm font-medium">Image URL</label>
+            <label className="text-sm font-medium">Product Image</label>
             <div className="flex items-center space-x-2">
-              <Input
-                value={formData.image_url}
-                onChange={(e) => setFormData({...formData, image_url: e.target.value})}
-                placeholder="https://..."
-              />
               <Button variant="outline" size="sm">
-                <Upload className="w-4 h-4" />
+                <Upload className="w-4 h-4 mr-2" />
+                Upload Image
               </Button>
             </div>
+            {formData.image_url && (
+              <div className="mt-2">
+                <img src={formData.image_url} alt="Product" className="w-20 h-20 object-cover rounded border" />
+              </div>
+            )}
           </div>
 
           <div>
