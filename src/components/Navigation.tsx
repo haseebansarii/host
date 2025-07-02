@@ -39,7 +39,7 @@ const Navigation = () => {
     : "/lovable-uploads/a653b4c2-6a98-42f0-ac11-8a62415fd841.png";
 
   return (
-    <nav className="border-b border-border bg-sidebar backdrop-blur supports-[backdrop-filter]:bg-sidebar sticky top-0 z-50 w-full">
+    <nav className="border-b border-border bg-sidebar backdrop-blur supports-[backdrop-filter]:bg-sidebar sticky top-0 z-50 w-screen">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
@@ -70,7 +70,7 @@ const Navigation = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-8 w-auto px-2 rounded-full flex items-center space-x-2 border border-border/50 bg-background/50 hover:bg-background/70">
+                  <Button variant="ghost" className="relative h-10 w-auto px-3 rounded-md flex items-center space-x-2 border border-border/50 bg-background/50 hover:bg-background/70">
                     <Avatar className="h-8 w-8">
                       <AvatarFallback className="bg-primary text-primary-foreground">
                         {getInitials(profile?.full_name)}

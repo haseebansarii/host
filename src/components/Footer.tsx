@@ -4,7 +4,7 @@ import { Instagram, Facebook, Youtube } from "lucide-react";
 
 const Footer = () => {
   return (
-    <div className="w-full bg-sidebar">
+    <div className="w-screen bg-sidebar">
       {/* Top horizontal line */}
       <Separator className="w-full" />
       

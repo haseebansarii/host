@@ -16,14 +16,17 @@ const EventFollowButton = ({ eventId }: EventFollowButtonProps) => {
   const [isFollowing, setIsFollowing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
+  // Check if this is a special event (non-UUID)
+  const isSpecialEvent = !eventId.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+
   useEffect(() => {
-    if (user) {
+    if (user && !isSpecialEvent) {
       checkFollowStatus();
     }
-  }, [user, eventId]);
+  }, [user, eventId, isSpecialEvent]);
 
   const checkFollowStatus = async () => {
-    if (!user) return;
+    if (!user || isSpecialEvent) return;
 
     const { data, error } = await supabase
       .from('event_follows')
@@ -44,6 +47,64 @@ const EventFollowButton = ({ eventId }: EventFollowButtonProps) => {
         description: "You need to be logged in to follow events.",
         variant: "destructive",
       });
+      return;
+    }
+
+    if (isSpecialEvent) {
+      // For special events, add to favorites instead
+      const { data: existingFavorite } = await supabase
+        .from('favorites')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('event_id', eventId)
+        .single();
+
+      if (existingFavorite) {
+        // Remove from favorites
+        const { error } = await supabase
+          .from('favorites')
+          .delete()
+          .eq('user_id', user.id)
+          .eq('event_id', eventId);
+
+        if (error) {
+          console.error('Error removing from favorites:', error);
+          toast({
+            title: "Error",
+            description: "Failed to remove from favorites. Please try again.",
+            variant: "destructive",
+          });
+        } else {
+          setIsFollowing(false);
+          toast({
+            title: "Removed from favorites",
+            description: "Event removed from your favorites.",
+          });
+        }
+      } else {
+        // Add to favorites
+        const { error } = await supabase
+          .from('favorites')
+          .insert({
+            user_id: user.id,
+            event_id: eventId,
+          });
+
+        if (error) {
+          console.error('Error adding to favorites:', error);
+          toast({
+            title: "Error",
+            description: "Failed to add to favorites. Please try again.",
+            variant: "destructive",
+          });
+        } else {
+          setIsFollowing(true);
+          toast({
+            title: "Added to favorites!",
+            description: "Event added to your favorites.",
+          });
+        }
+      }
       return;
     }
 

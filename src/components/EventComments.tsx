@@ -59,34 +59,39 @@ const EventComments = ({
   const [replies, setReplies] = useState<CommentReply[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
+  // Check if this is a special event (non-UUID)
+  const isSpecialEvent = !eventId.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+
   useEffect(() => {
-    if (user) {
+    if (user && !isSpecialEvent) {
       fetchComments();
       fetchReplies();
       checkAdminStatus();
     }
-  }, [eventId, user]);
+  }, [eventId, user, isSpecialEvent]);
 
   const checkAdminStatus = async () => {
     if (!user) return;
-    const {
-      data,
-      error
-    } = await supabase.from('profiles').select('is_admin').eq('id', user.id).single();
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('is_admin')
+      .eq('id', user.id)
+      .single();
     if (!error && data) {
       setIsAdmin(data.is_admin || false);
     }
   };
 
   const fetchComments = async () => {
-    const {
-      data,
-      error
-    } = await supabase.from('comments').select('id, content, created_at, updated_at, user_id, is_deleted, is_pinned, is_flagged').eq('event_id', eventId).order('is_pinned', {
-      ascending: false
-    }).order('created_at', {
-      ascending: true
-    });
+    if (isSpecialEvent) return;
+    
+    const { data, error } = await supabase
+      .from('comments')
+      .select('id, content, created_at, updated_at, user_id, is_deleted, is_pinned, is_flagged')
+      .eq('event_id', eventId)
+      .order('is_pinned', { ascending: false })
+      .order('created_at', { ascending: true });
+
     if (error) {
       console.error('Error fetching comments:', error);
     } else {
@@ -95,12 +100,14 @@ const EventComments = ({
   };
 
   const fetchReplies = async () => {
-    const {
-      data,
-      error
-    } = await supabase.from('comment_replies').select('id, content, created_at, updated_at, user_id, parent_comment_id, is_deleted, is_flagged').eq('event_id', eventId).order('created_at', {
-      ascending: true
-    });
+    if (isSpecialEvent) return;
+    
+    const { data, error } = await supabase
+      .from('comment_replies')
+      .select('id, content, created_at, updated_at, user_id, parent_comment_id, is_deleted, is_flagged')
+      .eq('event_id', eventId)
+      .order('created_at', { ascending: true });
+
     if (error) {
       console.error('Error fetching replies:', error);
     } else {
@@ -137,7 +144,8 @@ const EventComments = ({
     onCommentUpdate();
   };
 
-  const getRepliesForComment = (commentId: string) => replies.filter(reply => reply.parent_comment_id === commentId && !reply.is_deleted);
+  const getRepliesForComment = (commentId: string) => 
+    replies.filter(reply => reply.parent_comment_id === commentId && !reply.is_deleted);
 
   const handleLoginClick = () => {
     // Navigate to login page without full page reload to prevent white flash
@@ -147,6 +155,20 @@ const EventComments = ({
 
   const visibleComments = comments.filter(c => !c.is_deleted);
   const totalComments = visibleComments.length;
+
+  // For special events, show a message about commenting not being available
+  if (isSpecialEvent) {
+    return (
+      <div className="border-t border-border pt-4">
+        <ActivitySummary reactionCount={reactionCount} commentCount={0} />
+        <div className="bg-muted/20 rounded-lg p-4 text-center">
+          <p className="text-muted-foreground text-sm">
+            Comments will be available once this event is officially published.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="border-t border-border pt-4">
