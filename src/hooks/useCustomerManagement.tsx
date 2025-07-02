@@ -1,31 +1,22 @@
 
 import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 export type CustomerListType = "all" | "next-room" | "vip";
 
 interface Customer {
-  id: number;
+  id: string;
   name: string;
   email: string;
   events: number;
   totalSpent: number;
   status: string;
-  phone: string;
+  phone?: string;
   joinDate: string;
   lastActivity: string;
-  emergencyContact: {
-    name: string;
-    phone: string;
-    relationship: string;
-  };
-  eventHistory: Array<{
-    id: number;
-    name: string;
-    date: string;
-    status: string;
-    amountPaid: number;
-  }>;
+  isAdmin: boolean;
 }
 
 export const useCustomerManagement = () => {
@@ -34,107 +25,91 @@ export const useCustomerManagement = () => {
   const [sortBy, setSortBy] = useState("name");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [activeList, setActiveList] = useState<CustomerListType>("all");
-  const [selectedCustomers, setSelectedCustomers] = useState<number[]>([]);
+  const [selectedCustomers, setSelectedCustomers] = useState<string[]>([]);
 
-  // Extended mock data including VIP customers (registered but no events)
-  const allCustomers: Customer[] = [
-    {
-      id: 1,
-      name: "John Smith",
-      email: "john@example.com",
-      events: 2,
-      totalSpent: 5600,
-      status: "Active",
-      phone: "+61 2 9876 5432",
-      joinDate: "15th January, 2025",
-      lastActivity: "20th December, 2025",
-      emergencyContact: {
-        name: "Jane Smith",
-        phone: "+61 2 9876 5433",
-        relationship: "Spouse"
-      },
-      eventHistory: [
-        { id: 1, name: "Tasmania Getaway", date: "2025-12-15", status: "Completed", amountPaid: 2800 },
-        { id: 2, name: "USA Road Trip", date: "2025-12-20", status: "Upcoming", amountPaid: 2800 }
-      ]
-    },
-    {
-      id: 2,
-      name: "Sarah Johnson",
-      email: "sarah@example.com",
-      events: 1,
-      totalSpent: 2400,
-      status: "Active",
-      phone: "+61 3 8765 4321",
-      joinDate: "22nd March, 2025",
-      lastActivity: "18th December, 2025",
-      emergencyContact: {
-        name: "Mike Johnson",
-        phone: "+61 3 8765 4322",
-        relationship: "Brother"
-      },
-      eventHistory: [
-        { id: 3, name: "Tasmania Getaway", date: "2025-12-14", status: "Completed", amountPaid: 2400 }
-      ]
-    },
-    {
-      id: 3,
-      name: "Mike Wilson",
-      email: "mike@example.com",
-      events: 1,
-      totalSpent: 3200,
-      status: "Pending",
-      phone: "+61 7 7654 3210",
-      joinDate: "10th May, 2025",
-      lastActivity: "15th December, 2025",
-      emergencyContact: {
-        name: "Lisa Wilson",
-        phone: "+61 7 7654 3211",
-        relationship: "Wife"
-      },
-      eventHistory: [
-        { id: 4, name: "USA Road Trip", date: "2025-12-16", status: "Pending", amountPaid: 800 }
-      ]
-    },
-    // VIP customers (registered but no events)
-    {
-      id: 4,
-      name: "Emma Davis",
-      email: "emma@example.com",
-      events: 0,
-      totalSpent: 0,
-      status: "VIP",
-      phone: "+61 4 1234 5678",
-      joinDate: "2nd January, 2025",
-      lastActivity: "5th January, 2025",
-      emergencyContact: {
-        name: "Tom Davis",
-        phone: "+61 4 1234 5679",
-        relationship: "Husband"
-      },
-      eventHistory: []
-    },
-    {
-      id: 5,
-      name: "David Brown",
-      email: "david@example.com",
-      events: 0,
-      totalSpent: 0,
-      status: "VIP",
-      phone: "+61 8 9876 5432",
-      joinDate: "28th December, 2024",
-      lastActivity: "30th December, 2024",
-      emergencyContact: {
-        name: "Mary Brown",
-        phone: "+61 8 9876 5433",
-        relationship: "Wife"
-      },
-      eventHistory: []
+  // Fetch real user profiles from Supabase
+  const { data: profiles = [], isLoading } = useQuery({
+    queryKey: ['customer-profiles'],
+    queryFn: async () => {
+      console.log('Fetching customer profiles...');
+      
+      // Get all user profiles
+      const { data: profilesData, error: profilesError } = await supabase
+        .from('profiles')
+        .select('*');
+
+      if (profilesError) {
+        console.error('Error fetching profiles:', profilesError);
+        throw profilesError;
+      }
+
+      // Get booking data to determine customer activity
+      const { data: bookingsData, error: bookingsError } = await supabase
+        .from('bookings')
+        .select('*');
+
+      if (bookingsError) {
+        console.error('Error fetching bookings:', bookingsError);
+        // Don't throw here, just log the error and continue with empty bookings
+      }
+
+      // Get auth users to get email addresses
+      const { data: { users }, error: usersError } = await supabase.auth.admin.listUsers();
+      
+      if (usersError) {
+        console.error('Error fetching auth users:', usersError);
+        // Continue without auth data if needed
+      }
+
+      console.log('Profiles data:', profilesData);
+      console.log('Bookings data:', bookingsData);
+      console.log('Auth users:', users);
+
+      // Combine data to create customer objects
+      const customers: Customer[] = profilesData.map(profile => {
+        // Find corresponding auth user for email
+        const authUser = users?.find(user => user.id === profile.id);
+        
+        // Count bookings for this user
+        const userBookings = bookingsData?.filter(booking => 
+          booking.email === authUser?.email
+        ) || [];
+
+        // Calculate total spent
+        const totalSpent = userBookings.reduce((sum, booking) => 
+          sum + (booking.amount_paid || 0), 0
+        );
+
+        return {
+          id: profile.id,
+          name: profile.full_name || authUser?.email || 'Unknown User',
+          email: authUser?.email || '',
+          events: userBookings.length,
+          totalSpent: Number(totalSpent),
+          status: userBookings.length > 0 ? 'Active' : 'VIP',
+          phone: authUser?.phone || '',
+          joinDate: new Date(profile.created_at || '').toLocaleDateString('en-AU', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }),
+          lastActivity: new Date(profile.updated_at || profile.created_at || '').toLocaleDateString('en-AU', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }),
+          isAdmin: profile.is_admin || false
+        };
+      });
+
+      return customers;
     }
-  ];
+  });
 
   const filteredCustomers = useMemo(() => {
-    let customers = allCustomers;
+    if (isLoading) return [];
+    
+    let customers = profiles;
 
     // Filter by list type
     if (activeList === "next-room") {
@@ -155,8 +130,8 @@ export const useCustomerManagement = () => {
       let bValue: any = b[sortBy as keyof Customer];
 
       if (sortBy === "joinDate" || sortBy === "lastActivity") {
-        aValue = new Date(aValue.split(' ').reverse().join('-'));
-        bValue = new Date(bValue.split(' ').reverse().join('-'));
+        aValue = new Date(aValue);
+        bValue = new Date(bValue);
       } else if (typeof aValue === "string") {
         aValue = aValue.toLowerCase();
         bValue = bValue.toLowerCase();
@@ -170,9 +145,9 @@ export const useCustomerManagement = () => {
     });
 
     return customers;
-  }, [searchTerm, sortBy, sortOrder, activeList]);
+  }, [profiles, searchTerm, sortBy, sortOrder, activeList, isLoading]);
 
-  const handleSelectCustomer = (customerId: number) => {
+  const handleSelectCustomer = (customerId: string) => {
     setSelectedCustomers(prev => 
       prev.includes(customerId) 
         ? prev.filter(id => id !== customerId)
@@ -193,35 +168,44 @@ export const useCustomerManagement = () => {
     
     if (listType) {
       const targetCustomers = listType === "next-room" 
-        ? allCustomers.filter(c => c.events > 0)
+        ? profiles.filter(c => c.events > 0)
         : listType === "vip"
-        ? allCustomers.filter(c => c.events === 0)
-        : allCustomers;
+        ? profiles.filter(c => c.events === 0)
+        : profiles;
       
       customersToEmail = targetCustomers.map(c => c.id);
     }
 
-    const emails = allCustomers
+    const emails = profiles
       .filter(c => customersToEmail.includes(c.id))
       .map(c => c.email)
+      .filter(email => email) // Remove empty emails
       .join(";");
 
-    try {
-      window.location.href = `mailto:${emails}?subject=Message from Paranormal Tours`;
-    } catch (error) {
-      navigator.clipboard.writeText(emails).then(() => {
-        toast({
-          title: "Email Addresses Copied",
-          description: `${customersToEmail.length} email addresses copied to clipboard.`,
+    if (emails) {
+      try {
+        window.location.href = `mailto:${emails}?subject=Message from Paranormal Tours`;
+      } catch (error) {
+        navigator.clipboard.writeText(emails).then(() => {
+          toast({
+            title: "Email Addresses Copied",
+            description: `${customersToEmail.length} email addresses copied to clipboard.`,
+          });
         });
+      }
+    } else {
+      toast({
+        title: "No Email Addresses",
+        description: "No valid email addresses found for selected customers.",
+        variant: "destructive"
       });
     }
   };
 
   const getListCounts = () => ({
-    all: allCustomers.length,
-    nextRoom: allCustomers.filter(c => c.events > 0).length,
-    vip: allCustomers.filter(c => c.events === 0).length
+    all: profiles.length,
+    nextRoom: profiles.filter(c => c.events > 0).length,
+    vip: profiles.filter(c => c.events === 0).length
   });
 
   return {
@@ -239,6 +223,7 @@ export const useCustomerManagement = () => {
     handleSelectCustomer,
     handleSelectAll,
     handleEmailSelected,
-    getListCounts
+    getListCounts,
+    isLoading
   };
 };
