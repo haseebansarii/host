@@ -20,6 +20,7 @@ interface ReactionCounts {
     ghost: number;
     flame: number;
     eye: number;
+    going: number;
   };
 }
 
@@ -29,6 +30,7 @@ interface UserReactions {
     ghost: boolean;
     flame: boolean;
     eye: boolean;
+    going: boolean;
   };
 }
 

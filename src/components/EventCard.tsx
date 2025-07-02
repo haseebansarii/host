@@ -1,9 +1,11 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import EventReactions from "./EventReactions";
 import EventComments from "./EventComments";
 import EventFollowButton from "./EventFollowButton";
 import { MapPin, Calendar, Moon } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+
 interface Event {
   id: string;
   title: string;
@@ -12,25 +14,31 @@ interface Event {
   start_date?: string;
   end_date?: string;
 }
+
 interface ReactionCounts {
   [eventId: string]: {
     heart: number;
     ghost: number;
     flame: number;
     eye: number;
+    going: number;
   };
 }
+
 interface UserReactions {
   [eventId: string]: {
     heart: boolean;
     ghost: boolean;
     flame: boolean;
     eye: boolean;
+    going: boolean;
   };
 }
+
 interface CommentCounts {
   [eventId: string]: number;
 }
+
 interface EventCardProps {
   event: Event;
   reactionCounts: ReactionCounts;
@@ -39,6 +47,7 @@ interface EventCardProps {
   onReactionUpdate: () => void;
   onCommentUpdate: () => void;
 }
+
 const EventCard = ({
   event,
   reactionCounts,
@@ -47,19 +56,17 @@ const EventCard = ({
   onReactionUpdate,
   onCommentUpdate
 }: EventCardProps) => {
-  const {
-    user
-  } = useAuth();
+  const { user } = useAuth();
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
     const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
-    const month = date.toLocaleString('en-AU', {
-      month: 'long'
-    });
+    const month = date.toLocaleString('en-AU', { month: 'long' });
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
   };
+
   const calculateNights = (startDate: string, endDate: string) => {
     const start = new Date(startDate);
     const end = new Date(endDate);
@@ -67,12 +74,15 @@ const EventCard = ({
     const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
     return daysDiff;
   };
+
   const getTotalReactions = () => {
     const eventReactions = reactionCounts[event.id];
     if (!eventReactions) return 0;
     return Object.values(eventReactions).reduce((sum, count) => sum + count, 0);
   };
-  return <Card className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
+
+  return (
+    <Card className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
@@ -87,16 +97,20 @@ const EventCard = ({
               </div>
               
               {/* Date */}
-              {event.start_date && <div className="flex items-center">
+              {event.start_date && (
+                <div className="flex items-center">
                   <Calendar className="w-4 h-4 mr-1" />
                   <span>{formatDate(event.start_date)}</span>
-                </div>}
+                </div>
+              )}
               
               {/* Duration */}
-              {event.start_date && event.end_date && <div className="flex items-center">
+              {event.start_date && event.end_date && (
+                <div className="flex items-center">
                   <Moon className="w-4 h-4 mr-1" />
                   <span>{calculateNights(event.start_date, event.end_date)} nights</span>
-                </div>}
+                </div>
+              )}
             </div>
           </div>
           
@@ -106,10 +120,23 @@ const EventCard = ({
       <CardContent className="space-y-6">
         <p className="text-muted-foreground leading-relaxed text-left">{event.description}</p>
         
-        <EventReactions eventId={event.id} reactionCounts={reactionCounts} userReactions={userReactions} onReactionUpdate={onReactionUpdate} />
+        <EventReactions 
+          eventId={event.id} 
+          reactionCounts={reactionCounts} 
+          userReactions={userReactions} 
+          onReactionUpdate={onReactionUpdate} 
+        />
         
-        <EventComments eventId={event.id} commentCounts={commentCounts} onCommentUpdate={onCommentUpdate} eventLocation={event.location} reactionCount={getTotalReactions()} />
+        <EventComments 
+          eventId={event.id} 
+          commentCounts={commentCounts} 
+          onCommentUpdate={onCommentUpdate} 
+          eventLocation={event.location} 
+          reactionCount={getTotalReactions()} 
+        />
       </CardContent>
-    </Card>;
+    </Card>
+  );
 };
+
 export default EventCard;
