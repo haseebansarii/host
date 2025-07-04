@@ -17,7 +17,7 @@ const AuthTabs = ({
       <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
         <CardHeader className="text-center">
           <CardTitle className="text-foreground text-lg">Access the Paranormal Holiday Portal</CardTitle>
-          <p className="text-muted-foreground">Create your account to start your paranormal journey.</p>
+          <p className="text-muted-foreground text-sm">Create your account to start your paranormal journey.</p>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue={defaultTab} className="w-full">
