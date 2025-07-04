@@ -40,7 +40,7 @@ const TasmaniaEventSection = () => {
           {/* Left Column - Single Image */}
           <div className="relative order-2 md:order-1">
             <img 
-              src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png" 
+              src="/lovable-uploads/f4045f3f-f86f-4853-a029-ed2edf746dab.png" 
               alt="Tasmania Paranormal Getaway - Port Arthur Historic Site" 
               className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             />
@@ -83,7 +83,7 @@ const TasmaniaEventSection = () => {
               <div className="bg-card border border-border rounded-lg p-4 text-center">
                 <Calendar className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Date</p>
-                <p className="text-xs text-muted-foreground">{formatDate("2026-05-15")}</p>
+                <p className="text-xs text-muted-foreground">{formatDate("2026-02-12")}</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 text-center">
                 <Moon className="w-6 h-6 text-[#403514] mx-auto mb-2" />

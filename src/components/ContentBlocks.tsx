@@ -52,8 +52,8 @@ const ContentBlocks = () => {
             <CardContent className="p-8 text-center">
               <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                 <img 
-                  src="/lovable-uploads/65276865-9bdf-4c95-83f9-909bbcea53cb.png" 
-                  alt="Travel Group in Desert" 
+                  src="/lovable-uploads/d6bb0a20-5da3-403a-8597-57978ced8709.png" 
+                  alt="Travel Group in front of Historic Building" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
