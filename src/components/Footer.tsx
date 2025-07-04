@@ -9,8 +9,8 @@ const Footer = () => {
       <Separator className="w-full bg-border" />
       
       <footer className="w-full py-12">
-        <div className="w-full px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="w-full">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-6">
             {/* Quick Links */}
             <div className="text-left">
               <h4 className="font-semibold mb-3 text-sidebar-foreground">Quick Links</h4>
@@ -71,7 +71,7 @@ const Footer = () => {
           {/* Bottom horizontal line */}
           <Separator className="my-6 w-full bg-border" />
           
-          <div className="text-center">
+          <div className="text-center px-6">
             <p className="text-sm text-sidebar-foreground/70">
               © 2025 Paranormal Holiday. All rights reserved.
             </p>

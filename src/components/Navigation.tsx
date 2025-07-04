@@ -84,8 +84,8 @@ const Navigation = () => {
 
   return (
     <header className="w-full bg-sidebar border-b border-border sticky top-0 z-50">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+      <div className="w-full">
+        <div className="flex justify-between items-center h-16 px-6">
           {/* Left side - Logo */}
           <div className="flex items-center space-x-3">
             <Link to="/" className="flex items-center space-x-3">
