@@ -6,7 +6,7 @@ const HeroSection = () => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
   return <>
       {/* Construction Banner with new styling */}
-      <section className="w-full px-6 py-4" style={{
+      <section className="w-full px-6 py-6 mt-4" style={{
       backgroundColor: '#371E1E'
     }}>
         <div className="max-w-6xl mx-auto text-center">

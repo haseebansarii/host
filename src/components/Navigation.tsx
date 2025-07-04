@@ -28,8 +28,8 @@ const Navigation = () => {
   };
 
   return (
-    <nav className={`sticky top-0 z-30 px-4 md:px-6 py-4 bg-background border-b border-border ${isMobile ? 'ml-0' : 'ml-16'}`}>
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
+    <nav className={`sticky top-0 z-30 w-full bg-background border-b border-border ${isMobile ? 'pl-4 md:pl-6' : 'pl-20'} pr-4 md:pr-6 py-4`}>
+      <div className="flex items-center justify-between">
         <Link to="/" className={`flex items-center space-x-3 ${isMobile ? 'ml-12' : 'ml-4 md:ml-0'}`}>
           <img 
             src={theme === 'light' ? "/lovable-uploads/eb67f31f-6229-40de-a5d9-9ea110947060.png" : "/lovable-uploads/a6ca60eb-9151-40fe-b2c9-a6f5e0094778.png"}
