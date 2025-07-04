@@ -1,4 +1,3 @@
-
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -8,6 +7,7 @@ import CommentItem from "./comments/CommentItem";
 import CommentReplyItem from "./comments/CommentReplyItem";
 import CommentForm from "./comments/CommentForm";
 import ReplyForm from "./comments/ReplyForm";
+import TaglineDisplay from "./comments/TaglineDisplay";
 import ActivitySummary from "./comments/ActivitySummary";
 
 interface CommentCounts {
@@ -46,12 +46,12 @@ interface EventCommentsProps {
   reactionCount?: number;
 }
 
-const EventComments = ({
-  eventId,
-  commentCounts,
-  onCommentUpdate,
+const EventComments = ({ 
+  eventId, 
+  commentCounts, 
+  onCommentUpdate, 
   eventLocation,
-  reactionCount = 0
+  reactionCount = 0 
 }: EventCommentsProps) => {
   const { user } = useAuth();
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
@@ -59,32 +59,29 @@ const EventComments = ({
   const [replies, setReplies] = useState<CommentReply[]>([]);
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Check if this is a special event (non-UUID)
-  const isSpecialEvent = !eventId.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
-
   useEffect(() => {
-    if (user && !isSpecialEvent) {
+    if (user) {
       fetchComments();
       fetchReplies();
       checkAdminStatus();
     }
-  }, [eventId, user, isSpecialEvent]);
+  }, [eventId, user]);
 
   const checkAdminStatus = async () => {
     if (!user) return;
+    
     const { data, error } = await supabase
       .from('profiles')
       .select('is_admin')
       .eq('id', user.id)
       .single();
+
     if (!error && data) {
       setIsAdmin(data.is_admin || false);
     }
   };
 
   const fetchComments = async () => {
-    if (isSpecialEvent) return;
-    
     const { data, error } = await supabase
       .from('comments')
       .select('id, content, created_at, updated_at, user_id, is_deleted, is_pinned, is_flagged')
@@ -100,8 +97,6 @@ const EventComments = ({
   };
 
   const fetchReplies = async () => {
-    if (isSpecialEvent) return;
-    
     const { data, error } = await supabase
       .from('comment_replies')
       .select('id, content, created_at, updated_at, user_id, parent_comment_id, is_deleted, is_flagged')
@@ -147,67 +142,50 @@ const EventComments = ({
   const getRepliesForComment = (commentId: string) => 
     replies.filter(reply => reply.parent_comment_id === commentId && !reply.is_deleted);
 
-  const handleLoginClick = () => {
-    // Navigate to login page without full page reload to prevent white flash
-    window.history.pushState({}, '', '/login');
-    window.dispatchEvent(new PopStateEvent('popstate'));
-  };
-
   const visibleComments = comments.filter(c => !c.is_deleted);
   const totalComments = visibleComments.length;
-
-  // For special events, show a message about commenting not being available
-  if (isSpecialEvent) {
-    return (
-      <div className="border-t border-border pt-4">
-        <ActivitySummary reactionCount={reactionCount} commentCount={0} />
-        <div className="bg-muted/20 rounded-lg p-4 text-center">
-          <p className="text-muted-foreground text-sm">
-            Comments will be available once this event is officially published.
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="border-t border-border pt-4">
       {user ? (
         <div className="space-y-4">
-          <ActivitySummary reactionCount={reactionCount} commentCount={totalComments} />
+          <ActivitySummary 
+            reactionCount={reactionCount} 
+            commentCount={totalComments} 
+          />
           
           {visibleComments.length > 0 && (
             <div className="space-y-3">
-              <h4 className="font-semibold text-foreground text-left">Comments ({totalComments})</h4>
-              {visibleComments.map(comment => (
+              <h4 className="font-semibold text-foreground">Comments ({totalComments})</h4>
+              {visibleComments.map((comment) => (
                 <div key={comment.id} className="space-y-2">
-                  <CommentItem 
-                    comment={comment} 
-                    onEdit={handleCommentEdit} 
-                    onDelete={handleCommentDelete} 
-                    onReply={setReplyingTo} 
-                    isReplying={replyingTo === comment.id} 
-                    isAdmin={isAdmin} 
+                  <CommentItem
+                    comment={comment}
+                    onEdit={handleCommentEdit}
+                    onDelete={handleCommentDelete}
+                    onReply={setReplyingTo}
+                    isReplying={replyingTo === comment.id}
+                    isAdmin={isAdmin}
                   />
                   
                   {/* Replies */}
-                  {getRepliesForComment(comment.id).map(reply => (
-                    <CommentReplyItem 
-                      key={reply.id} 
-                      reply={reply} 
-                      onEdit={handleReplyEdit} 
-                      onDelete={handleReplyDelete} 
-                      isAdmin={isAdmin} 
+                  {getRepliesForComment(comment.id).map((reply) => (
+                    <CommentReplyItem
+                      key={reply.id}
+                      reply={reply}
+                      onEdit={handleReplyEdit}
+                      onDelete={handleReplyDelete}
+                      isAdmin={isAdmin}
                     />
                   ))}
                   
                   {/* Reply form */}
                   {replyingTo === comment.id && (
-                    <ReplyForm 
-                      parentComment={comment} 
-                      eventId={eventId} 
-                      onReplyAdded={handleReplyAdded} 
-                      onCancel={() => setReplyingTo(null)} 
+                    <ReplyForm
+                      parentComment={comment}
+                      eventId={eventId}
+                      onReplyAdded={handleReplyAdded}
+                      onCancel={() => setReplyingTo(null)}
                     />
                   )}
                 </div>
@@ -215,11 +193,19 @@ const EventComments = ({
             </div>
           )}
           
-          <CommentForm eventId={eventId} onCommentAdded={handleCommentAdded} />
+          <CommentForm
+            eventId={eventId}
+            onCommentAdded={handleCommentAdded}
+          />
+          
+          <TaglineDisplay eventLocation={eventLocation} />
         </div>
       ) : (
         <div className="space-y-4">
-          <ActivitySummary reactionCount={reactionCount} commentCount={totalComments} />
+          <ActivitySummary 
+            reactionCount={reactionCount} 
+            commentCount={totalComments} 
+          />
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2 text-muted-foreground">
               <MessageCircle className="w-4 h-4" />
@@ -228,7 +214,7 @@ const EventComments = ({
           </div>
           <div className="bg-muted/20 rounded-lg p-4 text-center">
             <p className="text-muted-foreground text-sm">
-              Please <Button variant="link" className="p-0 h-auto text-primary" onClick={handleLoginClick}>log in</Button> to leave comments and reactions.
+              Please <Button variant="link" className="p-0 h-auto text-primary" onClick={() => window.location.href = '/login'}>log in</Button> to leave comments and reactions.
             </p>
           </div>
         </div>

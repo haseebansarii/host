@@ -9,53 +9,6 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      bookings: {
-        Row: {
-          amount_paid: number | null
-          booking_date: string
-          created_at: string
-          email: string
-          event_id: string | null
-          event_name: string
-          guest_name: string
-          id: string
-          notes: string | null
-          status: string
-        }
-        Insert: {
-          amount_paid?: number | null
-          booking_date?: string
-          created_at?: string
-          email: string
-          event_id?: string | null
-          event_name: string
-          guest_name: string
-          id?: string
-          notes?: string | null
-          status?: string
-        }
-        Update: {
-          amount_paid?: number | null
-          booking_date?: string
-          created_at?: string
-          email?: string
-          event_id?: string | null
-          event_name?: string
-          guest_name?: string
-          id?: string
-          notes?: string | null
-          status?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "bookings_event_id_fkey"
-            columns: ["event_id"]
-            isOneToOne: false
-            referencedRelation: "events"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       comment_mentions: {
         Row: {
           comment_id: string | null
@@ -540,154 +493,6 @@ export type Database = {
           },
         ]
       }
-      payment_entries: {
-        Row: {
-          amount: number
-          created_at: string
-          id: string
-          notes: string | null
-          payment_date: string
-          payment_method: string
-          payment_plan_id: string | null
-          status: string
-        }
-        Insert: {
-          amount: number
-          created_at?: string
-          id?: string
-          notes?: string | null
-          payment_date: string
-          payment_method?: string
-          payment_plan_id?: string | null
-          status?: string
-        }
-        Update: {
-          amount?: number
-          created_at?: string
-          id?: string
-          notes?: string | null
-          payment_date?: string
-          payment_method?: string
-          payment_plan_id?: string | null
-          status?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "payment_entries_payment_plan_id_fkey"
-            columns: ["payment_plan_id"]
-            isOneToOne: false
-            referencedRelation: "payment_plans"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      payment_plans: {
-        Row: {
-          amount_paid: number
-          amount_remaining: number
-          created_at: string
-          email: string
-          event_id: string | null
-          event_name: string
-          guest_name: string
-          id: string
-          next_payment_due: string | null
-          notes: string | null
-          payment_method: string
-          status: string
-          total_amount: number
-          updated_at: string
-        }
-        Insert: {
-          amount_paid?: number
-          amount_remaining: number
-          created_at?: string
-          email: string
-          event_id?: string | null
-          event_name: string
-          guest_name: string
-          id?: string
-          next_payment_due?: string | null
-          notes?: string | null
-          payment_method?: string
-          status?: string
-          total_amount: number
-          updated_at?: string
-        }
-        Update: {
-          amount_paid?: number
-          amount_remaining?: number
-          created_at?: string
-          email?: string
-          event_id?: string | null
-          event_name?: string
-          guest_name?: string
-          id?: string
-          next_payment_due?: string | null
-          notes?: string | null
-          payment_method?: string
-          status?: string
-          total_amount?: number
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "payment_plans_event_id_fkey"
-            columns: ["event_id"]
-            isOneToOne: false
-            referencedRelation: "events"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      products: {
-        Row: {
-          category: string | null
-          created_at: string
-          description: string | null
-          id: string
-          image_url: string | null
-          inventory_quantity: number | null
-          name: string
-          on_sale: boolean | null
-          price: number
-          product_options: Json | null
-          sale_price: number | null
-          status: string
-          updated_at: string
-        }
-        Insert: {
-          category?: string | null
-          created_at?: string
-          description?: string | null
-          id?: string
-          image_url?: string | null
-          inventory_quantity?: number | null
-          name: string
-          on_sale?: boolean | null
-          price: number
-          product_options?: Json | null
-          sale_price?: number | null
-          status?: string
-          updated_at?: string
-        }
-        Update: {
-          category?: string | null
-          created_at?: string
-          description?: string | null
-          id?: string
-          image_url?: string | null
-          inventory_quantity?: number | null
-          name?: string
-          on_sale?: boolean | null
-          price?: number
-          product_options?: Json | null
-          sale_price?: number | null
-          status?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
       profiles: {
         Row: {
           created_at: string | null
@@ -749,7 +554,6 @@ export type Database = {
       }
       waitlist_submissions: {
         Row: {
-          admin_notes: string | null
           created_at: string
           email: string
           event_name: string
@@ -759,7 +563,6 @@ export type Database = {
           phone: string | null
         }
         Insert: {
-          admin_notes?: string | null
           created_at?: string
           email: string
           event_name: string
@@ -769,7 +572,6 @@ export type Database = {
           phone?: string | null
         }
         Update: {
-          admin_notes?: string | null
           created_at?: string
           email?: string
           event_name?: string

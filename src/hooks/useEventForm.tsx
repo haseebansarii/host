@@ -1,19 +1,45 @@
-
 import { useState } from "react";
-import { addDays } from "date-fns";
+import { addDays, format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { EventFormData, ItineraryDay, Activity, Photo } from "@/types/eventForm";
-import { 
-  formatAustralianDate, 
-  createNewDay, 
-  createNewActivity, 
-  createNewPhoto, 
-  renumberItinerary 
-} from "@/utils/eventFormUtils";
-import { uploadEventImages } from "@/utils/imageUpload";
-import { triggerGhostConfetti } from "@/utils/ghostConfetti";
+
+export interface EventFormData {
+  title: string;
+  startDate: Date | null;
+  endDate: Date | null;
+  maxRegistrations: string;
+  description?: string;
+  location?: string;
+  price?: string;
+  currency?: string;
+  customFields?: Record<string, any>;
+}
+
+export interface Activity {
+  id: number;
+  title: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+}
+
+export interface Photo {
+  id: number;
+  url: string;
+  preview: string;
+  name: string;
+  file?: File;
+}
+
+export interface ItineraryDay {
+  id: number;
+  dayNumber: number;
+  title: string;
+  date: Date;
+  activities: Activity[];
+  photos: Photo[];
+}
 
 export const useEventForm = () => {
   const [formData, setFormData] = useState<EventFormData>({
@@ -33,69 +59,32 @@ export const useEventForm = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Save event mutation - updated to handle both create and update
+  // Save event mutation
   const saveEventMutation = useMutation({
-    mutationFn: async ({ eventData, publish, eventId }: { eventData: EventFormData; publish: boolean; eventId?: string }) => {
+    mutationFn: async ({ eventData, publish }: { eventData: EventFormData; publish: boolean }) => {
       // Upload images first
-      const uploadedImages = await uploadEventImages(itinerary);
+      const uploadedImages = await uploadEventImages();
       
-      const eventPayload = {
-        title: eventData.title,
-        description: eventData.description,
-        location: eventData.location,
-        start_date: eventData.startDate?.toISOString().split('T')[0],
-        end_date: eventData.endDate?.toISOString().split('T')[0],
-        max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
-        price: eventData.price ? parseFloat(eventData.price) : null,
-        currency: eventData.currency || 'AUD',
-        status: publish ? 'published' : 'draft',
-        custom_fields: eventData.customFields || {},
-        event_type: 'paranormal_trip'
-      };
+      // Create event in database
+      const { data: event, error } = await supabase
+        .from('events')
+        .insert({
+          title: eventData.title,
+          description: eventData.description,
+          location: eventData.location,
+          start_date: eventData.startDate?.toISOString().split('T')[0],
+          end_date: eventData.endDate?.toISOString().split('T')[0],
+          max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
+          price: eventData.price ? parseFloat(eventData.price) : null,
+          currency: eventData.currency || 'AUD',
+          status: publish ? 'published' : 'draft',
+          custom_fields: eventData.customFields || {},
+          event_type: 'paranormal_trip'
+        })
+        .select()
+        .single();
 
-      let event;
-      
-      if (eventId) {
-        // Update existing event
-        const { data, error } = await supabase
-          .from('events')
-          .update(eventPayload)
-          .eq('id', eventId)
-          .select()
-          .single();
-
-        if (error) throw error;
-        event = data;
-
-        // Delete existing itinerary data - fix the query issue
-        const { data: itineraryIds } = await supabase
-          .from('event_itineraries')
-          .select('id')
-          .eq('event_id', eventId);
-
-        if (itineraryIds && itineraryIds.length > 0) {
-          const ids = itineraryIds.map(item => item.id);
-          await supabase
-            .from('itinerary_items')
-            .delete()
-            .in('itinerary_id', ids);
-        }
-
-        await supabase
-          .from('event_itineraries')
-          .delete()
-          .eq('event_id', eventId);
-      } else {
-        // Create new event
-        const { data, error } = await supabase
-          .from('events')
-          .insert(eventPayload)
-          .select()
-          .single();
-
-        if (error) throw error;
-        event = data;
-      }
+      if (error) throw error;
 
       // Save itinerary data
       if (itinerary.length > 0) {
@@ -145,14 +134,6 @@ export const useEventForm = () => {
 
       // Save uploaded images
       if (uploadedImages.length > 0) {
-        // Delete existing images if updating
-        if (eventId) {
-          await supabase
-            .from('event_images')
-            .delete()
-            .eq('event_id', eventId);
-        }
-
         const imageData = uploadedImages.map((img, index) => ({
           event_id: event.id,
           image_url: img.url,
@@ -183,8 +164,8 @@ export const useEventForm = () => {
         });
       } else {
         toast({
-          title: variables.eventId ? "Event Updated! 👻" : "Draft Saved! 👻",
-          description: variables.eventId ? "Your event has been updated successfully." : "Your event draft has been saved successfully.",
+          title: "Draft Saved! 👻",
+          description: "Your event draft has been saved successfully.",
         });
       }
     },
@@ -197,6 +178,85 @@ export const useEventForm = () => {
       });
     }
   });
+
+  const uploadEventImages = async () => {
+    const uploadedImages = [];
+    
+    for (const day of itinerary) {
+      for (const photo of day.photos) {
+        if (photo.file) {
+          const fileName = `${Date.now()}-${photo.file.name}`;
+          const { data, error } = await supabase.storage
+            .from('event-images')
+            .upload(fileName, photo.file);
+
+          if (error) {
+            console.error('Image upload error:', error);
+            continue;
+          }
+
+          const { data: { publicUrl } } = supabase.storage
+            .from('event-images')
+            .getPublicUrl(fileName);
+
+          uploadedImages.push({
+            url: publicUrl,
+            name: photo.name
+          });
+        }
+      }
+    }
+    
+    return uploadedImages;
+  };
+
+  const triggerGhostConfetti = () => {
+    const confettiCount = 50;
+    
+    for (let i = 0; i < confettiCount; i++) {
+      const confetti = document.createElement('div');
+      confetti.innerHTML = '👻';
+      confetti.style.position = 'fixed';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = '-20px';
+      confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+      confetti.style.zIndex = '9999';
+      confetti.style.pointerEvents = 'none';
+      confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+      
+      document.body.appendChild(confetti);
+      
+      setTimeout(() => {
+        confetti.remove();
+      }, 5000);
+    }
+    
+    if (!document.querySelector('#ghost-confetti-style')) {
+      const style = document.createElement('style');
+      style.id = 'ghost-confetti-style';
+      style.textContent = `
+        @keyframes fall {
+          from {
+            transform: translateY(-20px) rotate(0deg);
+            opacity: 1;
+          }
+          to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  };
+
+  const formatAustralianDate = (date: Date) => {
+    const day = date.getDate();
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
+    return format(date, `d'${suffix}' MMMM, yyyy`);
+  };
 
   const handleDateSelect = (date: Date | undefined, field: 'startDate' | 'endDate') => {
     if (field === 'startDate' && date) {
@@ -214,12 +274,25 @@ export const useEventForm = () => {
   };
 
   const addDay = () => {
-    const newDay = createNewDay(itinerary, formData.startDate);
+    const newDay: ItineraryDay = {
+      id: Date.now(),
+      dayNumber: itinerary.length + 1,
+      title: "",
+      date: formData.startDate ? addDays(formData.startDate, itinerary.length) : new Date(),
+      activities: [],
+      photos: []
+    };
     setItinerary([...itinerary, newDay]);
   };
 
   const addActivity = (dayId: number) => {
-    const newActivity = createNewActivity();
+    const newActivity: Activity = {
+      id: Date.now(),
+      title: "",
+      description: "",
+      startTime: "",
+      endTime: ""
+    };
 
     setItinerary(itinerary.map(day => 
       day.id === dayId 
@@ -251,7 +324,10 @@ export const useEventForm = () => {
 
   const removeDay = (dayId: number) => {
     const updatedItinerary = itinerary.filter(day => day.id !== dayId);
-    const renumberedItinerary = renumberItinerary(updatedItinerary);
+    const renumberedItinerary = updatedItinerary.map((day, index) => ({
+      ...day,
+      dayNumber: index + 1
+    }));
     setItinerary(renumberedItinerary);
   };
 
@@ -275,7 +351,13 @@ export const useEventForm = () => {
         }
 
         Array.from(files).forEach((file, index) => {
-          const newPhoto = createNewPhoto(file, index);
+          const newPhoto: Photo = {
+            id: Date.now() + index,
+            url: URL.createObjectURL(file),
+            preview: URL.createObjectURL(file),
+            name: file.name,
+            file: file
+          };
 
           setItinerary(itinerary.map(day => 
             day.id === dayId 
@@ -297,23 +379,17 @@ export const useEventForm = () => {
     ));
   };
 
-  const saveEvent = async (publish = false, eventId?: string): Promise<boolean> => {
+  const saveEvent = (publish = false) => {
     if (!formData.title.trim()) {
       toast({
         title: "Title Required",
         description: "Please enter a title for your event.",
         variant: "destructive",
       });
-      return false;
+      return;
     }
 
-    try {
-      await saveEventMutation.mutateAsync({ eventData: formData, publish, eventId });
-      return true;
-    } catch (error) {
-      console.error('Save event error:', error);
-      return false;
-    }
+    saveEventMutation.mutate({ eventData: formData, publish });
   };
 
   const resetForm = () => {

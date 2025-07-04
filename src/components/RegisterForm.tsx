@@ -57,7 +57,7 @@ const RegisterForm = () => {
       
       <form onSubmit={handleRegister} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="register-name" className="text-left block">Full Name</Label>
+          <Label htmlFor="register-name">Full Name</Label>
           <Input 
             id="register-name" 
             type="text" 
@@ -68,7 +68,7 @@ const RegisterForm = () => {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="register-email" className="text-left block">Email</Label>
+          <Label htmlFor="register-email">Email</Label>
           <Input 
             id="register-email" 
             type="email" 
@@ -79,7 +79,7 @@ const RegisterForm = () => {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="register-password" className="text-left block">Password</Label>
+          <Label htmlFor="register-password">Password</Label>
           <Input 
             id="register-password" 
             type="password" 
@@ -90,12 +90,7 @@ const RegisterForm = () => {
             required 
           />
         </div>
-        <Button 
-          type="submit" 
-          className="w-full" 
-          style={{ backgroundColor: '#403514', color: '#E7B008' }}
-          disabled={registerLoading}
-        >
+        <Button type="submit" className="w-full" disabled={registerLoading}>
           {registerLoading ? "Creating Account..." : "Become a VIP Member"}
         </Button>
       </form>

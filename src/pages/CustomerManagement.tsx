@@ -2,76 +2,102 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowLeft, Edit, Mail, Phone, Search, Users } from "lucide-react";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { useCustomerManagement } from "@/hooks/useCustomerManagement";
-import { CustomerListTabs } from "@/components/admin/CustomerListTabs";
-import { CustomerBulkActions } from "@/components/admin/CustomerBulkActions";
+import CustomerEditDialog from "@/components/admin/CustomerEditDialog";
 
 const CustomerManagement = () => {
   const { user, loading, isAdmin } = useAuth();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [editingCustomer, setEditingCustomer] = useState(null);
+  const [showEditDialog, setShowEditDialog] = useState(false);
   const { toast } = useToast();
-
-  const {
-    searchTerm,
-    setSearchTerm,
-    sortBy,
-    setSortBy,
-    sortOrder,
-    setSortOrder,
-    activeList,
-    setActiveList,
-    selectedCustomers,
-    filteredCustomers,
-    handleSelectCustomer,
-    handleSelectAll,
-    handleEmailSelected,
-    getListCounts,
-    isLoading: customersLoading
-  } = useCustomerManagement();
   
+  // Redirect non-admin users
+  if (!loading && (!user || !isAdmin)) {
+    return <Navigate to="/login" replace />;
+  }
+
   // Show loading state while checking auth
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-foreground">Loading authentication...</div>
+        <div className="text-foreground">Loading...</div>
       </div>
     );
   }
 
-  // Redirect non-admin users
-  if (!user || !isAdmin) {
-    return <Navigate to="/login" replace />;
-  }
+  // Mock data for demonstration
+  const mockCustomers = [
+    { 
+      id: 1, 
+      name: "John Smith", 
+      email: "john@example.com", 
+      events: 2, 
+      totalSpent: 5600, 
+      status: "Active",
+      phone: "+1 555-0123",
+      joinDate: "15 January, 2025",
+      lastActivity: "20 December, 2025",
+      eventHistory: [
+        { id: 1, name: "Tasmania Getaway", date: "2025-12-15", status: "Completed" },
+        { id: 2, name: "USA Road Trip", date: "2025-12-20", status: "Upcoming" }
+      ]
+    },
+    { 
+      id: 2, 
+      name: "Sarah Johnson", 
+      email: "sarah@example.com", 
+      events: 1, 
+      totalSpent: 2400, 
+      status: "Active",
+      phone: "+1 555-0456",
+      joinDate: "22 March, 2025",
+      lastActivity: "18 December, 2025",
+      eventHistory: [
+        { id: 3, name: "Tasmania Getaway", date: "2025-12-14", status: "Completed" }
+      ]
+    },
+    { 
+      id: 3, 
+      name: "Mike Wilson", 
+      email: "mike@example.com", 
+      events: 1, 
+      totalSpent: 3200, 
+      status: "Pending",
+      phone: "+1 555-0789",
+      joinDate: "10 May, 2025",
+      lastActivity: "15 December, 2025",
+      eventHistory: [
+        { id: 4, name: "USA Road Trip", date: "2025-12-16", status: "Pending" }
+      ]
+    },
+  ];
 
-  // Show loading state while loading customers
-  if (customersLoading) {
-    return (
-      <div className="min-h-screen bg-background">
-        <Navigation />
-        <div className="px-6 py-16">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center">Loading customers...</div>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
-  }
+  const filteredCustomers = mockCustomers.filter(customer =>
+    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    customer.email.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
-  const handleEmailCustomer = (customer: any) => {
+  const handleEditCustomer = (customer) => {
+    setEditingCustomer(customer);
+    setShowEditDialog(true);
+  };
+
+  const handleEmailCustomer = (customer) => {
+    // Try mailto first, fallback to copy to clipboard
     const subject = "Message from Paranormal Tours Admin";
     const mailtoLink = `mailto:${customer.email}?subject=${encodeURIComponent(subject)}`;
     
     try {
       window.location.href = mailtoLink;
     } catch (error) {
+      // Fallback: copy email to clipboard
       navigator.clipboard.writeText(customer.email).then(() => {
         toast({
           title: "Email Copied",
@@ -86,8 +112,14 @@ const CustomerManagement = () => {
     }
   };
 
-  const counts = getListCounts();
-  const isAllSelected = selectedCustomers.length === filteredCustomers.length && filteredCustomers.length > 0;
+  const handleViewEventDetails = (eventId) => {
+    // Navigate to event details page
+    console.log("Viewing event details for:", eventId);
+    toast({
+      title: "Event Details",
+      description: "Opening event details...",
+    });
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -95,7 +127,7 @@ const CustomerManagement = () => {
       
       <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-8 animate-fade-in-up space-y-4 lg:space-y-0">
+          <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div className="flex items-center space-x-4">
               <Link to="/admin">
                 <Button variant="outline" size="sm">
@@ -104,33 +136,12 @@ const CustomerManagement = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2 text-left">Customer Management</h1>
-                <p className="text-muted-foreground text-left">Manage all customer accounts and details</p>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Customer Management</h1>
+                <p className="text-muted-foreground">Manage all customer accounts and details</p>
               </div>
             </div>
             
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-2 sm:space-y-0 sm:space-x-4">
-              <div className="flex items-center space-x-2">
-                <Select value={`${sortBy}-${sortOrder}`} onValueChange={(value) => {
-                  const [field, order] = value.split('-');
-                  setSortBy(field);
-                  setSortOrder(order as "asc" | "desc");
-                }}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Sort by" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="name-asc">Name (A-Z)</SelectItem>
-                    <SelectItem value="name-desc">Name (Z-A)</SelectItem>
-                    <SelectItem value="joinDate-desc">Join Date (Newest)</SelectItem>
-                    <SelectItem value="joinDate-asc">Join Date (Oldest)</SelectItem>
-                    <SelectItem value="lastActivity-desc">Last Activity (Recent)</SelectItem>
-                    <SelectItem value="lastActivity-asc">Last Activity (Oldest)</SelectItem>
-                    <SelectItem value="events-desc">Most Events</SelectItem>
-                    <SelectItem value="events-asc">Least Events</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+            <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
                 <Input 
                   placeholder="Search customers..." 
@@ -142,104 +153,102 @@ const CustomerManagement = () => {
                   <Search className="w-4 h-4" />
                 </Button>
               </div>
+              <Button>
+                <Plus className="w-4 h-4 mr-2" />
+                Add Customer
+              </Button>
             </div>
           </div>
 
-          <CustomerListTabs 
-            activeList={activeList}
-            onListChange={setActiveList}
-            counts={counts}
+          <CustomerEditDialog
+            open={showEditDialog}
+            onOpenChange={setShowEditDialog}
+            customer={editingCustomer}
           />
 
-          <CustomerBulkActions
-            selectedCount={selectedCustomers.length}
-            onEmailSelected={handleEmailSelected}
-            onSelectAll={handleSelectAll}
-            isAllSelected={isAllSelected}
-          />
-
-          {filteredCustomers.length === 0 ? (
-            <Card className="bg-card border-border">
-              <CardContent className="p-8 text-center">
-                <Users className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-foreground mb-2">No customers found</h3>
-                <p className="text-muted-foreground">
-                  {searchTerm ? 'No customers match your search criteria.' : 'No customers available in this list.'}
-                </p>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="grid gap-3">
-              {filteredCustomers.map((customer) => (
-                <Card key={customer.id} className="bg-card border-border hover:bg-muted/30 transition-colors">
-                  <CardHeader className="pb-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-3">
-                        <Checkbox
-                          checked={selectedCustomers.includes(customer.id)}
-                          onCheckedChange={() => handleSelectCustomer(customer.id)}
-                        />
-                        <CardTitle className="text-lg text-foreground flex items-center text-left">
-                          {customer.name}
-                          {customer.isAdmin && (
-                            <span className="ml-2 px-2 py-1 bg-blue-500/20 text-blue-500 text-xs rounded-full">
-                              Admin
-                            </span>
-                          )}
-                        </CardTitle>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <span className={`px-2 py-1 rounded-full text-xs ${
-                          customer.status === 'Active' 
-                            ? 'bg-green-500/20 text-green-500' 
-                            : 'bg-purple-500/20 text-purple-500'
-                        }`}>
-                          {customer.status}
-                        </span>
-                        <Button 
-                          size="sm" 
-                          variant="outline"
-                          onClick={() => handleEmailCustomer(customer)}
-                          disabled={!customer.email}
-                        >
-                          <Mail className="w-4 h-4" />
+          <div className="grid gap-4">
+            {filteredCustomers.map((customer) => (
+              <Card key={customer.id} className="bg-card border-border hover:bg-muted/30 transition-colors">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg text-foreground flex items-center">
+                      <Users className="w-4 h-4 mr-2" />
+                      {customer.name}
+                    </CardTitle>
+                    <div className="flex items-center space-x-2">
+                      <span className={`px-2 py-1 rounded-full text-xs ${
+                        customer.status === 'Active' 
+                          ? 'bg-green-500/20 text-green-500' 
+                          : 'bg-yellow/20 text-yellow'
+                      }`}>
+                        {customer.status}
+                      </span>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleEmailCustomer(customer)}
+                      >
+                        <Mail className="w-4 h-4" />
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline"
+                        onClick={() => handleEditCustomer(customer)}
+                      >
+                        <Edit className="w-4 h-4" />
+                      </Button>
+                      <Link to={`/admin/customer/${customer.id}`}>
+                        <Button size="sm" variant="outline">
+                          <Eye className="w-4 h-4" />
                         </Button>
-                      </div>
+                      </Link>
                     </div>
-                  </CardHeader>
-                  <CardContent className="pt-0 space-y-3">
-                    <div className="grid md:grid-cols-2 gap-4 text-sm text-left">
-                      <div className="space-y-2">
-                        <p className="text-muted-foreground text-xs font-medium">Contact Information</p>
-                        <div className="space-y-1">
-                          {customer.email && (
-                            <div className="flex items-center space-x-2">
-                              <Mail className="w-3 h-3 text-muted-foreground" />
-                              <p className="text-foreground text-xs truncate">{customer.email}</p>
-                            </div>
-                          )}
-                          {customer.phone && (
-                            <div className="flex items-center space-x-2">
-                              <Phone className="w-3 h-3 text-muted-foreground" />
-                              <p className="text-foreground text-xs">{customer.phone}</p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <p className="text-muted-foreground text-xs font-medium">Account Details</p>
-                        <div className="space-y-1">
-                          <p className="text-foreground text-xs">Joined: {customer.joinDate}</p>
-                          <p className="text-foreground text-xs">Last Activity: {customer.lastActivity}</p>
-                          <p className="text-foreground text-xs">Events: {customer.events} | Spent: ${customer.totalSpent}</p>
-                        </div>
-                      </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-0 space-y-3">
+                  <div className="grid md:grid-cols-4 gap-3 text-sm">
+                    <div>
+                      <p className="text-muted-foreground text-xs">Contact</p>
+                      <p className="text-foreground truncate">{customer.email}</p>
+                      <p className="text-foreground">{customer.phone}</p>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
+                    <div>
+                      <p className="text-muted-foreground text-xs">Joined</p>
+                      <p className="text-foreground">{customer.joinDate}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground text-xs">Events / Spent</p>
+                      <p className="text-foreground">{customer.events} events / ${customer.totalSpent}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground text-xs">Last Activity</p>
+                      <p className="text-foreground">{customer.lastActivity}</p>
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground text-xs mb-2">Event History</p>
+                    <div className="flex flex-wrap gap-2">
+                      {customer.eventHistory.map((event) => (
+                        <div key={event.id} className="flex items-center space-x-2">
+                          <span className="px-2 py-1 bg-muted rounded text-xs">
+                            {event.name}
+                          </span>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 px-2 text-xs"
+                            onClick={() => handleViewEventDetails(event.id)}
+                          >
+                            View Details
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
       </div>
       

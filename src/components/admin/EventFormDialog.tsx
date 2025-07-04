@@ -27,58 +27,35 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
     addPhoto,
     removePhoto,
     saveEvent,
-    resetForm,
-    isLoading
+    resetForm
   } = useEventForm();
 
   useEffect(() => {
     if (editingEvent && open) {
-      console.log('Loading editing event data:', editingEvent);
       // Load the editing event data into the form
       setFormData({
-        title: editingEvent.title || '',
-        startDate: editingEvent.start_date ? new Date(editingEvent.start_date) : null,
-        endDate: editingEvent.end_date ? new Date(editingEvent.end_date) : null,
-        maxRegistrations: editingEvent.max_registrations?.toString() || '',
-        description: editingEvent.description || '',
-        location: editingEvent.location || '',
-        price: editingEvent.price?.toString() || '',
-        currency: editingEvent.currency || 'AUD',
+        title: editingEvent.title,
+        startDate: editingEvent.startDate ? new Date(editingEvent.startDate) : null,
+        endDate: editingEvent.endDate ? new Date(editingEvent.endDate) : null,
+        maxRegistrations: editingEvent.maxRegistrations,
       });
-      
-      // Load itinerary if it exists
-      if (editingEvent.itinerary && Array.isArray(editingEvent.itinerary)) {
-        setItinerary(editingEvent.itinerary);
-      } else {
-        setItinerary([]);
-      }
-    } else if (!editingEvent && open) {
-      console.log('Resetting form for new event');
-      resetForm();
+      setItinerary(editingEvent.itinerary || []);
     }
-  }, [editingEvent, open, setFormData, setItinerary, resetForm]);
+  }, [editingEvent, open, setFormData, setItinerary]);
 
-  const handleSave = async (publish = false) => {
-    console.log('Saving event, publish:', publish, 'editingEvent:', editingEvent);
-    const success = await saveEvent(publish, editingEvent?.id);
-    if (success) {
-      onOpenChange(false);
-      resetForm();
-    }
-  };
-
-  const handleClose = () => {
-    console.log('Closing dialog');
+  const handleSave = (publish = false) => {
+    saveEvent(publish);
     onOpenChange(false);
     resetForm();
   };
 
-  const handlePublish = () => {
-    handleSave(true);
+  const handleClose = () => {
+    onOpenChange(false);
+    resetForm();
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleClose}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
@@ -103,19 +80,17 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
             onRemoveDay={removeDay}
             onAddPhoto={addPhoto}
             onRemovePhoto={removePhoto}
-            onPublish={handlePublish}
           />
 
           <div className="flex justify-end space-x-4 pt-6 border-t">
-            <Button variant="outline" onClick={handleClose} disabled={isLoading}>
+            <Button variant="outline" onClick={handleClose}>
               Cancel
             </Button>
-            <Button 
-              variant="outline" 
-              onClick={() => handleSave(false)}
-              disabled={isLoading}
-            >
-              {isLoading ? 'Saving...' : editingEvent ? 'Update Draft' : 'Save Draft'}
+            <Button variant="outline" onClick={() => handleSave(false)}>
+              Save Draft
+            </Button>
+            <Button onClick={() => handleSave(true)}>
+              Save & Publish to Public Site
             </Button>
           </div>
         </div>

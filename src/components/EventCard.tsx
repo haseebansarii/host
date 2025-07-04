@@ -21,7 +21,6 @@ interface ReactionCounts {
     ghost: number;
     flame: number;
     eye: number;
-    going: number;
   };
 }
 
@@ -31,7 +30,6 @@ interface UserReactions {
     ghost: boolean;
     flame: boolean;
     eye: boolean;
-    going: boolean;
   };
 }
 
@@ -48,20 +46,22 @@ interface EventCardProps {
   onCommentUpdate: () => void;
 }
 
-const EventCard = ({
-  event,
-  reactionCounts,
-  userReactions,
-  commentCounts,
-  onReactionUpdate,
-  onCommentUpdate
+const EventCard = ({ 
+  event, 
+  reactionCounts, 
+  userReactions, 
+  commentCounts, 
+  onReactionUpdate, 
+  onCommentUpdate 
 }: EventCardProps) => {
   const { user } = useAuth();
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
+    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
+                   day === 2 || day === 22 ? 'nd' : 
+                   day === 3 || day === 23 ? 'rd' : 'th';
     const month = date.toLocaleString('en-AU', { month: 'long' });
     const year = date.getFullYear();
     return `${day}${suffix} ${month}, ${year}`;
@@ -86,7 +86,7 @@ const EventCard = ({
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <CardTitle className="text-2xl text-foreground mb-3 text-left">{event.title}</CardTitle>
+            <CardTitle className="text-2xl text-foreground mb-3">{event.title}</CardTitle>
             
             {/* Horizontal metadata row */}
             <div className="flex flex-wrap items-center gap-4 text-muted-foreground text-sm mb-2">
@@ -118,21 +118,21 @@ const EventCard = ({
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
-        <p className="text-muted-foreground leading-relaxed text-left">{event.description}</p>
+        <p className="text-muted-foreground leading-relaxed">{event.description}</p>
         
-        <EventReactions 
-          eventId={event.id} 
-          reactionCounts={reactionCounts} 
-          userReactions={userReactions} 
-          onReactionUpdate={onReactionUpdate} 
+        <EventReactions
+          eventId={event.id}
+          reactionCounts={reactionCounts}
+          userReactions={userReactions}
+          onReactionUpdate={onReactionUpdate}
         />
         
-        <EventComments 
-          eventId={event.id} 
-          commentCounts={commentCounts} 
-          onCommentUpdate={onCommentUpdate} 
-          eventLocation={event.location} 
-          reactionCount={getTotalReactions()} 
+        <EventComments
+          eventId={event.id}
+          commentCounts={commentCounts}
+          onCommentUpdate={onCommentUpdate}
+          eventLocation={event.location}
+          reactionCount={getTotalReactions()}
         />
       </CardContent>
     </Card>

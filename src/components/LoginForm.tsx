@@ -49,7 +49,7 @@ const LoginForm = () => {
   return (
     <form onSubmit={handleLogin} className="space-y-4">
       <div className="space-y-2">
-        <Label htmlFor="login-email" className="text-left block">Email</Label>
+        <Label htmlFor="login-email">Email</Label>
         <Input 
           id="login-email" 
           type="email" 
@@ -60,7 +60,7 @@ const LoginForm = () => {
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="login-password" className="text-left block">Password</Label>
+        <Label htmlFor="login-password">Password</Label>
         <Input 
           id="login-password" 
           type="password" 
@@ -71,12 +71,7 @@ const LoginForm = () => {
           required 
         />
       </div>
-      <Button 
-        type="submit" 
-        className="w-full"
-        style={{ backgroundColor: '#403514', color: '#E7B008' }}
-        disabled={loginLoading}
-      >
+      <Button type="submit" className="w-full" disabled={loginLoading}>
         {loginLoading ? "Signing In..." : "Sign In"}
       </Button>
     </form>

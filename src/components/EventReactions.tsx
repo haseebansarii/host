@@ -1,5 +1,5 @@
 
-import { Heart, Ghost, Flame, Zap, CheckCircle } from "lucide-react";
+import { Heart, Ghost, Flame, Zap } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -11,7 +11,6 @@ interface ReactionCounts {
     ghost: number;
     flame: number;
     eye: number;
-    going: number;
   };
 }
 
@@ -21,7 +20,6 @@ interface UserReactions {
     ghost: boolean;
     flame: boolean;
     eye: boolean;
-    going: boolean;
   };
 }
 
@@ -100,7 +98,6 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
     },
     { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400', tooltip: 'Hot event' },
     { type: 'eye', icon: Zap, color: 'text-yellow-400', hoverColor: 'group-hover:text-yellow-300', tooltip: 'Interested' },
-    { type: 'going', icon: CheckCircle, color: 'text-green-500', hoverColor: 'group-hover:text-green-400', tooltip: 'Going!' },
   ];
 
   return (

@@ -1,7 +1,7 @@
 
 import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/components/ThemeProvider"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
@@ -15,7 +15,7 @@ export function ThemeToggle() {
       variant="ghost"
       size="sm"
       onClick={toggleTheme}
-      className="w-full justify-start h-8 px-2"
+      className="w-full justify-start"
     >
       {theme === "light" ? (
         <>

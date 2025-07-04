@@ -77,23 +77,11 @@ const WaitlistModal = ({ isOpen, onClose, eventName }: WaitlistModalProps) => {
     }
   };
 
-  const getDisplayEventName = () => {
-    if (eventName === "American Haunted Road Trip") {
-      return "American Paranormal Road Trip";
-    }
-    return eventName;
-  };
-
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-left">
-            <div className="space-y-1">
-              <div>Join Waitlist</div>
-              <div className="text-sm font-normal">{getDisplayEventName()}</div>
-            </div>
-          </DialogTitle>
+          <DialogTitle>Join Waitlist - {eventName}</DialogTitle>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -143,12 +131,7 @@ const WaitlistModal = ({ isOpen, onClose, eventName }: WaitlistModalProps) => {
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
             </Button>
-            <Button 
-              type="submit" 
-              disabled={isSubmitting} 
-              className="flex-1"
-              style={{ backgroundColor: '#403514', color: '#E7B008' }}
-            >
+            <Button type="submit" disabled={isSubmitting} className="flex-1">
               {isSubmitting ? "Adding..." : "Join Waitlist"}
             </Button>
           </div>

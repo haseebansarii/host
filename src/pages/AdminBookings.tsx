@@ -1,69 +1,25 @@
 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { ArrowLeft, Search, Calendar, MapPin, Users, DollarSign } from "lucide-react";
+import { Link, Navigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
-import { useBookingsData } from "@/hooks/useBookingsData";
-import { BookingsHeader } from "@/components/admin/BookingsHeader";
-import { BookingsTable } from "@/components/admin/BookingsTable";
-
-interface Booking {
-  id: string;
-  guest_name: string;
-  email: string;
-  event_name: string;
-  booking_date: string;
-  status: string;
-  amount_paid: number | null;
-  notes: string | null;
-  phone?: string;
-  room_type?: string;
-}
+import { format } from "date-fns";
 
 const AdminBookings = () => {
+  const { user, loading, isAdmin } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
-  const [editingBookingId, setEditingBookingId] = useState<string | null>(null);
-  const [editingNotes, setEditingNotes] = useState("");
-  
-  const {
-    bookings,
-    loading,
-    sortBy,
-    sortOrder,
-    updateBookingNotes,
-    deleteBooking,
-    handleSort
-  } = useBookingsData();
 
-  const handleEditNotes = (booking: Booking) => {
-    setEditingBookingId(booking.id);
-    setEditingNotes(booking.notes || "");
-  };
+  // Redirect non-admin users
+  if (!loading && (!user || !isAdmin)) {
+    return <Navigate to="/login" replace />;
+  }
 
-  const handleSaveNotes = async () => {
-    if (!editingBookingId) return;
-    
-    await updateBookingNotes(editingBookingId, editingNotes);
-    setEditingBookingId(null);
-    setEditingNotes("");
-  };
-
-  const handleCancelEdit = () => {
-    setEditingBookingId(null);
-    setEditingNotes("");
-  };
-
-  const handleDeleteBooking = async (bookingId: string) => {
-    if (confirm("Are you sure you want to delete this booking? This action cannot be undone.")) {
-      await deleteBooking(bookingId);
-    }
-  };
-
-  const filteredBookings = bookings.filter(booking =>
-    booking.guest_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    booking.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    booking.event_name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
+  // Show loading state while checking auth
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -72,31 +28,193 @@ const AdminBookings = () => {
     );
   }
 
+  const mockBookings = [
+    {
+      id: 1,
+      customer: "John Smith",
+      email: "john@example.com",
+      event: "Tasmania Paranormal Getaway",
+      startDate: "2026-02-12",
+      endDate: "2026-02-16",
+      status: "Confirmed",
+      amount: 2400,
+      paymentStatus: "Paid"
+    },
+    {
+      id: 2,
+      customer: "Sarah Johnson",
+      email: "sarah@example.com",
+      event: "USA Paranormal Road Trip",
+      startDate: "2026-11-06",
+      endDate: "2026-11-13",
+      status: "Pending",
+      amount: 3200,
+      paymentStatus: "Partial"
+    },
+    {
+      id: 3,
+      customer: "Mike Wilson",
+      email: "mike@example.com",
+      event: "Tasmania Paranormal Getaway",
+      startDate: "2026-02-12",
+      endDate: "2026-02-16",
+      status: "Confirmed",
+      amount: 2400,
+      paymentStatus: "Pending"
+    }
+  ];
+
+  const filteredBookings = mockBookings.filter(booking =>
+    booking.customer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    booking.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    booking.event.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
-      <div className="px-6 py-16 pb-32">
+      <div className="px-6 py-16">
         <div className="max-w-7xl mx-auto">
-          <BookingsHeader
-            searchTerm={searchTerm}
-            onSearchChange={setSearchTerm}
-            bookingsCount={filteredBookings.length}
-          />
+          <div className="flex items-center justify-between mb-8 animate-fade-in-up">
+            <div className="flex items-center">
+              <Link to="/admin" className="mr-4">
+                <Button variant="outline" size="sm">
+                  <ArrowLeft className="w-4 h-4 mr-2" />
+                  Back
+                </Button>
+              </Link>
+              <div>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Active Bookings</h1>
+                <p className="text-muted-foreground">Manage customer bookings and reservations</p>
+              </div>
+            </div>
+            
+            <div className="flex items-center space-x-2">
+              <Input 
+                placeholder="Search bookings..." 
+                className="w-64"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+              <Button size="sm" variant="outline">
+                <Search className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
 
-          <BookingsTable
-            bookings={filteredBookings}
-            sortBy={sortBy}
-            sortOrder={sortOrder}
-            onSort={handleSort}
-            editingBookingId={editingBookingId}
-            editingNotes={editingNotes}
-            onEditNotes={handleEditNotes}
-            onNotesChange={setEditingNotes}
-            onSaveNotes={handleSaveNotes}
-            onCancelEdit={handleCancelEdit}
-            onDeleteBooking={handleDeleteBooking}
-          />
+          {/* Stats Overview */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <Card className="bg-card border-border animate-slide-in">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Total Bookings</p>
+                    <p className="text-2xl font-bold text-foreground">42</p>
+                  </div>
+                  <Calendar className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-200">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Confirmed</p>
+                    <p className="text-2xl font-bold text-foreground">38</p>
+                  </div>
+                  <Users className="w-8 h-8 text-green-500" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-400">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Pending</p>
+                    <p className="text-2xl font-bold text-foreground">4</p>
+                  </div>
+                  <MapPin className="w-8 h-8 text-yellow-500" />
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-600">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Revenue</p>
+                    <p className="text-2xl font-bold text-foreground">$98,400</p>
+                  </div>
+                  <DollarSign className="w-8 h-8 text-primary" />
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Bookings List */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-semibold text-foreground">Bookings</h2>
+            
+            <div className="space-y-3">
+              {filteredBookings.map((booking) => (
+                <Card key={booking.id} className="bg-card border-2 border-border hover:border-primary/30 transition-colors">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                          <Users className="w-6 h-6 text-primary" />
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-foreground">{booking.customer}</h3>
+                          <p className="text-sm text-muted-foreground">{booking.email}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-4">
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          booking.status === 'Confirmed' 
+                            ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
+                            : 'bg-yellow-500/20 text-yellow-500 border border-yellow-500/30'
+                        }`}>
+                          {booking.status}
+                        </span>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          booking.paymentStatus === 'Paid' 
+                            ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
+                            : booking.paymentStatus === 'Partial'
+                            ? 'bg-orange-500/20 text-orange-500 border border-orange-500/30'
+                            : 'bg-red-500/20 text-red-500 border border-red-500/30'
+                        }`}>
+                          {booking.paymentStatus}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-4 gap-4 text-sm border-t border-border pt-4">
+                      <div>
+                        <p className="text-muted-foreground font-medium">Event</p>
+                        <p className="text-foreground">{booking.event}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">Start Date</p>
+                        <p className="text-foreground">{format(new Date(booking.startDate), "MMM dd, yyyy")}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">End Date</p>
+                        <p className="text-foreground">{format(new Date(booking.endDate), "MMM dd, yyyy")}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">Amount</p>
+                        <p className="text-foreground font-semibold">${booking.amount}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       

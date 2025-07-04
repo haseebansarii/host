@@ -15,88 +15,67 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-card border-border">
         <DialogHeader>
           <div className="flex items-center justify-center mb-4">
-            <Crown className="w-8 h-8 mr-3" style={{ color: '#403514' }} />
-            <DialogTitle className="text-foreground text-xl">Become a VIP Member</DialogTitle>
+            <Crown className="w-8 h-8 text-[#E7B008] mr-3" />
+            <DialogTitle className="text-3xl text-foreground">Become a VIP Member</DialogTitle>
           </div>
-          <p className="text-muted-foreground text-center text-base">
-            Join our Paranormal Community and Unlock Exclusive Benefits
+          <p className="text-xl text-muted-foreground text-center">
+            Join our paranormal community and unlock exclusive benefits!
           </p>
         </DialogHeader>
         
         <div className="space-y-8 mt-6">
-          <div 
-            className="border border-[#E7B008]/30 rounded-lg p-6" 
-            style={{
-              backgroundColor: 'rgba(64, 53, 20, 0.95)',
-              backdropFilter: 'blur(8px)'
-            }}
-          >
-            <h3 className="font-bold text-lg mb-4" style={{ color: '#E7B008' }}>
-              VIP Member Benefits
-            </h3>
+          <div className="bg-[#403514] border border-[#E7B008]/30 rounded-lg p-6">
+            <h3 className="text-[#E7B008] font-bold text-lg mb-4">VIP Member Benefits</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="flex items-center space-x-3">
-                <Check className="w-5 h-5" style={{ color: '#E7B008' }} />
-                <span className="text-sm" style={{ color: '#E7B008' }}>React to events</span>
+                <Check className="w-5 h-5 text-[#E7B008]" />
+                <span className="text-sm text-white">React to events</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Check className="w-5 h-5" style={{ color: '#E7B008' }} />
-                <span className="text-sm" style={{ color: '#E7B008' }}>Comment on adventures</span>
+                <Check className="w-5 h-5 text-[#E7B008]" />
+                <span className="text-sm text-white">Comment on adventures</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Check className="w-5 h-5" style={{ color: '#E7B008' }} />
-                <span className="text-sm" style={{ color: '#E7B008' }}>Early booking access</span>
+                <Check className="w-5 h-5 text-[#E7B008]" />
+                <span className="text-sm text-white">Early booking access</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Check className="w-5 h-5" style={{ color: '#E7B008' }} />
-                <span className="text-sm" style={{ color: '#E7B008' }}>Exclusive member events</span>
+                <Check className="w-5 h-5 text-[#E7B008]" />
+                <span className="text-sm text-white">Exclusive member events</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Check className="w-5 h-5" style={{ color: '#E7B008' }} />
-                <span className="text-sm" style={{ color: '#E7B008' }}>Access to member dashboard</span>
+                <Check className="w-5 h-5 text-[#E7B008]" />
+                <span className="text-sm text-white">Access to member dashboard</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Check className="w-5 h-5" style={{ color: '#E7B008' }} />
-                <span className="text-sm" style={{ color: '#E7B008' }}>Special merchandise discounts</span>
+                <Check className="w-5 h-5 text-[#E7B008]" />
+                <span className="text-sm text-white">Special merchandise discounts</span>
               </div>
             </div>
           </div>
 
-          <div 
-            className="border border-[#9868E8]/50 rounded-lg p-6" 
-            style={{
-              backgroundColor: '#2D0947',
-              backdropFilter: 'blur(8px)'
-            }}
-          >
-            <h3 className="font-bold text-lg mb-3" style={{ color: '#9868E8' }}>
-              Next Room Member
-            </h3>
-            <p className="text-sm mb-4" style={{ color: '#9868E8' }}>
+          <div className="bg-gradient-to-r from-purple-800/80 to-purple-900/80 border border-purple-400/40 rounded-lg p-6">
+            <h3 className="text-purple-200 font-bold text-lg mb-3">Next Room Member</h3>
+            <p className="text-purple-100 text-sm mb-4">
               Upgrade to Next Room Member status by booking your first paranormal adventure and unlock even more exclusive benefits!
             </p>
             <div className="flex items-center space-x-3">
-              <Check className="w-5 h-5" style={{ color: '#9868E8' }} />
-              <span className="text-sm font-medium" style={{ color: '#9868E8' }}>
-                Priority booking for limited events
-              </span>
+              <Check className="w-5 h-5 text-purple-200" />
+              <span className="text-sm text-purple-100 font-medium">Priority booking for limited events</span>
             </div>
           </div>
 
-          <div className="text-center">
-            <Link to="/login" onClick={onClose} className="block">
-              <Button 
-                size="lg" 
-                className="w-full text-sm px-6 py-3" 
-                style={{
-                  backgroundColor: '#403514',
-                  color: '#E7B008'
-                }}
-              >
+          <div className="text-center space-y-4">
+            <Link to="/login" onClick={onClose}>
+              <Button size="lg" className="text-lg px-8 py-6">
                 <Crown className="w-5 h-5 mr-2" />
-                Join Paranormal Community
+                Join the Paranormal Community
               </Button>
             </Link>
+            
+            <p className="text-muted-foreground text-sm">
+              Explore your next historic and haunted adventure.
+            </p>
           </div>
         </div>
       </DialogContent>
