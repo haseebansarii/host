@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Instagram, Facebook, Youtube } from "lucide-react";
 const Footer = () => {
   return <footer className="bg-matt-black text-ivory py-12 px-6">
       <div className="max-w-6xl mx-auto">
@@ -42,6 +43,17 @@ haunted destinations.</p>
             <div className="space-y-2 text-sm text-ivory/80">
               <p>Email: rob@athleticahq.com.au</p>
               <p>Phone: +61 400 015 030</p>
+              <div className="flex space-x-4 mt-3">
+                <a href="https://instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-[#403514] transition-colors">
+                  <Instagram className="w-5 h-5" />
+                </a>
+                <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-[#403514] transition-colors">
+                  <Facebook className="w-5 h-5" />
+                </a>
+                <a href="https://youtube.com/@robcoadadventures" target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-[#403514] transition-colors">
+                  <Youtube className="w-5 h-5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

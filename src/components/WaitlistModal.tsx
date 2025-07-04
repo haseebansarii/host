@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { Mail } from "lucide-react";
 interface WaitlistModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -117,7 +118,12 @@ const WaitlistModal = ({
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting} className="flex-1">
+            <Button 
+              type="submit" 
+              disabled={isSubmitting} 
+              className="flex-1 bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] flex items-center gap-2"
+            >
+              <Mail className="w-4 h-4" />
               {isSubmitting ? "Adding..." : "Join Waitlist"}
             </Button>
           </div>

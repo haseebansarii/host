@@ -80,7 +80,10 @@ const Navigation = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem asChild>
-                  <Link to="/dashboard">Dashboard</Link>
+                  <Link to="/dashboard" className="flex items-center">
+                    <Shield className="w-4 h-4 mr-2" />
+                    Dashboard
+                  </Link>
                 </DropdownMenuItem>
                 {isAdmin && (
                   <>
@@ -100,10 +103,10 @@ const Navigation = () => {
                   ) : (
                     <Moon className="w-4 h-4 mr-2" />
                   )}
-                  Toggle Theme
+                  {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut}>
+                <DropdownMenuItem onClick={handleSignOut} className="hover:bg-red-50 hover:text-red-600 focus:bg-red-50 focus:text-red-600 data-[highlighted]:bg-red-50 data-[highlighted]:text-red-600">
                   <LogOut className="w-4 h-4 mr-2" />
                   Sign Out
                 </DropdownMenuItem>

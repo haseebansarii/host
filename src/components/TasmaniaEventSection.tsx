@@ -3,9 +3,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
+import TasmaniaLearnMoreModal from "./TasmaniaLearnMoreModal";
 
 const TasmaniaEventSection = () => {
   const [showWaitlistModal, setShowWaitlistModal] = useState(false);
+  const [showLearnMoreModal, setShowLearnMoreModal] = useState(false);
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -109,7 +111,12 @@ const TasmaniaEventSection = () => {
             >
               Join Waitlist
             </Button>
-            <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white">
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white"
+              onClick={() => setShowLearnMoreModal(true)}
+            >
               Learn More
             </Button>
           </div>
@@ -120,6 +127,11 @@ const TasmaniaEventSection = () => {
         isOpen={showWaitlistModal}
         onClose={() => setShowWaitlistModal(false)}
         eventName="Tasmania Paranormal Getaway"
+      />
+      
+      <TasmaniaLearnMoreModal 
+        isOpen={showLearnMoreModal}
+        onClose={() => setShowLearnMoreModal(false)}
       />
     </section>
   );
