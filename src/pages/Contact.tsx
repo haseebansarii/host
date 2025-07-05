@@ -35,12 +35,7 @@ const Contact = () => {
           <div className="max-w-2xl mx-auto">
             <Card className="bg-card border-border animate-fade-in-up">
               <CardHeader className="text-center">
-                <div className="relative">
-                  {/* Shimmer effect background for the heading */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#403514]/20 to-transparent animate-shimmer"></div>
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#403514]/10 via-transparent to-[#403514]/10 animate-pulse"></div>
-                  <CardTitle className="relative text-3xl text-foreground mb-4 z-10 text-left">Get In Touch</CardTitle>
-                </div>
+                <CardTitle className="text-3xl text-foreground mb-4 text-left">Get In Touch</CardTitle>
                 <p className="text-muted-foreground text-left">
                   Ready to embark on your paranormal adventure?
                 </p>

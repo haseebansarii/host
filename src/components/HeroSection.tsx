@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import MembershipModal from "@/components/MembershipModal";
 import ConstructionBanner from "@/components/ConstructionBanner";
+import { Users } from "lucide-react";
 import { useState } from "react";
 const HeroSection = () => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
@@ -31,20 +32,17 @@ const HeroSection = () => {
           backgroundColor: '#403514'
         }}>
             <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up" style={{
-              color: '#E7B008'
-            }}>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up text-white">
                 Paranormal Holiday
               </h1>
-              <p style={{
-              color: '#E7B008'
-            }} className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200">
+              <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 text-white">
                 Your invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
               </p>
             </div>
           </div>
           <div className="space-y-4 animate-fade-in-up animate-delay-400">
-            <Button size="lg" onClick={() => setShowMembershipModal(true)} className="bg-[#403514] hover:bg-[#403514]/90 text-white font-normal px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514] text-base">
+            <Button size="lg" onClick={() => setShowMembershipModal(true)} className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] font-normal px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514] text-base">
+              <Users className="w-4 h-4 mr-2" />
               Join Our Community
             </Button>
           </div>

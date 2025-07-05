@@ -63,11 +63,11 @@ const Events = () => {
               <Link to={user ? (isAdmin ? "/admin" : "/dashboard") : "/"} className="mr-4">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
+                  Back
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">Live Events</h1>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Events</h1>
                 <p className="text-muted-foreground">Discover our upcoming paranormal experiences</p>
               </div>
             </div>
