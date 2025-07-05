@@ -38,11 +38,11 @@ export const PaymentPlanView = ({
           </div>
           <div className="flex justify-between items-center mb-2">
             <span className="text-muted-foreground">Total Paid:</span>
-            <span className="font-semibold text-green-500">{formatCurrency(paid)}</span>
+            <span className="font-semibold dark:text-[#183A2F] light:text-[#12B974]">{formatCurrency(paid)}</span>
           </div>
           <div className="flex justify-between items-center mb-4">
             <span className="text-muted-foreground">Remaining:</span>
-            <span className="font-semibold text-yellow-500">{formatCurrency(totalPrice - paid)}</span>
+            <span className="font-semibold dark:text-[#371E1E] light:text-[#BA1F1F]">{formatCurrency(totalPrice - paid)}</span>
           </div>
         </div>
         

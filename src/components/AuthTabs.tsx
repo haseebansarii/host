@@ -40,8 +40,14 @@ const AuthTabs = ({
               <RegisterForm />
               
               <div className="mt-6 text-center">
-                <Button variant="outline" onClick={() => setShowMembershipModal(true)} className="text-primary hover:text-primary/80 border-primary/20">
-                  Learn more about membership benefits →
+                <Button 
+                  onClick={() => setShowMembershipModal(true)} 
+                  className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] border border-[#E7B008]/30"
+                >
+                  Learn more about membership benefits 
+                  <svg className="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                  </svg>
                 </Button>
               </div>
             </TabsContent>
