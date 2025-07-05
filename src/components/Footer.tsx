@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Youtube } from "lucide-react";
 const Footer = () => {
-  return <footer className="bg-matt-black dark:bg-matt-black light:bg-sidebar text-ivory py-12 px-6">
+  return <footer className="bg-matt-black dark:bg-matt-black light:bg-sidebar text-ivory py-12 px-6 border-t border-border">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
@@ -58,7 +58,7 @@ haunted destinations.</p>
           </div>
         </div>
         
-        <div className="border-t border-ivory/20 dark:border-ivory/20 light:border-gray-400 mt-8 pt-8 text-center">
+        <div className="border-t border-border mt-8 pt-8 text-center">
           <p className="text-sm text-muted-foreground">© 2025 Paranormal Holiday. All rights reserved.</p>
         </div>
       </div>
