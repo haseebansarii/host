@@ -1,17 +1,17 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-
 interface TasmaniaLearnMoreModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const TasmaniaLearnMoreModal = ({ isOpen, onClose }: TasmaniaLearnMoreModalProps) => {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+const TasmaniaLearnMoreModal = ({
+  isOpen,
+  onClose
+}: TasmaniaLearnMoreModalProps) => {
+  return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-xl font-bold text-foreground">Tasmania Paranormal Getaway</DialogTitle>
+          <DialogTitle className="font-bold text-foreground text-lg">Tasmania Paranormal Getaway</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-4 py-4">
@@ -32,8 +32,6 @@ const TasmaniaLearnMoreModal = ({ isOpen, onClose }: TasmaniaLearnMoreModalProps
           </Button>
         </div>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default TasmaniaLearnMoreModal;
