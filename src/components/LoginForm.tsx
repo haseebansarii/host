@@ -71,9 +71,10 @@ const LoginForm = () => {
           required 
         />
       </div>
-      <Button type="submit" className="w-full" disabled={loginLoading}>
-        {loginLoading ? "Signing In..." : "Sign In"}
-      </Button>
+        <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]" disabled={loginLoading}>
+          <LogIn className="w-4 h-4 mr-2" />
+          {loginLoading ? "Signing In..." : "Sign In"}
+        </Button>
     </form>
   );
 };

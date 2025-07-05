@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { User, LogOut, ShoppingCart, Shield, Moon, Sun } from "lucide-react";
+import { User, LogOut, ShoppingCart, Shield, Moon, Sun, LayoutDashboard } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme } from "@/components/ThemeProvider";
 import { useAuth } from "@/hooks/useAuth";
@@ -81,7 +81,7 @@ const Navigation = () => {
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuItem asChild>
                   <Link to="/dashboard" className="flex items-center">
-                    <Shield className="w-4 h-4 mr-2" />
+                    <LayoutDashboard className="w-4 h-4 mr-2" />
                     Dashboard
                   </Link>
                 </DropdownMenuItem>
@@ -125,9 +125,14 @@ const Navigation = () => {
               
               {/* Theme toggle for non-logged in users on desktop */}
               {!isMobile && (
-                <div className="hover:bg-muted/50 rounded-md transition-colors">
-                  <ThemeToggle />
-                </div>
+                <Button variant="ghost" size="sm" onClick={toggleTheme}>
+                  {theme === 'dark' ? (
+                    <Sun className="w-4 h-4 mr-2" />
+                  ) : (
+                    <Moon className="w-4 h-4 mr-2" />
+                  )}
+                  {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                </Button>
               )}
             </div>
           )}

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Crown } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 
@@ -90,7 +91,8 @@ const RegisterForm = () => {
             required 
           />
         </div>
-        <Button type="submit" className="w-full" disabled={registerLoading}>
+        <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]" disabled={registerLoading}>
+          <Crown className="w-4 h-4 mr-2" />
           {registerLoading ? "Creating Account..." : "Become a VIP Member"}
         </Button>
       </form>

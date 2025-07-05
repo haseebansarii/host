@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Youtube } from "lucide-react";
 const Footer = () => {
-  return <footer className="bg-matt-black text-ivory py-12 px-6">
+  return <footer className="bg-matt-black dark:bg-matt-black light:bg-sidebar text-ivory py-12 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
@@ -14,13 +14,13 @@ haunted destinations.</p>
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Quick Links</h4>
             <div className="space-y-2">
-              <Link to="/events" className="block text-sm hover:text-[#403514] transition-colors">
+              <Link to="/events" className="block text-sm text-muted-foreground hover:text-[#403514] transition-colors">
                 Events
               </Link>
-              <Link to="/store" className="block text-sm hover:text-[#403514] transition-colors">
+              <Link to="/store" className="block text-sm text-muted-foreground hover:text-[#403514] transition-colors">
                 Store
               </Link>
-              <Link to="/contact" className="block text-sm hover:text-[#403514] transition-colors">
+              <Link to="/contact" className="block text-sm text-muted-foreground hover:text-[#403514] transition-colors">
                 Contact
               </Link>
             </div>
@@ -29,10 +29,10 @@ haunted destinations.</p>
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Legal</h4>
             <div className="space-y-2">
-              <Link to="/privacy" className="block text-sm hover:text-[#403514] transition-colors">
+              <Link to="/privacy" className="block text-sm text-muted-foreground hover:text-[#403514] transition-colors">
                 Privacy Policy
               </Link>
-              <Link to="/terms" className="block text-sm hover:text-[#403514] transition-colors">
+              <Link to="/terms" className="block text-sm text-muted-foreground hover:text-[#403514] transition-colors">
                 Terms & Conditions
               </Link>
             </div>
@@ -40,17 +40,17 @@ haunted destinations.</p>
           
           <div className="space-y-4">
             <h4 className="font-semibold text-white">Contact Info</h4>
-            <div className="space-y-2 text-sm text-ivory/80">
+            <div className="space-y-2 text-sm text-muted-foreground">
               <p>Email: rob@athleticahq.com.au</p>
               <p>Phone: +61 400 015 030</p>
               <div className="flex space-x-4 mt-3">
-                <a href="https://instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-[#403514] transition-colors">
+                <a href="https://instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-[#403514] transition-colors">
+                <a href="https://facebook.com/paranormalgetaway" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a href="https://youtube.com/@robcoadadventures" target="_blank" rel="noopener noreferrer" className="text-ivory/80 hover:text-[#403514] transition-colors">
+                <a href="https://youtube.com/@robcoadadventures" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                   <Youtube className="w-5 h-5" />
                 </a>
               </div>
@@ -59,7 +59,7 @@ haunted destinations.</p>
         </div>
         
         <div className="border-t border-ivory/20 mt-8 pt-8 text-center">
-          <p className="text-sm text-ivory/60">© 2025 Paranormal Holiday. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">© 2025 Paranormal Holiday. All rights reserved.</p>
         </div>
       </div>
     </footer>;

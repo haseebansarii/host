@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Send } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import VerticalSidebar from "@/components/VerticalSidebar";
@@ -66,7 +67,8 @@ const Contact = () => {
                     <Textarea id="message" name="message" required rows={6} value={formData.message} onChange={handleChange} className="bg-background border-input resize-none" />
                   </div>
                   
-                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
+                  <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
+                    <Send className="w-4 h-4 mr-2" />
                     Send Message
                   </Button>
                 </form>

@@ -8,7 +8,7 @@ const ContentBlocks = () => {
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8">
           {/* History Card */}
-          <Card className="bg-card border-border hover:border-primary transition-all duration-300 animate-slide-in group">
+          <Card className="bg-card border-border hover:border-primary hover:border-opacity-50 transition-all duration-300 animate-slide-in group">
             <CardContent className="p-8 text-center">
               <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                 <img 
@@ -28,7 +28,7 @@ const ContentBlocks = () => {
           </Card>
 
           {/* Paranormal Card */}
-          <Card className="bg-card border-border hover:border-primary transition-all duration-300 animate-slide-in animate-delay-200 group">
+          <Card className="bg-card border-border hover:border-primary hover:border-opacity-50 transition-all duration-300 animate-slide-in animate-delay-200 group">
             <CardContent className="p-8 text-center">
               <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                 <img 
@@ -48,7 +48,7 @@ const ContentBlocks = () => {
           </Card>
 
           {/* Travel Card */}
-          <Card className="bg-card border-border hover:border-primary transition-all duration-300 animate-slide-in animate-delay-400 group">
+          <Card className="bg-card border-border hover:border-primary hover:border-opacity-50 transition-all duration-300 animate-slide-in animate-delay-400 group">
             <CardContent className="p-8 text-center">
               <div className="w-full h-80 bg-muted rounded-lg mb-6 overflow-hidden">
                 <img 

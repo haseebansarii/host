@@ -38,14 +38,14 @@ const AuthTabs = ({
             
             <TabsContent value="register" className="space-y-4 mt-6">
               <RegisterForm />
+              
+              <div className="mt-6 text-center">
+                <Button variant="outline" onClick={() => setShowMembershipModal(true)} className="text-primary hover:text-primary/80 border-primary/20">
+                  Learn more about membership benefits →
+                </Button>
+              </div>
             </TabsContent>
           </Tabs>
-          
-          <div className="mt-6 text-center">
-            <Button variant="link" onClick={() => setShowMembershipModal(true)} className="text-primary hover:text-primary/80">
-              Learn more about membership benefits
-            </Button>
-          </div>
         </CardContent>
       </Card>
 

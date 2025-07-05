@@ -147,7 +147,7 @@ const Store = () => {
                     </div>
                     
                     <Button 
-                      className="w-full" 
+                      className={`w-full ${product.type === 'event' ? 'bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]' : ''}`}
                       disabled={product.status === 'coming-soon'}
                       variant={product.type === 'event' ? 'default' : 'outline'}
                     >

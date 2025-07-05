@@ -9,16 +9,16 @@ const USALocationsModal = ({
   isOpen,
   onClose
 }: USALocationsModalProps) => {
-  const destinations = ["Clown Motel", "Goldfield Hotel", "Mackay Mansion", "Silver Queen Hotel", "Gold Hill Saloon", "Yellow Jacket Mine", "Miner's Cabin", "Area 51 Travel Center", "Amargosa Opera House", "Pioneer Saloon", "Death Valley", "The Mob Museum", "Las Vegas", "Zak Bagans' Haunted Museum", "Golden Gate Bridge"];
+  const destinations = ["Clown Motel", "Goldfield Hotel", "Mackay Mansion", "Silver Queen Hotel", "Gold Hill Saloon", "Yellow Jacket Mine", "Area 51 Travel Center", "Amargosa Opera House", "Pioneer Saloon", "Death Valley", "The Mob Museum (Las Vegas)", "Zak Bagans' Haunted Museum"];
   return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="font-bold text-foreground text-lg">USA Paranormal Road Trip</DialogTitle>
         </DialogHeader>
         
-        <div className="space-y-3 py-4 max-h-96 overflow-y-auto">
+        <div className="space-y-3 py-4">
           {destinations.map((destination, index) => <div key={index} className="flex items-center gap-2">
-              <ArrowUpRight className="w-4 h-4 text-[#403514] flex-shrink-0" />
+              <ArrowUpRight className="w-4 h-4 text-white flex-shrink-0" />
               <span className="text-muted-foreground">{destination}</span>
             </div>)}
         </div>

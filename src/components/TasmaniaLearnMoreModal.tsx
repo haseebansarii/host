@@ -16,13 +16,13 @@ const TasmaniaLearnMoreModal = ({
         
         <div className="space-y-4 py-4">
           <p className="text-muted-foreground">
-            We're currently preparing something special for this event on 12th February 2026.
+            We're thrilled to be working on an unforgettable paranormal getaway in one of Australia's most haunted locations.
           </p>
           <p className="text-muted-foreground">
-            Expect historic haunts, dramatic locations, and eerie encounters.
+            The event will take place on 12th February 2026, and we'll be releasing more details soon.
           </p>
           <p className="text-muted-foreground">
-            More details will be released soon — get on the waitlist to stay updated and secure your spot early.
+            Want first access? Join the waitlist now and be among the first to know when bookings open.
           </p>
         </div>
 
