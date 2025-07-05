@@ -37,16 +37,14 @@ const Contact = () => {
         
         <div className="px-6 py-16">
           <div className="max-w-2xl mx-auto">
-            {canGoBack && (
-              <Button 
-                variant="ghost" 
-                onClick={() => navigate('/dashboard')}
-                className="mb-6 text-muted-foreground hover:text-foreground"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
-              </Button>
-            )}
+            <Button 
+              variant="ghost" 
+              onClick={() => canGoBack ? navigate('/dashboard') : navigate('/')}
+              className="mb-6 text-muted-foreground hover:text-foreground"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
             
             <Card className="bg-card border-border animate-fade-in-up">
               <CardHeader className="text-center">

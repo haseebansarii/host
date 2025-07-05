@@ -8,33 +8,34 @@ const HeroSection = () => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   return <>
-      {/* Construction Banner with new styling */}
-      <section className="w-full px-6 py-6 mt-4" style={{
-      backgroundColor: '#371E1E'
-    }}>
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="flex items-center justify-center mb-2 gap-4">
-            <Ghost className="w-6 h-6" style={{
-            color: '#BA1F1F'
-          }} />
-            <h2 className="text-lg font-semibold" style={{
-            color: '#BA1F1F'
-          }}>Website Under Construction</h2>
-            <Construction className="w-6 h-6" style={{
-            color: '#BA1F1F'
-          }} />
-          </div>
-          <p style={{
-          color: '#BA1F1F'
-        }}>
-            We're working on an exciting new version of our site. Check back soon for updates!
-          </p>
-        </div>
-      </section>
-      
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+        {/* Construction Banner - positioned halfway down */}
+        <div className="absolute top-1/3 left-0 right-0 z-20">
+          <section className="w-full px-6 py-4" style={{
+            backgroundColor: '#371E1E'
+          }}>
+            <div className="max-w-6xl mx-auto text-center">
+              <div className="flex items-center justify-center mb-2 gap-4">
+                <Ghost className="w-6 h-6" style={{
+                color: '#BA1F1F'
+              }} />
+                <h2 className="text-lg font-semibold" style={{
+                color: '#BA1F1F'
+              }}>Website Under Construction</h2>
+                <Construction className="w-6 h-6" style={{
+                color: '#BA1F1F'
+              }} />
+              </div>
+              <p style={{
+              color: '#BA1F1F'
+            }}>
+                We're working on an exciting new version of our site. Check back soon for updates!
+              </p>
+            </div>
+          </section>
+        </div>
         {/* Content */}
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+        <div className="relative z-30 text-center px-6 max-w-4xl mx-auto">
           {/* Full-width banner-style heading and subtext */}
           <div className="mb-8">
             <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
@@ -66,9 +67,11 @@ const HeroSection = () => {
           <div className="relative">
             <button 
               onClick={() => setShowAuthModal(false)}
-              className="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow-lg z-10"
+              className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-lg z-10 hover:bg-gray-100 transition-colors"
             >
-              ✕
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
             </button>
             <AuthTabs defaultTab="register" />
           </div>
