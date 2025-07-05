@@ -33,6 +33,7 @@ import CustomerManagement from "./pages/CustomerManagement";
 import EventDetails from "./pages/EventDetails";
 import ExtraPayment from "./pages/ExtraPayment";
 import AdminManagePlan from "./pages/AdminManagePlan";
+import Support from "./pages/Support";
 
 const queryClient = new QueryClient();
 
