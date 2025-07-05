@@ -121,10 +121,10 @@ const AdminBookings = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-muted-foreground text-sm">Confirmed</p>
-                    <p className="text-2xl font-bold text-foreground">38</p>
+                    <p className="text-muted-foreground text-sm">Payments Received</p>
+                    <p className="text-2xl font-bold text-foreground">$86,400</p>
                   </div>
-                  <Users className="w-8 h-8 text-green-500" />
+                  <DollarSign className="w-8 h-8 text-green-500" />
                 </div>
               </CardContent>
             </Card>
@@ -133,10 +133,10 @@ const AdminBookings = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-muted-foreground text-sm">Pending</p>
-                    <p className="text-2xl font-bold text-foreground">4</p>
+                    <p className="text-muted-foreground text-sm">Payments Owing</p>
+                    <p className="text-2xl font-bold text-foreground">$12,000</p>
                   </div>
-                  <MapPin className="w-8 h-8 text-yellow-500" />
+                  <MapPin className="w-8 h-8 text-red-500" />
                 </div>
               </CardContent>
             </Card>
@@ -145,10 +145,10 @@ const AdminBookings = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-muted-foreground text-sm">Revenue</p>
+                    <p className="text-muted-foreground text-sm">Total Expected</p>
                     <p className="text-2xl font-bold text-foreground">$98,400</p>
                   </div>
-                  <DollarSign className="w-8 h-8 text-primary" />
+                  <Users className="w-8 h-8 text-primary" />
                 </div>
               </CardContent>
             </Card>
@@ -173,21 +173,22 @@ const AdminBookings = () => {
                         </div>
                       </div>
                       <div className="flex items-center space-x-4">
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                           booking.status === 'Confirmed' 
                             ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
                             : 'bg-yellow-500/20 text-yellow-500 border border-yellow-500/30'
                         }`}>
+                          {booking.status === 'Confirmed' && <span className="mr-1">✓</span>}
                           {booking.status}
                         </span>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                           booking.paymentStatus === 'Paid' 
                             ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
                             : booking.paymentStatus === 'Partial'
-                            ? 'bg-orange-500/20 text-orange-500 border border-orange-500/30'
+                            ? 'bg-[#403514] text-[#E7B008] border border-[#403514]/30'
                             : 'bg-red-500/20 text-red-500 border border-red-500/30'
                         }`}>
-                          {booking.paymentStatus}
+                          {booking.paymentStatus === 'Partial' ? 'Payment Plan' : booking.paymentStatus}
                         </span>
                       </div>
                     </div>

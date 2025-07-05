@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { CreditCard, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface Installment {
   date: string;
@@ -40,10 +41,10 @@ export const PaymentPlanView = ({
             <span className="text-muted-foreground">Total Paid:</span>
             <span className="font-semibold text-[hsl(var(--progress-paid))]">{formatCurrency(paid)}</span>
           </div>
-          <div className="flex justify-between items-center mb-4">
-            <span className="text-muted-foreground">Remaining:</span>
-            <span className="font-semibold text-[hsl(var(--progress-remaining))]">{formatCurrency(totalPrice - paid)}</span>
-          </div>
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-muted-foreground">Remaining:</span>
+              <span className="font-semibold text-[#BA1F1F]">{formatCurrency(totalPrice - paid)}</span>
+            </div>
         </div>
         
         <div>
@@ -73,15 +74,24 @@ export const PaymentPlanView = ({
         </div>
       </div>
       
-      <div className="flex justify-center pt-4">
-        <Button 
-          className="bg-primary text-primary-foreground hover:bg-primary/90"
-          onClick={() => window.location.href = '/extra-payment'}
-        >
-          <CreditCard className="w-4 h-4 mr-2" />
-          Make an Extra Payment
-        </Button>
-      </div>
+        <div className="flex justify-center space-x-2 pt-4">
+          <Link to="/extra-payment">
+            <Button 
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              <CreditCard className="w-4 h-4 mr-2" />
+              Make an Extra Payment
+            </Button>
+          </Link>
+          <Link to="/admin/manage-plan">
+            <Button 
+              variant="outline"
+              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+            >
+              Manage Plan
+            </Button>
+          </Link>
+        </div>
     </div>
   );
 };

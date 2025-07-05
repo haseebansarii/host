@@ -32,7 +32,7 @@ import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
 import EventDetails from "./pages/EventDetails";
 import ExtraPayment from "./pages/ExtraPayment";
-import Support from "./pages/Support";
+import AdminManagePlan from "./pages/AdminManagePlan";
 
 const queryClient = new QueryClient();
 
@@ -60,7 +60,8 @@ function App() {
                 <Route path="/admin/customers" element={<AdminCustomers />} />
                 <Route path="/admin/bookings" element={<AdminBookings />} />
                 <Route path="/admin/events" element={<AdminEvents />} />
-                <Route path="/admin/payment-plans" element={<AdminPaymentPlans />} />
+                <Route path="/admin/manage-plan/:id" element={<AdminManagePlan />} />
+                <Route path="/admin/manage-plan" element={<AdminManagePlan />} />
                 <Route path="/admin/store" element={<AdminStoreManagement />} />
                 <Route path="/admin/merchandise" element={<AdminMerchandise />} />
                 <Route path="/admin/event-management" element={<AdminEventManagement />} />

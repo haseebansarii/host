@@ -105,8 +105,8 @@ const AdminEvents = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">Event Management</h1>
-                <p className="text-muted-foreground">Create and manage paranormal events</p>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Events Community</h1>
+                <p className="text-muted-foreground">Manage paranormal events and community engagement</p>
               </div>
             </div>
             <Button onClick={() => setShowCreateForm(true)}>

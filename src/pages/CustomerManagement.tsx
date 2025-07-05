@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus } from "lucide-react";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Calendar, DollarSign, Clock } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
+import { formatAustralianDate } from "@/utils/dateFormat";
 import CustomerEditDialog from "@/components/admin/CustomerEditDialog";
 
 const CustomerManagement = () => {
@@ -41,9 +42,9 @@ const CustomerManagement = () => {
       events: 2, 
       totalSpent: 5600, 
       status: "Active",
-      phone: "+1 555-0123",
-      joinDate: "15 January, 2025",
-      lastActivity: "20 December, 2025",
+      phone: "+61 400-015-123",
+      joinDate: "2025-01-15T00:00:00Z",
+      lastActivity: "2025-12-20T00:00:00Z",
       eventHistory: [
         { id: 1, name: "Tasmania Getaway", date: "2025-12-15", status: "Completed" },
         { id: 2, name: "USA Road Trip", date: "2025-12-20", status: "Upcoming" }
@@ -56,9 +57,9 @@ const CustomerManagement = () => {
       events: 1, 
       totalSpent: 2400, 
       status: "Active",
-      phone: "+1 555-0456",
-      joinDate: "22 March, 2025",
-      lastActivity: "18 December, 2025",
+      phone: "+61 400-015-456",
+      joinDate: "2025-03-22T00:00:00Z", 
+      lastActivity: "2025-12-18T00:00:00Z",
       eventHistory: [
         { id: 3, name: "Tasmania Getaway", date: "2025-12-14", status: "Completed" }
       ]
@@ -70,9 +71,9 @@ const CustomerManagement = () => {
       events: 1, 
       totalSpent: 3200, 
       status: "Pending",
-      phone: "+1 555-0789",
-      joinDate: "10 May, 2025",
-      lastActivity: "15 December, 2025",
+      phone: "+61 400-015-789",
+      joinDate: "2025-05-10T00:00:00Z",
+      lastActivity: "2025-12-15T00:00:00Z",
       eventHistory: [
         { id: 4, name: "USA Road Trip", date: "2025-12-16", status: "Pending" }
       ]
@@ -207,22 +208,34 @@ const CustomerManagement = () => {
                 </CardHeader>
                 <CardContent className="pt-0 space-y-3">
                   <div className="grid md:grid-cols-4 gap-3 text-sm">
-                    <div>
-                      <p className="text-muted-foreground text-xs">Contact</p>
-                      <p className="text-foreground truncate">{customer.email}</p>
-                      <p className="text-foreground">{customer.phone}</p>
+                    <div className="flex items-center space-x-2">
+                      <Mail className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                      <div>
+                        <p className="text-muted-foreground text-xs">Contact</p>
+                        <p className="text-foreground truncate">{customer.email}</p>
+                        <p className="text-foreground">{customer.phone}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-muted-foreground text-xs">Joined</p>
-                      <p className="text-foreground">{customer.joinDate}</p>
+                    <div className="flex items-center space-x-2">
+                      <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                      <div>
+                        <p className="text-muted-foreground text-xs">Joined</p>
+                        <p className="text-foreground">{formatAustralianDate(customer.joinDate)}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-muted-foreground text-xs">Events / Spent</p>
-                      <p className="text-foreground">{customer.events} events / ${customer.totalSpent}</p>
+                    <div className="flex items-center space-x-2">
+                      <DollarSign className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                      <div>
+                        <p className="text-muted-foreground text-xs">Events / Spent</p>
+                        <p className="text-foreground">{customer.events} events / ${customer.totalSpent}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-muted-foreground text-xs">Last Activity</p>
-                      <p className="text-foreground">{customer.lastActivity}</p>
+                    <div className="flex items-center space-x-2">
+                      <Clock className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                      <div>
+                        <p className="text-muted-foreground text-xs">Last Activity</p>
+                        <p className="text-foreground">{formatAustralianDate(customer.lastActivity)}</p>
+                      </div>
                     </div>
                   </div>
                   <div>

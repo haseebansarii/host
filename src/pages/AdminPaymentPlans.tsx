@@ -3,8 +3,9 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Search, User, Calendar, CreditCard } from "lucide-react";
+import { ArrowLeft, Search, User, Calendar, CreditCard, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Progress } from "@/components/ui/progress";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { formatAustralianDate } from "@/utils/dateFormat";
@@ -65,7 +66,7 @@ const AdminPaymentPlans = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return 'bg-blue-500/20 text-blue-500';
+        return 'bg-[#403514] text-[#E7B008]';
       case 'completed':
         return 'bg-green-500/20 text-green-500';
       case 'overdue':
@@ -93,7 +94,7 @@ const AdminPaymentPlans = () => {
               <Link to="/admin" className="mr-4">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
+                  Back
                 </Button>
               </Link>
               <div>
@@ -133,7 +134,7 @@ const AdminPaymentPlans = () => {
                     <CardContent className="p-6">
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center space-x-4">
-                          <User className="w-8 h-8 text-blue-500" />
+                          <User className="w-8 h-8 text-white" />
                           <div>
                             <h3 className="text-lg font-semibold text-foreground">{plan.guestName}</h3>
                             <p className="text-muted-foreground">{plan.eventName}</p>
@@ -153,7 +154,7 @@ const AdminPaymentPlans = () => {
                         </div>
                         <div>
                           <p className="text-muted-foreground">Amount Remaining</p>
-                          <p className="font-semibold text-foreground">
+                          <p className="font-semibold" style={{ color: '#BA1F1F' }}>
                             {plan.amountRemaining > 0 ? formatCurrency(plan.amountRemaining) : 'Paid in Full'}
                           </p>
                         </div>
@@ -178,9 +179,23 @@ const AdminPaymentPlans = () => {
                           </p>
                         </div>
                         <div className="flex items-end">
-                          <Button size="sm" variant="outline" className="w-full">
-                            Manage Plan
-                          </Button>
+                          <Link to={`/admin/manage-plan/${plan.id}`}>
+                            <Button size="sm" variant="outline" className="w-full">
+                              Manage Plan
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
+                      
+                      {/* Progress Bar */}
+                      <div className="mt-4 space-y-2">
+                        <Progress 
+                          value={(plan.amountPaid / (plan.amountPaid + plan.amountRemaining)) * 100} 
+                          className="w-full h-2"
+                        />
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                          <span>Paid: {formatCurrency(plan.amountPaid)}</span>
+                          <span>Remaining: {formatCurrency(plan.amountRemaining)}</span>
                         </div>
                       </div>
                     </CardContent>

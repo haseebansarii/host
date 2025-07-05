@@ -75,73 +75,73 @@ const Dashboard = () => {
               <p className="text-muted-foreground">Manage your paranormal adventures and payment plans</p>
             </div>
 
-          {/* Statistics Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <Card className="bg-card border-border animate-slide-in">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Booked Events</p>
-                    <p className="text-2xl font-bold text-foreground">2</p>
-                  </div>
-                  <div className="relative">
-                    <Calendar className="w-8 h-8 text-primary" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors group">
-              <Link to="/events" state={{ from: '/dashboard' }} className="block">
+            {/* Statistics Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+              <Card className="bg-card border-border animate-slide-in">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-muted-foreground text-sm">All Events</p>
-                      <p className="text-2xl font-bold text-foreground">10</p>
+                      <p className="text-muted-foreground text-sm">Booked Events</p>
+                      <p className="text-2xl font-bold text-foreground">2</p>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <Users className="w-8 h-8 text-primary" />
-                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Link>
-            </Card>
-            
-            <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors group">
-              <Link to="/customer-favorites" className="block">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-muted-foreground text-sm">Favorites</p>
-                      <p className="text-2xl font-bold text-foreground">3</p>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Heart className="w-8 h-8 text-primary" />
-                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <div className="relative">
+                      <Calendar className="w-8 h-8 text-primary" />
                     </div>
                   </div>
                 </CardContent>
-              </Link>
-            </Card>
-            
-            <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors group">
-              <Link to="/completed-events" className="block">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-muted-foreground text-sm">Completed Events</p>
-                      <p className="text-2xl font-bold text-foreground">0</p>
+              </Card>
+              
+              <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors group">
+                <Link to="/events" state={{ from: '/dashboard' }} className="block">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-muted-foreground text-sm">All Events</p>
+                        <p className="text-2xl font-bold text-foreground">10</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Users className="w-8 h-8 text-primary" />
+                        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="w-8 h-8 text-primary" />
-                      <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </CardContent>
+                </Link>
+              </Card>
+              
+              <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors group">
+                <Link to="/customer-favorites" className="block">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-muted-foreground text-sm">Favorites</p>
+                        <p className="text-2xl font-bold text-foreground">3</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <Heart className="w-8 h-8 text-primary" />
+                        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Link>
-            </Card>
-          </div>
+                  </CardContent>
+                </Link>
+              </Card>
+              
+              <Card className="bg-card border-border animate-slide-in animate-delay-600 cursor-pointer hover:bg-muted/30 transition-colors group">
+                <Link to="/completed-events" className="block">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-muted-foreground text-sm">Completed Events</p>
+                        <p className="text-2xl font-bold text-foreground">0</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="w-8 h-8 text-primary" />
+                        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Link>
+              </Card>
+            </div>
 
           <div className="grid lg:grid-cols-1 gap-8">
             {/* Your Bookings - Full Width */}

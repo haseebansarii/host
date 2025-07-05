@@ -247,24 +247,6 @@ const AdminWaitlist = () => {
                             </Button>
                           </div>
                         </div>
-                        <div className="flex items-center space-x-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => handleEditEntry(entry)}
-                          >
-                            <Edit className="w-4 h-4 mr-2" />
-                            Edit
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
-                            onClick={() => handleDeleteEntry(entry.id)}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </div>
                       </div>
                       <div className="grid md:grid-cols-3 gap-4 text-sm">
                         <div>
@@ -286,6 +268,26 @@ const AdminWaitlist = () => {
                           <p className="text-foreground text-sm mt-1">{entry.notes}</p>
                         </div>
                       )}
+                      
+                      {/* Edit and Delete buttons moved to bottom right */}
+                      <div className="flex justify-end items-center space-x-2 mt-4 pt-3 border-t border-border">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleEditEntry(entry)}
+                        >
+                          <Edit className="w-4 h-4 mr-2" />
+                          Edit
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
+                          onClick={() => handleDeleteEntry(entry.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
                     </div>
                   ))}
                 </div>
