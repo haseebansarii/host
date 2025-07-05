@@ -41,7 +41,7 @@ const VietnamEventSection = () => {
           {/* Left Column - Single Image */}
           <div className="relative order-2 md:order-1">
             <img 
-              src="/lovable-uploads/8c260756-2107-41bf-8598-05e71616272f.png" 
+              src="/lovable-uploads/2ab46ed2-3be4-4c45-8383-9904d56f7405.png" 
               alt="Vietnam Battlefield Tour - Historical Site" 
               className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             />
@@ -58,36 +58,36 @@ const VietnamEventSection = () => {
               <h3 className="text-xl font-semibold text-foreground mb-4">Event Highlights</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Hoà Lò Prison
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
-                  Perfume River
-                </li>
-                <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   DMZ (Vietnamese Demilitarized Zone)
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Hoi An
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Long Tan
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Nui Dat
                 </li>
               </ul>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-card border border-border rounded-lg p-4 text-center">
-                <Calendar className="w-6 h-6 text-white mx-auto mb-2" />
+                <Calendar className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Date</p>
                 <p className="text-xs text-muted-foreground">October 2026</p>
               </div>
               <div className="bg-card border border-border rounded-lg p-4 text-center">
-                <Moon className="w-6 h-6 text-white mx-auto mb-2" />
+                <Moon className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                 <p className="text-sm font-medium text-foreground">Duration</p>
                 <p className="text-xs text-muted-foreground">13 Nights</p>
               </div>

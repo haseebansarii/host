@@ -48,23 +48,23 @@ const USAEventSection = () => {
               <h3 className="text-xl font-semibold text-foreground mb-4">Tour Destinations</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   USS Hornet (Overnight)
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Old Washoe Club, Virginia City (Overnight)
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Mizpah Hotel, Tonopah (2 nights)
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Goldfield High School
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Alcatraz Prison, San Francisco
                 </li>
               </ul>

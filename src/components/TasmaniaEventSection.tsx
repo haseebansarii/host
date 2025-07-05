@@ -59,23 +59,23 @@ const TasmaniaEventSection = () => {
               <h3 className="text-xl font-semibold text-foreground mb-4">Event Highlights</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Port Arthur Historic Site Ghost Tour
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Willow Court Asylum Investigation
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Richmond Gaol Exploration
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Hobart Penitentiary Investigation
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Celebration Group Dinner
                 </li>
               </ul>

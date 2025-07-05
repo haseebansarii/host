@@ -14,9 +14,9 @@ const VietnamLearnMoreModal = ({ isOpen, onClose }: VietnamLearnMoreModalProps) 
         <DialogHeader className="relative">
           <button 
             onClick={onClose}
-            className="absolute -top-2 -right-2 w-6 h-6 bg-white rounded-full flex items-center justify-center shadow-lg z-10 hover:bg-gray-100 transition-colors"
+            className="absolute -top-2 -right-2 w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center shadow-lg z-10 hover:bg-gray-300 transition-colors"
           >
-            <X className="w-3 h-3" />
+            <X className="w-3 h-3 text-gray-600" />
           </button>
           <DialogTitle className="text-2xl font-bold text-foreground text-center mb-4">
             Vietnam Battlefield Tour
@@ -35,31 +35,31 @@ const VietnamLearnMoreModal = ({ isOpen, onClose }: VietnamLearnMoreModalProps) 
               <h3 className="text-xl font-semibold text-foreground">Tour Highlights</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Hoà Lò Prison - Historical prison museum
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
-                  Perfume River - Scenic waterway with historical significance
-                </li>
-                <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   DMZ (Vietnamese Demilitarized Zone) - Historical boundary
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Hoi An - Ancient trading port with rich history
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Long Tan - Significant battlefield site
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Nui Dat - Historic battlefield location
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Cu Chi Tunnels - Underground tunnel network
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   War Remnants Museum - Historical exhibits
                 </li>
               </ul>
@@ -69,23 +69,23 @@ const VietnamLearnMoreModal = ({ isOpen, onClose }: VietnamLearnMoreModalProps) 
               <h3 className="text-xl font-semibold text-foreground">What's Included</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Expert historical guides
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   13 nights accommodation
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Ground transportation
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Cultural experiences
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Group meals and activities
                 </li>
               </ul>
