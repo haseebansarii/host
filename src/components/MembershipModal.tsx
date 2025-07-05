@@ -1,24 +1,23 @@
-
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Crown, Check } from "lucide-react";
 import { Link } from "react-router-dom";
-
 interface MembershipModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+const MembershipModal = ({
+  isOpen,
+  onClose
+}: MembershipModalProps) => {
+  return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-card border-border">
         <DialogHeader>
           <div className="flex items-center justify-center mb-4">
             <Crown className="w-8 h-8 text-[#E7B008] mr-3" />
-            <DialogTitle className="text-3xl text-foreground">Become a VIP Member</DialogTitle>
+            <DialogTitle className="text-foreground text-lg">Become a VIP Member</DialogTitle>
           </div>
-          <p className="text-xl text-muted-foreground text-center">
+          <p className="text-muted-foreground text-center text-base">
             Join our paranormal community and unlock exclusive benefits!
           </p>
         </DialogHeader>
@@ -73,14 +72,10 @@ const MembershipModal = ({ isOpen, onClose }: MembershipModalProps) => {
               </Button>
             </Link>
             
-            <p className="text-muted-foreground text-sm">
-              Explore your next historic and haunted adventure.
-            </p>
+            
           </div>
         </div>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default MembershipModal;
