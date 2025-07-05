@@ -31,6 +31,8 @@ import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
 import EventDetails from "./pages/EventDetails";
+import ExtraPayment from "./pages/ExtraPayment";
+import Support from "./pages/Support";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +71,8 @@ function App() {
                 <Route path="/customer-favorites" element={<CustomerFavorites />} />
                 <Route path="/customer-management" element={<CustomerManagement />} />
                 <Route path="/event-details/:id" element={<EventDetails />} />
+                <Route path="/extra-payment" element={<ExtraPayment />} />
+                <Route path="/support" element={<Support />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>

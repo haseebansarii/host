@@ -6,10 +6,23 @@ import { ArrowLeft, Calendar, MapPin, Users, Clock } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Events = () => {
   const { user, isAdmin } = useAuth();
+  const location = useLocation();
+  
+  // Determine back navigation based on where user came from
+  const getBackPath = () => {
+    if (location.state?.from) {
+      return location.state.from;
+    }
+    // Default navigation
+    if (user) {
+      return isAdmin ? "/admin" : "/dashboard";
+    }
+    return "/";
+  };
   
   const { data: events = [], isLoading } = useQuery({
     queryKey: ['published-events'],
@@ -60,7 +73,7 @@ const Events = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div className="flex items-center">
-              <Link to={user ? (isAdmin ? "/admin" : "/dashboard") : "/"} className="mr-4">
+              <Link to={getBackPath()} className="mr-4">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
                   Back

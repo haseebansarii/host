@@ -38,11 +38,11 @@ export const PaymentPlanView = ({
           </div>
           <div className="flex justify-between items-center mb-2">
             <span className="text-muted-foreground">Total Paid:</span>
-            <span className="font-semibold dark:text-[#183A2F] light:text-[#12B974]">{formatCurrency(paid)}</span>
+            <span className="font-semibold text-[hsl(var(--progress-paid))]">{formatCurrency(paid)}</span>
           </div>
           <div className="flex justify-between items-center mb-4">
             <span className="text-muted-foreground">Remaining:</span>
-            <span className="font-semibold dark:text-[#371E1E] light:text-[#BA1F1F]">{formatCurrency(totalPrice - paid)}</span>
+            <span className="font-semibold text-[hsl(var(--progress-remaining))]">{formatCurrency(totalPrice - paid)}</span>
           </div>
         </div>
         
@@ -55,7 +55,7 @@ export const PaymentPlanView = ({
             {installments.map((installment, index) => (
               <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
                 <div className="flex items-center space-x-3">
-                  <div className={`w-3 h-3 rounded-full ${installment.paid ? 'bg-green-500' : 'bg-muted'}`} />
+                  <div className={`w-3 h-3 rounded-full ${installment.paid ? 'bg-[hsl(var(--progress-paid))]' : 'bg-muted'}`} />
                   <div>
                     <span className="text-sm font-medium text-foreground">{installment.date}</span>
                     <div className="flex items-center text-xs text-muted-foreground">
@@ -64,7 +64,7 @@ export const PaymentPlanView = ({
                     </div>
                   </div>
                 </div>
-                <span className={`font-semibold ${installment.paid ? 'text-green-500' : 'text-foreground'}`}>
+                <span className={`font-semibold ${installment.paid ? 'text-[hsl(var(--progress-paid))]' : 'text-foreground'}`}>
                   {formatCurrency(installment.amount)}
                 </span>
               </div>
@@ -74,7 +74,11 @@ export const PaymentPlanView = ({
       </div>
       
       <div className="flex justify-center pt-4">
-        <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+        <Button 
+          className="bg-primary text-primary-foreground hover:bg-primary/90"
+          onClick={() => window.location.href = '/extra-payment'}
+        >
+          <CreditCard className="w-4 h-4 mr-2" />
           Make an Extra Payment
         </Button>
       </div>

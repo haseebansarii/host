@@ -2,6 +2,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import DashboardSidebar from "@/components/DashboardSidebar";
 import { Calendar, Users, CheckCircle, Heart, ChevronRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
@@ -63,18 +64,35 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navigation />
-      
-      <div className="px-6 py-16">
-        <div className="max-w-6xl mx-auto">
-          <div className="mb-8 animate-fade-in-up">
-            <h1 className="text-3xl font-bold text-foreground mb-2">Welcome Back, {firstName}!</h1>
-            <p className="text-muted-foreground">Manage your paranormal adventures and payment plans</p>
-          </div>
+      <DashboardSidebar />
+      <div className="lg:pl-72">
+        <Navigation />
+        
+        <div className="px-6 py-16">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-8 animate-fade-in-up">
+              <h1 className="text-3xl font-bold text-foreground mb-2">Welcome Back, {firstName}!</h1>
+              <p className="text-muted-foreground">Manage your paranormal adventures and payment plans</p>
+            </div>
 
           {/* Statistics Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <Card className="bg-card border-border animate-slide-in cursor-pointer hover:bg-muted/30 transition-colors group">
+            <Card className="bg-card border-border animate-slide-in">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-muted-foreground text-sm">Booked Events</p>
+                    <p className="text-2xl font-bold text-foreground">2</p>
+                  </div>
+                  <div className="relative">
+                    <Calendar className="w-8 h-8 text-primary" />
+                    <CheckCircle className="w-4 h-4 text-green-500 absolute -top-1 -right-1" />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-card border-border animate-slide-in animate-delay-200 cursor-pointer hover:bg-muted/30 transition-colors group">
               <Link to="/events" state={{ from: '/dashboard' }} className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
@@ -91,20 +109,8 @@ const Dashboard = () => {
               </Link>
             </Card>
             
-            <Card className="bg-card border-border animate-slide-in animate-delay-200">
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-muted-foreground text-sm">Booked Events</p>
-                    <p className="text-2xl font-bold text-foreground">2</p>
-                  </div>
-                  <Calendar className="w-8 h-8 text-primary" />
-                </div>
-              </CardContent>
-            </Card>
-            
             <Card className="bg-card border-border animate-slide-in animate-delay-400 cursor-pointer hover:bg-muted/30 transition-colors group">
-              <Link to="/favorites" className="block">
+              <Link to="/customer-favorites" className="block">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
@@ -156,11 +162,12 @@ const Dashboard = () => {
                 />
               ))}
             </div>
+            </div>
           </div>
         </div>
+        
+        <Footer />
       </div>
-      
-      <Footer />
     </div>
   );
 };

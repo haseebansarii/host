@@ -22,11 +22,11 @@ export const EventDetailsView = ({ totalPrice, paid, formatCurrency, eventId, ev
         </div>
         <div className="space-y-2">
           <span className="text-muted-foreground text-sm">Amount Paid</span>
-          <p className="font-semibold text-lg dark:text-[#183A2F] light:text-[#12B974]">{formatCurrency(paid)}</p>
+          <p className="font-semibold text-lg text-[hsl(var(--progress-paid))]">{formatCurrency(paid)}</p>
         </div>
         <div className="space-y-2">
           <span className="text-muted-foreground text-sm">Remaining Balance</span>
-          <p className="font-semibold text-lg dark:text-[#371E1E] light:text-[#BA1F1F]">{formatCurrency(totalPrice - paid)}</p>
+          <p className="font-semibold text-lg text-[hsl(var(--progress-remaining))]">{formatCurrency(totalPrice - paid)}</p>
         </div>
       </div>
       
