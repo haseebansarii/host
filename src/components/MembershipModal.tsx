@@ -2,18 +2,15 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Button } from "@/components/ui/button";
 import { Crown, Check } from "lucide-react";
 import { Link } from "react-router-dom";
-
 interface MembershipModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
 const MembershipModal = ({
   isOpen,
   onClose
 }: MembershipModalProps) => {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+  return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-background border-border">
         <DialogHeader>
           <div className="flex items-center justify-center mb-4">
@@ -69,7 +66,7 @@ const MembershipModal = ({
 
           <div className="text-center">
             <Link to="/login" onClick={onClose}>
-              <Button size="lg" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] text-base px-8 py-3">
+              <Button size="lg" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] px-8 py-3 text-sm">
                 <Crown className="w-5 h-5 mr-2" />
                 Join Paranormal Holiday Community
               </Button>
@@ -77,8 +74,6 @@ const MembershipModal = ({
           </div>
         </div>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default MembershipModal;
