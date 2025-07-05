@@ -12,11 +12,15 @@ const HeroSection = () => {
     }}>
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center mb-2 gap-4">
-            <Ghost className="w-6 h-6" style={{color: '#BA1F1F'}} />
+            <Ghost className="w-6 h-6" style={{
+            color: '#BA1F1F'
+          }} />
             <h2 className="text-lg font-semibold" style={{
             color: '#BA1F1F'
           }}>Website Under Construction</h2>
-            <Construction className="w-6 h-6" style={{color: '#BA1F1F'}} />
+            <Construction className="w-6 h-6" style={{
+            color: '#BA1F1F'
+          }} />
           </div>
           <p style={{
           color: '#BA1F1F'
@@ -32,7 +36,7 @@ const HeroSection = () => {
           {/* Full-width banner-style heading and subtext */}
           <div className="mb-8">
             <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up text-white dark:text-white light:text-black">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 animate-fade-in-up text-black lg:text-6xl">
                 Paranormal Holiday
               </h1>
               <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 text-white dark:text-white light:text-black">
