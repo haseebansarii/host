@@ -19,6 +19,12 @@ const TaglineDisplay = ({
     }
     return pool[Math.floor(Math.random() * pool.length)];
   }, [eventLocation]);
-  return;
+  return (
+    <div className="mt-4 p-3 bg-muted/20 rounded-lg border-l-4 border-primary/30">
+      <p className="text-sm text-muted-foreground italic">
+        {randomTagline}
+      </p>
+    </div>
+  );
 };
 export default TaglineDisplay;
