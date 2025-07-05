@@ -5,6 +5,7 @@ import HeroSection from "@/components/HeroSection";
 import ContentBlocks from "@/components/ContentBlocks";
 import VerticalSidebar from "@/components/VerticalSidebar";
 import TasmaniaEventSection from "@/components/TasmaniaEventSection";
+import VietnamEventSection from "@/components/VietnamEventSection";
 import USAEventSection from "@/components/USAEventSection";
 import TasmaniaInterestForm from "@/components/TasmaniaInterestForm";
 import USAInterestForm from "@/components/USAInterestForm";
@@ -24,6 +25,7 @@ const Index = () => {
         
         {/* Event Sections */}
         <TasmaniaEventSection />
+        <VietnamEventSection />
         <USAEventSection />
         
         <Footer />

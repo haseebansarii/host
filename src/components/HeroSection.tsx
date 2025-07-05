@@ -9,8 +9,8 @@ const HeroSection = () => {
   const [showAuthModal, setShowAuthModal] = useState(false);
   return <>
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
-        {/* Construction Banner - positioned halfway down */}
-        <div className="absolute top-1/3 left-0 right-0 z-20">
+        {/* Construction Banner - positioned above main heading */}
+        <div className="absolute top-1/4 left-0 right-0 z-20">
           <section className="w-full px-6 py-4" style={{
             backgroundColor: '#371E1E'
           }}>

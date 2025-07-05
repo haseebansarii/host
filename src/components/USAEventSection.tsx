@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Moon } from "lucide-react";
+import { Calendar, MapPin, Moon, ArrowRight } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
 import USALocationsModal from "./USALocationsModal";
 const USAEventSection = () => {
@@ -48,23 +48,23 @@ const USAEventSection = () => {
               <h3 className="text-xl font-semibold text-foreground mb-4">Tour Destinations</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   USS Hornet (Overnight)
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Old Washoe Club, Virginia City (Overnight)
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Mizpah Hotel, Tonopah (2 nights)
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Goldfield High School
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Alcatraz Prison, San Francisco
                 </li>
               </ul>

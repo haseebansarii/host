@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Moon } from "lucide-react";
+import { Calendar, MapPin, Moon, ArrowRight } from "lucide-react";
 import WaitlistModal from "./WaitlistModal";
 import TasmaniaLearnMoreModal from "./TasmaniaLearnMoreModal";
 
@@ -59,23 +59,23 @@ const TasmaniaEventSection = () => {
               <h3 className="text-xl font-semibold text-foreground mb-4">Event Highlights</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Port Arthur Historic Site Ghost Tour
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Willow Court Asylum Investigation
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Richmond Gaol Exploration
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Hobart Penitentiary Investigation
                 </li>
                 <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-[#403514] rounded-full"></div>
+                  <ArrowRight className="w-3 h-3 text-[#403514] transform rotate-45" />
                   Celebration Group Dinner
                 </li>
               </ul>
