@@ -37,17 +37,17 @@ const DashboardSidebar = () => {
                     <Link
                       to={item.href}
                       state={item.href !== '/dashboard' && item.href !== '/' ? { from: '/dashboard' } : undefined}
-                      className={cn(
-                        item.current
-                          ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                          : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
-                        'group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold'
-                      )}
+                        className={cn(
+                          item.current
+                            ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                            : 'text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground',
+                          'group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-medium'
+                        )}
                     >
                       <item.icon
                         className={cn(
                           item.current ? 'text-sidebar-accent-foreground' : 'text-sidebar-foreground group-hover:text-sidebar-accent-foreground',
-                          'h-6 w-6 shrink-0'
+                          'h-5 w-5 shrink-0'
                         )}
                         aria-hidden="true"
                       />
@@ -59,12 +59,13 @@ const DashboardSidebar = () => {
             </li>
             
             <li className="mt-auto">
-              <div className="space-y-4">
+              <div className="space-y-1">
+                <div className="h-px bg-sidebar-border my-2"></div>
                 <Link
                   to="/support"
-                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                  className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-medium leading-6 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                 >
-                  <Shield className="h-6 w-6 shrink-0 text-sidebar-foreground group-hover:text-sidebar-accent-foreground" aria-hidden="true" />
+                  <Shield className="h-5 w-5 shrink-0 text-sidebar-foreground group-hover:text-sidebar-accent-foreground" aria-hidden="true" />
                   Support
                 </Link>
               </div>

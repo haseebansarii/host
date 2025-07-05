@@ -18,6 +18,7 @@ interface ReactionCounts {
     ghost: number;
     flame: number;
     eye: number;
+    going: number;
   };
 }
 interface UserReactions {
@@ -26,6 +27,7 @@ interface UserReactions {
     ghost: boolean;
     flame: boolean;
     eye: boolean;
+    going: boolean;
   };
 }
 interface CommentCounts {
@@ -72,7 +74,7 @@ const EventCard = ({
     if (!eventReactions) return 0;
     return Object.values(eventReactions).reduce((sum, count) => sum + count, 0);
   };
-  return <Card className="bg-card border-border animate-fade-in-up hover:scale-[1.02] transition-transform duration-300">
+  return <Card className="bg-card border-border animate-fade-in-up">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">

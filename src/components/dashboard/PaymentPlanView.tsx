@@ -1,5 +1,6 @@
 
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { CreditCard, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -73,6 +74,11 @@ export const PaymentPlanView = ({
           </div>
         </div>
       </div>
+      
+      <Progress 
+        value={(paid / totalPrice) * 100} 
+        className="w-full bg-[#BA1F1F] [&>div]:bg-[hsl(var(--progress-paid))]" 
+      />
       
         <div className="flex justify-center space-x-2 pt-4">
           <Link to="/extra-payment">
