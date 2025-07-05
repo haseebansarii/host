@@ -36,10 +36,10 @@ const HeroSection = () => {
           {/* Full-width banner-style heading and subtext */}
           <div className="mb-8">
             <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 animate-fade-in-up text-white dark:text-white light:text-black lg:text-6xl">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 animate-fade-in-up text-black dark:text-white lg:text-6xl">
                 Paranormal Holiday
               </h1>
-              <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 text-white dark:text-white light:text-black">
+              <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed animate-fade-in-up animate-delay-200 text-black dark:text-white">
                 You're invited on an unforgettable adventure, where you can experience the thrill of the unknown and explore the unexplained in historical destinations. Our custom travel events are meticulously designed to offer a unique and immersive experience.
               </p>
             </div>

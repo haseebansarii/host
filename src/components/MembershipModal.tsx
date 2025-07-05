@@ -65,7 +65,7 @@ const MembershipModal = ({
           </div>
 
           <div className="text-center">
-            <Link to="/login" onClick={onClose}>
+            <Link to="/register" onClick={onClose}>
               <Button size="lg" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] px-8 py-3 text-sm">
                 <Crown className="w-5 h-5 mr-2" />
                 Join Paranormal Holiday Community
