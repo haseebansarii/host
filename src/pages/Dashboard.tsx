@@ -86,7 +86,6 @@ const Dashboard = () => {
                   </div>
                   <div className="relative">
                     <Calendar className="w-8 h-8 text-primary" />
-                    <CheckCircle className="w-4 h-4 text-green-500 absolute -top-1 -right-1" />
                   </div>
                 </div>
               </CardContent>

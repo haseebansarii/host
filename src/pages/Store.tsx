@@ -5,11 +5,15 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import VerticalSidebar from "@/components/VerticalSidebar";
-import { ShoppingBag, Filter, Calendar, Shirt } from "lucide-react";
+import { ShoppingBag, Filter, Calendar, Shirt, ArrowLeft } from "lucide-react";
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Store = () => {
   const [filter, setFilter] = useState('all');
+  const navigate = useNavigate();
+  const location = useLocation();
+  const canGoBack = location.state?.from === '/dashboard';
 
   const products = [
     {
@@ -74,6 +78,17 @@ const Store = () => {
         
         <div className="px-6 py-16">
           <div className="max-w-6xl mx-auto">
+            {canGoBack && (
+              <Button 
+                variant="ghost" 
+                onClick={() => navigate('/dashboard')}
+                className="mb-6 text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
+            )}
+            
             <div className="text-center mb-12 animate-fade-in-up">
               <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground flex items-center justify-center">
                 <ShoppingBag className="w-10 h-10 mr-4" />

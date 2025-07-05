@@ -3,11 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Send } from "lucide-react";
+import { Send, ArrowLeft } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import VerticalSidebar from "@/components/VerticalSidebar";
 import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -15,6 +16,9 @@ const Contact = () => {
     phone: '',
     message: ''
   });
+  const navigate = useNavigate();
+  const location = useLocation();
+  const canGoBack = location.state?.from === '/dashboard';
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Handle form submission here
@@ -33,6 +37,17 @@ const Contact = () => {
         
         <div className="px-6 py-16">
           <div className="max-w-2xl mx-auto">
+            {canGoBack && (
+              <Button 
+                variant="ghost" 
+                onClick={() => navigate('/dashboard')}
+                className="mb-6 text-muted-foreground hover:text-foreground"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
+            )}
+            
             <Card className="bg-card border-border animate-fade-in-up">
               <CardHeader className="text-center">
                 <CardTitle className="text-3xl text-foreground mb-4 text-left">Get In Touch</CardTitle>
