@@ -10,7 +10,7 @@ interface AuthTabsProps {
   defaultTab?: string;
 }
 const AuthTabs = ({
-  defaultTab = 'login'
+  defaultTab = 'register'
 }: AuthTabsProps) => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
   return <>
