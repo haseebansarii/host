@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Menu, Instagram, Facebook, Youtube, Home, Calendar, Store, Phone, X } from "lucide-react";
+import { Menu, Instagram, Facebook, Youtube, Home, Calendar, Store, Mail, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger, DrawerClose } from "@/components/ui/drawer";
@@ -22,7 +22,7 @@ const VerticalSidebar = () => {
     { label: "Home", icon: Home, path: "/" },
     { label: "Events", icon: Calendar, path: "/events" },
     { label: "Store", icon: Store, path: "/store" },
-    { label: "Contact", icon: Phone, path: "/contact" },
+    { label: "Contact", icon: Mail, path: "/contact" },
   ];
 
   const MenuContent = ({ onClose }: { onClose: () => void }) => (

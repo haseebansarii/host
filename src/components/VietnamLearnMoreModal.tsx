@@ -11,13 +11,7 @@ const VietnamLearnMoreModal = ({ isOpen, onClose }: VietnamLearnMoreModalProps) 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto bg-card border-border">
-        <DialogHeader className="relative">
-          <button 
-            onClick={onClose}
-            className="absolute -top-2 -right-2 w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center shadow-lg z-10 hover:bg-gray-300 transition-colors"
-          >
-            <X className="w-3 h-3 text-gray-600" />
-          </button>
+        <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-foreground text-center mb-4">
             Vietnam Battlefield Tour
           </DialogTitle>

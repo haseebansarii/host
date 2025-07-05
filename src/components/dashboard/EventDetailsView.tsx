@@ -26,7 +26,7 @@ export const EventDetailsView = ({ totalPrice, paid, formatCurrency, eventId, ev
         </div>
         <div className="space-y-2">
           <span className="text-muted-foreground text-sm">Remaining Balance</span>
-          <p className="font-semibold text-lg text-[hsl(var(--progress-remaining))]">{formatCurrency(totalPrice - paid)}</p>
+          <p className="font-semibold text-lg" style={{ color: "#BA1F1F" }}>{formatCurrency(totalPrice - paid)}</p>
         </div>
       </div>
       

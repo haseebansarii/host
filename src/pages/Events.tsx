@@ -7,10 +7,13 @@ import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Link, useLocation } from "react-router-dom";
+import EventCard from "@/components/EventCard";
+import { useEventData } from "@/hooks/useEventData";
 
 const Events = () => {
   const { user, isAdmin } = useAuth();
   const location = useLocation();
+  const { events: liveEvents, reactionCounts, userReactions, commentCounts, refreshData } = useEventData();
   
   // Determine back navigation based on where user came from
   const getBackPath = () => {
@@ -24,7 +27,41 @@ const Events = () => {
     return "/";
   };
   
-  const { data: events = [], isLoading } = useQuery({
+  // Mock events with community features
+  const mockEvents = [
+    {
+      id: "mock-1",
+      title: "Tasmania Paranormal Investigation",
+      description: "Join us for an intensive paranormal investigation in one of Tasmania's most haunted locations. Experience the supernatural with expert guides and state-of-the-art equipment.",
+      start_date: "2025-03-15",
+      end_date: "2025-03-18",
+      location: "Port Arthur, Tasmania",
+      price: 1200,
+      currency: "AUD",
+      max_registrations: 15,
+      status: "published",
+      event_type: "paranormal",
+      created_at: "2024-01-01",
+      custom_fields: null
+    },
+    {
+      id: "mock-2", 
+      title: "USA Haunted Road Trip Preview",
+      description: "Get a sneak peek of our upcoming USA Paranormal Road Trip. Experience some of America's most haunted locations through interactive presentations and virtual tours.",
+      start_date: "2025-04-22",
+      end_date: "2025-04-25",
+      location: "Online & Selected US Locations",
+      price: 850,
+      currency: "USD", 
+      max_registrations: 25,
+      status: "published",
+      event_type: "paranormal",
+      created_at: "2024-01-01",
+      custom_fields: null
+    }
+  ];
+  
+  const { data: dbEvents = [], isLoading } = useQuery({
     queryKey: ['published-events'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -37,6 +74,9 @@ const Events = () => {
       return data || [];
     }
   });
+  
+  // Combine mock events with database events
+  const allEvents = [...mockEvents, ...dbEvents];
 
   const formatAustralianDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -86,65 +126,18 @@ const Events = () => {
             </div>
           </div>
 
-          {events.length > 0 ? (
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {events.map((event) => (
-                <div key={event.id} className="bg-card border-border border rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-xl font-semibold text-foreground">{event.title}</h3>
-                      <span className="px-2 py-1 rounded-full text-xs bg-green-500/20 text-green-500">
-                        Live
-                      </span>
-                    </div>
-                    
-                    <div className="space-y-3 text-sm">
-                      {event.start_date && (
-                        <div className="flex items-center text-muted-foreground">
-                          <Calendar className="w-4 h-4 mr-2" />
-                          <span>
-                            {formatAustralianDate(event.start_date)}
-                            {event.end_date && ` - ${formatAustralianDate(event.end_date)}`}
-                          </span>
-                        </div>
-                      )}
-                      
-                      {event.location && (
-                        <div className="flex items-center text-muted-foreground">
-                          <MapPin className="w-4 h-4 mr-2" />
-                          <span>{event.location}</span>
-                        </div>
-                      )}
-                      
-                      {event.max_registrations && (
-                        <div className="flex items-center text-muted-foreground">
-                          <Users className="w-4 h-4 mr-2" />
-                          <span>Max {event.max_registrations} participants</span>
-                        </div>
-                      )}
-                      
-                      {event.price && (
-                        <div className="flex items-center text-muted-foreground">
-                          <span className="font-semibold text-foreground">
-                            {event.currency || 'AUD'} ${event.price}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                    
-                    {event.description && (
-                      <p className="mt-4 text-muted-foreground text-sm line-clamp-3">
-                        {event.description}
-                      </p>
-                    )}
-                    
-                    <div className="mt-6 flex items-center justify-between">
-                      <Button className="w-full">
-                        Book Now
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+          {allEvents.length > 0 ? (
+            <div className="space-y-8">
+              {allEvents.map((event) => (
+                <EventCard
+                  key={event.id}
+                  event={event}
+                  reactionCounts={reactionCounts}
+                  userReactions={userReactions}
+                  commentCounts={commentCounts}
+                  onReactionUpdate={refreshData}
+                  onCommentUpdate={refreshData}
+                />
               ))}
             </div>
           ) : (
