@@ -13,8 +13,7 @@ const USALocationsModal = ({
   return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="font-bold text-foreground text-base">USA Paranormal Road Trip
-Destinations</DialogTitle>
+          <DialogTitle className="font-bold text-foreground text-lg">USA Paranormal Road Trip</DialogTitle>
         </DialogHeader>
         
         <div className="space-y-3 py-4 max-h-96 overflow-y-auto">
