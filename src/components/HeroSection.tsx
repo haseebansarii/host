@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import MembershipModal from "@/components/MembershipModal";
 import ConstructionBanner from "@/components/ConstructionBanner";
+import AuthTabs from "@/components/AuthTabs";
 import { Users, Ghost, Construction } from "lucide-react";
 import { useState } from "react";
 const HeroSection = () => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   return <>
       {/* Construction Banner with new styling */}
       <section className="w-full px-6 py-6 mt-4" style={{
@@ -53,7 +55,25 @@ const HeroSection = () => {
         </div>
       </section>
 
-      <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
+      <MembershipModal 
+        isOpen={showMembershipModal} 
+        onClose={() => setShowMembershipModal(false)}
+        onShowAuth={() => setShowAuthModal(true)}
+      />
+      
+      {showAuthModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="relative">
+            <button 
+              onClick={() => setShowAuthModal(false)}
+              className="absolute -top-2 -right-2 bg-white rounded-full p-1 shadow-lg z-10"
+            >
+              ✕
+            </button>
+            <AuthTabs defaultTab="register" />
+          </div>
+        </div>
+      )}
     </>;
 };
 export default HeroSection;

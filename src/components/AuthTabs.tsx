@@ -55,7 +55,7 @@ const AuthTabs = ({
         </CardContent>
       </Card>
 
-      <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} />
+      <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} onShowAuth={() => {}} />
     </>;
 };
 export default AuthTabs;
