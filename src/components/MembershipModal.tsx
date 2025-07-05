@@ -17,7 +17,7 @@ const MembershipModal = ({
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-background border-border">
         <DialogHeader>
           <div className="flex items-center justify-center mb-4">
-            <Crown className="w-8 h-8 text-[#E7B008] mr-3" />
+            <Crown className="w-7 h-7 text-[#403514] mr-3" />
             <DialogTitle className="text-foreground text-xl">Become a VIP Member</DialogTitle>
           </div>
           <p className="text-muted-foreground text-center">
@@ -31,45 +31,45 @@ const MembershipModal = ({
             <div className="grid md:grid-cols-2 gap-3">
               <div className="flex items-center space-x-3">
                 <Check className="w-4 h-4 text-[#E7B008]" />
-                <span className="text-sm text-white">React to events</span>
+                <span className="text-sm text-[#E7B008]">React to events</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Check className="w-4 h-4 text-[#E7B008]" />
-                <span className="text-sm text-white">Comment on adventures</span>
+                <span className="text-sm text-[#E7B008]">Comment on adventures</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Check className="w-4 h-4 text-[#E7B008]" />
-                <span className="text-sm text-white">Early booking access</span>
+                <span className="text-sm text-[#E7B008]">Early booking access</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Check className="w-4 h-4 text-[#E7B008]" />
-                <span className="text-sm text-white">Exclusive member events</span>
+                <span className="text-sm text-[#E7B008]">Exclusive member events</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Check className="w-4 h-4 text-[#E7B008]" />
-                <span className="text-sm text-white">Access to member dashboard</span>
+                <span className="text-sm text-[#E7B008]">Access to member dashboard</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Check className="w-4 h-4 text-[#E7B008]" />
-                <span className="text-sm text-white">Special merchandise discounts</span>
+                <span className="text-sm text-[#E7B008]">Special merchandise discounts</span>
               </div>
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-purple-800 to-purple-900 border border-purple-400/30 rounded-lg p-6">
-            <h3 className="text-purple-200 font-bold text-lg mb-3">Next Room Member</h3>
-            <p className="text-purple-100 text-sm mb-4">
+          <div className="bg-gradient-to-r from-purple-950 to-purple-900 border border-purple-300/50 rounded-lg p-6">
+            <h3 className="text-purple-300 font-bold text-lg mb-3">Next Room Member</h3>
+            <p className="text-purple-300 text-sm mb-4">
               Upgrade to Next Room Member status by booking your first paranormal adventure and unlock even more exclusive benefits!
             </p>
             <div className="flex items-center space-x-3">
-              <Check className="w-4 h-4 text-purple-200" />
-              <span className="text-sm text-purple-100">Priority booking for limited events</span>
+              <Check className="w-4 h-4 text-purple-300" />
+              <span className="text-sm text-purple-300">Priority booking for limited events</span>
             </div>
           </div>
 
           <div className="text-center">
             <Link to="/login" onClick={onClose}>
-              <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] text-lg px-8 py-3">
+              <Button size="lg" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] text-base px-8 py-3">
                 <Crown className="w-5 h-5 mr-2" />
                 Join Paranormal Community
               </Button>

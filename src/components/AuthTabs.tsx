@@ -42,11 +42,11 @@ const AuthTabs = ({
               <div className="mt-6 text-center">
                 <Button 
                   onClick={() => setShowMembershipModal(true)} 
-                  className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] border border-[#E7B008]/30"
+                  className="w-full border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white border bg-background transition-colors"
                 >
                   Learn more about membership benefits 
                   <svg className="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
                   </svg>
                 </Button>
               </div>

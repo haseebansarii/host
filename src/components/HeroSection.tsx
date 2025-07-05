@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import MembershipModal from "@/components/MembershipModal";
 import ConstructionBanner from "@/components/ConstructionBanner";
-import { Users } from "lucide-react";
+import { Users, Ghost, Construction } from "lucide-react";
 import { useState } from "react";
 const HeroSection = () => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
@@ -11,10 +11,12 @@ const HeroSection = () => {
       backgroundColor: '#371E1E'
     }}>
         <div className="max-w-6xl mx-auto text-center">
-          <div className="flex items-center justify-center mb-2">
+          <div className="flex items-center justify-center mb-2 gap-4">
+            <Ghost className="w-6 h-6" style={{color: '#BA1F1F'}} />
             <h2 className="text-lg font-semibold" style={{
             color: '#BA1F1F'
           }}>Website Under Construction</h2>
+            <Construction className="w-6 h-6" style={{color: '#BA1F1F'}} />
           </div>
           <p style={{
           color: '#BA1F1F'
@@ -28,9 +30,7 @@ const HeroSection = () => {
         {/* Content */}
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           {/* Full-width banner-style heading and subtext */}
-          <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] mb-8" style={{
-          backgroundColor: '#403514'
-        }}>
+          <div className="mb-8">
             <div className="py-[12px] px-[90px] max-w-4xl mx-auto">
               <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 animate-fade-in-up text-white">
                 Paranormal Holiday
