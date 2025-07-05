@@ -106,7 +106,7 @@ const Navigation = () => {
                   {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={handleSignOut} className="hover:bg-red-50 hover:text-red-600 focus:bg-red-50 focus:text-red-600 data-[highlighted]:bg-red-50 data-[highlighted]:text-red-600">
+                <DropdownMenuItem onClick={handleSignOut} className="hover:bg-muted/50 hover:text-red-600 focus:bg-muted/50 focus:text-red-600 data-[highlighted]:bg-muted/50 data-[highlighted]:text-red-600">
                   <LogOut className="w-4 h-4 mr-2" />
                   Sign Out
                 </DropdownMenuItem>

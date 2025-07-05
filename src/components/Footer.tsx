@@ -43,7 +43,7 @@ haunted destinations.</p>
             <div className="space-y-2 text-sm text-muted-foreground">
               <p>Email: rob@athleticahq.com.au</p>
               <p>Phone: +61 400 015 030</p>
-              <div className="flex space-x-4 mt-3">
+              <div className="flex space-x-4 mt-6">
                 <a href="https://instagram.com/paranormalholiday" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-[#403514] transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>

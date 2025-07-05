@@ -30,6 +30,7 @@ import AdminStripeSettings from "./pages/AdminStripeSettings";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
+import EventDetails from "./pages/EventDetails";
 
 const queryClient = new QueryClient();
 
@@ -67,6 +68,7 @@ function App() {
                 <Route path="/customer/:id" element={<CustomerDetail />} />
                 <Route path="/customer-favorites" element={<CustomerFavorites />} />
                 <Route path="/customer-management" element={<CustomerManagement />} />
+                <Route path="/event-details/:id" element={<EventDetails />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </BrowserRouter>

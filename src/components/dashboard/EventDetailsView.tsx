@@ -2,14 +2,17 @@
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Eye } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface EventDetailsViewProps {
   totalPrice: number;
   paid: number;
   formatCurrency: (amount: number) => string;
+  eventId?: number;
+  eventTitle?: string;
 }
 
-export const EventDetailsView = ({ totalPrice, paid, formatCurrency }: EventDetailsViewProps) => {
+export const EventDetailsView = ({ totalPrice, paid, formatCurrency, eventId, eventTitle }: EventDetailsViewProps) => {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -27,12 +30,17 @@ export const EventDetailsView = ({ totalPrice, paid, formatCurrency }: EventDeta
         </div>
       </div>
       
-      <Progress value={(paid / totalPrice) * 100} className="w-full [&>div]:bg-green-500" />
+      <Progress 
+        value={(paid / totalPrice) * 100} 
+        className="w-full bg-[hsl(var(--progress-remaining))] [&>div]:bg-[hsl(var(--progress-paid))]" 
+      />
       
       <div className="flex justify-center pt-4">
-        <Button variant="outline" className="flex items-center space-x-2">
-          <Eye className="w-4 h-4" />
-          <span>View Event Details</span>
+        <Button variant="outline" className="flex items-center space-x-2" asChild>
+          <Link to={`/event-details/${eventId}`}>
+            <Eye className="w-4 h-4" />
+            <span>View Event Details</span>
+          </Link>
         </Button>
       </div>
     </div>

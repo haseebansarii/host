@@ -68,6 +68,8 @@ export const BookingCard = ({
             totalPrice={booking.totalPrice}
             paid={booking.paid}
             formatCurrency={formatCurrency}
+            eventId={booking.id}
+            eventTitle={booking.event}
           />
         ) : (
           <PaymentPlanView
