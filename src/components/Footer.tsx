@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Facebook, Youtube } from "lucide-react";
 const Footer = () => {
-  return <footer className="bg-matt-black dark:bg-matt-black light:bg-sidebar text-ivory py-12 px-6 border-t border-border">
+  return <footer className="bg-matt-black dark:bg-matt-black light:bg-sidebar text-ivory px-6 border-t border-border py-[20px]">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="space-y-4">
