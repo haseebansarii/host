@@ -30,7 +30,7 @@ const Events = () => {
   // Mock events with community features - updated Tasmania location
   const mockEvents = [
     {
-      id: "mock-1",
+      id: "550e8400-e29b-41d4-a716-446655440001",
       title: "Tasmania Paranormal Getaway",
       description: "Join us for an intensive paranormal investigation in one of Tasmania's most haunted locations. Experience the supernatural with expert guides and state-of-the-art equipment.",
       start_date: "2026-02-12",
@@ -45,7 +45,7 @@ const Events = () => {
       custom_fields: null
     },
     {
-      id: "mock-2", 
+      id: "550e8400-e29b-41d4-a716-446655440002", 
       title: "USA Paranormal Road Trip",
       description: "Get a sneak peek of our upcoming USA Paranormal Road Trip. Experience some of America's most haunted locations through interactive presentations and virtual tours.",
       start_date: "2026-11-06",

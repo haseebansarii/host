@@ -148,7 +148,11 @@ const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
           type="submit" 
           disabled={isSubmitting || (!content.trim() && !attachmentUrl)}
           size="sm"
-          className="bg-[#E7B008] hover:bg-[#E7B008]/90 text-[#403514]"
+          className={`transition-all duration-200 ${
+            content.trim() || attachmentUrl 
+              ? 'bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]' 
+              : 'bg-white hover:bg-gray-50 text-gray-500 border border-gray-200'
+          }`}
         >
           <Send className="w-4 h-4 mr-2" />
           {isSubmitting ? 'Posting...' : 'Post'}

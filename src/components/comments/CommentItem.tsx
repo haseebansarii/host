@@ -19,6 +19,8 @@ interface Comment {
   is_deleted?: boolean;
   is_pinned?: boolean;
   is_flagged?: boolean;
+  attachment_url?: string;
+  attachment_name?: string;
 }
 
 interface CommentItemProps {
@@ -255,6 +257,17 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
               className="text-foreground text-sm mb-2"
               dangerouslySetInnerHTML={{ __html: processContent(comment.content) }}
             />
+            
+            {/* Display attached image if present */}
+            {comment.attachment_url && (
+              <div className="mb-3">
+                <img 
+                  src={comment.attachment_url} 
+                  alt={comment.attachment_name || "Shared image"} 
+                  className="max-w-full h-auto rounded-lg border border-border max-h-96 object-cover"
+                />
+              </div>
+            )}
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Button

@@ -16,6 +16,8 @@ interface Comment {
   is_deleted?: boolean;
   is_pinned?: boolean;
   is_flagged?: boolean;
+  attachment_url?: string;
+  attachment_name?: string;
 }
 
 interface CommentReply {
@@ -65,12 +67,12 @@ const CommentsSection = ({ eventId, onCommentUpdate, reactionCount }: CommentsSe
   };
 
   const fetchComments = async () => {
-    const { data, error } = await supabase
-      .from('comments')
-      .select('id, content, created_at, updated_at, user_id, is_deleted, is_pinned, is_flagged')
-      .eq('event_id', eventId)
-      .order('is_pinned', { ascending: false })
-      .order('created_at', { ascending: true });
+  const { data, error } = await supabase
+    .from('comments')
+    .select('id, content, created_at, updated_at, user_id, is_deleted, is_pinned, is_flagged, attachment_url, attachment_name')
+    .eq('event_id', eventId)
+    .order('is_pinned', { ascending: false })
+    .order('created_at', { ascending: true });
 
     if (error) {
       console.error('Error fetching comments:', error);
