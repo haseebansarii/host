@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import CommentReactions from "@/components/CommentReactions";
 import DeleteConfirmDialog from "./DeleteConfirmDialog";
+import ReportButton from "./ReportButton";
 
 interface Comment {
   id: string;
@@ -25,8 +26,8 @@ interface Comment {
 
 interface CommentItemProps {
   comment: Comment;
-  onEdit: (commentId: string, content: string) => void;
-  onDelete: (commentId: string) => void;
+  onEdit: () => void;
+  onDelete: () => void;
   onReply: (commentId: string) => void;
   isReplying: boolean;
   isAdmin?: boolean;
@@ -75,7 +76,7 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
     } else {
       setIsEditing(false);
       setEditContent('');
-      onEdit(comment.id, editContent.trim());
+      onEdit();
       toast({
         title: "Comment updated!",
         description: "Your comment has been edited successfully.",
@@ -97,7 +98,7 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
         variant: "destructive",
       });
     } else {
-      onDelete(comment.id);
+      onDelete();
       toast({
         title: "Comment deleted!",
         description: "Your comment has been removed.",
@@ -280,6 +281,7 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
                   Reply
                 </Button>
                 <CommentReactions commentId={comment.id} />
+                <ReportButton commentId={comment.id} contentType="comment" />
               </div>
             </div>
           </>

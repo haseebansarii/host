@@ -5,7 +5,9 @@ import {
   CalendarCheck, 
   ShoppingCart, 
   Package, 
-  DollarSign
+  DollarSign,
+  BarChart3,
+  Flag
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -17,6 +19,27 @@ const ManagementTools = () => {
       icon: CalendarCheck,
       href: "/admin/bookings",
       color: "text-green-500"
+    },
+    {
+      title: "Payment Plans",
+      description: "Track guest payment plans and follow-ups",
+      icon: DollarSign,
+      href: "/admin/payment-plans",
+      color: "text-blue-500"
+    },
+    {
+      title: "Community Polls",
+      description: "Create and manage community polls",
+      icon: Package,
+      href: "/admin/polls",
+      color: "text-purple-500"
+    },
+    {
+      title: "Content Moderation",
+      description: "Review flagged content and user reports",
+      icon: ShoppingCart,
+      href: "/admin/moderation",
+      color: "text-red-500"
     },
     {
       title: "Store Management",
