@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Moon, ArrowRight } from "lucide-react";
@@ -42,12 +43,12 @@ const VietnamEventSection = () => {
           <div className="relative order-2 md:order-1">
             <img 
               src="/lovable-uploads/2ab46ed2-3be4-4c45-8383-9904d56f7405.png" 
-              alt="Vietnam Battlefield Tour - Historical Site" 
+              alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
               className="w-full h-[400px] object-cover rounded-lg shadow-lg"
             />
             <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
             <div className="absolute bottom-4 left-4 text-white pointer-events-none">
-              <p className="text-sm font-medium">Vietnam Historical Site</p>
+              <p className="text-sm font-medium">Cu Chi Tunnels</p>
               <p className="text-xs opacity-80">Powerful journey through history</p>
             </div>
           </div>

@@ -1,20 +1,34 @@
+
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, X } from "lucide-react";
+
 interface VietnamLearnMoreModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
 const VietnamLearnMoreModal = ({
   isOpen,
   onClose
 }: VietnamLearnMoreModalProps) => {
-  return <Dialog open={isOpen} onOpenChange={onClose}>
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto bg-card border-border">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-foreground mb-4 text-left">
-            Vietnam Battlefield Tour
-          </DialogTitle>
+          <div className="flex items-center justify-between">
+            <DialogTitle className="text-2xl font-bold text-foreground mb-4 text-left">
+              Vietnam Battlefield Tour
+            </DialogTitle>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={onClose}
+              className="p-1 h-auto hover:bg-muted/50"
+            >
+              <X className="w-5 h-5 text-muted-foreground hover:text-foreground" />
+            </Button>
+          </div>
         </DialogHeader>
         
         <div className="space-y-6">
@@ -82,6 +96,14 @@ const VietnamLearnMoreModal = ({
                   <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
                   Group meals and activities
                 </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Welcome Dinner
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Farewell Group Dinner - Vietnamese Barbecue Experience ⭐
+                </li>
               </ul>
             </div>
           </div>
@@ -99,6 +121,8 @@ const VietnamLearnMoreModal = ({
           </div>
         </div>
       </DialogContent>
-    </Dialog>;
+    </Dialog>
+  );
 };
+
 export default VietnamLearnMoreModal;

@@ -89,18 +89,18 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
   };
 
   const reactions = [
-    { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400', tooltip: 'Love this event' },
+    { type: 'heart', icon: Heart, color: 'text-red-500', hoverColor: 'group-hover:text-red-400', tooltip: 'Love this!' },
     { 
       type: 'ghost', 
       icon: Ghost, 
       color: 'text-purple-400', 
       hoverColor: 'group-hover:text-purple-300', 
-      tooltip: 'Haunted!',
+      tooltip: 'Haunted',
       customStyle: (selected: boolean) => selected ? 'text-purple-400 fill-purple-400' : 'text-purple-400'
     },
-    { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400', tooltip: 'Hot event' },
+    { type: 'flame', icon: Flame, color: 'text-orange-500', hoverColor: 'group-hover:text-orange-400', tooltip: 'Hot event!' },
     { type: 'eye', icon: Zap, color: 'text-yellow-400', hoverColor: 'group-hover:text-yellow-300', tooltip: 'Interested' },
-    { type: 'going', icon: Check, color: 'text-green-500', hoverColor: 'group-hover:text-green-400', tooltip: 'Going to this event' },
+    { type: 'going', icon: Check, color: 'text-green-500', hoverColor: 'group-hover:text-green-400', tooltip: 'Going, can\'t wait!' },
   ];
 
   return (

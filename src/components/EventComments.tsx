@@ -1,3 +1,4 @@
+
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
@@ -7,7 +8,6 @@ import CommentItem from "./comments/CommentItem";
 import CommentReplyItem from "./comments/CommentReplyItem";
 import CommentForm from "./comments/CommentForm";
 import ReplyForm from "./comments/ReplyForm";
-import TaglineDisplay from "./comments/TaglineDisplay";
 import ActivitySummary from "./comments/ActivitySummary";
 
 interface CommentCounts {
@@ -197,8 +197,6 @@ const EventComments = ({
             eventId={eventId}
             onCommentAdded={handleCommentAdded}
           />
-          
-          <TaglineDisplay eventLocation={eventLocation} />
         </div>
       ) : (
         <div className="space-y-4">

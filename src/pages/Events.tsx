@@ -27,7 +27,7 @@ const Events = () => {
     return "/";
   };
   
-  // Mock events with community features
+  // Mock events with community features - updated Tasmania location
   const mockEvents = [
     {
       id: "mock-1",
@@ -35,7 +35,7 @@ const Events = () => {
       description: "Join us for an intensive paranormal investigation in one of Tasmania's most haunted locations. Experience the supernatural with expert guides and state-of-the-art equipment.",
       start_date: "2026-02-12",
       end_date: "2026-02-16",
-      location: "Hobart, Richmond, New Norfolk, Port Arthur",
+      location: "Hobart, Richmond, Port Arthur",
       price: 1200,
       currency: "AUD",
       max_registrations: 15,

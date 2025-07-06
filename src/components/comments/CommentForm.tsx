@@ -1,11 +1,12 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Send } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Camera } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import PhotoUpload from "./PhotoUpload";
 
 interface CommentFormProps {
   eventId: string;
@@ -15,71 +16,128 @@ interface CommentFormProps {
 const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [newComment, setNewComment] = useState('');
+  const [content, setContent] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPhotoUpload, setShowPhotoUpload] = useState(false);
+  const [attachmentUrl, setAttachmentUrl] = useState<string | null>(null);
+  const [attachmentName, setAttachmentName] = useState<string | null>(null);
 
-  const handleSubmit = async () => {
-    if (!user || !newComment.trim()) return;
-
-    setIsSubmitting(true);
-    const { error } = await supabase
-      .from('comments')
-      .insert({
-        user_id: user.id,
-        event_id: eventId,
-        content: newComment.trim(),
-      });
-
-    if (error) {
-      console.error('Error adding comment:', error);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!content.trim() && !attachmentUrl) {
       toast({
-        title: "Error",
-        description: "Failed to post comment. Please try again.",
+        title: "Please add some content",
+        description: "Write a comment or upload a photo to share.",
         variant: "destructive",
       });
-    } else {
-      setNewComment('');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const { error } = await supabase
+        .from('comments')
+        .insert({
+          event_id: eventId,
+          user_id: user?.id,
+          content: content.trim() || "Photo shared",
+          attachment_url: attachmentUrl,
+          attachment_name: attachmentName,
+        });
+
+      if (error) throw error;
+
+      setContent("");
+      setAttachmentUrl(null);
+      setAttachmentName(null);
+      setShowPhotoUpload(false);
       onCommentAdded();
+
       toast({
         title: "Comment posted!",
-        description: "Your comment has been added successfully.",
+        description: "Your comment has been added to the discussion.",
       });
+    } catch (error) {
+      console.error('Error posting comment:', error);
+      toast({
+        title: "Error posting comment",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSubmit();
-    }
+  const handlePhotoUpload = (url: string, name: string) => {
+    setAttachmentUrl(url);
+    setAttachmentName(name);
+    setShowPhotoUpload(false);
   };
+
+  if (!user) return null;
 
   return (
-    <div className="w-full space-y-2">
-      <Input 
-        placeholder="Share your thoughts about this event... (use @username to mention someone)" 
-        value={newComment}
-        onChange={(e) => setNewComment(e.target.value)}
-        className="w-full"
-        onKeyPress={handleKeyPress}
+    <form onSubmit={handleSubmit} className="space-y-3">
+      <Textarea
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder="Share your thoughts about this event..."
+        className="min-h-[80px] resize-none"
       />
-      <div className="flex justify-end">
-        <Button 
-          size="sm" 
-          onClick={handleSubmit}
-          disabled={!newComment.trim() || isSubmitting}
-          className={`flex items-center space-x-1 ${
-            newComment.trim() 
-              ? 'bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90' 
-              : ''
-          }`}
+      
+      {showPhotoUpload && (
+        <PhotoUpload 
+          onPhotoUpload={handlePhotoUpload}
+          onCancel={() => setShowPhotoUpload(false)}
+        />
+      )}
+      
+      {attachmentUrl && (
+        <div className="relative">
+          <img 
+            src={attachmentUrl} 
+            alt="Uploaded photo" 
+            className="w-32 h-32 object-cover rounded-lg"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setAttachmentUrl(null);
+              setAttachmentName(null);
+            }}
+            className="absolute top-1 right-1 p-1 h-auto bg-black/50 hover:bg-black/70 text-white"
+          >
+            ×
+          </Button>
+        </div>
+      )}
+      
+      <div className="flex items-center justify-between">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => setShowPhotoUpload(!showPhotoUpload)}
+          className="text-muted-foreground hover:text-foreground"
         >
-          <Send className="w-4 h-4" />
-          <span>{isSubmitting ? 'Posting...' : 'Post'}</span>
+          <Camera className="w-4 h-4 mr-2" />
+          {showPhotoUpload ? 'Cancel Photo' : 'Add Photo'}
+        </Button>
+        
+        <Button 
+          type="submit" 
+          disabled={isSubmitting || (!content.trim() && !attachmentUrl)}
+          size="sm"
+        >
+          {isSubmitting ? 'Posting...' : 'Post Comment'}
         </Button>
       </div>
-    </div>
+    </form>
   );
 };
 
