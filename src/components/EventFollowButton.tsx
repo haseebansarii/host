@@ -25,15 +25,30 @@ const EventFollowButton = ({ eventId }: EventFollowButtonProps) => {
   const checkFollowStatus = async () => {
     if (!user) return;
 
-    const { data, error } = await supabase
-      .from('event_follows')
-      .select('id')
-      .eq('user_id', user.id)
-      .eq('event_id', eventId)
-      .single();
+    try {
+      console.log('Checking follow status for event:', eventId, 'by user:', user.id);
+      
+      // Check both event_follows and favorites tables
+      const [{ data: followData }, { data: favoriteData }] = await Promise.all([
+        supabase
+          .from('event_follows')
+          .select('id')
+          .eq('user_id', user.id)
+          .eq('event_id', eventId)
+          .single(),
+        supabase
+          .from('favorites')
+          .select('id')
+          .eq('user_id', user.id)
+          .eq('event_id', eventId)
+          .single()
+      ]);
 
-    if (!error && data) {
-      setIsFollowing(true);
+      const isCurrentlyFollowing = !!(followData || favoriteData);
+      console.log('Follow status:', isCurrentlyFollowing);
+      setIsFollowing(isCurrentlyFollowing);
+    } catch (error) {
+      console.error('Error checking follow status:', error);
     }
   };
 
@@ -49,54 +64,64 @@ const EventFollowButton = ({ eventId }: EventFollowButtonProps) => {
 
     setIsLoading(true);
 
-    if (isFollowing) {
-      // Unfollow
-      const { error } = await supabase
-        .from('event_follows')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('event_id', eventId);
+    try {
+      if (isFollowing) {
+        console.log('Unfollowing event:', eventId, 'by user:', user.id);
+        
+        // Remove from both tables
+        await Promise.all([
+          supabase
+            .from('event_follows')
+            .delete()
+            .eq('user_id', user.id)
+            .eq('event_id', eventId),
+          supabase
+            .from('favorites')
+            .delete()
+            .eq('user_id', user.id)
+            .eq('event_id', eventId)
+        ]);
 
-      if (error) {
-        console.error('Error unfollowing event:', error);
-        toast({
-          title: "Error",
-          description: "Failed to unfollow event. Please try again.",
-          variant: "destructive",
-        });
-      } else {
         setIsFollowing(false);
         toast({
           title: "Event unfollowed",
           description: "You will no longer receive notifications for this event.",
         });
-      }
-    } else {
-      // Follow
-      const { error } = await supabase
-        .from('event_follows')
-        .insert({
-          user_id: user.id,
-          event_id: eventId,
-        });
-
-      if (error) {
-        console.error('Error following event:', error);
-        toast({
-          title: "Error",
-          description: "Failed to follow event. Please try again.",
-          variant: "destructive",
-        });
       } else {
+        console.log('Following event:', eventId, 'by user:', user.id);
+        
+        // Add to both tables
+        await Promise.all([
+          supabase
+            .from('event_follows')
+            .insert({
+              user_id: user.id,
+              event_id: eventId,
+            }),
+          supabase
+            .from('favorites')
+            .insert({
+              user_id: user.id,
+              event_id: eventId,
+            })
+        ]);
+
         setIsFollowing(true);
         toast({
           title: "Event followed!",
-          description: "You'll receive notifications about this event.",
+          description: "You'll receive notifications and this event has been added to your favorites.",
         });
       }
+    } catch (error) {
+      console.error('Error toggling follow status:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update follow status. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   };
 
   if (!user) return null;

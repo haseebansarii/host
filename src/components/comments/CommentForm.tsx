@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Camera } from "lucide-react";
+import { Camera, Send } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -34,21 +34,36 @@ const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
       return;
     }
 
+    if (!user) {
+      toast({
+        title: "Please log in",
+        description: "You need to be logged in to post comments.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
+      console.log('Posting comment for event:', eventId, 'by user:', user.id);
+      
       const { error } = await supabase
         .from('comments')
         .insert({
           event_id: eventId,
-          user_id: user?.id,
+          user_id: user.id,
           content: content.trim() || "Photo shared",
           attachment_url: attachmentUrl,
           attachment_name: attachmentName,
         });
 
-      if (error) throw error;
+      if (error) {
+        console.error('Error posting comment:', error);
+        throw error;
+      }
 
+      console.log('Comment posted successfully');
       setContent("");
       setAttachmentUrl(null);
       setAttachmentName(null);
@@ -133,8 +148,10 @@ const CommentForm = ({ eventId, onCommentAdded }: CommentFormProps) => {
           type="submit" 
           disabled={isSubmitting || (!content.trim() && !attachmentUrl)}
           size="sm"
+          className="bg-[#E7B008] hover:bg-[#E7B008]/90 text-[#403514]"
         >
-          {isSubmitting ? 'Posting...' : 'Post Comment'}
+          <Send className="w-4 h-4 mr-2" />
+          {isSubmitting ? 'Posting...' : 'Post'}
         </Button>
       </div>
     </form>

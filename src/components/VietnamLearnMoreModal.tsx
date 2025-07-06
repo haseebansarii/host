@@ -102,7 +102,7 @@ const VietnamLearnMoreModal = ({
                 </li>
                 <li className="flex items-center gap-2">
                   <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                  Farewell Group Dinner - Vietnamese Barbecue Experience ⭐
+                  Farewell Celebration Group Dinner
                 </li>
               </ul>
             </div>

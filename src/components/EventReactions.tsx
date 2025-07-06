@@ -48,36 +48,50 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
 
     const isCurrentlySelected = userReactions[eventId]?.[reactionType as keyof typeof userReactions[typeof eventId]];
 
-    if (isCurrentlySelected) {
-      // Remove reaction
-      const { error } = await supabase
-        .from('reactions')
-        .delete()
-        .eq('user_id', user.id)
-        .eq('event_id', eventId)
-        .eq('reaction_type', reactionType);
+    try {
+      if (isCurrentlySelected) {
+        console.log('Removing reaction:', reactionType, 'for event:', eventId, 'by user:', user.id);
+        
+        // Remove reaction
+        const { error } = await supabase
+          .from('reactions')
+          .delete()
+          .eq('user_id', user.id)
+          .eq('event_id', eventId)
+          .eq('reaction_type', reactionType);
 
-      if (error) {
-        console.error('Error removing reaction:', error);
-        return;
-      }
-    } else {
-      // Add reaction
-      const { error } = await supabase
-        .from('reactions')
-        .insert({
-          user_id: user.id,
-          event_id: eventId,
-          reaction_type: reactionType,
-        });
+        if (error) {
+          console.error('Error removing reaction:', error);
+          throw error;
+        }
+      } else {
+        console.log('Adding reaction:', reactionType, 'for event:', eventId, 'by user:', user.id);
+        
+        // Add reaction
+        const { error } = await supabase
+          .from('reactions')
+          .insert({
+            user_id: user.id,
+            event_id: eventId,
+            reaction_type: reactionType,
+          });
 
-      if (error) {
-        console.error('Error adding reaction:', error);
-        return;
+        if (error) {
+          console.error('Error adding reaction:', error);
+          throw error;
+        }
       }
+
+      console.log('Reaction updated successfully');
+      onReactionUpdate();
+    } catch (error) {
+      console.error('Error handling reaction:', error);
+      toast({
+        title: "Error updating reaction",
+        description: "Please try again.",
+        variant: "destructive",
+      });
     }
-
-    onReactionUpdate();
   };
 
   const getReactionCount = (reactionType: string) => {
