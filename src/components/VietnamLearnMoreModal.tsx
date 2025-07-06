@@ -1,25 +1,25 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, X } from "lucide-react";
-
 interface VietnamLearnMoreModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const VietnamLearnMoreModal = ({ isOpen, onClose }: VietnamLearnMoreModalProps) => {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+const VietnamLearnMoreModal = ({
+  isOpen,
+  onClose
+}: VietnamLearnMoreModalProps) => {
+  return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto bg-card border-border">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-foreground text-center mb-4">
+          <DialogTitle className="text-2xl font-bold text-foreground mb-4 text-left">
             Vietnam Battlefield Tour
           </DialogTitle>
         </DialogHeader>
         
         <div className="space-y-6">
           <div className="text-center">
-            <p className="text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground text-left">
               Explore the battlefields of Vietnam on a reflective and powerful journey through history.
             </p>
           </div>
@@ -87,20 +87,18 @@ const VietnamLearnMoreModal = ({ isOpen, onClose }: VietnamLearnMoreModalProps) 
           </div>
 
           <div className="bg-muted/50 rounded-lg p-6 text-center">
-            <h3 className="text-xl font-semibold text-foreground mb-2">Planning Phase</h3>
-            <p className="text-muted-foreground mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-2 text-left">Planning Phase</h3>
+            <p className="text-muted-foreground mb-4 text-left">
               We're currently developing the detailed itinerary for this powerful historical journey.
               More information will be available in Winter 2025.
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground text-left">
               This tour will be a respectful exploration of Vietnam's history, focusing on understanding 
               and remembrance of significant events and locations.
             </p>
           </div>
         </div>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default VietnamLearnMoreModal;
