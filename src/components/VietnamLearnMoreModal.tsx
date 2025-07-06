@@ -1,33 +1,22 @@
-
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, X } from "lucide-react";
-
 interface VietnamLearnMoreModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
 const VietnamLearnMoreModal = ({
   isOpen,
   onClose
 }: VietnamLearnMoreModalProps) => {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+  return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-4xl max-h-[90vh] overflow-y-auto bg-card border-border">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <DialogTitle className="text-2xl font-bold text-foreground mb-4 text-left">
               Vietnam Battlefield Tour
             </DialogTitle>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onClose}
-              className="p-1 h-auto hover:bg-muted/50"
-            >
-              <X className="w-5 h-5 text-muted-foreground hover:text-foreground" />
-            </Button>
+            
           </div>
         </DialogHeader>
         
@@ -121,8 +110,6 @@ const VietnamLearnMoreModal = ({
           </div>
         </div>
       </DialogContent>
-    </Dialog>
-  );
+    </Dialog>;
 };
-
 export default VietnamLearnMoreModal;
