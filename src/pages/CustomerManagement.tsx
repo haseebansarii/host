@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { formatAustralianDate } from "@/utils/dateFormat";
 import CustomerEditDialog from "@/components/admin/CustomerEditDialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const CustomerManagement = () => {
   const { user, loading, isAdmin } = useAuth();
@@ -85,6 +86,16 @@ const CustomerManagement = () => {
       bookingStatus: "Paid in full",
       joinDate: "2025-04-12T00:00:00Z",
       lastActivity: "2025-12-22T00:00:00Z"
+    },
+    { 
+      id: 6, 
+      fullName: "Lisa Chen", 
+      email: "lisa@example.com", 
+      phone: "+61 400-015-987",
+      eventName: "Ghost Hunter Hoodie - XL",
+      bookingStatus: "Paid in full",
+      joinDate: "2025-03-15T00:00:00Z",
+      lastActivity: "2025-12-10T00:00:00Z"
     }
   ];
 
@@ -98,6 +109,9 @@ const CustomerManagement = () => {
     setEditingCustomer(customer);
     setShowEditDialog(true);
   };
+
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [customerToDelete, setCustomerToDelete] = useState(null);
 
   const handleEmailCustomer = (customer) => {
     const subject = "Message from Paranormal Tours Admin";
@@ -120,13 +134,27 @@ const CustomerManagement = () => {
     }
   };
 
-  const handleDeleteCustomer = (customerId) => {
-    // In real app, this would delete from database
-    toast({
-      title: "Customer Removed",
-      description: "Customer has been successfully removed from the system.",
-      variant: "destructive"
-    });
+  const handleViewDetails = (customerId) => {
+    // Navigate to customer detail page
+    window.location.href = `/admin/customer/${customerId}`;
+  };
+
+  const handleDeleteCustomer = (customer) => {
+    setCustomerToDelete(customer);
+    setShowDeleteDialog(true);
+  };
+
+  const confirmDelete = () => {
+    if (customerToDelete) {
+      // In real app, this would delete from database
+      toast({
+        title: "Customer Removed",
+        description: `${customerToDelete.fullName} has been successfully removed from the system.`,
+        variant: "destructive"
+      });
+      setShowDeleteDialog(false);
+      setCustomerToDelete(null);
+    }
   };
 
   const getStatusBadge = (status) => {
@@ -217,7 +245,7 @@ const CustomerManagement = () => {
                       <TableCell>{getStatusBadge(customer.bookingStatus)}</TableCell>
                       <TableCell>
                         <div className="flex items-center justify-center space-x-2">
-                          <Button 
+                            <Button 
                             size="sm" 
                             variant="outline"
                             onClick={() => handleEmailCustomer(customer)}
@@ -233,15 +261,18 @@ const CustomerManagement = () => {
                           >
                             <Edit className="w-4 h-4" />
                           </Button>
-                          <Link to={`/admin/customer/${customer.id}`}>
-                            <Button size="sm" variant="outline" title="View Details">
-                              <Eye className="w-4 h-4" />
-                            </Button>
-                          </Link>
                           <Button 
                             size="sm" 
                             variant="outline"
-                            onClick={() => handleDeleteCustomer(customer.id)}
+                            onClick={() => handleViewDetails(customer.id)}
+                            title="View Details"
+                          >
+                            <Eye className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => handleDeleteCustomer(customer)}
                             className="text-red-500 hover:text-red-700 hover:bg-red-50"
                             title="Remove Customer"
                           >
@@ -255,6 +286,26 @@ const CustomerManagement = () => {
               </Table>
             </CardContent>
           </Card>
+
+          <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+            <AlertDialogContent className="bg-[#371E1E] border-[#371E1E]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-[#BA1F1F]">Delete Customer</AlertDialogTitle>
+                <AlertDialogDescription className="text-[#BA1F1F]">
+                  Are you sure you want to delete {customerToDelete?.fullName}? This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="text-[#BA1F1F] border-[#BA1F1F]">Cancel</AlertDialogCancel>
+                <AlertDialogAction 
+                  onClick={confirmDelete}
+                  className="bg-[#BA1F1F] text-white hover:bg-red-700"
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
       

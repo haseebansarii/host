@@ -136,7 +136,7 @@ const AdminBookings = () => {
                     <p className="text-muted-foreground text-sm">Payments Owing</p>
                     <p className="text-2xl font-bold text-foreground">$12,000</p>
                   </div>
-                  <MapPin className="w-8 h-8 text-red-500" />
+                  <DollarSign className="w-8 h-8 text-red-500" />
                 </div>
               </CardContent>
             </Card>
@@ -181,15 +181,15 @@ const AdminBookings = () => {
                           {booking.status === 'Confirmed' && <span className="mr-1">✓</span>}
                           {booking.status}
                         </span>
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          booking.paymentStatus === 'Paid' 
-                            ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
-                            : booking.paymentStatus === 'Partial'
-                            ? 'bg-[#403514] text-[#E7B008] border border-[#403514]/30'
-                            : 'bg-red-500/20 text-red-500 border border-red-500/30'
-                        }`}>
-                          {booking.paymentStatus === 'Partial' ? 'Payment Plan' : booking.paymentStatus}
-                        </span>
+                        {booking.paymentStatus === 'Paid' ? (
+                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-500 border border-green-500/30">
+                            Paid in Full
+                          </span>
+                        ) : (
+                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-[#403514] text-[#E7B008] border border-[#403514]/30">
+                            ${booking.paymentStatus === 'Partial' ? '800 paid, $1600 remaining' : `${booking.amount} owing`}
+                          </span>
+                        )}
                       </div>
                     </div>
                     

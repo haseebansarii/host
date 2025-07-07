@@ -7,12 +7,17 @@ import { Textarea } from "@/components/ui/textarea";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ArrowLeft, Plus, Edit, Trash2, Copy, Upload } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
 const AdminMerchandise = () => {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState(null);
+  const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -81,7 +86,25 @@ const AdminMerchandise = () => {
       tags: item.tags,
       status: "Draft"
     });
+    setEditingItem(null);
     setShowCreateForm(true);
+  };
+
+  const handleDelete = (item) => {
+    setItemToDelete(item);
+    setShowDeleteDialog(true);
+  };
+
+  const confirmDelete = () => {
+    if (itemToDelete) {
+      toast({
+        title: "Item Deleted",
+        description: `${itemToDelete.name} has been removed from merchandise.`,
+        variant: "destructive"
+      });
+      setShowDeleteDialog(false);
+      setItemToDelete(null);
+    }
   };
 
   return (
@@ -197,8 +220,14 @@ const AdminMerchandise = () => {
                 </div>
 
                 <div className="flex space-x-4">
-                  <Button onClick={handleSave}>Save</Button>
-                  <Button onClick={handleSave} variant="outline">Save & Publish to Store</Button>
+                  <Button onClick={handleSave} className="bg-white text-black hover:bg-gray-100">
+                    <Edit className="w-4 h-4 mr-2" />
+                    Save
+                  </Button>
+                  <Button onClick={handleSave} className="bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90">
+                    <Upload className="w-4 h-4 mr-2" />
+                    Save & Publish to Store
+                  </Button>
                   <Button 
                     variant="outline" 
                     onClick={() => {
@@ -249,7 +278,12 @@ const AdminMerchandise = () => {
                             <Button size="sm" variant="outline" onClick={() => handleDuplicate(item)}>
                               <Copy className="w-4 h-4" />
                             </Button>
-                            <Button size="sm" variant="outline">
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              onClick={() => handleDelete(item)}
+                              className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                            >
                               <Trash2 className="w-4 h-4" />
                             </Button>
                           </div>
@@ -276,6 +310,26 @@ const AdminMerchandise = () => {
               ))}
             </div>
           </div>
+
+          <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+            <AlertDialogContent className="bg-[#371E1E] border-[#371E1E]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-[#BA1F1F]">Delete Merchandise Item</AlertDialogTitle>
+                <AlertDialogDescription className="text-[#BA1F1F]">
+                  Are you sure you want to delete "{itemToDelete?.name}"? This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="text-[#BA1F1F] border-[#BA1F1F]">Cancel</AlertDialogCancel>
+                <AlertDialogAction 
+                  onClick={confirmDelete}
+                  className="bg-[#BA1F1F] text-white hover:bg-red-700"
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
       

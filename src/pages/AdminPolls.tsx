@@ -115,7 +115,10 @@ const AdminPolls = () => {
               </div>
             </div>
             
-            <Button onClick={() => setShowCreateForm(true)}>
+            <Button 
+              onClick={() => setShowCreateForm(true)}
+              className="bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90"
+            >
               <Plus className="w-4 h-4 mr-2" />
               Create Poll
             </Button>
@@ -176,7 +179,11 @@ const AdminPolls = () => {
                   <Button variant="outline" onClick={() => setShowCreateForm(false)}>
                     Cancel
                   </Button>
-                  <Button onClick={createPoll}>
+                  <Button 
+                    onClick={createPoll}
+                    className="bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
                     Create Poll
                   </Button>
                 </div>
@@ -193,7 +200,10 @@ const AdminPolls = () => {
                   <p className="text-muted-foreground mb-4">
                     Create your first community poll to engage with your audience.
                   </p>
-                  <Button onClick={() => setShowCreateForm(true)}>
+                  <Button 
+                    onClick={() => setShowCreateForm(true)}
+                    className="bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90"
+                  >
                     <Plus className="w-4 h-4 mr-2" />
                     Create First Poll
                   </Button>

@@ -6,12 +6,17 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Store, ArrowLeft, Plus, Edit, Trash2, Upload, DollarSign, Tag } from "lucide-react";
+import { Store, ArrowLeft, Plus, Edit, Trash2, Upload, DollarSign, Tag, Copy } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
 const AdminStoreManagement = () => {
-  const [activeTab, setActiveTab] = useState("products");
+  const [activeTab, setActiveTab] = useState("events");
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [itemToDelete, setItemToDelete] = useState(null);
+  const { toast } = useToast();
 
   const mockProducts = [
     {
@@ -48,6 +53,31 @@ const AdminStoreManagement = () => {
     }
   ];
 
+  const handleEdit = (item) => {
+    console.log("Editing:", item);
+  };
+
+  const handleDuplicate = (item) => {
+    console.log("Duplicating:", item);
+  };
+
+  const handleDelete = (item) => {
+    setItemToDelete(item);
+    setShowDeleteDialog(true);
+  };
+
+  const confirmDelete = () => {
+    if (itemToDelete) {
+      toast({
+        title: "Item Deleted",
+        description: `${itemToDelete.name} has been removed.`,
+        variant: "destructive"
+      });
+      setShowDeleteDialog(false);
+      setItemToDelete(null);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
@@ -70,12 +100,6 @@ const AdminStoreManagement = () => {
           </div>
 
           <div className="flex space-x-4 mb-8">
-            <Button 
-              variant={activeTab === "products" ? "default" : "outline"}
-              onClick={() => setActiveTab("products")}
-            >
-              Products & Merchandise
-            </Button>
             <Button 
               variant={activeTab === "events" ? "default" : "outline"}
               onClick={() => setActiveTab("events")}
@@ -179,10 +203,18 @@ const AdminStoreManagement = () => {
                           }`}>
                             {event.status}
                           </span>
-                          <Button size="sm" variant="outline">
+                          <Button size="sm" variant="outline" onClick={() => handleEdit(event)}>
                             <Edit className="w-4 h-4" />
                           </Button>
-                          <Button size="sm" variant="outline">
+                          <Button size="sm" variant="outline" onClick={() => handleDuplicate(event)}>
+                            <Copy className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline"
+                            onClick={() => handleDelete(event)}
+                            className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                          >
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </div>
@@ -223,6 +255,26 @@ const AdminStoreManagement = () => {
               </div>
             </div>
           )}
+
+          <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+            <AlertDialogContent className="bg-[#371E1E] border-[#371E1E]">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-[#BA1F1F]">Delete Item</AlertDialogTitle>
+                <AlertDialogDescription className="text-[#BA1F1F]">
+                  Are you sure you want to delete "{itemToDelete?.name}"? This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel className="text-[#BA1F1F] border-[#BA1F1F]">Cancel</AlertDialogCancel>
+                <AlertDialogAction 
+                  onClick={confirmDelete}
+                  className="bg-[#BA1F1F] text-white hover:bg-red-700"
+                >
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
       

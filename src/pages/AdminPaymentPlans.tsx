@@ -189,13 +189,15 @@ const AdminPaymentPlans = () => {
                       
                       {/* Progress Bar */}
                       <div className="mt-4 space-y-2">
-                        <Progress 
-                          value={(plan.amountPaid / (plan.amountPaid + plan.amountRemaining)) * 100} 
-                          className="w-full h-2"
-                        />
+                        <div className="w-full bg-red-500/20 rounded-full h-3">
+                          <div 
+                            className="bg-green-500 h-3 rounded-full transition-all duration-300" 
+                            style={{ width: `${(plan.amountPaid / (plan.amountPaid + plan.amountRemaining)) * 100}%` }}
+                          ></div>
+                        </div>
                         <div className="flex justify-between text-xs text-muted-foreground">
-                          <span>Paid: {formatCurrency(plan.amountPaid)}</span>
-                          <span>Remaining: {formatCurrency(plan.amountRemaining)}</span>
+                          <span className="text-green-500">Paid: {formatCurrency(plan.amountPaid)}</span>
+                          <span className="text-red-500">Remaining: {formatCurrency(plan.amountRemaining)}</span>
                         </div>
                       </div>
                     </CardContent>
