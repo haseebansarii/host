@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin } from "lucide-react";
+import { MapPin, CalendarCheck } from "lucide-react";
 import { EventDetailsView } from "./EventDetailsView";
 import { DashboardActions } from "./DashboardActions";
 
@@ -30,14 +30,22 @@ export const BookingCard = ({
   booking, 
   formatCurrency 
 }: BookingCardProps) => {
+  // Format date from "12th February 2026" to "12 February, 2026"
+  const formatDisplayDate = (dateStr: string) => {
+    return dateStr.replace(/(\d+)(st|nd|rd|th)\s/, '$1 ').replace(' 2026', ', 2026');
+  };
+
   return (
     <Card className="bg-card border-border animate-slide-in">
       <CardHeader>
         <div className="flex items-center justify-between mb-4">
-          <CardTitle className="text-xl text-foreground">{booking.event}</CardTitle>
+          <div className="flex items-center space-x-2">
+            <MapPin className="w-4 h-4 text-muted-foreground" />
+            <CardTitle className="text-xl text-foreground">{booking.event}</CardTitle>
+          </div>
           <div className="flex items-center text-sm text-muted-foreground">
-            <MapPin className="w-4 h-4 mr-1" />
-            {booking.date}
+            <CalendarCheck className="w-4 h-4 mr-1" />
+            {formatDisplayDate(booking.date)}
           </div>
         </div>
         

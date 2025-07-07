@@ -176,12 +176,12 @@ const ExtraPayment = () => {
                       <div className="flex justify-between items-center p-3 bg-background rounded border">
                         <div>
                           <span className="text-sm text-muted-foreground">Account Name:</span>
-                          <p className="font-medium">Paranormal Holiday Pty Ltd</p>
+                          <p className="font-medium">Robbie Coad</p>
                         </div>
                         <Button 
                           size="sm" 
                           variant="ghost"
-                          onClick={() => handleCopyBankDetails("Paranormal Holiday Pty Ltd")}
+                          onClick={() => handleCopyBankDetails("Robbie Coad")}
                         >
                           <Copy className="w-4 h-4" />
                         </Button>
@@ -190,12 +190,12 @@ const ExtraPayment = () => {
                       <div className="flex justify-between items-center p-3 bg-background rounded border">
                         <div>
                           <span className="text-sm text-muted-foreground">BSB:</span>
-                          <p className="font-medium">123-456</p>
+                          <p className="font-medium">085-005</p>
                         </div>
                         <Button 
                           size="sm" 
                           variant="ghost"
-                          onClick={() => handleCopyBankDetails("123-456")}
+                          onClick={() => handleCopyBankDetails("085-005")}
                         >
                           <Copy className="w-4 h-4" />
                         </Button>
@@ -204,12 +204,12 @@ const ExtraPayment = () => {
                       <div className="flex justify-between items-center p-3 bg-background rounded border">
                         <div>
                           <span className="text-sm text-muted-foreground">Account Number:</span>
-                          <p className="font-medium">12345678</p>
+                          <p className="font-medium">580-137-678</p>
                         </div>
                         <Button 
                           size="sm" 
                           variant="ghost"
-                          onClick={() => handleCopyBankDetails("12345678")}
+                          onClick={() => handleCopyBankDetails("580-137-678")}
                         >
                           <Copy className="w-4 h-4" />
                         </Button>
@@ -243,7 +243,7 @@ const ExtraPayment = () => {
                   </div>
                 )}
 
-                <Button type="submit" className="w-full" size="lg">
+                <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]" size="lg">
                   <CreditCard className="w-4 h-4 mr-2" />
                   Process Payment
                 </Button>

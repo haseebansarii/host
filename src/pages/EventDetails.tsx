@@ -84,27 +84,29 @@ const EventDetails = () => {
                   <p className="text-muted-foreground leading-relaxed">{eventDetails.summary}</p>
                 </div>
                 
-                <div className="border-t border-border pt-6">
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    {/* Only show Join Waitlist if user hasn't already joined */}
-                    {!profile?.member_status && (
-                      <Button 
-                        className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
-                        size="lg"
-                      >
-                        Join Waitlist
-                      </Button>
-                    )}
-                    <Link to="/dashboard">
-                      <Button 
-                        variant="outline" 
-                        size="lg"
-                      >
-                        Manage Booking
-                      </Button>
-                    </Link>
+                  <div className="border-t border-border pt-6">
+                    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                      {/* Only show Join Waitlist if user hasn't already joined */}
+                      {!profile?.member_status && (
+                        <Button 
+                          className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                          size="lg"
+                        >
+                          Join Waitlist
+                        </Button>
+                      )}
+                      <Link to="/manage-booking">
+                        <Button 
+                          variant="outline" 
+                          size="lg"
+                          className="flex items-center space-x-2"
+                        >
+                          <Calendar className="w-4 h-4" />
+                          <span>Manage Booking</span>
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
-                </div>
               </CardContent>
             </Card>
           </div>

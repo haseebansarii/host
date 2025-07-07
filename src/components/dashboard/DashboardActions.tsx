@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, CreditCard, Settings, Mail, Store, Eye, FileText } from "lucide-react";
+import { Calendar, CreditCard, FileText, Bell } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface DashboardActionsProps {
@@ -11,39 +11,25 @@ interface DashboardActionsProps {
 export const DashboardActions = ({ eventId, eventTitle }: DashboardActionsProps) => {
   const actions = [
     {
-      title: "View Event Details",
-      description: "See complete event information",
-      icon: Eye,
-      href: `/event-details/${eventId}`,
-      color: "text-blue-500"
-    },
-    {
       title: "Manage Booking",
       description: "View and manage your booking",
       icon: Calendar,
-      href: "/customer-management",
+      href: "/manage-booking",
       color: "text-green-500"
     },
     {
       title: "Manage Payment Plan",
       description: "View payment schedule & make payments",
       icon: FileText,
-      href: "/admin-manage-plan",
+      href: "/manage-payment-plan",
       color: "text-purple-500"
     },
     {
-      title: "Make Extra Payment",
-      description: "Pay additional amounts",
-      icon: CreditCard,
-      href: "/extra-payment",
-      color: "text-yellow-500"
-    },
-    {
-      title: "Visit Store",
-      description: "Browse paranormal merchandise",
-      icon: Store,
-      href: "/store",
-      color: "text-indigo-500"
+      title: "Event Updates",
+      description: "View event announcements & changes",
+      icon: Bell,
+      href: "/event-updates",
+      color: "text-blue-500"
     }
   ];
 

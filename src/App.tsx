@@ -30,11 +30,15 @@ import AdminStripeSettings from "./pages/AdminStripeSettings";
 import CustomerDetail from "./pages/CustomerDetail";
 import CustomerFavorites from "./pages/CustomerFavorites";
 import CustomerManagement from "./pages/CustomerManagement";
+import ManageBooking from "./pages/ManageBooking";
+import ManagePaymentPlan from "./pages/ManagePaymentPlan";
+import EventUpdates from "./pages/EventUpdates";
 import EventDetails from "./pages/EventDetails";
 import ExtraPayment from "./pages/ExtraPayment";
 import AdminManagePlan from "./pages/AdminManagePlan";
 import AdminPolls from "./pages/AdminPolls";
 import AdminContentModeration from "./pages/AdminContentModeration";
+import AdminEventUpdates from "./pages/AdminEventUpdates";
 import Support from "./pages/Support";
 import Settings from "./pages/Settings";
 
@@ -74,10 +78,14 @@ function App() {
                 <Route path="/admin/event-management" element={<AdminEventManagement />} />
                 <Route path="/admin/waitlist" element={<AdminWaitlist />} />
                 <Route path="/admin/active-events" element={<AdminActiveEvents />} />
+                <Route path="/admin/event-updates" element={<AdminEventUpdates />} />
                 <Route path="/admin/stripe-settings" element={<AdminStripeSettings />} />
                 <Route path="/customer/:id" element={<CustomerDetail />} />
                 <Route path="/customer-favorites" element={<CustomerFavorites />} />
                 <Route path="/customer-management" element={<CustomerManagement />} />
+                <Route path="/manage-booking" element={<ManageBooking />} />
+                <Route path="/manage-payment-plan" element={<ManagePaymentPlan />} />
+                <Route path="/event-updates" element={<EventUpdates />} />
                 <Route path="/event-details/:id" element={<EventDetails />} />
                 <Route path="/extra-payment" element={<ExtraPayment />} />
                 <Route path="/settings" element={<Settings />} />
