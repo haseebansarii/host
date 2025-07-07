@@ -3,9 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Trash2 } from "lucide-react";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Trash2, Upload, Store } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -19,6 +22,9 @@ const CustomerManagement = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [editingCustomer, setEditingCustomer] = useState(null);
   const [showEditDialog, setShowEditDialog] = useState(false);
+  const [selectedCustomers, setSelectedCustomers] = useState(new Set());
+  const [showEmailDialog, setShowEmailDialog] = useState(false);
+  const [emailContent, setEmailContent] = useState({ subject: "", message: "", attachments: [] });
   const { toast } = useToast();
   
   // Redirect non-admin users
@@ -184,7 +190,7 @@ const CustomerManagement = () => {
       case "Payment Plan":
         return <Badge className="bg-blue-500/20 text-blue-500 hover:bg-blue-500/20">{status}</Badge>;
       case "Cancelled":
-        return <Badge variant="destructive">{status}</Badge>;
+        return <Badge className="bg-[#371E1E] text-[#BA1F1F] hover:bg-[#371E1E]">{status}</Badge>;
       default:
         return <Badge variant="secondary">{status}</Badge>;
     }
@@ -224,12 +230,7 @@ const CustomerManagement = () => {
               </div>
               <Button 
                 className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
-                onClick={() => {
-                  toast({
-                    title: "Add Customer",
-                    description: "Customer creation form will be implemented here.",
-                  });
-                }}
+                onClick={() => setShowEmailDialog(true)}
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Add Customer
@@ -255,7 +256,22 @@ const CustomerManagement = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Full Name</TableHead>
+                    <TableHead>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedCustomers(new Set(filteredCustomers.map(c => c.id)));
+                            } else {
+                              setSelectedCustomers(new Set());
+                            }
+                          }}
+                          checked={selectedCustomers.size === filteredCustomers.length && filteredCustomers.length > 0}
+                        />
+                        <span>Full Name</span>
+                      </div>
+                    </TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Event Name</TableHead>
@@ -266,7 +282,24 @@ const CustomerManagement = () => {
                 <TableBody>
                   {filteredCustomers.map((customer) => (
                     <TableRow key={customer.id} className="hover:bg-muted/30">
-                      <TableCell className="font-medium">{customer.fullName}</TableCell>
+                      <TableCell className="font-medium">
+                        <div className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            checked={selectedCustomers.has(customer.id)}
+                            onChange={(e) => {
+                              const newSelected = new Set(selectedCustomers);
+                              if (e.target.checked) {
+                                newSelected.add(customer.id);
+                              } else {
+                                newSelected.delete(customer.id);
+                              }
+                              setSelectedCustomers(newSelected);
+                            }}
+                          />
+                          <span>{customer.fullName}</span>
+                        </div>
+                      </TableCell>
                       <TableCell className="text-muted-foreground">{customer.email}</TableCell>
                       <TableCell className="text-muted-foreground">{customer.phone}</TableCell>
                       <TableCell>{customer.eventName}</TableCell>
@@ -314,6 +347,71 @@ const CustomerManagement = () => {
               </Table>
             </CardContent>
           </Card>
+
+          {/* Email Compose Dialog */}
+          <Dialog open={showEmailDialog} onOpenChange={setShowEmailDialog}>
+            <DialogContent className="max-w-2xl">
+              <DialogHeader>
+                <DialogTitle>Compose Email to Customers</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="subject">Subject</Label>
+                  <Input
+                    id="subject"
+                    value={emailContent.subject}
+                    onChange={(e) => setEmailContent({...emailContent, subject: e.target.value})}
+                    placeholder="Email subject"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea
+                    id="message"
+                    value={emailContent.message}
+                    onChange={(e) => setEmailContent({...emailContent, message: e.target.value})}
+                    placeholder="Email message"
+                    rows={6}
+                  />
+                </div>
+                <div>
+                  <Label>Attachments & Product Sharing</Label>
+                  <div className="border-2 border-dashed border-border rounded-lg p-4">
+                    <Button variant="outline" size="sm" className="mr-2 mb-2">
+                      <Upload className="w-4 h-4 mr-2" />
+                      Upload Image
+                    </Button>
+                    <Button variant="outline" size="sm" className="mr-2 mb-2">
+                      <Store className="w-4 h-4 mr-2" />
+                      Share Product
+                    </Button>
+                  </div>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Recipients: {selectedCustomers.size} selected customers
+                </div>
+              </div>
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setShowEmailDialog(false)}>
+                  Cancel
+                </Button>
+                <Button 
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                  onClick={() => {
+                    toast({
+                      title: "Email Sent",
+                      description: `Email sent to ${selectedCustomers.size} customers.`,
+                    });
+                    setShowEmailDialog(false);
+                    setSelectedCustomers(new Set());
+                  }}
+                >
+                  <Mail className="w-4 h-4 mr-2" />
+                  Send Email
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
 
           <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
             <AlertDialogContent className="bg-[#371E1E] border-[#371E1E]">

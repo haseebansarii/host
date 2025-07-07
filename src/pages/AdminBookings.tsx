@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowLeft, Search, Calendar, MapPin, Users, DollarSign } from "lucide-react";
+import { ArrowLeft, Search, Calendar, MapPin, Users, DollarSign, Mail } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
@@ -96,17 +96,6 @@ const AdminBookings = () => {
               </div>
             </div>
             
-            <div className="flex items-center space-x-2">
-              <Input 
-                placeholder="Search bookings..." 
-                className="w-64"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-              <Button size="sm" variant="outline">
-                <Search className="w-4 h-4" />
-              </Button>
-            </div>
           </div>
 
           {/* Stats Overview */}
@@ -162,7 +151,23 @@ const AdminBookings = () => {
 
           {/* Bookings List */}
           <div className="space-y-4">
-            <h2 className="text-2xl font-semibold text-foreground">Bookings</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-semibold text-foreground flex items-center">
+                <Calendar className="w-6 h-6 mr-2" />
+                Bookings
+              </h2>
+              <div className="flex items-center space-x-2">
+                <Input 
+                  placeholder="Search bookings..." 
+                  className="w-64"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+                <Button size="sm" variant="outline">
+                  <Search className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
             
             <div className="space-y-3">
               {filteredBookings.map((booking) => (
@@ -175,17 +180,28 @@ const AdminBookings = () => {
                         </div>
                         <div>
                           <h3 className="text-lg font-semibold text-foreground">{booking.customer}</h3>
-                          <p className="text-sm text-muted-foreground">{booking.email}</p>
+                          <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                            <span className="flex items-center">
+                              <Mail className="w-4 h-4 mr-1" />
+                              {booking.email}
+                            </span>
+                            <span className="flex items-center">
+                              <Users className="w-4 h-4 mr-1" />
+                              +61 400-015-123
+                            </span>
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center space-x-4">
                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          booking.status === 'Confirmed' 
+                          booking.paymentStatus === 'Paid' 
                             ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
-                            : 'bg-yellow-500/20 text-yellow-500 border border-yellow-500/30'
+                            : booking.paymentStatus === 'Partial'
+                            ? 'bg-[#403514] text-[#E7B008] border border-[#403514]/30'
+                            : 'bg-[#371E1E] text-[#BA1F1F] border border-[#371E1E]/30'
                         }`}>
-                          {booking.status === 'Confirmed' && <span className="mr-1">✓</span>}
-                          {booking.status}
+                          {booking.paymentStatus === 'Paid' && <span className="mr-1">✓</span>}
+                          {booking.paymentStatus}
                         </span>
                       </div>
                     </div>
@@ -193,16 +209,16 @@ const AdminBookings = () => {
                     {/* Payment Information */}
                     <div className="grid md:grid-cols-3 gap-4 text-sm mb-4 pb-4 border-b border-border">
                       <div>
+                        <p className="text-muted-foreground font-medium">Total Event Cost</p>
+                        <p className="text-foreground font-semibold">${booking.totalAmount}</p>
+                      </div>
+                      <div>
                         <p className="text-muted-foreground font-medium">Amount Paid</p>
                         <p className="text-green-500 font-semibold">${booking.amountPaid}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground font-medium">Amount Remaining</p>
                         <p className="text-red-500 font-semibold">${booking.amountRemaining}</p>
-                      </div>
-                      <div>
-                        <p className="text-muted-foreground font-medium">Total Event Cost</p>
-                        <p className="text-foreground font-semibold">${booking.totalAmount}</p>
                       </div>
                     </div>
                     

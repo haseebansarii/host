@@ -161,6 +161,10 @@ const AdminPaymentPlans = () => {
                           <p className="font-semibold text-green-500">{formatCurrency(plan.amountPaid)}</p>
                         </div>
                         <div>
+                          <p className="text-muted-foreground">Total Event Cost</p>
+                          <p className="font-semibold text-foreground">{formatCurrency(plan.totalAmount)}</p>
+                        </div>
+                        <div>
                           <p className="text-muted-foreground">Amount Remaining</p>
                           <p className="font-semibold" style={{ color: '#BA1F1F' }}>
                             {plan.amountRemaining > 0 ? formatCurrency(plan.amountRemaining) : 'Paid in Full'}

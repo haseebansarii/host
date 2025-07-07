@@ -121,7 +121,10 @@ const AdminStripeSettings = () => {
                         <Label htmlFor="testMode">Use Test Mode</Label>
                       </div>
                       
-                      <Button onClick={handleConnectStripe}>
+                      <Button 
+                        onClick={handleConnectStripe}
+                        className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                      >
                         Connect Stripe
                       </Button>
                     </div>

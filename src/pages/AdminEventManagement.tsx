@@ -143,10 +143,13 @@ const AdminEventManagement = () => {
               </div>
             </div>
             
-            <Button onClick={() => {
-              setEditingEvent(null);
-              setShowCreateDialog(true);
-            }}>
+            <Button 
+              onClick={() => {
+                setEditingEvent(null);
+                setShowCreateDialog(true);
+              }}
+              className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+            >
               <Plus className="w-4 h-4 mr-2" />
               Create New Event
             </Button>
@@ -166,7 +169,10 @@ const AdminEventManagement = () => {
             
             <TabsContent value="drafts" className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-semibold">Draft Events</h2>
+                <h2 className="text-2xl font-semibold flex items-center">
+                  <Edit className="w-6 h-6 mr-2" />
+                  Draft Events
+                </h2>
                 <p className="text-muted-foreground">{events.length} draft{events.length !== 1 ? 's' : ''}</p>
               </div>
               
@@ -246,7 +252,10 @@ const AdminEventManagement = () => {
             
             <TabsContent value="published" className="space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-semibold">Published Events</h2>
+                <h2 className="text-2xl font-semibold flex items-center">
+                  <Calendar className="w-6 h-6 mr-2" />
+                  Published Events
+                </h2>
                 <p className="text-muted-foreground">0 published events</p>
               </div>
               <div className="text-center py-12 text-muted-foreground">

@@ -187,9 +187,12 @@ const AdminStoreManagement = () => {
           )}
 
           {activeTab === "events" && (
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-semibold">Events</h2>
+          <div className="space-y-6">
+            <div className="flex justify-between items-center">
+              <h2 className="text-2xl font-semibold flex items-center">
+                <Store className="w-6 h-6 mr-2" />
+                Events
+              </h2>
                 <Button 
                   className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
                   onClick={() => {

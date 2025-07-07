@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowLeft, Plus, Edit, Trash2, Copy, Upload } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Copy, Upload, Package } from "lucide-react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "react-router-dom";
@@ -251,7 +251,10 @@ const AdminMerchandise = () => {
           )}
 
           <div className="space-y-6">
-            <h2 className="text-2xl font-semibold">Merchandise Items</h2>
+            <h2 className="text-2xl font-semibold flex items-center">
+              <Package className="w-6 h-6 mr-2" />
+              Merchandise Items
+            </h2>
             
             <div className="grid gap-6">
               {mockItems.map((item) => (
