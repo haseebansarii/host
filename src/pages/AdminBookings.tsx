@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { ArrowLeft, Search, Calendar, MapPin, Users, DollarSign, Mail } from "lucide-react";
+import { ArrowLeft, Search, Calendar, MapPin, Users, DollarSign, Mail, CheckCircle } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useState } from "react";
@@ -53,7 +53,7 @@ const AdminBookings = () => {
       totalAmount: 3200,
       amountPaid: 800,
       amountRemaining: 2400,
-      paymentStatus: "Partial"
+      paymentStatus: "Payment Plan"
     },
     {
       id: 3,
@@ -66,7 +66,7 @@ const AdminBookings = () => {
       totalAmount: 2400,
       amountPaid: 0,
       amountRemaining: 2400,
-      paymentStatus: "Pending"
+      paymentStatus: "Overdue"
     }
   ];
 
@@ -196,11 +196,11 @@ const AdminBookings = () => {
                         <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                           booking.paymentStatus === 'Paid' 
                             ? 'bg-green-500/20 text-green-500 border border-green-500/30' 
-                            : booking.paymentStatus === 'Partial'
+                            : booking.paymentStatus === 'Payment Plan'
                             ? 'bg-[#403514] text-[#E7B008] border border-[#403514]/30'
                             : 'bg-[#371E1E] text-[#BA1F1F] border border-[#371E1E]/30'
                         }`}>
-                          {booking.paymentStatus === 'Paid' && <span className="mr-1">✓</span>}
+                          {booking.paymentStatus === 'Paid' && <CheckCircle className="w-3 h-3 mr-1 inline" />}
                           {booking.paymentStatus}
                         </span>
                       </div>
@@ -222,7 +222,7 @@ const AdminBookings = () => {
                       </div>
                     </div>
                     
-                    <div className="grid md:grid-cols-4 gap-4 text-sm">
+                    <div className="grid md:grid-cols-3 gap-4 text-sm">
                       <div>
                         <p className="text-muted-foreground font-medium">Event</p>
                         <p className="text-foreground">{booking.event}</p>
@@ -234,10 +234,6 @@ const AdminBookings = () => {
                       <div>
                         <p className="text-muted-foreground font-medium">End Date</p>
                         <p className="text-foreground">{format(new Date(booking.endDate), "MMM dd, yyyy")}</p>
-                      </div>
-                      <div>
-                        <p className="text-muted-foreground font-medium">Booking Status</p>
-                        <p className="text-foreground font-semibold">{booking.paymentStatus}</p>
                       </div>
                     </div>
                   </CardContent>

@@ -108,6 +108,16 @@ const AdminPaymentPlans = () => {
             </div>
             
             <div className="flex items-center space-x-2">
+              <Button 
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] mr-4"
+                onClick={() => {
+                  // Navigate to create payment plan
+                  console.log("Create payment plan clicked");
+                }}
+              >
+                <Users className="w-4 h-4 mr-2" />
+                Create Payment Plan
+              </Button>
               <Input 
                 placeholder="Search guests or events..." 
                 className="w-64"

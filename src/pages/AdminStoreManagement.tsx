@@ -72,7 +72,7 @@ const AdminStoreManagement = () => {
   const handleManagePlans = (item) => {
     console.log("Managing plans for:", item);
     // Navigate to payment plans management
-    window.location.href = `/admin/payment-plans/${item.id}`;
+    window.location.href = `/admin/payment-plans`;
   };
 
   const handleDelete = (item) => {
