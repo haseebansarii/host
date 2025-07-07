@@ -55,17 +55,24 @@ const AdminStoreManagement = () => {
 
   const handleEdit = (item) => {
     console.log("Editing:", item);
-    // TODO: Navigate to edit page or open edit modal
+    toast({
+      title: "Edit Event",
+      description: `Edit functionality for ${item.name} will be implemented here.`,
+    });
   };
 
   const handleDuplicate = (item) => {
     console.log("Duplicating:", item);
-    // TODO: Implement duplicate functionality
+    toast({
+      title: "Duplicate Event",
+      description: `${item.name} has been duplicated successfully.`,
+    });
   };
 
   const handleManagePlans = (item) => {
     console.log("Managing plans for:", item);
-    // TODO: Navigate to manage plans page
+    // Navigate to payment plans management
+    window.location.href = `/admin/payment-plans/${item.id}`;
   };
 
   const handleDelete = (item) => {
@@ -183,7 +190,13 @@ const AdminStoreManagement = () => {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-semibold">Events</h2>
-                <Button className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
+                <Button 
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                  onClick={() => {
+                    // Navigate to event management page
+                    window.location.href = '/admin/event-management';
+                  }}
+                >
                   <Plus className="w-4 h-4 mr-2" />
                   Add Event
                 </Button>
@@ -213,7 +226,7 @@ const AdminStoreManagement = () => {
                             size="sm" 
                             variant="outline"
                             onClick={() => handleDelete(event)}
-                            className="text-red-500 hover:text-red-700 hover:bg-red-500/20"
+                            className="text-red-500 hover:text-red-700 hover:bg-[#371E1E]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>

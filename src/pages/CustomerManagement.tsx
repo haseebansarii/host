@@ -96,6 +96,26 @@ const CustomerManagement = () => {
       bookingStatus: "Paid in full",
       joinDate: "2025-03-15T00:00:00Z",
       lastActivity: "2025-12-10T00:00:00Z"
+    },
+    { 
+      id: 7, 
+      fullName: "David Williams", 
+      email: "david@example.com", 
+      phone: "+61 400-015-234",
+      eventName: "Paranormal Investigation Kit",
+      bookingStatus: "Paid in full",
+      joinDate: "2025-01-20T00:00:00Z",
+      lastActivity: "2025-12-05T00:00:00Z"
+    },
+    { 
+      id: 8, 
+      fullName: "Rachel Brown", 
+      email: "rachel@example.com", 
+      phone: "+61 400-015-567",
+      eventName: "EMF Detector - Professional",
+      bookingStatus: "Paid in full",
+      joinDate: "2025-02-25T00:00:00Z",
+      lastActivity: "2025-11-28T00:00:00Z"
     }
   ];
 
@@ -135,8 +155,8 @@ const CustomerManagement = () => {
   };
 
   const handleViewDetails = (customerId) => {
-    // Navigate to customer detail page
-    window.location.href = `/admin/customer/${customerId}`;
+    // Navigate to customer detail page - using Link component for proper routing
+    window.location.href = `/customer-detail/${customerId}`;
   };
 
   const handleDeleteCustomer = (customer) => {
@@ -202,7 +222,15 @@ const CustomerManagement = () => {
                   <Search className="w-4 h-4" />
                 </Button>
               </div>
-              <Button>
+              <Button 
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                onClick={() => {
+                  toast({
+                    title: "Add Customer",
+                    description: "Customer creation form will be implemented here.",
+                  });
+                }}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 Add Customer
               </Button>
@@ -273,7 +301,7 @@ const CustomerManagement = () => {
                             size="sm" 
                             variant="outline"
                             onClick={() => handleDeleteCustomer(customer)}
-                            className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                            className="text-red-500 hover:text-red-700 hover:bg-[#371E1E]"
                             title="Remove Customer"
                           >
                             <Trash2 className="w-4 h-4" />

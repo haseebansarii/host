@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Search, Users, ListChecks } from "lucide-react";
+import { Search, Users, ListChecks, Calendar } from "lucide-react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdminData } from "@/hooks/useAdminData";
@@ -87,9 +87,9 @@ const AdminDashboard = () => {
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <Users className="w-8 h-8 text-white" />
+                      <Calendar className="w-8 h-8 text-white" />
                       <div>
-                        <h3 className="text-xl font-semibold text-foreground">All Events Community</h3>
+                        <h3 className="text-xl font-semibold text-foreground">Events Management</h3>
                         <p className="text-muted-foreground">Create and manage events with itineraries</p>
                       </div>
                     </div>

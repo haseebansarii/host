@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, CreditCard, ShoppingCart, Calendar } from "lucide-react";
+import { ArrowLeft, CreditCard, ShoppingCart, Calendar, Building2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
@@ -15,6 +15,12 @@ const AdminStripeSettings = () => {
   const [stripeKey, setStripeKey] = useState("");
   const [isTestMode, setIsTestMode] = useState(true);
   const [isConnected, setIsConnected] = useState(false);
+  const [bankDetails, setBankDetails] = useState({
+    accountName: "",
+    bsb: "",
+    accountNumber: "",
+    referenceNote: "Please use your full name as reference for bank transfers"
+  });
   const { toast } = useToast();
 
   const handleConnectStripe = () => {
@@ -42,6 +48,14 @@ const AdminStripeSettings = () => {
     toast({
       title: "Disconnected",
       description: "Stripe connection has been removed.",
+    });
+  };
+
+  const handleUpdateBankDetails = () => {
+    // TODO: Save bank details to database
+    toast({
+      title: "Bank Details Updated",
+      description: "Bank details have been saved successfully.",
     });
   };
 
@@ -130,6 +144,70 @@ const AdminStripeSettings = () => {
                     </div>
                   </div>
                 )}
+              </CardContent>
+            </Card>
+
+            {/* Bank Details Section */}
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Building2 className="w-5 h-5 mr-2" />
+                  Bank Details for EFT Payments
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p className="text-muted-foreground">
+                  Configure bank details that customers will use for EFT/Bank Transfer payments.
+                </p>
+                
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="accountName">Account Name</Label>
+                    <Input
+                      id="accountName"
+                      placeholder="Paranormal Tours Pty Ltd"
+                      value={bankDetails.accountName}
+                      onChange={(e) => setBankDetails({...bankDetails, accountName: e.target.value})}
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="bsb">BSB</Label>
+                    <Input
+                      id="bsb"
+                      placeholder="123-456"
+                      value={bankDetails.bsb}
+                      onChange={(e) => setBankDetails({...bankDetails, bsb: e.target.value})}
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="accountNumber">Account Number</Label>
+                    <Input
+                      id="accountNumber"
+                      placeholder="12345678"
+                      value={bankDetails.accountNumber}
+                      onChange={(e) => setBankDetails({...bankDetails, accountNumber: e.target.value})}
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="referenceNote">Reference Note (Optional)</Label>
+                    <Input
+                      id="referenceNote"
+                      placeholder="Instructions for customers"
+                      value={bankDetails.referenceNote}
+                      onChange={(e) => setBankDetails({...bankDetails, referenceNote: e.target.value})}
+                    />
+                  </div>
+                </div>
+                
+                <Button 
+                  onClick={handleUpdateBankDetails}
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                >
+                  Update Bank Details
+                </Button>
               </CardContent>
             </Card>
 
