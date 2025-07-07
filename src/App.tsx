@@ -5,6 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { AuthProvider } from "@/hooks/useAuth";
+import { Suspense, lazy } from "react";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import LoadingSpinner from "@/components/LoadingSpinner";
+
+// Core pages - loaded immediately
 import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -16,87 +21,201 @@ import Store from "./pages/Store";
 import NotFound from "./pages/NotFound";
 import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminCustomers from "./pages/AdminCustomers";
-import AdminBookings from "./pages/AdminBookings";
-import AdminEvents from "./pages/AdminEvents";
-import AdminPaymentPlans from "./pages/AdminPaymentPlans";
-import AdminStoreManagement from "./pages/AdminStoreManagement";
-import AdminMerchandise from "./pages/AdminMerchandise";
-import AdminEventManagement from "./pages/AdminEventManagement";
-import AdminWaitlist from "./pages/AdminWaitlist";
-import AdminActiveEvents from "./pages/AdminActiveEvents";
-import AdminStripeSettings from "./pages/AdminStripeSettings";
-import CustomerDetail from "./pages/CustomerDetail";
-import CustomerFavorites from "./pages/CustomerFavorites";
-import CustomerManagement from "./pages/CustomerManagement";
-import ManageBooking from "./pages/ManageBooking";
-import ManagePaymentPlan from "./pages/ManagePaymentPlan";
-import EventUpdates from "./pages/EventUpdates";
-import EventDetails from "./pages/EventDetails";
-import ExtraPayment from "./pages/ExtraPayment";
-import AdminManagePlan from "./pages/AdminManagePlan";
-import AdminPolls from "./pages/AdminPolls";
-import AdminContentModeration from "./pages/AdminContentModeration";
-import AdminEventUpdates from "./pages/AdminEventUpdates";
-import Support from "./pages/Support";
-import Settings from "./pages/Settings";
+
+// Admin pages - lazy loaded
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminCustomers = lazy(() => import("./pages/AdminCustomers"));
+const AdminBookings = lazy(() => import("./pages/AdminBookings"));
+const AdminEvents = lazy(() => import("./pages/AdminEvents"));
+const AdminPaymentPlans = lazy(() => import("./pages/AdminPaymentPlans"));
+const AdminStoreManagement = lazy(() => import("./pages/AdminStoreManagement"));
+const AdminMerchandise = lazy(() => import("./pages/AdminMerchandise"));
+const AdminEventManagement = lazy(() => import("./pages/AdminEventManagement"));
+const AdminWaitlist = lazy(() => import("./pages/AdminWaitlist"));
+const AdminActiveEvents = lazy(() => import("./pages/AdminActiveEvents"));
+const AdminStripeSettings = lazy(() => import("./pages/AdminStripeSettings"));
+const AdminManagePlan = lazy(() => import("./pages/AdminManagePlan"));
+const AdminPolls = lazy(() => import("./pages/AdminPolls"));
+const AdminContentModeration = lazy(() => import("./pages/AdminContentModeration"));
+const AdminEventUpdates = lazy(() => import("./pages/AdminEventUpdates"));
+
+// Customer pages - lazy loaded
+const CustomerDetail = lazy(() => import("./pages/CustomerDetail"));
+const CustomerFavorites = lazy(() => import("./pages/CustomerFavorites"));
+const CustomerManagement = lazy(() => import("./pages/CustomerManagement"));
+const ManageBooking = lazy(() => import("./pages/ManageBooking"));
+const ManagePaymentPlan = lazy(() => import("./pages/ManagePaymentPlan"));
+const EventUpdates = lazy(() => import("./pages/EventUpdates"));
+const EventDetails = lazy(() => import("./pages/EventDetails"));
+const ExtraPayment = lazy(() => import("./pages/ExtraPayment"));
+const Support = lazy(() => import("./pages/Support"));
+const Settings = lazy(() => import("./pages/Settings"));
 
 const queryClient = new QueryClient();
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <ThemeProvider>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<Index />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/register" element={<Register />} />
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/completed-events" element={<CompletedEvents />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/store" element={<Store />} />
-                <Route path="/terms" element={<Terms />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/admin" element={<AdminDashboard />} />
-                <Route path="/admin/customers" element={<AdminCustomers />} />
-                <Route path="/admin/bookings" element={<AdminBookings />} />
-                <Route path="/admin/events" element={<AdminEvents />} />
-                <Route path="/admin/manage-plan/:id" element={<AdminManagePlan />} />
-                <Route path="/admin/manage-plan" element={<AdminManagePlan />} />
-                <Route path="/admin/payment-plans" element={<AdminPaymentPlans />} />
-                <Route path="/admin/polls" element={<AdminPolls />} />
-                <Route path="/admin/moderation" element={<AdminContentModeration />} />
-                <Route path="/admin/store" element={<AdminStoreManagement />} />
-                <Route path="/admin/merchandise" element={<AdminMerchandise />} />
-                <Route path="/admin/event-management" element={<AdminEventManagement />} />
-                <Route path="/admin/waitlist" element={<AdminWaitlist />} />
-                <Route path="/admin/active-events" element={<AdminActiveEvents />} />
-                <Route path="/admin/event-updates" element={<AdminEventUpdates />} />
-                <Route path="/admin/stripe-settings" element={<AdminStripeSettings />} />
-                <Route path="/customer/:id" element={<CustomerDetail />} />
-                <Route path="/customer-favorites" element={<CustomerFavorites />} />
-                <Route path="/customer-management" element={<CustomerManagement />} />
-                <Route path="/manage-booking" element={<ManageBooking />} />
-                <Route path="/manage-payment-plan" element={<ManagePaymentPlan />} />
-                <Route path="/event-updates" element={<EventUpdates />} />
-                <Route path="/event-details/:id" element={<EventDetails />} />
-                <Route path="/extra-payment" element={<ExtraPayment />} />
-                <Route path="/settings" element={<Settings />} />
-                <Route path="/support" element={<Support />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </BrowserRouter>
-          </TooltipProvider>
-        </ThemeProvider>
-      </AuthProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <ThemeProvider>
+            <TooltipProvider>
+              <Toaster />
+              <Sonner />
+              <BrowserRouter>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/register" element={<Register />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/events" element={<Events />} />
+                  <Route path="/completed-events" element={<CompletedEvents />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/store" element={<Store />} />
+                  <Route path="/terms" element={<Terms />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  
+                  {/* Admin routes with lazy loading */}
+                  <Route path="/admin" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminDashboard />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/customers" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminCustomers />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/bookings" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminBookings />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/events" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminEvents />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/manage-plan/:id" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminManagePlan />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/manage-plan" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminManagePlan />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/payment-plans" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminPaymentPlans />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/polls" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminPolls />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/moderation" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminContentModeration />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/store" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminStoreManagement />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/merchandise" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminMerchandise />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/event-management" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminEventManagement />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/waitlist" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminWaitlist />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/active-events" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminActiveEvents />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/event-updates" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminEventUpdates />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/stripe-settings" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminStripeSettings />
+                    </Suspense>
+                  } />
+                  
+                  {/* Customer routes with lazy loading */}
+                  <Route path="/customer/:id" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <CustomerDetail />
+                    </Suspense>
+                  } />
+                  <Route path="/customer-favorites" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <CustomerFavorites />
+                    </Suspense>
+                  } />
+                  <Route path="/customer-management" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <CustomerManagement />
+                    </Suspense>
+                  } />
+                  <Route path="/manage-booking" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <ManageBooking />
+                    </Suspense>
+                  } />
+                  <Route path="/manage-payment-plan" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <ManagePaymentPlan />
+                    </Suspense>
+                  } />
+                  <Route path="/event-updates" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <EventUpdates />
+                    </Suspense>
+                  } />
+                  <Route path="/event-details/:id" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <EventDetails />
+                    </Suspense>
+                  } />
+                  <Route path="/extra-payment" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <ExtraPayment />
+                    </Suspense>
+                  } />
+                  <Route path="/settings" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <Settings />
+                    </Suspense>
+                  } />
+                  <Route path="/support" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <Support />
+                    </Suspense>
+                  } />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </BrowserRouter>
+            </TooltipProvider>
+          </ThemeProvider>
+        </AuthProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

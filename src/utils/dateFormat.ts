@@ -10,5 +10,5 @@ export const formatAustralianDate = (date: Date | string) => {
     day: 'numeric',
     month: 'long',
     year: 'numeric'
-  }).replace(/(\d+)/, `$1${suffix}`);
+  }).replace(/(\d+)/, `$1${suffix}`).replace(/(\w+) (\d{4})/, '$1, $2');
 };

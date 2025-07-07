@@ -162,7 +162,7 @@ const CustomerManagement = () => {
 
   const handleViewDetails = (customerId) => {
     // Navigate to customer detail page - using Link component for proper routing
-    window.location.href = `/customer-detail/${customerId}`;
+    window.location.href = `/customer/${customerId}`;
   };
 
   const handleDeleteCustomer = (customer) => {
