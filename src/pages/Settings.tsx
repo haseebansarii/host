@@ -7,7 +7,7 @@ import { Separator } from "@/components/ui/separator";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
-import { ArrowLeft, Bell, Shield, Trash2 } from "lucide-react";
+import { ArrowLeft, Bell, Shield, Trash2, AlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import {
@@ -25,9 +25,13 @@ import {
 const Settings = () => {
   const { profile } = useAuth();
   const [emailNotifications, setEmailNotifications] = useState(true);
-  const [smsNotifications, setSmsNotifications] = useState(false);
+  const [eventComments, setEventComments] = useState(true);
   const [eventReminders, setEventReminders] = useState(true);
   const [marketingEmails, setMarketingEmails] = useState(false);
+  const [mentionsTags, setMentionsTags] = useState(true);
+  const [eventChanges, setEventChanges] = useState(true);
+  const [pollVotes, setPollVotes] = useState(false);
+  const [reactionComments, setReactionComments] = useState(true);
 
   const firstName = profile?.full_name?.split(' ')[0] || 'User';
 
@@ -78,6 +82,7 @@ const Settings = () => {
                       id="email-notifications"
                       checked={emailNotifications}
                       onCheckedChange={setEmailNotifications}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>
                   
@@ -85,15 +90,16 @@ const Settings = () => {
                   
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label htmlFor="sms-notifications">SMS Notifications</Label>
+                      <Label htmlFor="event-comments">Event Comments</Label>
                       <p className="text-sm text-muted-foreground">
-                        Receive text message reminders for upcoming events
+                        Get notified when someone replies to or comments on events you're attending
                       </p>
                     </div>
                     <Switch
-                      id="sms-notifications"
-                      checked={smsNotifications}
-                      onCheckedChange={setSmsNotifications}
+                      id="event-comments"
+                      checked={eventComments}
+                      onCheckedChange={setEventComments}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>
                   
@@ -110,6 +116,7 @@ const Settings = () => {
                       id="event-reminders"
                       checked={eventReminders}
                       onCheckedChange={setEventReminders}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>
                   
@@ -126,6 +133,75 @@ const Settings = () => {
                       id="marketing-emails"
                       checked={marketingEmails}
                       onCheckedChange={setMarketingEmails}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                    />
+                  </div>
+                  
+                  <Separator />
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="mentions-tags">Mentions & Tags</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified when someone tags you by name
+                      </p>
+                    </div>
+                    <Switch
+                      id="mentions-tags"
+                      checked={mentionsTags}
+                      onCheckedChange={setMentionsTags}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                    />
+                  </div>
+                  
+                  <Separator />
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="event-changes">Event Updates</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified if an event you're attending is updated
+                      </p>
+                    </div>
+                    <Switch
+                      id="event-changes"
+                      checked={eventChanges}
+                      onCheckedChange={setEventChanges}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                    />
+                  </div>
+                  
+                  <Separator />
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="poll-votes">Poll Activity</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Notify when your poll has results or someone interacts with your poll
+                      </p>
+                    </div>
+                    <Switch
+                      id="poll-votes"
+                      checked={pollVotes}
+                      onCheckedChange={setPollVotes}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                    />
+                  </div>
+                  
+                  <Separator />
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="reaction-comments">Reactions to Comments</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified when someone reacts to your comments
+                      </p>
+                    </div>
+                    <Switch
+                      id="reaction-comments"
+                      checked={reactionComments}
+                      onCheckedChange={setReactionComments}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>
                 </CardContent>
@@ -179,14 +255,17 @@ const Settings = () => {
                 <CardContent>
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label className="text-red-600 dark:text-red-400">Deactivate Account</Label>
+                      <Label className="text-[#BA1F1F] flex items-center">
+                        <AlertTriangle className="w-4 h-4 mr-2" />
+                        Deactivate Account
+                      </Label>
                       <p className="text-sm text-muted-foreground">
                         Permanently deactivate your account and delete all data. This action cannot be undone.
                       </p>
                     </div>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button variant="destructive">
+                        <Button className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F]">
                           Deactivate Account
                         </Button>
                       </AlertDialogTrigger>
@@ -203,7 +282,7 @@ const Settings = () => {
                           <AlertDialogCancel>Cancel</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={handleDeactivateAccount}
-                            className="bg-red-600 hover:bg-red-700"
+                            className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F]"
                           >
                             Yes, deactivate my account
                           </AlertDialogAction>

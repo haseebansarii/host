@@ -228,6 +228,15 @@ const CustomerManagement = () => {
                   <Search className="w-4 h-4" />
                 </Button>
               </div>
+              {selectedCustomers.size > 0 && (
+                <Button 
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                  onClick={() => setShowEmailDialog(true)}
+                >
+                  <Mail className="w-4 h-4 mr-2" />
+                  Email {selectedCustomers.size} Selected
+                </Button>
+              )}
               <Button 
                 className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
                 onClick={() => setShowEmailDialog(true)}

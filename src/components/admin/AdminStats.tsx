@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { CalendarCheck, Calendar, CreditCard, FileText, ArrowRight } from "lucide-react";
+import { CalendarCheck, Calendar, CreditCard, FileText, ArrowRight, UsersRound } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -93,11 +93,11 @@ const AdminStats = () => {
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-muted-foreground text-sm">All Events/Community</p>
+                <p className="text-muted-foreground text-sm">Community</p>
                 <p className="text-2xl font-bold text-foreground">{eventsCount}</p>
               </div>
               <div className="flex items-center space-x-2">
-                <Calendar className="w-8 h-8 text-primary" />
+                <UsersRound className="w-8 h-8 text-primary" />
                 <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </div>
             </div>

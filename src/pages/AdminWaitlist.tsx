@@ -257,37 +257,37 @@ const AdminWaitlist = () => {
                           </div>
                         </div>
                       </div>
-                      <div className="grid md:grid-cols-3 gap-4 text-sm">
-                        <div>
-                          <p className="text-muted-foreground flex items-center justify-between">
-                            Event Interest
-                            <div className="flex items-center space-x-2">
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleEditEntry(entry)}
-                              >
-                                <Edit className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
-                                onClick={() => handleDeleteEntry(entry.id)}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </p>
-                          <p className="text-foreground">{entry.event_name}</p>
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="grid md:grid-cols-3 gap-4 text-sm flex-1">
+                          <div>
+                            <p className="text-muted-foreground">Event Interest</p>
+                            <p className="text-foreground">{entry.event_name}</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Phone</p>
+                            <p className="text-foreground">{entry.phone || 'Not provided'}</p>
+                          </div>
+                          <div>
+                            <p className="text-muted-foreground">Submitted</p>
+                            <p className="text-foreground">{formatDate(entry.created_at)}</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-muted-foreground">Phone</p>
-                          <p className="text-foreground">{entry.phone || 'Not provided'}</p>
-                        </div>
-                        <div>
-                          <p className="text-muted-foreground">Submitted</p>
-                          <p className="text-foreground">{formatDate(entry.created_at)}</p>
+                        <div className="flex items-center space-x-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleEditEntry(entry)}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
+                            onClick={() => handleDeleteEntry(entry.id)}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
                         </div>
                       </div>
                       {entry.notes && (
