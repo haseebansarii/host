@@ -36,6 +36,7 @@ import AdminManagePlan from "./pages/AdminManagePlan";
 import AdminPolls from "./pages/AdminPolls";
 import AdminContentModeration from "./pages/AdminContentModeration";
 import Support from "./pages/Support";
+import Settings from "./pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -79,6 +80,7 @@ function App() {
                 <Route path="/customer-management" element={<CustomerManagement />} />
                 <Route path="/event-details/:id" element={<EventDetails />} />
                 <Route path="/extra-payment" element={<ExtraPayment />} />
+                <Route path="/settings" element={<Settings />} />
                 <Route path="/support" element={<Support />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

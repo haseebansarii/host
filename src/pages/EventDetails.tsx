@@ -86,18 +86,23 @@ const EventDetails = () => {
                 
                 <div className="border-t border-border pt-6">
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button 
-                      className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
-                      size="lg"
-                    >
-                      Join Waitlist
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      size="lg"
-                    >
-                      Manage Booking
-                    </Button>
+                    {/* Only show Join Waitlist if user hasn't already joined */}
+                    {!profile?.member_status && (
+                      <Button 
+                        className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                        size="lg"
+                      >
+                        Join Waitlist
+                      </Button>
+                    )}
+                    <Link to="/dashboard">
+                      <Button 
+                        variant="outline" 
+                        size="lg"
+                      >
+                        Manage Booking
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </CardContent>

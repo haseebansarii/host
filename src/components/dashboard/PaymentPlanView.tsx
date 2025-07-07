@@ -77,7 +77,7 @@ export const PaymentPlanView = ({
       
       <Progress 
         value={(paid / totalPrice) * 100} 
-        className="w-full bg-[#BA1F1F] [&>div]:bg-[hsl(var(--progress-paid))]" 
+        className="w-full bg-muted [&>div]:bg-[hsl(var(--progress-paid))]" 
       />
       
         <div className="flex justify-center space-x-2 pt-4">
@@ -89,7 +89,7 @@ export const PaymentPlanView = ({
               Make an Extra Payment
             </Button>
           </Link>
-          <Link to="/admin/manage-plan">
+          <Link to="/dashboard">
             <Button 
               variant="outline"
               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"

@@ -4,6 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { MapPin } from "lucide-react";
 import { EventDetailsView } from "./EventDetailsView";
 import { PaymentPlanView } from "./PaymentPlanView";
+import { DashboardActions } from "./DashboardActions";
 
 interface Installment {
   date: string;
@@ -64,13 +65,19 @@ export const BookingCard = ({
       
       <CardContent className="space-y-4">
         {!isPaymentPlan ? (
-          <EventDetailsView
-            totalPrice={booking.totalPrice}
-            paid={booking.paid}
-            formatCurrency={formatCurrency}
-            eventId={booking.id}
-            eventTitle={booking.event}
-          />
+          <>
+            <EventDetailsView
+              totalPrice={booking.totalPrice}
+              paid={booking.paid}
+              formatCurrency={formatCurrency}
+              eventId={booking.id}
+              eventTitle={booking.event}
+            />
+            <DashboardActions 
+              eventId={booking.id}
+              eventTitle={booking.event}
+            />
+          </>
         ) : (
           <PaymentPlanView
             invoiceNumber={booking.invoiceNumber}

@@ -5,7 +5,8 @@ import {
   Store, 
   Mail, 
   LayoutDashboard,
-  Shield
+  Shield,
+  Settings
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ const DashboardSidebar = () => {
     { name: 'Home', href: '/', icon: Home, current: location.pathname === '/' },
     { name: 'Events', href: '/events', icon: Calendar, current: location.pathname === '/events' },
     { name: 'Store', href: '/store', icon: Store, current: location.pathname === '/store' },
+    { name: 'Settings', href: '/settings', icon: Settings, current: location.pathname === '/settings' },
     { name: 'Contact', href: '/contact', icon: Mail, current: location.pathname === '/contact' },
   ];
 
