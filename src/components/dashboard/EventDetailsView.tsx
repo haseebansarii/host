@@ -35,14 +35,6 @@ export const EventDetailsView = ({ totalPrice, paid, formatCurrency, eventId, ev
         className="w-full bg-[hsl(var(--progress-remaining))] [&>div]:bg-[hsl(var(--progress-paid))]" 
       />
       
-      <div className="flex justify-center pt-4">
-        <Button variant="outline" className="flex items-center space-x-2" asChild>
-          <Link to={`/event-details/${eventId}`}>
-            <Eye className="w-4 h-4" />
-            <span>View Event Details</span>
-          </Link>
-        </Button>
-      </div>
     </div>
   );
 };

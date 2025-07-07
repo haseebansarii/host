@@ -78,16 +78,14 @@ const Store = () => {
         
         <div className="px-6 py-16">
           <div className="max-w-6xl mx-auto">
-            {canGoBack && (
-              <Button 
-                variant="ghost" 
-                onClick={() => navigate('/dashboard')}
-                className="mb-6 text-muted-foreground hover:text-foreground"
-              >
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back
-              </Button>
-            )}
+            <Button 
+              variant="ghost" 
+              onClick={() => navigate('/dashboard')}
+              className="mb-6 text-muted-foreground hover:text-foreground"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back to Dashboard
+            </Button>
             
             <div className="text-center mb-12 animate-fade-in-up">
               <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground flex items-center justify-center">

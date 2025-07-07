@@ -21,14 +21,14 @@ export const DashboardActions = ({ eventId, eventTitle }: DashboardActionsProps)
       title: "Manage Booking",
       description: "View and manage your booking",
       icon: Calendar,
-      href: "/dashboard",
+      href: "/customer-management",
       color: "text-green-500"
     },
     {
       title: "Manage Payment Plan",
       description: "View payment schedule & make payments",
       icon: FileText,
-      href: "/dashboard",
+      href: "/admin-manage-plan",
       color: "text-purple-500"
     },
     {
@@ -37,20 +37,6 @@ export const DashboardActions = ({ eventId, eventTitle }: DashboardActionsProps)
       icon: CreditCard,
       href: "/extra-payment",
       color: "text-yellow-500"
-    },
-    {
-      title: "Settings",
-      description: "Manage account preferences",
-      icon: Settings,
-      href: "/settings",
-      color: "text-gray-500"
-    },
-    {
-      title: "Contact Support",
-      description: "Get help with your booking",
-      icon: Mail,
-      href: "/contact",
-      color: "text-red-500"
     },
     {
       title: "Visit Store",

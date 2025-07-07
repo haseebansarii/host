@@ -6,14 +6,10 @@ import DashboardSidebar from "@/components/DashboardSidebar";
 import { Calendar, Users, CheckCircle, Heart, ChevronRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Link } from "react-router-dom";
-import { useState } from "react";
 import { BookingCard } from "@/components/dashboard/BookingCard";
 
 const Dashboard = () => {
   const { profile } = useAuth();
-  
-  // State to track toggle for each booking
-  const [bookingToggles, setBookingToggles] = useState<{[key: number]: boolean}>({});
   
   // Mock data for demonstration
   const mockBookings = [
@@ -47,13 +43,6 @@ const Dashboard = () => {
   ];
 
   const firstName = profile?.full_name?.split(' ')[0] || 'User';
-
-  const handleToggleChange = (bookingId: number, isPaymentPlan: boolean) => {
-    setBookingToggles(prev => ({
-      ...prev,
-      [bookingId]: isPaymentPlan
-    }));
-  };
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-AU', {
@@ -155,8 +144,6 @@ const Dashboard = () => {
                 <BookingCard
                   key={booking.id}
                   booking={booking}
-                  isPaymentPlan={bookingToggles[booking.id] || false}
-                  onToggleChange={(isPaymentPlan) => handleToggleChange(booking.id, isPaymentPlan)}
                   formatCurrency={formatCurrency}
                 />
               ))}
