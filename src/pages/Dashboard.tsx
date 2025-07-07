@@ -85,7 +85,7 @@ const Dashboard = () => {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-muted-foreground text-sm">All Events</p>
+                        <p className="text-muted-foreground text-sm">All Events Community</p>
                         <p className="text-2xl font-bold text-foreground">10</p>
                       </div>
                       <div className="flex items-center space-x-2">

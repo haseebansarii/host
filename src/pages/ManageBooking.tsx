@@ -1,17 +1,29 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import VerticalSidebar from "@/components/VerticalSidebar";
-import { Calendar, MapPin, Clock, ArrowLeft, Users, CreditCard } from "lucide-react";
+import { Calendar, MapPin, Clock, ArrowLeft, Users, CreditCard, Edit } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const ManageBooking = () => {
   const { profile } = useAuth();
   const isMobile = useIsMobile();
+  const { toast } = useToast();
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedDetails, setEditedDetails] = useState({
+    firstName: "Customer",
+    lastName: "Name", 
+    email: "customer@example.com",
+    phone: "+61 400 123 456"
+  });
 
   // Mock booking data - in real app, this would fetch from database
   const bookingDetails = {
@@ -25,9 +37,9 @@ const ManageBooking = () => {
     paymentStatus: "partial",
     nextPaymentDue: "15 January, 2026",
     guestDetails: {
-      name: profile?.full_name || "Customer Name",
-      email: "customer@example.com",
-      phone: "+61 400 123 456"
+      name: `${editedDetails.firstName} ${editedDetails.lastName}`,
+      email: editedDetails.email,
+      phone: editedDetails.phone
     }
   };
 
@@ -36,6 +48,26 @@ const ManageBooking = () => {
       style: 'currency',
       currency: 'AUD'
     }).format(amount);
+  };
+
+  const handleSaveChanges = () => {
+    // In real app, this would update the database
+    setIsEditing(false);
+    toast({
+      title: "Details Updated",
+      description: "Your booking details have been successfully updated.",
+    });
+  };
+
+  const handleCancelEdit = () => {
+    // Reset to original values
+    setEditedDetails({
+      firstName: "Customer",
+      lastName: "Name",
+      email: "customer@example.com", 
+      phone: "+61 400 123 456"
+    });
+    setIsEditing(false);
   };
 
   return (
@@ -97,22 +129,89 @@ const ManageBooking = () => {
               {/* Guest Information */}
               <Card className="bg-card border-border animate-fade-in-up">
                 <CardHeader>
-                  <CardTitle className="text-xl text-foreground">Guest Information</CardTitle>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-xl text-foreground">Guest Information</CardTitle>
+                    {!isEditing && (
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => setIsEditing(true)}
+                      >
+                        <Edit className="w-4 h-4 mr-2" />
+                        Edit Details
+                      </Button>
+                    )}
+                  </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <span className="text-muted-foreground text-sm">Full Name</span>
-                      <p className="font-semibold text-foreground">{bookingDetails.guestDetails.name}</p>
+                  {!isEditing ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <span className="text-muted-foreground text-sm">First Name</span>
+                        <p className="font-semibold text-foreground">{editedDetails.firstName}</p>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground text-sm">Last Name</span>
+                        <p className="font-semibold text-foreground">{editedDetails.lastName}</p>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground text-sm">Email</span>
+                        <p className="font-semibold text-foreground">{editedDetails.email}</p>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground text-sm">Phone</span>
+                        <p className="font-semibold text-foreground">{editedDetails.phone}</p>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-muted-foreground text-sm">Email</span>
-                      <p className="font-semibold text-foreground">{bookingDetails.guestDetails.email}</p>
+                  ) : (
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label htmlFor="firstName">First Name</Label>
+                          <Input 
+                            id="firstName"
+                            value={editedDetails.firstName}
+                            onChange={(e) => setEditedDetails({...editedDetails, firstName: e.target.value})}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="lastName">Last Name</Label>
+                          <Input 
+                            id="lastName"
+                            value={editedDetails.lastName}
+                            onChange={(e) => setEditedDetails({...editedDetails, lastName: e.target.value})}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="email">Email</Label>
+                          <Input 
+                            id="email"
+                            type="email"
+                            value={editedDetails.email}
+                            onChange={(e) => setEditedDetails({...editedDetails, email: e.target.value})}
+                          />
+                        </div>
+                        <div>
+                          <Label htmlFor="phone">Phone</Label>
+                          <Input 
+                            id="phone"
+                            value={editedDetails.phone}
+                            onChange={(e) => setEditedDetails({...editedDetails, phone: e.target.value})}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center space-x-2 pt-4">
+                        <Button onClick={handleSaveChanges}>
+                          Save Changes
+                        </Button>
+                        <Button variant="outline" onClick={handleCancelEdit}>
+                          Cancel
+                        </Button>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-muted-foreground text-sm">Phone</span>
-                      <p className="font-semibold text-foreground">{bookingDetails.guestDetails.phone}</p>
-                    </div>
+                  )}
+                  
+                  <div className="pt-4 border-t">
                     <div>
                       <span className="text-muted-foreground text-sm">Invoice Number</span>
                       <p className="font-semibold text-foreground">{bookingDetails.id}</p>
@@ -164,7 +263,7 @@ const ManageBooking = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Link to="/admin-manage-plan">
+                    <Link to="/manage-payment-plan">
                       <Button variant="outline" className="w-full h-auto p-4 flex flex-col items-start space-y-2 text-left">
                         <div className="flex items-center space-x-2 w-full">
                           <CreditCard className="w-4 h-4 text-primary" />

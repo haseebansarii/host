@@ -69,7 +69,7 @@ const AdminDashboard = () => {
           {/* Large Action Buttons - Side by Side Layout */}
           <div className="mb-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Link to="/admin/customers">
+              <Link to="/customer-management">
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
@@ -87,9 +87,9 @@ const AdminDashboard = () => {
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <ListChecks className="w-8 h-8 text-white" />
+                      <Users className="w-8 h-8 text-white" />
                       <div>
-                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
+                        <h3 className="text-xl font-semibold text-foreground">All Events Community</h3>
                         <p className="text-muted-foreground">Create and manage events with itineraries</p>
                       </div>
                     </div>

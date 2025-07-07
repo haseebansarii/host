@@ -136,7 +136,10 @@ const ManagePaymentPlan = () => {
                         </div>
                         <div className="flex items-center space-x-4">
                           <span className="font-semibold text-foreground">{formatCurrency(installment.amount)}</span>
-                          <Badge variant={installment.paid ? 'default' : 'secondary'}>
+                          <Badge 
+                            variant={installment.paid ? 'default' : 'secondary'}
+                            className={installment.paid ? 'bg-green-800 text-green-400 hover:bg-green-800' : ''}
+                          >
                             {installment.paid ? 'Paid' : 'Pending'}
                           </Badge>
                         </div>

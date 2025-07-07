@@ -7,7 +7,8 @@ import {
   Package, 
   DollarSign,
   BarChart3,
-  Flag
+  Flag,
+  Shield
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -37,7 +38,7 @@ const ManagementTools = () => {
     {
       title: "Content Moderation",
       description: "Review flagged content and user reports",
-      icon: ShoppingCart,
+      icon: Shield,
       href: "/admin/moderation",
       color: "text-red-500"
     },
