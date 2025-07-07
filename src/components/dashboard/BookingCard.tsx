@@ -2,6 +2,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MapPin } from "lucide-react";
 import { EventDetailsView } from "./EventDetailsView";
+import { DashboardActions } from "./DashboardActions";
 
 interface Installment {
   date: string;
@@ -47,6 +48,10 @@ export const BookingCard = ({
           totalPrice={booking.totalPrice}
           paid={booking.paid}
           formatCurrency={formatCurrency}
+          eventId={booking.id}
+          eventTitle={booking.event}
+        />
+        <DashboardActions 
           eventId={booking.id}
           eventTitle={booking.event}
         />
