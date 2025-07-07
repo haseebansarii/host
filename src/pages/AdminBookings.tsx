@@ -37,7 +37,9 @@ const AdminBookings = () => {
       startDate: "2026-02-12",
       endDate: "2026-02-16",
       status: "Confirmed",
-      amount: 2400,
+      totalAmount: 2400,
+      amountPaid: 2400,
+      amountRemaining: 0,
       paymentStatus: "Paid"
     },
     {
@@ -47,8 +49,10 @@ const AdminBookings = () => {
       event: "USA Paranormal Road Trip",
       startDate: "2026-11-06",
       endDate: "2026-11-13",
-      status: "Pending",
-      amount: 3200,
+      status: "Confirmed",
+      totalAmount: 3200,
+      amountPaid: 800,
+      amountRemaining: 2400,
       paymentStatus: "Partial"
     },
     {
@@ -59,7 +63,9 @@ const AdminBookings = () => {
       startDate: "2026-02-12",
       endDate: "2026-02-16",
       status: "Confirmed",
-      amount: 2400,
+      totalAmount: 2400,
+      amountPaid: 0,
+      amountRemaining: 2400,
       paymentStatus: "Pending"
     }
   ];
@@ -124,7 +130,7 @@ const AdminBookings = () => {
                     <p className="text-muted-foreground text-sm">Payments Received</p>
                     <p className="text-2xl font-bold text-foreground">$86,400</p>
                   </div>
-                  <DollarSign className="w-8 h-8 text-green-500" />
+                  <DollarSign className="w-8 h-8 text-[#E7B008]" />
                 </div>
               </CardContent>
             </Card>
@@ -148,7 +154,7 @@ const AdminBookings = () => {
                     <p className="text-muted-foreground text-sm">Total Expected</p>
                     <p className="text-2xl font-bold text-foreground">$98,400</p>
                   </div>
-                  <Users className="w-8 h-8 text-primary" />
+                  <DollarSign className="w-8 h-8 text-green-500" />
                 </div>
               </CardContent>
             </Card>
@@ -181,19 +187,26 @@ const AdminBookings = () => {
                           {booking.status === 'Confirmed' && <span className="mr-1">✓</span>}
                           {booking.status}
                         </span>
-                        {booking.paymentStatus === 'Paid' ? (
-                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-500 border border-green-500/30">
-                            Paid in Full
-                          </span>
-                        ) : (
-                          <span className="px-2 py-1 rounded-full text-xs font-medium bg-[#403514] text-[#E7B008] border border-[#403514]/30">
-                            ${booking.paymentStatus === 'Partial' ? '800 paid, $1600 remaining' : `${booking.amount} owing`}
-                          </span>
-                        )}
                       </div>
                     </div>
                     
-                    <div className="grid md:grid-cols-4 gap-4 text-sm border-t border-border pt-4">
+                    {/* Payment Information */}
+                    <div className="grid md:grid-cols-3 gap-4 text-sm mb-4 pb-4 border-b border-border">
+                      <div>
+                        <p className="text-muted-foreground font-medium">Amount Paid</p>
+                        <p className="text-green-500 font-semibold">${booking.amountPaid}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">Amount Remaining</p>
+                        <p className="text-red-500 font-semibold">${booking.amountRemaining}</p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground font-medium">Total Event Cost</p>
+                        <p className="text-foreground font-semibold">${booking.totalAmount}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="grid md:grid-cols-4 gap-4 text-sm">
                       <div>
                         <p className="text-muted-foreground font-medium">Event</p>
                         <p className="text-foreground">{booking.event}</p>
@@ -207,8 +220,8 @@ const AdminBookings = () => {
                         <p className="text-foreground">{format(new Date(booking.endDate), "MMM dd, yyyy")}</p>
                       </div>
                       <div>
-                        <p className="text-muted-foreground font-medium">Amount</p>
-                        <p className="text-foreground font-semibold">${booking.amount}</p>
+                        <p className="text-muted-foreground font-medium">Booking Status</p>
+                        <p className="text-foreground font-semibold">{booking.paymentStatus}</p>
                       </div>
                     </div>
                   </CardContent>

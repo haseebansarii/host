@@ -126,7 +126,7 @@ const AdminMerchandise = () => {
                 <p className="text-muted-foreground">Create and manage store products and merchandise</p>
               </div>
             </div>
-            <Button onClick={() => setShowCreateForm(true)}>
+            <Button onClick={() => setShowCreateForm(true)} className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
               <Plus className="w-4 h-4 mr-2" />
               Create New Item
             </Button>
@@ -282,7 +282,7 @@ const AdminMerchandise = () => {
                               size="sm" 
                               variant="outline"
                               onClick={() => handleDelete(item)}
-                              className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                              className="text-red-500 hover:text-red-700 hover:bg-red-500/20"
                             >
                               <Trash2 className="w-4 h-4" />
                             </Button>

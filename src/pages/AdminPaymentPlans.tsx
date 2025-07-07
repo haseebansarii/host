@@ -14,6 +14,7 @@ interface PaymentPlan {
   id: string;
   guestName: string;
   eventName: string;
+  totalAmount: number;
   amountPaid: number;
   amountRemaining: number;
   nextPaymentDue: string;
@@ -30,6 +31,7 @@ const AdminPaymentPlans = () => {
       id: "1",
       guestName: "John Smith",
       eventName: "Tasmania Paranormal Getaway",
+      totalAmount: 2400,
       amountPaid: 800,
       amountRemaining: 1600,
       nextPaymentDue: "2025-01-15",
@@ -40,6 +42,7 @@ const AdminPaymentPlans = () => {
       id: "2",
       guestName: "Sarah Johnson",
       eventName: "USA Paranormal Road Trip",
+      totalAmount: 3200,
       amountPaid: 1200,
       amountRemaining: 2000,
       nextPaymentDue: "2025-01-20",
@@ -50,6 +53,7 @@ const AdminPaymentPlans = () => {
       id: "3",
       guestName: "Mike Wilson",
       eventName: "Tasmania Paranormal Getaway",
+      totalAmount: 2400,
       amountPaid: 2400,
       amountRemaining: 0,
       nextPaymentDue: "",
@@ -147,7 +151,11 @@ const AdminPaymentPlans = () => {
                         </div>
                       </div>
                       
-                      <div className="grid md:grid-cols-5 gap-4 text-sm">
+                      <div className="grid md:grid-cols-6 gap-4 text-sm">
+                        <div>
+                          <p className="text-muted-foreground">Total Event Cost</p>
+                          <p className="font-semibold text-foreground">{formatCurrency(plan.totalAmount)}</p>
+                        </div>
                         <div>
                           <p className="text-muted-foreground">Amount Paid</p>
                           <p className="font-semibold text-green-500">{formatCurrency(plan.amountPaid)}</p>
@@ -189,10 +197,10 @@ const AdminPaymentPlans = () => {
                       
                       {/* Progress Bar */}
                       <div className="mt-4 space-y-2">
-                        <div className="w-full bg-red-500/20 rounded-full h-3">
+                        <div className="w-full bg-[hsl(var(--progress-remaining))] rounded-full h-3">
                           <div 
-                            className="bg-green-500 h-3 rounded-full transition-all duration-300" 
-                            style={{ width: `${(plan.amountPaid / (plan.amountPaid + plan.amountRemaining)) * 100}%` }}
+                            className="bg-[hsl(var(--progress-paid))] h-3 rounded-full transition-all duration-300" 
+                            style={{ width: `${(plan.amountPaid / plan.totalAmount) * 100}%` }}
                           ></div>
                         </div>
                         <div className="flex justify-between text-xs text-muted-foreground">

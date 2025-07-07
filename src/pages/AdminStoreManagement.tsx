@@ -55,10 +55,17 @@ const AdminStoreManagement = () => {
 
   const handleEdit = (item) => {
     console.log("Editing:", item);
+    // TODO: Navigate to edit page or open edit modal
   };
 
   const handleDuplicate = (item) => {
     console.log("Duplicating:", item);
+    // TODO: Implement duplicate functionality
+  };
+
+  const handleManagePlans = (item) => {
+    console.log("Managing plans for:", item);
+    // TODO: Navigate to manage plans page
   };
 
   const handleDelete = (item) => {
@@ -99,14 +106,7 @@ const AdminStoreManagement = () => {
             </div>
           </div>
 
-          <div className="flex space-x-4 mb-8">
-            <Button 
-              variant={activeTab === "events" ? "default" : "outline"}
-              onClick={() => setActiveTab("events")}
-            >
-              Events
-            </Button>
-          </div>
+          {/* Removed the sort buttons as requested */}
 
           {activeTab === "products" && (
             <div className="space-y-6">
@@ -183,7 +183,7 @@ const AdminStoreManagement = () => {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <h2 className="text-2xl font-semibold">Events</h2>
-                <Button>
+                <Button className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
                   <Plus className="w-4 h-4 mr-2" />
                   Add Event
                 </Button>
@@ -213,7 +213,7 @@ const AdminStoreManagement = () => {
                             size="sm" 
                             variant="outline"
                             onClick={() => handleDelete(event)}
-                            className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                            className="text-red-500 hover:text-red-700 hover:bg-red-500/20"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -243,7 +243,7 @@ const AdminStoreManagement = () => {
                         </div>
                         <div>
                           <p className="text-muted-foreground">Actions</p>
-                          <Button size="sm" variant="outline">
+                          <Button size="sm" variant="outline" onClick={() => handleManagePlans(event)}>
                             <Tag className="w-4 h-4 mr-1" />
                             Manage Plans
                           </Button>
