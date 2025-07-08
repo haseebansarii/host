@@ -18,6 +18,7 @@ const badgeVariants = cva(
         outline: "text-foreground",
         live: "border-transparent text-[#12B974] bg-[#183A2F]",
         "locked-in": "border-transparent text-[#E7B008] bg-[#403514]",
+        "confirmed": "border-transparent text-[#12B974] bg-[#183A2F]",
         eoi: "border-transparent text-[#385CEF] bg-[#252B47]",
       },
     },

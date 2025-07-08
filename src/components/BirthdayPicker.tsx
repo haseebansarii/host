@@ -81,14 +81,14 @@ const BirthdayPicker = ({ value, onValueChange, className }: BirthdayPickerProps
           )}
         >
           <CalendarIcon className="mr-2 h-4 w-4" />
-          {value ? format(value, "PPP") : <span>Pick a date</span>}
+          {value ? format(value, "do MMMM, yyyy") : <span>Pick a date</span>}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0" align="start">
         <div className="p-3 space-y-3">
-          <div className="flex gap-2">
+          <div className="flex gap-2 justify-center">
             <Select value={selectedYear} onValueChange={handleYearChange}>
-              <SelectTrigger className="w-24">
+              <SelectTrigger className="w-28">
                 <SelectValue placeholder="Year" />
               </SelectTrigger>
               <SelectContent className="max-h-60">
@@ -101,7 +101,7 @@ const BirthdayPicker = ({ value, onValueChange, className }: BirthdayPickerProps
             </Select>
             
             <Select value={selectedMonth} onValueChange={handleMonthChange}>
-              <SelectTrigger className="w-32">
+              <SelectTrigger className="w-36">
                 <SelectValue placeholder="Month" />
               </SelectTrigger>
               <SelectContent>

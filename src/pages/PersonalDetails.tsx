@@ -36,8 +36,11 @@ const PersonalDetails = () => {
   const [mobile, setMobile] = useState('');
   const [countryCode, setCountryCode] = useState('+61');
   const [dateOfBirth, setDateOfBirth] = useState<Date>();
-  const [emergencyContactName, setEmergencyContactName] = useState('');
+  const [emergencyContactFirstName, setEmergencyContactFirstName] = useState('');
+  const [emergencyContactLastName, setEmergencyContactLastName] = useState('');
   const [emergencyContactNumber, setEmergencyContactNumber] = useState('');
+  const [emergencyContactCountryCode, setEmergencyContactCountryCode] = useState('+61');
+  const [emergencyContactRelationship, setEmergencyContactRelationship] = useState('');
   const [gender, setGender] = useState('');
   const [profilePhoto, setProfilePhoto] = useState<File | null>(null);
   const [profilePhotoUrl, setProfilePhotoUrl] = useState('');
@@ -206,14 +209,44 @@ const PersonalDetails = () => {
                 <CardContent className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <Label htmlFor="emergencyContactName">Emergency Contact Name</Label>
-                      <Input id="emergencyContactName" value={emergencyContactName} onChange={e => setEmergencyContactName(e.target.value)} placeholder="Enter emergency contact name" />
+                      <Label htmlFor="emergencyContactFirstName">Emergency Contact Name</Label>
+                      <Input id="emergencyContactFirstName" value={emergencyContactFirstName} onChange={e => setEmergencyContactFirstName(e.target.value)} placeholder="First name" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="emergencyContactNumber">Emergency Contact Number</Label>
-                      <Input id="emergencyContactNumber" value={emergencyContactNumber} onChange={e => setEmergencyContactNumber(e.target.value)} placeholder="Enter emergency contact number" />
+                      <Label htmlFor="emergencyContactLastName">&nbsp;</Label>
+                      <Input id="emergencyContactLastName" value={emergencyContactLastName} onChange={e => setEmergencyContactLastName(e.target.value)} placeholder="Last name" />
                     </div>
                   </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="emergencyContactNumber">Emergency Contact Number</Label>
+                      <div className="flex gap-2">
+                        <CountryCodeSelector
+                          value={emergencyContactCountryCode}
+                          onValueChange={setEmergencyContactCountryCode}
+                          className="w-28"
+                        />
+                        <Input 
+                          id="emergencyContactNumber" 
+                          value={emergencyContactNumber} 
+                          onChange={e => setEmergencyContactNumber(e.target.value)} 
+                          placeholder="Enter emergency contact number"
+                          className="flex-1"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="emergencyContactRelationship">Relationship</Label>
+                      <Input 
+                        id="emergencyContactRelationship" 
+                        value={emergencyContactRelationship} 
+                        onChange={e => setEmergencyContactRelationship(e.target.value)} 
+                        placeholder="e.g. Parent, Spouse, Friend" 
+                      />
+                    </div>
+                  </div>
+                  
                   <p className="text-sm text-muted-foreground mt-4">
                     Required if you are registered for any upcoming events.
                   </p>
@@ -238,7 +271,12 @@ const PersonalDetails = () => {
                             Upload Photo
                           </Button>
                           {profilePhotoUrl && (
-                            <Button type="button" variant="outline" onClick={handlePhotoDelete}>
+                            <Button 
+                              type="button" 
+                              variant="outline" 
+                              onClick={handlePhotoDelete}
+                              className="hover:bg-[#371E1E] hover:text-[#BA1F1F] hover:border-[#BA1F1F]"
+                            >
                               <Trash2 className="w-4 h-4 mr-2" />
                               Delete
                             </Button>

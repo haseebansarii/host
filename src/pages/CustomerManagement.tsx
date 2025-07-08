@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Trash2, Upload, Store } from "lucide-react";
+import { Users, Search, Mail, ArrowLeft, Edit, Eye, Plus, Trash2, Upload, Store, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -204,12 +204,10 @@ const CustomerManagement = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div className="flex items-center space-x-4">
-              <Link to="/admin">
-                <Button variant="outline" size="sm">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
-                </Button>
-              </Link>
+              <Button variant="outline" size="sm" onClick={() => window.history.back()}>
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
               <div>
                 <h1 className="text-3xl font-bold text-foreground mb-2">Customer Management</h1>
                 <p className="text-muted-foreground">Manage all customer accounts and details</p>
@@ -266,25 +264,26 @@ const CustomerManagement = () => {
                 <TableHeader>
                   <TableRow>
                     <TableHead>
-                      <div className="flex items-center space-x-2">
-                        <input
-                          type="checkbox"
-                          onChange={(e) => {
-                            if (e.target.checked) {
-                              setSelectedCustomers(new Set(filteredCustomers.map(c => c.id)));
-                            } else {
-                              setSelectedCustomers(new Set());
-                            }
-                          }}
-                          checked={selectedCustomers.size === filteredCustomers.length && filteredCustomers.length > 0}
-                        />
+                      <div className="flex items-center space-x-3">
+                        <div className="flex flex-col items-center space-y-1">
+                          <input
+                            type="checkbox"
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setSelectedCustomers(new Set(filteredCustomers.map(c => c.id)));
+                              } else {
+                                setSelectedCustomers(new Set());
+                              }
+                            }}
+                            checked={selectedCustomers.size === filteredCustomers.length && filteredCustomers.length > 0}
+                          />
+                          <span className="text-xs text-muted-foreground">Select All</span>
+                        </div>
                         <span>Full Name</span>
                       </div>
                     </TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Phone</TableHead>
-                    <TableHead>Event Name</TableHead>
-                    <TableHead>Booking Status</TableHead>
                     <TableHead className="text-center">Actions</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -311,8 +310,6 @@ const CustomerManagement = () => {
                       </TableCell>
                       <TableCell className="text-muted-foreground">{customer.email}</TableCell>
                       <TableCell className="text-muted-foreground">{customer.phone}</TableCell>
-                      <TableCell>{customer.eventName}</TableCell>
-                      <TableCell>{getStatusBadge(customer.bookingStatus)}</TableCell>
                       <TableCell>
                         <div className="flex items-center justify-center space-x-2">
                             <Button 
@@ -354,6 +351,19 @@ const CustomerManagement = () => {
                   ))}
                 </TableBody>
               </Table>
+              
+              {/* Pagination */}
+              <div className="flex justify-end mt-4 pt-4 border-t">
+                <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+                  <span>Page 1 of 3</span>
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                    <ChevronLeft className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
             </CardContent>
           </Card>
 

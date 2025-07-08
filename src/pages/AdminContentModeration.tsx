@@ -169,12 +169,10 @@ const AdminContentModeration = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div className="flex items-center">
-              <Link to="/admin" className="mr-4">
-                <Button variant="outline" size="sm">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
-                </Button>
-              </Link>
+              <Button variant="outline" size="sm" onClick={() => window.history.back()} className="mr-4">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
               <div>
                 <h1 className="text-3xl font-bold text-foreground mb-2">Content Moderation</h1>
                 <p className="text-muted-foreground">Review and moderate flagged community content</p>

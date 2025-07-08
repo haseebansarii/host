@@ -92,7 +92,7 @@ const AdminDashboard = () => {
                     <div className="flex items-center space-x-4">
                       <Calendar className="w-8 h-8 text-white" />
                       <div>
-                        <h3 className="text-xl font-semibold text-foreground">Events Management</h3>
+                        <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
                         <p className="text-muted-foreground">Create and manage events with itineraries</p>
                       </div>
                     </div>

@@ -1,6 +1,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, CalendarCheck } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { MapPin, CalendarCheck, CheckCircle } from "lucide-react";
 import { EventDetailsView } from "./EventDetailsView";
 import { DashboardActions } from "./DashboardActions";
 
@@ -43,9 +44,15 @@ export const BookingCard = ({
             <MapPin className="w-4 h-4 text-muted-foreground" />
             <CardTitle className="text-xl text-foreground">{booking.event}</CardTitle>
           </div>
-          <div className="flex items-center text-sm text-muted-foreground">
-            <CalendarCheck className="w-4 h-4 mr-1" />
-            {formatDisplayDate(booking.date)}
+          <div className="flex items-center space-x-3">
+            <Badge variant="confirmed" className="flex items-center space-x-1">
+              <CheckCircle className="w-3 h-3" />
+              <span>Confirmed</span>
+            </Badge>
+            <div className="flex items-center text-sm text-muted-foreground">
+              <CalendarCheck className="w-4 h-4 mr-1" />
+              {formatDisplayDate(booking.date)}
+            </div>
           </div>
         </div>
         

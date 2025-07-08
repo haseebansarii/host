@@ -66,12 +66,10 @@ const AdminStripeSettings = () => {
       <div className="px-6 py-16">
         <div className="max-w-4xl mx-auto">
           <div className="flex items-center mb-8 animate-fade-in-up">
-            <Link to="/admin" className="mr-4">
-              <Button variant="outline" size="sm">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Dashboard
-              </Button>
-            </Link>
+            <Button variant="outline" size="sm" onClick={() => window.history.back()} className="mr-4">
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">Stripe Integration</h1>
               <p className="text-muted-foreground">Configure payment processing for events and merchandise</p>
