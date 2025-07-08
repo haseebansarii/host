@@ -17,7 +17,6 @@ const DashboardSidebar = () => {
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: location.pathname === '/dashboard' },
     { name: 'Home', href: '/', icon: Home, current: location.pathname === '/' },
-    { name: 'Events', href: '/events', icon: Calendar, current: location.pathname === '/events' },
     { name: 'Store', href: '/store', icon: Store, current: location.pathname === '/store' },
     { name: 'Personal Details', href: '/personal-details', icon: User, current: location.pathname === '/personal-details' },
     { name: 'Settings', href: '/settings', icon: Settings, current: location.pathname === '/settings' },

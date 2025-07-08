@@ -84,7 +84,7 @@ const Store = () => {
               className="mb-6 text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Dashboard
+              Back
             </Button>
             
             <div className="text-center mb-12 animate-fade-in-up">

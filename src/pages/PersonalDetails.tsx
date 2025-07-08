@@ -5,14 +5,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
-import { ArrowLeft, User, Upload } from "lucide-react";
+import { ArrowLeft, User, Upload, Trash2, Save, CalendarIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 const PersonalDetails = () => {
   const {
     user,
@@ -28,7 +32,7 @@ const PersonalDetails = () => {
   const [lastName, setLastName] = useState(profile?.full_name?.split(' ').slice(1).join(' ') || '');
   const [email, setEmail] = useState(user?.email || '');
   const [mobile, setMobile] = useState('');
-  const [dateOfBirth, setDateOfBirth] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState<Date>();
   const [emergencyContactName, setEmergencyContactName] = useState('');
   const [emergencyContactNumber, setEmergencyContactNumber] = useState('');
   const [gender, setGender] = useState('');
@@ -43,6 +47,11 @@ const PersonalDetails = () => {
       const previewUrl = URL.createObjectURL(file);
       setProfilePhotoUrl(previewUrl);
     }
+  };
+
+  const handlePhotoDelete = () => {
+    setProfilePhoto(null);
+    setProfilePhotoUrl('');
   };
   const handleSave = async () => {
     if (!user) return;
@@ -107,7 +116,7 @@ const PersonalDetails = () => {
               <Link to="/dashboard" className="mr-4">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
+                  Back
                 </Button>
               </Link>
               <div>
@@ -149,7 +158,32 @@ const PersonalDetails = () => {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="dateOfBirth">Birthday</Label>
-                      <Input id="dateOfBirth" type="date" value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} />
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <Button
+                            variant="outline"
+                            className={cn(
+                              "w-full justify-start text-left font-normal",
+                              !dateOfBirth && "text-muted-foreground"
+                            )}
+                          >
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {dateOfBirth ? format(dateOfBirth, "PPP") : <span>Pick a date</span>}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={dateOfBirth}
+                            onSelect={setDateOfBirth}
+                            disabled={(date) =>
+                              date > new Date() || date < new Date("1900-01-01")
+                            }
+                            initialFocus
+                            className="p-3 pointer-events-auto"
+                          />
+                        </PopoverContent>
+                      </Popover>
                     </div>
                   </div>
                   
@@ -186,6 +220,9 @@ const PersonalDetails = () => {
                       <Input id="emergencyContactNumber" value={emergencyContactNumber} onChange={e => setEmergencyContactNumber(e.target.value)} placeholder="Enter emergency contact number" />
                     </div>
                   </div>
+                  <p className="text-sm text-muted-foreground mt-4">
+                    Required if you are registered for any upcoming events.
+                  </p>
                 </CardContent>
               </Card>
 
@@ -199,12 +236,20 @@ const PersonalDetails = () => {
                     <Label htmlFor="profilePhoto">Profile Photo</Label>
                     <div className="flex items-center space-x-4">
                       {profilePhotoUrl && <img src={profilePhotoUrl} alt="Profile preview" className="w-16 h-16 rounded-full object-cover" />}
-                      <div>
-                        <input id="profilePhoto" type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
-                        <Button type="button" variant="outline" onClick={() => document.getElementById('profilePhoto')?.click()}>
-                          <Upload className="w-4 h-4 mr-2" />
-                          Upload Photo
-                        </Button>
+                      <div className="flex flex-col space-y-2">
+                        <div className="flex space-x-2">
+                          <input id="profilePhoto" type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                          <Button type="button" variant="outline" onClick={() => document.getElementById('profilePhoto')?.click()}>
+                            <Upload className="w-4 h-4 mr-2" />
+                            Upload Photo
+                          </Button>
+                          {profilePhotoUrl && (
+                            <Button type="button" variant="outline" onClick={handlePhotoDelete}>
+                              <Trash2 className="w-4 h-4 mr-2" />
+                              Delete
+                            </Button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -219,6 +264,7 @@ const PersonalDetails = () => {
               {/* Save Button */}
               <div className="flex justify-end">
                 <Button onClick={handleSave} disabled={isLoading} className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
+                  <Save className="w-4 h-4 mr-2" />
                   {isLoading ? 'Saving...' : 'Save Changes'}
                 </Button>
               </div>
