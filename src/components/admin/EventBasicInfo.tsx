@@ -70,7 +70,17 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {formData.startDate ? format(formData.startDate, "PPP") : "Pick start date"}
+                {formData.startDate ? formData.startDate.toLocaleDateString('en-AU', { 
+                  day: 'numeric',
+                  month: 'long', 
+                  year: 'numeric' 
+                }).replace(/(\d+)/, (match) => {
+                  const num = parseInt(match);
+                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
+                               num === 2 || num === 22 ? 'nd' : 
+                               num === 3 || num === 23 ? 'rd' : 'th';
+                  return `${num}${suffix}`;
+                }) : "Pick start date"}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
@@ -96,7 +106,17 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {formData.endDate ? format(formData.endDate, "PPP") : "Pick end date"}
+                {formData.endDate ? formData.endDate.toLocaleDateString('en-AU', { 
+                  day: 'numeric',
+                  month: 'long', 
+                  year: 'numeric' 
+                }).replace(/(\d+)/, (match) => {
+                  const num = parseInt(match);
+                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
+                               num === 2 || num === 22 ? 'nd' : 
+                               num === 3 || num === 23 ? 'rd' : 'th';
+                  return `${num}${suffix}`;
+                }) : "Pick end date"}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">

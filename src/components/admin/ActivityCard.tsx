@@ -26,7 +26,7 @@ const ActivityCard = ({ activity, onUpdate, onRemove, onDragStart }: ActivityCar
             value={activity.title}
             onChange={(e) => onUpdate({ title: e.target.value })}
             placeholder="Activity title"
-            className="font-medium"
+            className="font-medium flex-1"
           />
         </div>
         <Button
@@ -39,20 +39,6 @@ const ActivityCard = ({ activity, onUpdate, onRemove, onDragStart }: ActivityCar
         </Button>
       </div>
       
-      <div className="grid grid-cols-2 gap-3">
-        <Input
-          type="time"
-          value={activity.startTime || ''}
-          onChange={(e) => onUpdate({ startTime: e.target.value })}
-          placeholder="Start time"
-        />
-        <Input
-          type="time"
-          value={activity.endTime || ''}
-          onChange={(e) => onUpdate({ endTime: e.target.value })}
-          placeholder="End time"
-        />
-      </div>
       
       <Textarea
         value={activity.description}

@@ -20,8 +20,6 @@ export interface Activity {
   id: number;
   title: string;
   description: string;
-  startTime: string;
-  endTime: string;
 }
 
 export interface Photo {
@@ -117,8 +115,8 @@ export const useEventForm = () => {
                 itinerary_id: dayData.id,
                 title: activity.title,
                 description: activity.description,
-                start_time: activity.startTime || null,
-                end_time: activity.endTime || null,
+                start_time: null,
+                end_time: null,
                 item_type: 'activity'
               }));
 
@@ -289,9 +287,7 @@ export const useEventForm = () => {
     const newActivity: Activity = {
       id: Date.now(),
       title: "",
-      description: "",
-      startTime: "",
-      endTime: ""
+      description: ""
     };
 
     setItinerary(itinerary.map(day => 

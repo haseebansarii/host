@@ -45,12 +45,25 @@ const DayCard = ({
     <Card className="bg-card border-border">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg">Day {day.dayNumber}</CardTitle>
+        <CardTitle className="text-lg">
+          Day {day.dayNumber} - {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
+            weekday: 'long', 
+            day: 'numeric',
+            month: 'long', 
+            year: 'numeric' 
+          }).replace(/(\d+)/, (match) => {
+            const num = parseInt(match);
+            const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
+                         num === 2 || num === 22 ? 'nd' : 
+                         num === 3 || num === 23 ? 'rd' : 'th';
+            return `${num}${suffix}`;
+          }) : 'Date not set'}
+        </CardTitle>
           <Button
             size="sm"
             variant="ghost"
             onClick={onRemove}
-            className="text-red-500 hover:text-red-600 hover:bg-red-50"
+            className="text-destructive hover:text-destructive hover:bg-destructive/10"
           >
             <Trash2 className="w-4 h-4" />
           </Button>
@@ -99,18 +112,19 @@ const DayCard = ({
                 <img
                   src={photo.preview || photo.url}
                   alt={`Day ${day.dayNumber} photo ${index + 1}`}
-                  className="w-full h-16 object-cover rounded border"
+                  className="w-full h-16 object-cover rounded border aspect-square"
                 />
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="absolute -top-2 -right-2 h-6 w-6 p-0 bg-red-500 text-white hover:bg-red-600 rounded-full"
+                  className="absolute -top-1 -right-1 h-5 w-5 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F]"
+                  style={{ backgroundColor: '#371E1E' }}
                   onClick={() => {
                     const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
                     onUpdate({ photos: updatedPhotos });
                   }}
                 >
-                  ×
+                  <span className="text-sm font-bold">×</span>
                 </Button>
               </div>
             ))}
