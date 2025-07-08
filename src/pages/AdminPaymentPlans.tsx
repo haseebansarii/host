@@ -108,16 +108,14 @@ const AdminPaymentPlans = () => {
             </div>
             
             <div className="flex items-center space-x-2">
-              <Button 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] mr-4"
-                onClick={() => {
-                  // Navigate to create payment plan
-                  console.log("Create payment plan clicked");
-                }}
-              >
-                <Users className="w-4 h-4 mr-2" />
-                Create Payment Plan
-              </Button>
+              <Link to="/admin/create-payment-plan">
+                <Button 
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] mr-4"
+                >
+                  <Users className="w-4 h-4 mr-2" />
+                  Create Payment Plan
+                </Button>
+              </Link>
               <Input 
                 placeholder="Search guests or events..." 
                 className="w-64"
@@ -146,22 +144,27 @@ const AdminPaymentPlans = () => {
                 {filteredPaymentPlans.map((plan) => (
                   <Card key={plan.id} className="bg-card border-border">
                     <CardContent className="p-6">
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center space-x-4">
-                          <User className="w-8 h-8 text-white" />
-                          <div>
-                            <h3 className="text-lg font-semibold text-foreground">{plan.guestName}</h3>
-                            <p className="text-muted-foreground">{plan.eventName}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(plan.status)}`}>
-                            {plan.status.charAt(0).toUpperCase() + plan.status.slice(1)}
-                          </span>
-                        </div>
-                      </div>
+                       <div className="flex items-center justify-between mb-4">
+                         <div className="flex items-center space-x-4">
+                           <User className="w-8 h-8 text-white" />
+                           <div>
+                             <h3 className="text-lg font-semibold text-foreground">{plan.guestName}</h3>
+                             <p className="text-muted-foreground">{plan.eventName}</p>
+                           </div>
+                         </div>
+                         <div className="flex items-center space-x-2">
+                           <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(plan.status)}`}>
+                             {plan.status.charAt(0).toUpperCase() + plan.status.slice(1)}
+                           </span>
+                           <Link to={`/admin/manage-plan/${plan.id}`}>
+                             <Button size="sm" variant="outline">
+                               Manage Plan
+                             </Button>
+                           </Link>
+                         </div>
+                       </div>
                       
-                      <div className="grid md:grid-cols-6 gap-4 text-sm">
+                      <div className="grid md:grid-cols-5 gap-4 text-sm">
                         <div>
                           <p className="text-muted-foreground">Total Event Cost</p>
                           <p className="font-semibold text-foreground">{formatCurrency(plan.totalAmount)}</p>
@@ -199,13 +202,6 @@ const AdminPaymentPlans = () => {
                             <CreditCard className="w-4 h-4 mr-1" />
                             {plan.paymentMethod === 'recurring' ? 'Auto Recurring' : 'One-off'}
                           </p>
-                        </div>
-                        <div className="flex items-end">
-                          <Link to={`/admin/manage-plan/${plan.id}`}>
-                            <Button size="sm" variant="outline" className="w-full">
-                              Manage Plan
-                            </Button>
-                          </Link>
                         </div>
                       </div>
                       

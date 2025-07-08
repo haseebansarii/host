@@ -4,10 +4,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ArrowLeft, User, CreditCard, Calendar, Save } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { ArrowLeft, User, CreditCard, Calendar, Save, CalendarIcon } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
-import { Progress } from "@/components/ui/progress";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 const AdminManagePlan = () => {
   const { id } = useParams();
@@ -27,6 +30,8 @@ const AdminManagePlan = () => {
     status: "active",
     notes: "Customer prefers monthly installments"
   });
+
+  const [date, setDate] = useState<Date>();
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-AU', {
@@ -75,7 +80,11 @@ const AdminManagePlan = () => {
                   </Button>
                 </>
               ) : (
-                <Button onClick={() => setIsEditing(true)}>
+                <Button 
+                  onClick={() => setIsEditing(true)}
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                >
+                  <User className="w-4 h-4 mr-2" />
                   Edit Plan
                 </Button>
               )}
@@ -169,7 +178,12 @@ const AdminManagePlan = () => {
                     <span>Payment Progress</span>
                     <span>{Math.round(progressPercentage)}%</span>
                   </div>
-                  <Progress value={progressPercentage} className="w-full" />
+                  <div className="w-full bg-[hsl(var(--progress-remaining))] rounded-full h-3">
+                    <div 
+                      className="bg-[#12B974] h-3 rounded-full transition-all duration-300" 
+                      style={{ width: `${progressPercentage}%` }}
+                    ></div>
+                  </div>
                   <div className="flex justify-between text-sm text-muted-foreground">
                     <span>Paid: {formatCurrency(planData.amountPaid)}</span>
                     <span>Remaining: {formatCurrency(planData.totalAmount - planData.amountPaid)}</span>
@@ -187,17 +201,39 @@ const AdminManagePlan = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="nextPaymentDue">Next Payment Due</Label>
-                    <Input
-                      id="nextPaymentDue"
-                      type="date"
-                      value={planData.nextPaymentDue}
-                      onChange={(e) => setPlanData({...planData, nextPaymentDue: e.target.value})}
-                      disabled={!isEditing}
-                    />
-                  </div>
+                 <div className="grid md:grid-cols-2 gap-4">
+                   <div>
+                     <Label>Next Payment Due</Label>
+                     <Popover>
+                       <PopoverTrigger asChild>
+                         <Button
+                           variant="outline"
+                           className={cn(
+                             "w-full justify-start text-left font-normal",
+                             !date && "text-muted-foreground"
+                           )}
+                           disabled={!isEditing}
+                         >
+                           <CalendarIcon className="mr-2 h-4 w-4" />
+                           {date ? format(date, "PPP") : planData.nextPaymentDue ? format(new Date(planData.nextPaymentDue), "PPP") : <span>Pick a date</span>}
+                         </Button>
+                       </PopoverTrigger>
+                       <PopoverContent className="w-auto p-0" align="start">
+                         <CalendarComponent
+                           mode="single"
+                           selected={date || (planData.nextPaymentDue ? new Date(planData.nextPaymentDue) : undefined)}
+                           onSelect={(newDate) => {
+                             setDate(newDate);
+                             if (newDate) {
+                               setPlanData({...planData, nextPaymentDue: format(newDate, "yyyy-MM-dd")});
+                             }
+                           }}
+                           initialFocus
+                           className="pointer-events-auto"
+                         />
+                       </PopoverContent>
+                     </Popover>
+                   </div>
                   <div>
                     <Label htmlFor="paymentMethod">Payment Method</Label>
                     <select 

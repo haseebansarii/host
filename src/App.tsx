@@ -36,6 +36,7 @@ const AdminWaitlist = lazy(() => import("./pages/AdminWaitlist"));
 const AdminActiveEvents = lazy(() => import("./pages/AdminActiveEvents"));
 const AdminStripeSettings = lazy(() => import("./pages/AdminStripeSettings"));
 const AdminManagePlan = lazy(() => import("./pages/AdminManagePlan"));
+const AdminCreatePaymentPlan = lazy(() => import("./pages/AdminCreatePaymentPlan"));
 const AdminPolls = lazy(() => import("./pages/AdminPolls"));
 const AdminContentModeration = lazy(() => import("./pages/AdminContentModeration"));
 const AdminEventUpdates = lazy(() => import("./pages/AdminEventUpdates"));
@@ -114,11 +115,16 @@ function App() {
                       <AdminManagePlan />
                     </Suspense>
                   } />
-                  <Route path="/admin/payment-plans" element={
-                    <Suspense fallback={<LoadingSpinner variant="page" />}>
-                      <AdminPaymentPlans />
-                    </Suspense>
-                  } />
+                   <Route path="/admin/payment-plans" element={
+                     <Suspense fallback={<LoadingSpinner variant="page" />}>
+                       <AdminPaymentPlans />
+                     </Suspense>
+                   } />
+                   <Route path="/admin/create-payment-plan" element={
+                     <Suspense fallback={<LoadingSpinner variant="page" />}>
+                       <AdminCreatePaymentPlan />
+                     </Suspense>
+                   } />
                   <Route path="/admin/polls" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <AdminPolls />
