@@ -5,7 +5,7 @@ import { Edit2, Trash2, Check, X, Flag } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import CommentReactions from "@/components/CommentReactions";
+import EnhancedCommentReactions from "./EnhancedCommentReactions";
 import DeleteConfirmDialog from "./DeleteConfirmDialog";
 
 interface CommentReply {
@@ -214,7 +214,7 @@ const CommentReplyItem = ({ reply, onEdit, onDelete, isAdmin }: CommentReplyItem
               className="text-foreground text-sm mb-2"
               dangerouslySetInnerHTML={{ __html: processContent(reply.content) }}
             />
-            <CommentReactions replyId={reply.id} />
+            <EnhancedCommentReactions replyId={reply.id} />
           </>
         )}
       </div>

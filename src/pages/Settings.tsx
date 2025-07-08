@@ -198,7 +198,13 @@ const Settings = () => {
                         Change your account password for enhanced security
                       </p>
                     </div>
-                    <Button variant="outline">
+                    <Button 
+                      variant="outline"
+                      onClick={() => {
+                        // Implement password reset functionality
+                        console.log("Password reset requested");
+                      }}
+                    >
                       Reset Password
                     </Button>
                   </div>
@@ -222,12 +228,9 @@ const Settings = () => {
               {/* Danger Zone */}
               <Card className="bg-card border-border border-red-200 dark:border-red-800 animate-fade-in-up">
                 <CardHeader>
-                  <CardTitle className="flex items-center justify-between text-red-600 dark:text-red-400">
-                    <span className="flex items-center">
-                      <AlertTriangle className="w-5 h-5 mr-2" />
-                      Danger Zone
-                    </span>
-                    <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
+                  <CardTitle className="flex items-center text-red-600 dark:text-red-400">
+                    <AlertTriangle className="w-5 h-5 mr-2" />
+                    Danger Zone
                   </CardTitle>
                 </CardHeader>
                 <CardContent>

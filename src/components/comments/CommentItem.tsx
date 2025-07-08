@@ -6,7 +6,7 @@ import { Edit2, Trash2, Check, X, Reply, Pin, Flag } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import CommentReactions from "@/components/CommentReactions";
+import EnhancedCommentReactions from "./EnhancedCommentReactions";
 import DeleteConfirmDialog from "./DeleteConfirmDialog";
 import ReportButton from "./ReportButton";
 
@@ -280,7 +280,7 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
                   <Reply className="w-3 h-3 mr-1" />
                   Reply
                 </Button>
-                <CommentReactions commentId={comment.id} />
+                <EnhancedCommentReactions commentId={comment.id} />
                 <ReportButton commentId={comment.id} contentType="comment" />
               </div>
             </div>

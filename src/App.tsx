@@ -50,6 +50,7 @@ const EventDetails = lazy(() => import("./pages/EventDetails"));
 const ExtraPayment = lazy(() => import("./pages/ExtraPayment"));
 const Support = lazy(() => import("./pages/Support"));
 const Settings = lazy(() => import("./pages/Settings"));
+const PersonalDetails = lazy(() => import("./pages/PersonalDetails"));
 
 const queryClient = new QueryClient();
 
@@ -196,6 +197,11 @@ function App() {
                   <Route path="/extra-payment" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <ExtraPayment />
+                    </Suspense>
+                  } />
+                  <Route path="/personal-details" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <PersonalDetails />
                     </Suspense>
                   } />
                   <Route path="/settings" element={
