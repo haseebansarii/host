@@ -18,28 +18,28 @@ const ManagementTools = () => {
   const tools = [
     {
       title: "Bookings",
-      description: "Manage event bookings and reservations",
+      description: "Manage Event Bookings",
       icon: CalendarCheck,
       href: "/admin/bookings",
       color: "text-green-500"
     },
     {
       title: "Payment Plans",
-      description: "Track guest payment plans and follow-ups",
+      description: "Track Guest Payment Plans",
       icon: DollarSign,
       href: "/admin/payment-plans",
       color: "text-blue-500"
     },
     {
       title: "Community Polls",
-      description: "Create and manage community polls",
+      description: "Create and Manage Polls",
       icon: Package,
       href: "/admin/polls",
       color: "text-purple-500"
     },
     {
       title: "Content Moderation",
-      description: "Review flagged content and user reports",
+      description: "Review Flagged Content",
       icon: Shield,
       href: "/admin/moderation",
       color: "text-red-500"

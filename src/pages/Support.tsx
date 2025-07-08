@@ -80,50 +80,50 @@ const Support = () => {
                 <CardContent>
                   <Accordion type="single" collapsible className="w-full">
                     <AccordionItem value="item-1">
-                      <AccordionTrigger>How do I make changes to my booking?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">How do I make changes to my booking?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Contact us via email or phone at least 30 days before your event date to make changes to your booking.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-2">
-                      <AccordionTrigger>What's included in the event price?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">What's included in the event price?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Each event includes accommodation, guided tours, paranormal investigations, and all meals as specified in the event details.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-3">
-                      <AccordionTrigger>Can I get a refund?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">Can I get a refund?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Refund policies vary by event. Please refer to our Terms & Conditions or contact support for specific refund information.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-4">
-                      <AccordionTrigger>What should I bring to the paranormal investigation?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">What should I bring to the paranormal investigation?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Please bring comfortable walking shoes, warm clothing, and any personal items you might need. All paranormal investigation equipment will be provided.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-5">
-                      <AccordionTrigger>Is accommodation included in the event price?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">Is accommodation included in the event price?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Yes, accommodation is included for all multi-day events. You'll be staying in historic locations that are part of the paranormal experience.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-6">
-                      <AccordionTrigger>What if I have dietary requirements?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">What if I have dietary requirements?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Please let us know about any dietary requirements when booking. We can accommodate most dietary needs including vegetarian, vegan, and gluten-free options.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-7">
-                      <AccordionTrigger>Can I attend if I'm a beginner to paranormal investigation?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">Can I attend if I'm a beginner to paranormal investigation?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Absolutely! Our events are designed for all experience levels. Our expert guides will teach you proper investigation techniques and equipment use.
                       </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-8">
-                      <AccordionTrigger>What is your cancellation policy?</AccordionTrigger>
-                      <AccordionContent>
+                      <AccordionTrigger className="hover:no-underline">What is your cancellation policy?</AccordionTrigger>
+                      <AccordionContent className="text-muted-foreground">
                         Cancellations must be made at least 60 days before the event date for a full refund. Cancellations between 30-60 days receive a 50% refund. No refunds for cancellations less than 30 days before the event.
                       </AccordionContent>
                     </AccordionItem>

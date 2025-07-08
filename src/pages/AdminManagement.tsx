@@ -83,57 +83,62 @@ const AdminManagement = () => {
     const fetchUsers = async () => {
       setIsLoading(true);
       
-      // Get all users from auth.users via profiles table
-      const { data: authUsers } = await supabase.auth.admin.listUsers();
-      
-      if (!authUsers.users) {
-        setIsLoading(false);
-        return;
-      }
+      try {
+        // Get profiles and roles directly
+        const { data: profiles } = await supabase
+          .from('profiles')
+          .select('*');
 
-      // Get profiles and roles
-      const { data: profiles } = await supabase
-        .from('profiles')
-        .select('*');
+        const { data: roles } = await supabase
+          .from('admin_roles')
+          .select('*');
 
-      const { data: roles } = await supabase
-        .from('admin_roles')
-        .select('*');
+        if (!profiles) {
+          setIsLoading(false);
+          return;
+        }
 
-      // Combine data
-      const combinedUsers = authUsers.users.map(authUser => {
-        const profile = profiles?.find(p => p.id === authUser.id);
-        const role = roles?.find(r => r.user_id === authUser.id);
+        // Combine data
+        const combinedUsers = profiles.map(profile => {
+          const role = roles?.find(r => r.user_id === profile.id);
+          
+          return {
+            id: profile.id,
+            full_name: profile.full_name || 'Unknown User',
+            member_status: profile.member_status || 'Guest',
+            created_at: profile.created_at,
+            email: '', // We'll get this from auth if needed
+            role: role?.role || 'guest'
+          };
+        });
+
+        // Apply search filter
+        const filteredUsers = combinedUsers.filter(user =>
+          user.full_name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+
+        // Apply pagination
+        const startIndex = (currentPage - 1) * usersPerPage;
+        const paginatedUsers = filteredUsers.slice(startIndex, startIndex + usersPerPage);
         
-        return {
-          id: authUser.id,
-          full_name: profile?.full_name || authUser.email || 'Unknown',
-          member_status: profile?.member_status || 'Guest',
-          created_at: authUser.created_at,
-          email: authUser.email,
-          role: role?.role || 'guest'
-        };
-      });
-
-      // Apply search filter
-      const filteredUsers = combinedUsers.filter(user =>
-        user.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (user.email && user.email.toLowerCase().includes(searchTerm.toLowerCase()))
-      );
-
-      // Apply pagination
-      const startIndex = (currentPage - 1) * usersPerPage;
-      const paginatedUsers = filteredUsers.slice(startIndex, startIndex + usersPerPage);
-      
-      setUsers(paginatedUsers);
-      setTotalPages(Math.ceil(filteredUsers.length / usersPerPage));
-      setIsLoading(false);
+        setUsers(paginatedUsers);
+        setTotalPages(Math.ceil(filteredUsers.length / usersPerPage));
+      } catch (error) {
+        console.error('Error fetching users:', error);
+        toast({
+          title: "Error fetching users",
+          description: "Please try again later.",
+          variant: "destructive"
+        });
+      } finally {
+        setIsLoading(false);
+      }
     };
 
     if (userRole === 'supernatural_overlord') {
       fetchUsers();
     }
-  }, [searchTerm, currentPage, userRole]);
+  }, [searchTerm, currentPage, userRole, toast]);
 
   const getRoleIcon = (role: string) => {
     switch (role) {
@@ -271,7 +276,7 @@ const AdminManagement = () => {
                             <TableCell>
                               <div className="flex items-center space-x-2">
                                 <Mail className="w-4 h-4 text-muted-foreground" />
-                                <span>{userData.email}</span>
+                                <span>{userData.email || userData.id}</span>
                               </div>
                             </TableCell>
                             <TableCell>
