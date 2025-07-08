@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
-import { ArrowLeft, User, CreditCard, Calendar, Save, CalendarIcon } from "lucide-react";
+import { ArrowLeft, User, CreditCard, Calendar, Save, CalendarIcon, Edit } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
 import { format } from "date-fns";
@@ -69,25 +69,28 @@ const AdminManagePlan = () => {
             </div>
             
             <div className="flex items-center space-x-2">
-              {isEditing ? (
-                <>
-                  <Button onClick={handleSave}>
-                    <Save className="w-4 h-4 mr-2" />
-                    Save Changes
-                  </Button>
-                  <Button variant="outline" onClick={() => setIsEditing(false)}>
-                    Cancel
-                  </Button>
-                </>
-              ) : (
-                <Button 
-                  onClick={() => setIsEditing(true)}
-                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
-                >
-                  <User className="w-4 h-4 mr-2" />
-                  Edit Plan
-                </Button>
-              )}
+               {isEditing ? (
+                 <>
+                   <Button 
+                     onClick={handleSave}
+                     className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                   >
+                     <Save className="w-4 h-4 mr-2" />
+                     Save Changes
+                   </Button>
+                   <Button variant="outline" onClick={() => setIsEditing(false)}>
+                     Cancel
+                   </Button>
+                 </>
+               ) : (
+                 <Button 
+                   onClick={() => setIsEditing(true)}
+                   className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                 >
+                   <Edit className="w-4 h-4 mr-2" />
+                   Edit Plan
+                 </Button>
+               )}
             </div>
           </div>
 

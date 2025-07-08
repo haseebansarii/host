@@ -1,7 +1,7 @@
 
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { User, LogOut, ShoppingCart, Shield, Moon, Sun, LayoutDashboard } from "lucide-react";
+import { User, LogOut, ShoppingCart, Shield, Moon, Sun, LayoutDashboard, Bell } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTheme } from "@/components/ThemeProvider";
 import { useAuth } from "@/hooks/useAuth";
@@ -38,8 +38,14 @@ const Navigation = () => {
           />
         </Link>
         
-        {/* Right side - shopping cart and auth */}
+        {/* Right side - notifications, shopping cart and auth */}
         <div className="flex items-center space-x-2 md:space-x-4">
+          {/* Notifications - only show for authenticated users */}
+          {user && (
+            <Button variant="ghost" size="sm" className="relative hover:bg-muted/50">
+              <Bell className="w-4 h-4" />
+            </Button>
+          )}
           {/* Shopping Cart */}
           <div className="relative">
             <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
