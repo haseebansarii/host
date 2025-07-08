@@ -52,6 +52,8 @@
     --matt-black: 0 0% 13%;
     --ivory: 60 9% 98%;
     --yellow: 45 93% 47%;
+    --dark-yellow: 40 58% 20%; /* #403514 */
+    --bright-yellow: 45 93% 47%; /* #E7B008 */
     
     /* Progress bar colors - dark mode */
     --progress-paid: 147 68% 20%; /* #183A2F */
@@ -102,6 +104,8 @@
     --matt-black: 60 9% 98%;
     --ivory: 60 9% 98%;
     --yellow: 45 93% 47%;
+    --dark-yellow: 40 58% 20%; /* #403514 */
+    --bright-yellow: 45 93% 47%; /* #E7B008 */
     
     /* Progress bar colors - light mode */
     --progress-paid: 149 80% 40%; /* #12B974 */

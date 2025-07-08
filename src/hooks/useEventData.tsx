@@ -17,7 +17,7 @@ interface ReactionCounts {
     heart: number;
     ghost: number;
     flame: number;
-    eye: number;
+    interested: number;
     going: number;
   };
 }
@@ -27,7 +27,7 @@ interface UserReactions {
     heart: boolean;
     ghost: boolean;
     flame: boolean;
-    eye: boolean;
+    interested: boolean;
     going: boolean;
   };
 }
@@ -76,7 +76,7 @@ export const useEventData = () => {
     const counts: ReactionCounts = {};
     data?.forEach((reaction) => {
       if (!counts[reaction.event_id]) {
-        counts[reaction.event_id] = { heart: 0, ghost: 0, flame: 0, eye: 0, going: 0 };
+        counts[reaction.event_id] = { heart: 0, ghost: 0, flame: 0, interested: 0, going: 0 };
       }
       const reactionType = reaction.reaction_type as keyof ReactionCounts[string];
       counts[reaction.event_id][reactionType]++;
@@ -105,7 +105,7 @@ export const useEventData = () => {
     const userReactionMap: UserReactions = {};
     data?.forEach((reaction) => {
       if (!userReactionMap[reaction.event_id]) {
-        userReactionMap[reaction.event_id] = { heart: false, ghost: false, flame: false, eye: false, going: false };
+        userReactionMap[reaction.event_id] = { heart: false, ghost: false, flame: false, interested: false, going: false };
       }
       const reactionType = reaction.reaction_type as keyof UserReactions[string];
       userReactionMap[reaction.event_id][reactionType] = true;
