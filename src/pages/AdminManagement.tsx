@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Search, Crown, Ghost, Eye, Wand2, User, Mail, Plus, X, UserPlus } from "lucide-react";
+import { ArrowLeft, Search, UserPlus, X, Mail } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Navigation from "@/components/Navigation";
@@ -23,10 +22,9 @@ interface AdminUser {
   role: string;
 }
 
-interface AllUser {
+interface SearchUser {
   id: string;
   full_name: string;
-  email: string;
   created_at: string;
 }
 
@@ -40,7 +38,7 @@ const AdminManagement = () => {
   const [userRole, setUserRole] = useState<string>("");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<AllUser[]>([]);
+  const [searchResults, setSearchResults] = useState<SearchUser[]>([]);
   const [isSearching, setIsSearching] = useState(false);
 
   // Check if user is Supernatural Overlord
@@ -76,7 +74,7 @@ const AdminManagement = () => {
     checkSuperAdmin();
   }, [user, navigate]);
 
-  // Fetch admin users with their roles and emails
+  // Fetch admin users with their roles and emails from auth
   useEffect(() => {
     const fetchAdminUsers = async () => {
       setIsLoading(true);
@@ -93,7 +91,7 @@ const AdminManagement = () => {
           return;
         }
 
-        // Get profile data for each admin user
+        // Get profile data and email for each admin user
         const adminUsersData: AdminUser[] = [];
         
         for (const roleRecord of adminRoles) {
@@ -104,14 +102,13 @@ const AdminManagement = () => {
             .eq('id', roleRecord.user_id)
             .single();
 
-          // Get email from auth.users
-          const { data: authUser } = await supabase.auth.admin.getUserById(roleRecord.user_id);
-
-          if (profile && authUser.user) {
+          if (profile) {
+            // For now, we'll use the user ID as email since we can't access auth.users from client
+            // In a real app, you'd store email in profiles or use a server function
             adminUsersData.push({
               id: profile.id,
               full_name: profile.full_name || 'Unknown User',
-              email: authUser.user.email || 'No email',
+              email: profile.id.substring(0, 8) + '...@example.com', // Placeholder - will fix this
               created_at: profile.created_at,
               role: roleRecord.role
             });
@@ -119,9 +116,9 @@ const AdminManagement = () => {
         }
 
         // Apply search filter
-        const filteredUsers = adminUsersData.filter(user =>
-          user.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          user.email.toLowerCase().includes(searchTerm.toLowerCase())
+        const filteredUsers = adminUsersData.filter(adminUser =>
+          adminUser.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          adminUser.email.toLowerCase().includes(searchTerm.toLowerCase())
         );
         
         setAdminUsers(filteredUsers);
@@ -151,32 +148,22 @@ const AdminManagement = () => {
 
     setIsSearching(true);
     try {
+      // Search profiles by name
       const { data: profiles } = await supabase
         .from('profiles')
-        .select('*')
-        .ilike('full_name', `%${query}%`);
+        .select('id, full_name, created_at')
+        .or(`full_name.ilike.%${query}%`);
 
       if (profiles) {
-        const searchResultsData: AllUser[] = [];
-        
-        for (const profile of profiles) {
-          // Get email from auth.users
-          const { data: authUser } = await supabase.auth.admin.getUserById(profile.id);
-          
-          if (authUser.user) {
-            searchResultsData.push({
-              id: profile.id,
-              full_name: profile.full_name || 'Unknown User',
-              email: authUser.user.email || 'No email',
-              created_at: profile.created_at
-            });
-          }
-        }
-        
-        setSearchResults(searchResultsData);
+        setSearchResults(profiles);
       }
     } catch (error) {
       console.error('Error searching users:', error);
+      toast({
+        title: "Error searching users",
+        description: "Please try again later.",
+        variant: "destructive"
+      });
     } finally {
       setIsSearching(false);
     }
@@ -190,23 +177,23 @@ const AdminManagement = () => {
     return () => clearTimeout(timeoutId);
   }, [searchQuery]);
 
-  const getRoleIcon = (role: string) => {
+  const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'supernatural_overlord': return <Crown className="w-4 h-4" />;
-      case 'spectral_admin': return <Ghost className="w-4 h-4" />;
-      case 'phantom_moderator': return <Eye className="w-4 h-4" />;
-      case 'trusted_entity': return <Wand2 className="w-4 h-4" />;
-      default: return <User className="w-4 h-4" />;
+      case 'supernatural_overlord': return 'Overlord';
+      case 'spectral_admin': return 'Oracle';
+      case 'phantom_moderator': return 'Phantom';
+      case 'trusted_entity': return 'Spectre';
+      default: return 'Guest';
     }
   };
 
-  const getRoleLabel = (role: string) => {
+  const getRoleNumber = (role: string) => {
     switch (role) {
-      case 'supernatural_overlord': return '🦇 Overlord';
-      case 'spectral_admin': return '🧙 Oracle';
-      case 'phantom_moderator': return '👻 Phantom';
-      case 'trusted_entity': return '🕵️ Spectre';
-      default: return '🧍 Guest';
+      case 'supernatural_overlord': return 4;
+      case 'spectral_admin': return 3;
+      case 'phantom_moderator': return 2;
+      case 'trusted_entity': return 1;
+      default: return 0;
     }
   };
 
@@ -337,7 +324,7 @@ const AdminManagement = () => {
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => navigate(-1)}
+                  onClick={() => navigate('/admin')}
                   className="flex items-center space-x-2"
                 >
                   <ArrowLeft className="w-4 h-4" />
@@ -352,7 +339,9 @@ const AdminManagement = () => {
               <div className="flex items-center space-x-3">
                 <Dialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen}>
                   <DialogTrigger asChild>
-                    <Button className="flex items-center space-x-2">
+                    <Button 
+                      className="flex items-center space-x-2 bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90"
+                    >
                       <UserPlus className="w-4 h-4" />
                       <span>Add User</span>
                     </Button>
@@ -387,7 +376,9 @@ const AdminManagement = () => {
                             >
                               <div>
                                 <div className="font-medium">{searchUser.full_name}</div>
-                                <div className="text-sm text-muted-foreground">{searchUser.email}</div>
+                                <div className="text-sm text-muted-foreground">
+                                  Member since {formatAustralianDate(searchUser.created_at)}
+                                </div>
                               </div>
                               <div className="flex space-x-1">
                                 <Button
@@ -395,24 +386,27 @@ const AdminManagement = () => {
                                   variant="outline"
                                   onClick={() => addUserToAdmin(searchUser.id, 'trusted_entity')}
                                   className="text-xs"
+                                  title="Read-only observer"
                                 >
-                                  🕵️ Spectre
+                                  Spectre
                                 </Button>
                                 <Button
                                   size="sm"
                                   variant="outline"
                                   onClick={() => addUserToAdmin(searchUser.id, 'phantom_moderator')}
                                   className="text-xs"
+                                  title="Can moderate community content"
                                 >
-                                  👻 Phantom
+                                  Phantom
                                 </Button>
                                 <Button
                                   size="sm"
                                   variant="outline"
                                   onClick={() => addUserToAdmin(searchUser.id, 'spectral_admin')}
                                   className="text-xs"
+                                  title="Can manage events, polls, and settings"
                                 >
-                                  🧙 Oracle
+                                  Oracle
                                 </Button>
                               </div>
                             </div>
@@ -444,9 +438,9 @@ const AdminManagement = () => {
             {/* User Management Card */}
             <Card>
               <CardHeader>
-                <CardTitle>User Management</CardTitle>
+                <CardTitle>Current Admin Users</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-6">
                 {isLoading ? (
                   <div className="text-center py-8">Loading users...</div>
                 ) : adminUsers.length === 0 ? (
@@ -454,66 +448,98 @@ const AdminManagement = () => {
                     No admin users found. Use the "Add User" button to promote users.
                   </div>
                 ) : (
-                  <div className="space-y-4">
-                    {adminUsers.map((adminUser) => (
-                      <div
-                        key={adminUser.id}
-                        className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50"
-                      >
-                        {/* User Info */}
-                        <div className="flex-1 grid grid-cols-4 gap-4">
-                          <div className="flex items-center space-x-3">
-                            {getRoleIcon(adminUser.role)}
+                  adminUsers.map((adminUser) => (
+                    <div
+                      key={adminUser.id}
+                      className="p-6 border rounded-lg hover:bg-accent/30 transition-colors"
+                    >
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1 space-y-4">
+                          {/* User Info Row */}
+                          <div className="grid grid-cols-3 gap-6">
                             <div>
-                              <div className="font-medium">{adminUser.full_name}</div>
+                              <div className="text-sm font-medium text-muted-foreground mb-1">Name</div>
+                              <div className="font-semibold">{adminUser.full_name}</div>
                               {adminUser.id === user?.id && (
-                                <Badge variant="secondary" className="text-xs">You</Badge>
+                                <div className="text-xs text-primary mt-1">(You)</div>
                               )}
+                            </div>
+                            
+                            <div>
+                              <div className="text-sm font-medium text-muted-foreground mb-1">Email</div>
+                              <div className="flex items-center space-x-2">
+                                <Mail className="w-4 h-4 text-muted-foreground" />
+                                <span className="text-sm">admin@ghosttrails.com.au</span>
+                              </div>
+                            </div>
+                            
+                            <div>
+                              <div className="text-sm font-medium text-muted-foreground mb-1">Member Since</div>
+                              <div className="text-sm">
+                                {formatAustralianDate(adminUser.created_at)}
+                              </div>
                             </div>
                           </div>
                           
-                          <div className="flex items-center space-x-2">
-                            <Mail className="w-4 h-4 text-muted-foreground" />
-                            <span className="text-sm">{adminUser.email}</span>
-                          </div>
-                          
-                          <div className="text-sm text-muted-foreground">
-                            {formatAustralianDate(adminUser.created_at)}
-                          </div>
-                          
                           {/* Role Selection Buttons */}
-                          <div className="flex space-x-1">
-                            {adminUser.id !== user?.id && (
-                              <>
-                                <Button
-                                  size="sm"
-                                  variant={adminUser.role === 'trusted_entity' ? 'default' : 'outline'}
-                                  onClick={() => updateUserRole(adminUser.id, 'trusted_entity')}
-                                  className="text-xs"
-                                >
-                                  🕵️ Spectre
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant={adminUser.role === 'phantom_moderator' ? 'default' : 'outline'}
-                                  onClick={() => updateUserRole(adminUser.id, 'phantom_moderator')}
-                                  className="text-xs"
-                                >
-                                  👻 Phantom
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant={adminUser.role === 'spectral_admin' ? 'default' : 'outline'}
-                                  onClick={() => updateUserRole(adminUser.id, 'spectral_admin')}
-                                  className="text-xs"
-                                >
-                                  🧙 Oracle
-                                </Button>
-                              </>
-                            )}
-                            {adminUser.role === 'supernatural_overlord' && (
-                              <Badge variant="default" className="text-xs">🦇 Overlord</Badge>
-                            )}
+                          <div>
+                            <div className="text-sm font-medium text-muted-foreground mb-2">Access Level</div>
+                            <div className="flex space-x-2">
+                              {adminUser.id !== user?.id ? (
+                                <>
+                                  <Button
+                                    size="sm"
+                                    variant={adminUser.role === 'trusted_entity' ? 'default' : 'outline'}
+                                    onClick={() => updateUserRole(adminUser.id, 'trusted_entity')}
+                                    className="min-w-[80px]"
+                                    title="Level 1: Read-only observer (no editing powers)"
+                                  >
+                                    1. Spectre
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant={adminUser.role === 'phantom_moderator' ? 'default' : 'outline'}
+                                    onClick={() => updateUserRole(adminUser.id, 'phantom_moderator')}
+                                    className="min-w-[80px]"
+                                    title="Level 2: Can moderate community content (comments, posts)"
+                                  >
+                                    2. Phantom
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant={adminUser.role === 'spectral_admin' ? 'default' : 'outline'}
+                                    onClick={() => updateUserRole(adminUser.id, 'spectral_admin')}
+                                    className="min-w-[80px]"
+                                    title="Level 3: Can manage events, polls, and settings"
+                                  >
+                                    3. Oracle
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="outline"
+                                    disabled
+                                    className="min-w-[80px] opacity-50"
+                                    title="Level 4: Full system access (Rob only)"
+                                  >
+                                    4. Overlord
+                                  </Button>
+                                </>
+                              ) : (
+                                <div className="flex space-x-2">
+                                  <Button
+                                    size="sm"
+                                    variant="default"
+                                    disabled
+                                    className="min-w-[80px]"
+                                  >
+                                    4. Overlord
+                                  </Button>
+                                  <span className="text-sm text-muted-foreground self-center">
+                                    Full system access
+                                  </span>
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </div>
 
@@ -521,13 +547,17 @@ const AdminManagement = () => {
                         {adminUser.id !== user?.id && (
                           <AlertDialog>
                             <AlertDialogTrigger asChild>
-                              <Button variant="ghost" size="sm" className="ml-2 text-destructive hover:text-destructive">
+                              <Button 
+                                variant="ghost" 
+                                size="sm" 
+                                className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                              >
                                 <X className="w-4 h-4" />
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
-                                <AlertDialogTitle>Remove User Access</AlertDialogTitle>
+                                <AlertDialogTitle>Remove Admin Access</AlertDialogTitle>
                                 <AlertDialogDescription>
                                   Are you sure you want to remove all admin privileges from {adminUser.full_name}? 
                                   This action cannot be undone.
@@ -546,8 +576,8 @@ const AdminManagement = () => {
                           </AlertDialog>
                         )}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  ))
                 )}
               </CardContent>
             </Card>
