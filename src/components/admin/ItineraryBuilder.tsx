@@ -64,6 +64,9 @@ const ItineraryBuilder = ({
             onDragStart={handleActivityDragStart}
             onDragOver={handleActivityDragOver}
             onDrop={handleActivityDrop}
+            onDayDragStart={handleDayDragStart}
+            onDayDragOver={handleDayDragOver}
+            onDayDrop={handleDayDrop}
             onPhotoUpload={(files) => {
               // Handle photo upload for this specific day
               const updatedPhotos = files.map((file, index) => ({
@@ -82,6 +85,15 @@ const ItineraryBuilder = ({
             }}
           />
         ))}
+        
+        {itinerary.length > 0 && (
+          <div className="flex justify-center pt-4">
+            <Button onClick={onAddDay} variant="outline">
+              <Plus className="w-4 h-4 mr-2" />
+              Add Day
+            </Button>
+          </div>
+        )}
         
         {itinerary.length === 0 && (
           <div className="text-center py-12 text-muted-foreground">

@@ -17,6 +17,10 @@ interface DayCardProps {
   onDragOver: (e: React.DragEvent) => void;
   onDrop: (e: React.DragEvent) => void;
   onPhotoUpload: (files: File[]) => void;
+  onDayDragStart: (e: React.DragEvent, day: ItineraryDay) => void;
+  onDayDragOver: (e: React.DragEvent) => void;
+  onDayDrop: (e: React.DragEvent, day: ItineraryDay) => void;
+  isDragging?: boolean;
 }
 
 const DayCard = ({
@@ -29,7 +33,11 @@ const DayCard = ({
   onDragStart,
   onDragOver,
   onDrop,
-  onPhotoUpload
+  onPhotoUpload,
+  onDayDragStart,
+  onDayDragOver,
+  onDayDrop,
+  isDragging = false
 }: DayCardProps) => {
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -42,23 +50,33 @@ const DayCard = ({
   const maxPhotos = 20;
 
   return (
-    <Card className="bg-card border-border">
+    <Card 
+      className={`bg-card border-border transition-all duration-200 ${isDragging ? 'opacity-50 scale-95' : ''} hover:border-primary/20`}
+      draggable
+      onDragStart={(e) => onDayDragStart(e, day)}
+      onDragOver={onDayDragOver}
+      onDrop={(e) => onDayDrop(e, day)}
+    >
       <CardHeader>
         <div className="flex items-center justify-between">
-        <CardTitle className="text-lg">
-          Day {day.dayNumber} - {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
-            weekday: 'long', 
-            day: 'numeric',
-            month: 'long', 
-            year: 'numeric' 
-          }).replace(/(\d+)/, (match) => {
-            const num = parseInt(match);
-            const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
-                         num === 2 || num === 22 ? 'nd' : 
-                         num === 3 || num === 23 ? 'rd' : 'th';
-            return `${num}${suffix}`;
-          }) : 'Date not set'}
-        </CardTitle>
+        <div className="w-full">
+          <div className="text-center mb-2">
+            <CardTitle className="text-lg">
+              {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
+                weekday: 'long', 
+                day: 'numeric',
+                month: 'long', 
+                year: 'numeric' 
+              }).replace(/(\d+)/, (match) => {
+                const num = parseInt(match);
+                const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
+                             num === 2 || num === 22 ? 'nd' : 
+                             num === 3 || num === 23 ? 'rd' : 'th';
+                return `${num}${suffix}`;
+              }) : 'Date not set'}
+            </CardTitle>
+          </div>
+        </div>
           <Button
             size="sm"
             variant="ghost"
@@ -114,37 +132,46 @@ const DayCard = ({
                   alt={`Day ${day.dayNumber} photo ${index + 1}`}
                   className="w-full h-16 object-cover rounded border aspect-square"
                 />
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  className="absolute -top-1 -right-1 h-5 w-5 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F]"
-                  style={{ backgroundColor: '#371E1E' }}
-                  onClick={() => {
-                    const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
-                    onUpdate({ photos: updatedPhotos });
-                  }}
-                >
-                  <span className="text-sm font-bold">×</span>
-                </Button>
+                 <Button
+                   size="sm"
+                   variant="ghost"
+                   className="absolute -top-1 -right-1 h-5 w-5 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F]"
+                   style={{ backgroundColor: '#371E1E' }}
+                   onClick={() => {
+                     const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
+                     onUpdate({ photos: updatedPhotos });
+                   }}
+                 >
+                   <span className="text-lg font-bold">×</span>
+                 </Button>
               </div>
             ))}
           </div>
         )}
         
         <div
-          className="space-y-3"
+          className="space-y-3 relative"
           onDragOver={onDragOver}
           onDrop={onDrop}
         >
-          {day.activities.map((activity) => (
-            <ActivityCard
-              key={activity.id}
-              activity={activity}
-              onUpdate={(updates) => onUpdateActivity(activity.id, updates)}
-              onRemove={() => onRemoveActivity(activity.id)}
-              onDragStart={(e) => onDragStart(e, activity)}
-            />
+          {day.activities.map((activity, index) => (
+            <div key={activity.id} className="relative">
+              <ActivityCard
+                activity={activity}
+                onUpdate={(updates) => onUpdateActivity(activity.id, updates)}
+                onRemove={() => onRemoveActivity(activity.id)}
+                onDragStart={(e) => onDragStart(e, activity)}
+              />
+              <div 
+                className="absolute top-0 left-0 w-full h-1 bg-primary/60 opacity-0 transition-opacity duration-200 pointer-events-none drop-zone-indicator"
+                data-drop-index={index}
+              />
+            </div>
           ))}
+          <div 
+            className="w-full h-1 bg-primary/60 opacity-0 transition-opacity duration-200 pointer-events-none drop-zone-indicator"
+            data-drop-index={day.activities.length}
+          />
         </div>
         
         <Button
