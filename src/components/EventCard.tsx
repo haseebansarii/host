@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import EventReactions from "./EventReactions";
-import EventComments from "./EventComments";
+import FacebookStyleComments from "./comments/FacebookStyleComments";
 import EventFollowButton from "./EventFollowButton";
 import { MapPin, Calendar, Moon } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -110,7 +110,7 @@ const EventCard = ({
         
         <EventReactions eventId={event.id} reactionCounts={reactionCounts} userReactions={userReactions} onReactionUpdate={onReactionUpdate} />
         
-        <EventComments eventId={event.id} commentCounts={commentCounts} onCommentUpdate={onCommentUpdate} eventLocation={event.location} reactionCount={getTotalReactions()} />
+        <FacebookStyleComments eventId={event.id} onCommentUpdate={onCommentUpdate} reactionCount={getTotalReactions()} />
       </CardContent>
     </Card>;
 };

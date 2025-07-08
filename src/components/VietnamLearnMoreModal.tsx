@@ -32,31 +32,31 @@ const VietnamLearnMoreModal = ({
               <h3 className="text-xl font-semibold text-foreground">Tour Highlights</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Hoà Lò Prison - Historical prison museum
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   DMZ (Vietnamese Demilitarized Zone) - Historical boundary
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Hoi An - Ancient trading port with rich history
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Long Tan - Significant battlefield site
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Nui Dat - Historic battlefield location
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Cu Chi Tunnels - Underground tunnel network
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   War Remnants Museum - Historical exhibits
                 </li>
               </ul>
@@ -66,31 +66,31 @@ const VietnamLearnMoreModal = ({
               <h3 className="text-xl font-semibold text-foreground">What's Included</h3>
               <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Expert historical guides
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   13 nights accommodation
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Ground transportation
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Cultural experiences
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Group meals and activities
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Welcome Dinner
                 </li>
                 <li className="flex items-center gap-2">
-                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-foreground transform -rotate-45 flex-shrink-0" />
                   Farewell Celebration Group Dinner
                 </li>
               </ul>

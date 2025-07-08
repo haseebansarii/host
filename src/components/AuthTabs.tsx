@@ -22,11 +22,17 @@ const AuthTabs = ({
         <CardContent>
           <Tabs defaultValue={defaultTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="login" className="flex items-center gap-2">
+              <TabsTrigger 
+                value="login" 
+                className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
                 <LogIn className="w-4 h-4" />
                 Login
               </TabsTrigger>
-              <TabsTrigger value="register" className="flex items-center gap-2">
+              <TabsTrigger 
+                value="register" 
+                className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+              >
                 <Star className="w-4 h-4" />
                 Register
               </TabsTrigger>

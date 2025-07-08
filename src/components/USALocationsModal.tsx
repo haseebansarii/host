@@ -18,7 +18,7 @@ const USALocationsModal = ({
         
         <div className="space-y-3 py-4">
           {destinations.map((destination, index) => <div key={index} className="flex items-center gap-2">
-              <ArrowUpRight className="w-4 h-4 text-white flex-shrink-0" />
+              <ArrowUpRight className="w-4 h-4 text-foreground flex-shrink-0" />
               <span className="text-muted-foreground">{destination}</span>
             </div>)}
         </div>

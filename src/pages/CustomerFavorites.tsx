@@ -19,9 +19,9 @@ const CustomerFavorites = () => {
   const savedEventIds = ["1", "2"]; // This would come from user's saved events
   const favoriteEvents = events.filter(event => savedEventIds.includes(event.id));
 
-  const handleRemoveFromFavorites = (eventId: string) => {
-    // Here you would remove from favorites
-    console.log(`Removing event ${eventId} from favorites`);
+  const handleRemoveFromFavourites = (eventId: string) => {
+    // Here you would remove from favourites
+    console.log(`Removing event ${eventId} from favourites`);
   };
 
   if (!user) {
@@ -30,7 +30,7 @@ const CustomerFavorites = () => {
         <Navigation />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
-            <h2 className="text-2xl font-bold mb-4">Please log in to view your favorites</h2>
+            <h2 className="text-2xl font-bold mb-4">Please log in to view your favourites</h2>
             <Link to="/login">
               <Button>Login</Button>
             </Link>
@@ -55,7 +55,7 @@ const CustomerFavorites = () => {
               </Button>
             </Link>
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">My Favorites</h1>
+              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">My Favourites</h1>
               <p className="text-xl text-muted-foreground">Events you've saved for later</p>
             </div>
           </div>
@@ -64,7 +64,7 @@ const CustomerFavorites = () => {
             <Card className="bg-card border-border text-center py-12">
               <CardContent>
                 <Heart className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-                <h3 className="text-xl font-semibold mb-2">No favorites yet</h3>
+                <h3 className="text-xl font-semibold mb-2">No favourites yet</h3>
                 <p className="text-muted-foreground mb-4">
                   Start exploring events and save the ones you're interested in!
                 </p>
@@ -86,7 +86,7 @@ const CustomerFavorites = () => {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => handleRemoveFromFavorites(event.id)}
+                        onClick={() => handleRemoveFromFavourites(event.id)}
                         className="ml-4 text-red-500 hover:text-red-600"
                       >
                         <Heart className="w-5 h-5 fill-current" />

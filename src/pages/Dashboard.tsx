@@ -102,7 +102,7 @@ const Dashboard = () => {
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-muted-foreground text-sm">Favorites</p>
+                        <p className="text-muted-foreground text-sm">Favourites</p>
                         <p className="text-2xl font-bold text-foreground">3</p>
                       </div>
                       <div className="flex items-center space-x-2">

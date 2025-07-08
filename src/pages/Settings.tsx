@@ -62,49 +62,15 @@ const Settings = () => {
             </div>
 
             <div className="space-y-6">
-              {/* Notification Preferences */}
+              {/* Email & Event Notifications */}
               <Card className="bg-card border-border animate-fade-in-up">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Bell className="w-5 h-5 mr-2" />
-                    Notification Preferences
+                    Email & Event Notifications
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
-                      <Label htmlFor="email-notifications">Email Notifications</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Receive email updates about your bookings and events
-                      </p>
-                    </div>
-                    <Switch
-                      id="email-notifications"
-                      checked={emailNotifications}
-                      onCheckedChange={setEmailNotifications}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
-                      <Label htmlFor="event-comments">Event Comments</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Get notified when someone replies to or comments on events you're attending
-                      </p>
-                    </div>
-                    <Switch
-                      id="event-comments"
-                      checked={eventComments}
-                      onCheckedChange={setEventComments}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
-                  </div>
-                  
-                  <Separator />
-                  
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
                       <Label htmlFor="event-reminders">Event Reminders</Label>
@@ -141,23 +107,6 @@ const Settings = () => {
                   
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label htmlFor="mentions-tags">Mentions & Tags</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Get notified when someone tags you by name
-                      </p>
-                    </div>
-                    <Switch
-                      id="mentions-tags"
-                      checked={mentionsTags}
-                      onCheckedChange={setMentionsTags}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
                       <Label htmlFor="event-changes">Event Updates</Label>
                       <p className="text-sm text-muted-foreground">
                         Get notified if an event you're attending is updated
@@ -167,6 +116,32 @@ const Settings = () => {
                       id="event-changes"
                       checked={eventChanges}
                       onCheckedChange={setEventChanges}
+                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Community Notifications */}
+              <Card className="bg-card border-border animate-fade-in-up">
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <Bell className="w-5 h-5 mr-2" />
+                    Community Notifications
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="space-y-0.5">
+                      <Label htmlFor="mentions-tags">Mentions & Tags</Label>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified when someone tags you by name
+                      </p>
+                    </div>
+                    <Switch
+                      id="mentions-tags"
+                      checked={mentionsTags}
+                      onCheckedChange={setMentionsTags}
                       className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>
@@ -192,9 +167,9 @@ const Settings = () => {
                   
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label htmlFor="reaction-comments">Reactions to Comments</Label>
+                      <Label htmlFor="reaction-comments">Reactions & Comments</Label>
                       <p className="text-sm text-muted-foreground">
-                        Get notified when someone reacts to your comments
+                        Get notified when someone reacts to your comments or replies to events you're attending
                       </p>
                     </div>
                     <Switch
@@ -223,8 +198,8 @@ const Settings = () => {
                         Change your account password for enhanced security
                       </p>
                     </div>
-                    <Button variant="outline" disabled>
-                      Coming Soon
+                    <Button variant="outline">
+                      Reset Password
                     </Button>
                   </div>
                   
@@ -247,16 +222,19 @@ const Settings = () => {
               {/* Danger Zone */}
               <Card className="bg-card border-border border-red-200 dark:border-red-800 animate-fade-in-up">
                 <CardHeader>
-                  <CardTitle className="flex items-center text-red-600 dark:text-red-400">
-                    <Trash2 className="w-5 h-5 mr-2" />
-                    Danger Zone
+                  <CardTitle className="flex items-center justify-between text-red-600 dark:text-red-400">
+                    <span className="flex items-center">
+                      <AlertTriangle className="w-5 h-5 mr-2" />
+                      Danger Zone
+                    </span>
+                    <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
                       <Label className="text-[#BA1F1F] flex items-center">
-                        <AlertTriangle className="w-4 h-4 mr-2" />
+                        <Trash2 className="w-4 h-4 mr-2" />
                         Deactivate Account
                       </Label>
                       <p className="text-sm text-muted-foreground">
@@ -265,7 +243,8 @@ const Settings = () => {
                     </div>
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F]">
+                        <Button className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F] flex items-center">
+                          <Trash2 className="w-4 h-4 mr-2" />
                           Deactivate Account
                         </Button>
                       </AlertDialogTrigger>

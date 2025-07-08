@@ -109,7 +109,7 @@ const EventFollowButton = ({ eventId }: EventFollowButtonProps) => {
         setIsFollowing(true);
         toast({
           title: "Event followed!",
-          description: "You'll receive notifications and this event has been added to your favorites.",
+          description: "You'll receive notifications and this event has been added to your favourites.",
         });
       }
     } catch (error) {
@@ -137,7 +137,7 @@ const EventFollowButton = ({ eventId }: EventFollowButtonProps) => {
       }`}
     >
       <Heart className={`w-4 h-4 ${isFollowing ? 'fill-current' : ''}`} />
-      <span className="text-xs">{isFollowing ? 'Following' : 'Follow'}</span>
+      <span className="text-xs">{isFollowing ? 'Favourited' : 'Favourites'}</span>
     </Button>
   );
 };
