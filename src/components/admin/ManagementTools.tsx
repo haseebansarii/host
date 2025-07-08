@@ -9,7 +9,8 @@ import {
   BarChart3,
   Flag,
   Shield,
-  Crown
+  Crown,
+  Settings
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -35,13 +36,6 @@ const ManagementTools = () => {
       icon: Package,
       href: "/admin/polls",
       color: "text-purple-500"
-    },
-    {
-      title: "Admin Management",
-      description: "Manage admin roles and permissions",
-      icon: Crown,
-      href: "/admin/management",
-      color: "text-yellow-500"
     },
     {
       title: "Content Moderation",
@@ -70,12 +64,22 @@ const ManagementTools = () => {
       icon: DollarSign,
       href: "/admin/stripe-settings",
       color: "text-emerald-500"
+    },
+    {
+      title: "Admin Management",
+      description: "Manage admin roles and permissions",
+      icon: Crown,
+      href: "/admin/management",
+      color: "text-yellow-500"
     }
   ];
 
   return (
     <div className="mb-8">
-      <h2 className="text-2xl font-semibold text-foreground mb-6">Management Tools</h2>
+      <h2 className="text-2xl font-semibold text-foreground mb-6 flex items-center">
+        <Settings className="w-6 h-6 mr-2" />
+        Management Tools
+      </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {tools.map((tool) => (
           <Link key={tool.href} to={tool.href}>

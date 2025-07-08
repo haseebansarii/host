@@ -138,12 +138,12 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                   const isFulfilled = fulfilledPayments.has(payment.id.toString());
                   return (
                     <tr key={payment.id} className={`border-b border-border hover:bg-muted/30 transition-colors ${isFulfilled ? 'bg-green-50 dark:bg-green-950/20' : ''}`}>
-                      <td className="p-4 text-foreground font-medium">{payment.invoice}</td>
-                      <td className="p-4 text-foreground">{payment.dateDisplay}</td>
+                      <td className="p-4 text-foreground font-medium text-sm">{payment.invoice}</td>
+                      <td className="p-4 text-foreground text-sm">{payment.dateDisplay}</td>
                       <td className="p-4">
                         <Link 
                           to={`/admin/customer/${payment.customerId}`}
-                          className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer"
+                          className="font-medium text-foreground hover:text-primary transition-colors cursor-pointer text-sm"
                         >
                           {payment.customer}
                         </Link>
@@ -156,9 +156,18 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
                             ? 'bg-green-500/20 text-green-500'
                             : payment.status === 'Completed' 
                               ? 'bg-green-500/20 text-green-500' 
-                              : 'bg-yellow/20 text-yellow'
+                              : payment.status === 'Pending'
+                                ? 'bg-[#252B47] text-[#385CEF]'
+                                : 'bg-yellow/20 text-yellow'
                         }`}>
-                          {isFulfilled ? 'Fulfilled' : payment.status}
+                          {isFulfilled 
+                            ? 'Fulfilled' 
+                            : payment.status === 'Completed' 
+                              ? 'Paid'
+                              : payment.status === 'Pending'
+                                ? 'Deposit'
+                                : payment.status
+                          }
                         </span>
                       </td>
                       <td className="p-4">
