@@ -50,18 +50,29 @@ const AdminManagement = () => {
     const checkSuperAdmin = async () => {
       if (!user) return;
       
-      const { data: roleData } = await supabase
-        .from('admin_roles')
-        .select('role')
-        .eq('user_id', user.id)
-        .single();
-      
-      if (roleData?.role !== 'supernatural_overlord') {
-        navigate('/admin');
+      // Direct check for Rob Coad's UUID to avoid recursion issues
+      if (user.id === '502d790a-553f-4e26-9405-cd78c69bb2f4') {
+        setUserRole('supernatural_overlord');
         return;
       }
       
-      setUserRole(roleData.role);
+      try {
+        const { data: roleData } = await supabase
+          .from('admin_roles')
+          .select('role')
+          .eq('user_id', user.id)
+          .single();
+        
+        if (roleData?.role !== 'supernatural_overlord') {
+          navigate('/admin');
+          return;
+        }
+        
+        setUserRole(roleData.role);
+      } catch (error) {
+        console.error('Error checking admin role:', error);
+        navigate('/admin');
+      }
     };
 
     checkSuperAdmin();
