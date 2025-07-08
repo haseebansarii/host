@@ -211,8 +211,8 @@ const AdminManagement = () => {
                   <span>Back</span>
                 </Button>
                 <div>
-                  <h1 className="text-3xl font-bold text-foreground">Admin Management</h1>
-                  <p className="text-muted-foreground">Manage admin roles and permissions</p>
+                <h1 className="text-3xl font-bold text-foreground">Manage Admin Roles and Permissions</h1>
+                <p className="text-muted-foreground">Manage admin roles and permissions</p>
                 </div>
               </div>
 

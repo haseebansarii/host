@@ -16,13 +16,6 @@ import { Link } from "react-router-dom";
 const ManagementTools = () => {
   const tools = [
     {
-      title: "Admin Management",
-      description: "Manage admin roles and permissions",
-      icon: Crown,
-      href: "/admin/management",
-      color: "text-yellow-500"
-    },
-    {
       title: "Bookings",
       description: "Manage event bookings and reservations",
       icon: CalendarCheck,
@@ -42,6 +35,13 @@ const ManagementTools = () => {
       icon: Package,
       href: "/admin/polls",
       color: "text-purple-500"
+    },
+    {
+      title: "Admin Management",
+      description: "Manage admin roles and permissions",
+      icon: Crown,
+      href: "/admin/management",
+      color: "text-yellow-500"
     },
     {
       title: "Content Moderation",

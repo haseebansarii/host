@@ -90,7 +90,7 @@ const AdminDashboard = () => {
                 <Card className="bg-card border-border hover:shadow-lg transition-shadow cursor-pointer">
                   <CardContent className="p-6">
                     <div className="flex items-center space-x-4">
-                      <Users className="w-8 h-8 text-white" />
+                      <Calendar className="w-8 h-8 text-white" />
                       <div>
                         <h3 className="text-xl font-semibold text-foreground">Event Management</h3>
                         <p className="text-muted-foreground">Create and manage events with itineraries</p>

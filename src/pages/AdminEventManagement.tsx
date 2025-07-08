@@ -202,7 +202,7 @@ const AdminEventManagement = () => {
                               variant={getEventStatus(event).variant as "live" | "locked-in" | "eoi"}
                               className={
                                 getEventStatus(event).variant === 'locked-in' 
-                                  ? 'bg-[#E7B008]' 
+                                  ? 'bg-[#403514] text-[#E7B008]' 
                                   : getEventStatus(event).variant === 'eoi'
                                   ? 'bg-[#69A6DC]'
                                   : ''
