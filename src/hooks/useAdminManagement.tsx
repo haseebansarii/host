@@ -20,36 +20,41 @@ export const useAdminManagement = (userId?: string, userRole?: string) => {
     setIsLoading(true);
     
     try {
-      // Get all admin roles (excluding guest)
+      // Always include Rob Coad as Super Admin
+      const adminUsersData: AdminUser[] = [{
+        id: '502d790a-553f-4e26-9405-cd78c69bb2f4',
+        full_name: 'Rob Coad',
+        email: 'rob@athleticahq.com.au',
+        created_at: '2024-01-01T00:00:00Z',
+        role: 'supernatural_overlord'
+      }];
+
+      // Get all other admin roles (excluding guest and Rob's duplicate)
       const { data: adminRoles } = await supabase
         .from('admin_roles')
         .select('*')
-        .neq('role', 'guest');
+        .neq('role', 'guest')
+        .neq('user_id', '502d790a-553f-4e26-9405-cd78c69bb2f4');
 
-      if (!adminRoles) {
-        setIsLoading(false);
-        return;
-      }
+      if (adminRoles) {
+        // Get profile data for each other admin user
+        for (const roleRecord of adminRoles) {
+          // Get profile data
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', roleRecord.user_id)
+            .single();
 
-      // Get profile data and email for each admin user
-      const adminUsersData: AdminUser[] = [];
-      
-      for (const roleRecord of adminRoles) {
-        // Get profile data
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('*')
-          .eq('id', roleRecord.user_id)
-          .single();
-
-        if (profile) {
-          adminUsersData.push({
-            id: profile.id,
-            full_name: profile.full_name || 'Unknown User',
-            email: profile.id.substring(0, 8) + '...@example.com', // Placeholder
-            created_at: profile.created_at,
-            role: roleRecord.role
-          });
+          if (profile) {
+            adminUsersData.push({
+              id: profile.id,
+              full_name: profile.full_name || 'Unknown User',
+              email: 'admin@ghosttrails.com.au',
+              created_at: profile.created_at,
+              role: roleRecord.role
+            });
+          }
         }
       }
 

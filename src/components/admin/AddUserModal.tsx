@@ -62,13 +62,13 @@ export const AddUserModal = ({ open, onOpenChange, onUserAdded, currentUserId }:
     return () => clearTimeout(timeoutId);
   }, [searchQuery]);
 
-  const addUserToAdmin = async (userId: string, role: string) => {
+  const addUserToAdmin = async (userId: string) => {
     try {
       const { error } = await supabase
         .from('admin_roles')
         .upsert({
           user_id: userId,
-          role: role as any,
+          role: 'trusted_entity' as any, // Default to Level 1 - Viewer
           assigned_by: currentUserId,
           assigned_at: new Date().toISOString()
         });
@@ -80,29 +80,9 @@ export const AddUserModal = ({ open, onOpenChange, onUserAdded, currentUserId }:
           variant: "destructive"
         });
       } else {
-        const getRoleLabel = (role: string) => {
-          switch (role) {
-            case 'supernatural_overlord': return 'Super Admin';
-            case 'spectral_admin': return 'Admin';
-            case 'phantom_moderator': return 'Moderator';
-            case 'trusted_entity': return 'Viewer';
-            default: return 'Guest';
-          }
-        };
-
-        const getRoleNumber = (role: string) => {
-          switch (role) {
-            case 'supernatural_overlord': return 4;
-            case 'spectral_admin': return 3;
-            case 'phantom_moderator': return 2;
-            case 'trusted_entity': return 1;
-            default: return 0;
-          }
-        };
-
         toast({
           title: "User added successfully",
-          description: `User promoted to Level ${getRoleNumber(role)} - ${getRoleLabel(role)}`
+          description: `User added to admin panel as Level 1 - Viewer`
         });
         
         onOpenChange(false);
@@ -156,35 +136,14 @@ export const AddUserModal = ({ open, onOpenChange, onUserAdded, currentUserId }:
                       Member since {formatAustralianDate(searchUser.created_at)}
                     </div>
                   </div>
-                  <div className="flex space-x-1">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => addUserToAdmin(searchUser.id, 'trusted_entity')}
-                      className="text-xs"
-                      title="Level 1: Read-only observer"
-                    >
-                      Level 1 - Viewer
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => addUserToAdmin(searchUser.id, 'phantom_moderator')}
-                      className="text-xs"
-                      title="Level 2: Can moderate community content"
-                    >
-                      Level 2 - Moderator
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => addUserToAdmin(searchUser.id, 'spectral_admin')}
-                      className="text-xs"
-                      title="Level 3: Can manage events, polls, and settings"
-                    >
-                      Level 3 - Admin
-                    </Button>
-                  </div>
+                  <Button
+                    size="sm"
+                    variant="default"
+                    onClick={() => addUserToAdmin(searchUser.id)}
+                    className="bg-[#403514] text-[#E7B008] hover:bg-[#403514]/90"
+                  >
+                    Add User
+                  </Button>
                 </div>
               ))}
             </div>
