@@ -38,6 +38,7 @@ const AdminManagePlan = lazy(() => import("./pages/AdminManagePlan"));
 const AdminPolls = lazy(() => import("./pages/AdminPolls"));
 const AdminContentModeration = lazy(() => import("./pages/AdminContentModeration"));
 const AdminEventUpdates = lazy(() => import("./pages/AdminEventUpdates"));
+const AdminForms = lazy(() => import("./pages/AdminForms"));
 
 // Customer pages - lazy loaded
 const CustomerDetail = lazy(() => import("./pages/CustomerDetail"));
@@ -150,6 +151,11 @@ function App() {
                   <Route path="/admin/event-updates" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <AdminEventUpdates />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/forms" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminForms />
                     </Suspense>
                   } />
                   <Route path="/admin/stripe-settings" element={
