@@ -24,6 +24,7 @@ import Privacy from "./pages/Privacy";
 
 // Admin pages - lazy loaded
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminManagement = lazy(() => import("./pages/AdminManagement"));
 const AdminCustomers = lazy(() => import("./pages/AdminCustomers"));
 const AdminBookings = lazy(() => import("./pages/AdminBookings"));
 const AdminEvents = lazy(() => import("./pages/AdminEvents"));
@@ -81,6 +82,11 @@ function App() {
                   <Route path="/admin" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <AdminDashboard />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/management" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminManagement />
                     </Suspense>
                   } />
                   <Route path="/admin/customers" element={

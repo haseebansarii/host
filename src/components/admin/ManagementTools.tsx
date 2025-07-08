@@ -8,12 +8,20 @@ import {
   DollarSign,
   BarChart3,
   Flag,
-  Shield
+  Shield,
+  Crown
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const ManagementTools = () => {
   const tools = [
+    {
+      title: "Admin Management",
+      description: "Manage admin roles and permissions",
+      icon: Crown,
+      href: "/admin/management",
+      color: "text-yellow-500"
+    },
     {
       title: "Bookings",
       description: "Manage event bookings and reservations",
