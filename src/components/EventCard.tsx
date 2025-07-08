@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import EventReactions from "./EventReactions";
 import FacebookStyleComments from "./comments/FacebookStyleComments";
 import EventFollowButton from "./EventFollowButton";
@@ -78,7 +79,10 @@ const EventCard = ({
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <CardTitle className="text-2xl text-foreground mb-3">{event.title}</CardTitle>
+            <div className="flex items-center justify-between mb-3">
+              <CardTitle className="text-2xl text-foreground">{event.title}</CardTitle>
+              <Badge variant="eoi">EOI Open</Badge>
+            </div>
             
             {/* Horizontal metadata row */}
             <div className="flex flex-wrap items-center gap-4 text-muted-foreground text-sm mb-2">
