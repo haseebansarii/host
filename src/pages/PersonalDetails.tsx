@@ -13,12 +13,16 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-
 const PersonalDetails = () => {
-  const { user, profile } = useAuth();
-  const { toast } = useToast();
+  const {
+    user,
+    profile
+  } = useAuth();
+  const {
+    toast
+  } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  
+
   // Form state
   const [firstName, setFirstName] = useState(profile?.full_name?.split(' ')[0] || '');
   const [lastName, setLastName] = useState(profile?.full_name?.split(' ').slice(1).join(' ') || '');
@@ -31,7 +35,6 @@ const PersonalDetails = () => {
   const [profilePhoto, setProfilePhoto] = useState<File | null>(null);
   const [profilePhotoUrl, setProfilePhotoUrl] = useState('');
   const [bio, setBio] = useState('');
-
   const handlePhotoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -41,64 +44,59 @@ const PersonalDetails = () => {
       setProfilePhotoUrl(previewUrl);
     }
   };
-
   const handleSave = async () => {
     if (!user) return;
-    
     setIsLoading(true);
     try {
       let photoUrl = profilePhotoUrl;
-      
+
       // Upload profile photo if one was selected
       if (profilePhoto) {
         const fileExt = profilePhoto.name.split('.').pop();
         const fileName = `${user.id}/profile.${fileExt}`;
-        
-        const { error: uploadError } = await supabase.storage
-          .from('event-images')
-          .upload(fileName, profilePhoto, { upsert: true });
-          
+        const {
+          error: uploadError
+        } = await supabase.storage.from('event-images').upload(fileName, profilePhoto, {
+          upsert: true
+        });
         if (uploadError) {
           console.error('Error uploading photo:', uploadError);
         } else {
-          const { data: { publicUrl } } = supabase.storage
-            .from('event-images')
-            .getPublicUrl(fileName);
+          const {
+            data: {
+              publicUrl
+            }
+          } = supabase.storage.from('event-images').getPublicUrl(fileName);
           photoUrl = publicUrl;
         }
       }
 
       // Update profile
-      const { error } = await supabase
-        .from('profiles')
-        .update({
-          full_name: `${firstName} ${lastName}`.trim(),
-          // Add other fields as needed when we extend the profiles table
-        })
-        .eq('id', user.id);
-
+      const {
+        error
+      } = await supabase.from('profiles').update({
+        full_name: `${firstName} ${lastName}`.trim()
+        // Add other fields as needed when we extend the profiles table
+      }).eq('id', user.id);
       if (error) {
         throw error;
       }
-
       toast({
         title: "Profile updated!",
-        description: "Your personal details have been saved successfully.",
+        description: "Your personal details have been saved successfully."
       });
     } catch (error) {
       console.error('Error updating profile:', error);
       toast({
         title: "Error",
         description: "Failed to update profile. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsLoading(false);
     }
   };
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background text-foreground">
       <DashboardSidebar />
       <div className="lg:pl-72">
         <Navigation />
@@ -131,53 +129,27 @@ const PersonalDetails = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="firstName">First Name *</Label>
-                      <Input
-                        id="firstName"
-                        value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                        placeholder="Enter your first name"
-                      />
+                      <Input id="firstName" value={firstName} onChange={e => setFirstName(e.target.value)} placeholder="Enter your first name" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="lastName">Last Name *</Label>
-                      <Input
-                        id="lastName"
-                        value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-                        placeholder="Enter your last name"
-                      />
+                      <Input id="lastName" value={lastName} onChange={e => setLastName(e.target.value)} placeholder="Enter your last name" />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
                     <Label htmlFor="email">Email Address *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your email address"
-                    />
+                    <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter your email address" />
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <Label htmlFor="mobile">Mobile Number</Label>
-                      <Input
-                        id="mobile"
-                        value={mobile}
-                        onChange={(e) => setMobile(e.target.value)}
-                        placeholder="Enter your mobile number"
-                      />
+                      <Label htmlFor="mobile">Phone Number</Label>
+                      <Input id="mobile" value={mobile} onChange={e => setMobile(e.target.value)} placeholder="Enter your mobile number" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="dateOfBirth">Date of Birth</Label>
-                      <Input
-                        id="dateOfBirth"
-                        type="date"
-                        value={dateOfBirth}
-                        onChange={(e) => setDateOfBirth(e.target.value)}
-                      />
+                      <Label htmlFor="dateOfBirth">Birthday</Label>
+                      <Input id="dateOfBirth" type="date" value={dateOfBirth} onChange={e => setDateOfBirth(e.target.value)} />
                     </div>
                   </div>
                   
@@ -207,21 +179,11 @@ const PersonalDetails = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="emergencyContactName">Emergency Contact Name</Label>
-                      <Input
-                        id="emergencyContactName"
-                        value={emergencyContactName}
-                        onChange={(e) => setEmergencyContactName(e.target.value)}
-                        placeholder="Enter emergency contact name"
-                      />
+                      <Input id="emergencyContactName" value={emergencyContactName} onChange={e => setEmergencyContactName(e.target.value)} placeholder="Enter emergency contact name" />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="emergencyContactNumber">Emergency Contact Number</Label>
-                      <Input
-                        id="emergencyContactNumber"
-                        value={emergencyContactNumber}
-                        onChange={(e) => setEmergencyContactNumber(e.target.value)}
-                        placeholder="Enter emergency contact number"
-                      />
+                      <Input id="emergencyContactNumber" value={emergencyContactNumber} onChange={e => setEmergencyContactNumber(e.target.value)} placeholder="Enter emergency contact number" />
                     </div>
                   </div>
                 </CardContent>
@@ -236,26 +198,10 @@ const PersonalDetails = () => {
                   <div className="space-y-2">
                     <Label htmlFor="profilePhoto">Profile Photo</Label>
                     <div className="flex items-center space-x-4">
-                      {profilePhotoUrl && (
-                        <img 
-                          src={profilePhotoUrl} 
-                          alt="Profile preview" 
-                          className="w-16 h-16 rounded-full object-cover"
-                        />
-                      )}
+                      {profilePhotoUrl && <img src={profilePhotoUrl} alt="Profile preview" className="w-16 h-16 rounded-full object-cover" />}
                       <div>
-                        <input
-                          id="profilePhoto"
-                          type="file"
-                          accept="image/*"
-                          onChange={handlePhotoUpload}
-                          className="hidden"
-                        />
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={() => document.getElementById('profilePhoto')?.click()}
-                        >
+                        <input id="profilePhoto" type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
+                        <Button type="button" variant="outline" onClick={() => document.getElementById('profilePhoto')?.click()}>
                           <Upload className="w-4 h-4 mr-2" />
                           Upload Photo
                         </Button>
@@ -265,24 +211,14 @@ const PersonalDetails = () => {
                   
                   <div className="space-y-2">
                     <Label htmlFor="bio">Short Bio</Label>
-                    <Textarea
-                      id="bio"
-                      value={bio}
-                      onChange={(e) => setBio(e.target.value)}
-                      placeholder="Tell us a bit about yourself..."
-                      className="min-h-[100px]"
-                    />
+                    <Textarea id="bio" value={bio} onChange={e => setBio(e.target.value)} placeholder="Tell us a bit about yourself..." className="min-h-[100px]" />
                   </div>
                 </CardContent>
               </Card>
 
               {/* Save Button */}
               <div className="flex justify-end">
-                <Button 
-                  onClick={handleSave}
-                  disabled={isLoading}
-                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
-                >
+                <Button onClick={handleSave} disabled={isLoading} className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
                   {isLoading ? 'Saving...' : 'Save Changes'}
                 </Button>
               </div>
@@ -292,8 +228,6 @@ const PersonalDetails = () => {
         
         <Footer />
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default PersonalDetails;
