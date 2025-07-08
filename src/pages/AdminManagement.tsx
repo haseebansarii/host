@@ -1,36 +1,33 @@
 import { useState, useEffect } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-import { ArrowLeft, Search, Crown, Ghost, Eye, Wand2, User, Mail } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ArrowLeft, Search, Crown, Ghost, Eye, Wand2, User, Mail, Plus, X, UserPlus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { formatAustralianDate } from "@/utils/dateFormat";
 
-interface AdminRole {
-  id: string;
-  user_id: string;
-  role: string;
-  assigned_by?: string;
-  assigned_at: string;
-  notes?: string;
-}
-
-interface UserProfile {
+interface AdminUser {
   id: string;
   full_name: string;
-  member_status: string;
+  email: string;
   created_at: string;
-  email?: string;
-  role?: string;
+  role: string;
+}
+
+interface AllUser {
+  id: string;
+  full_name: string;
+  email: string;
+  created_at: string;
 }
 
 const AdminManagement = () => {
@@ -38,12 +35,13 @@ const AdminManagement = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
-  const [users, setUsers] = useState<UserProfile[]>([]);
+  const [adminUsers, setAdminUsers] = useState<AdminUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const [userRole, setUserRole] = useState<string>("");
-  const usersPerPage = 10;
+  const [isAddUserOpen, setIsAddUserOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<AllUser[]>([]);
+  const [isSearching, setIsSearching] = useState(false);
 
   // Check if user is Supernatural Overlord
   useEffect(() => {
@@ -78,53 +76,57 @@ const AdminManagement = () => {
     checkSuperAdmin();
   }, [user, navigate]);
 
-  // Fetch users with their roles
+  // Fetch admin users with their roles and emails
   useEffect(() => {
-    const fetchUsers = async () => {
+    const fetchAdminUsers = async () => {
       setIsLoading(true);
       
       try {
-        // Get profiles and roles directly
-        const { data: profiles } = await supabase
-          .from('profiles')
-          .select('*');
-
-        const { data: roles } = await supabase
+        // Get all admin roles (excluding guest)
+        const { data: adminRoles } = await supabase
           .from('admin_roles')
-          .select('*');
+          .select('*')
+          .neq('role', 'guest');
 
-        if (!profiles) {
+        if (!adminRoles) {
           setIsLoading(false);
           return;
         }
 
-        // Combine data
-        const combinedUsers = profiles.map(profile => {
-          const role = roles?.find(r => r.user_id === profile.id);
-          
-          return {
-            id: profile.id,
-            full_name: profile.full_name || 'Unknown User',
-            member_status: profile.member_status || 'Guest',
-            created_at: profile.created_at,
-            email: '', // We'll get this from auth if needed
-            role: role?.role || 'guest'
-          };
-        });
+        // Get profile data for each admin user
+        const adminUsersData: AdminUser[] = [];
+        
+        for (const roleRecord of adminRoles) {
+          // Get profile data
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', roleRecord.user_id)
+            .single();
+
+          // Get email from auth.users
+          const { data: authUser } = await supabase.auth.admin.getUserById(roleRecord.user_id);
+
+          if (profile && authUser.user) {
+            adminUsersData.push({
+              id: profile.id,
+              full_name: profile.full_name || 'Unknown User',
+              email: authUser.user.email || 'No email',
+              created_at: profile.created_at,
+              role: roleRecord.role
+            });
+          }
+        }
 
         // Apply search filter
-        const filteredUsers = combinedUsers.filter(user =>
-          user.full_name.toLowerCase().includes(searchTerm.toLowerCase())
+        const filteredUsers = adminUsersData.filter(user =>
+          user.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          user.email.toLowerCase().includes(searchTerm.toLowerCase())
         );
-
-        // Apply pagination
-        const startIndex = (currentPage - 1) * usersPerPage;
-        const paginatedUsers = filteredUsers.slice(startIndex, startIndex + usersPerPage);
         
-        setUsers(paginatedUsers);
-        setTotalPages(Math.ceil(filteredUsers.length / usersPerPage));
+        setAdminUsers(filteredUsers);
       } catch (error) {
-        console.error('Error fetching users:', error);
+        console.error('Error fetching admin users:', error);
         toast({
           title: "Error fetching users",
           description: "Please try again later.",
@@ -136,9 +138,57 @@ const AdminManagement = () => {
     };
 
     if (userRole === 'supernatural_overlord') {
-      fetchUsers();
+      fetchAdminUsers();
     }
-  }, [searchTerm, currentPage, userRole, toast]);
+  }, [searchTerm, userRole, toast]);
+
+  // Search all users for adding new admins
+  const searchAllUsers = async (query: string) => {
+    if (query.length < 2) {
+      setSearchResults([]);
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const { data: profiles } = await supabase
+        .from('profiles')
+        .select('*')
+        .ilike('full_name', `%${query}%`);
+
+      if (profiles) {
+        const searchResultsData: AllUser[] = [];
+        
+        for (const profile of profiles) {
+          // Get email from auth.users
+          const { data: authUser } = await supabase.auth.admin.getUserById(profile.id);
+          
+          if (authUser.user) {
+            searchResultsData.push({
+              id: profile.id,
+              full_name: profile.full_name || 'Unknown User',
+              email: authUser.user.email || 'No email',
+              created_at: profile.created_at
+            });
+          }
+        }
+        
+        setSearchResults(searchResultsData);
+      }
+    } catch (error) {
+      console.error('Error searching users:', error);
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      searchAllUsers(searchQuery);
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [searchQuery]);
 
   const getRoleIcon = (role: string) => {
     switch (role) {
@@ -152,50 +202,116 @@ const AdminManagement = () => {
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'supernatural_overlord': return '👑 Supernatural Overlord';
-      case 'spectral_admin': return '👻 Spectral Admin';
-      case 'phantom_moderator': return '🕵️‍♀️ Phantom Moderator';
-      case 'trusted_entity': return '🪄 Trusted Entity';
+      case 'supernatural_overlord': return '🦇 Overlord';
+      case 'spectral_admin': return '🧙 Oracle';
+      case 'phantom_moderator': return '👻 Phantom';
+      case 'trusted_entity': return '🕵️ Spectre';
       default: return '🧍 Guest';
     }
   };
 
-  const getRoleBadgeVariant = (role: string) => {
-    switch (role) {
-      case 'supernatural_overlord': return 'default';
-      case 'spectral_admin': return 'secondary';
-      case 'phantom_moderator': return 'outline';
-      case 'trusted_entity': return 'outline';
-      default: return 'outline';
+  const updateUserRole = async (userId: string, newRole: string) => {
+    try {
+      const { error } = await supabase
+        .from('admin_roles')
+        .upsert({
+          user_id: userId,
+          role: newRole as any,
+          assigned_by: user?.id,
+          assigned_at: new Date().toISOString()
+        });
+
+      if (error) {
+        toast({
+          title: "Error updating role",
+          description: error.message,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Role updated successfully",
+          description: `User role changed to ${getRoleLabel(newRole)}`
+        });
+        
+        // Refresh the users list
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error('Error updating role:', error);
+      toast({
+        title: "Error updating role",
+        description: "Please try again later.",
+        variant: "destructive"
+      });
     }
   };
 
-  const updateUserRole = async (userId: string, newRole: string) => {
-    const { error } = await supabase
-      .from('admin_roles')
-      .upsert({
-        user_id: userId,
-        role: newRole as any,
-        assigned_by: user?.id,
-        assigned_at: new Date().toISOString()
-      });
+  const addUserToAdmin = async (userId: string, role: string) => {
+    try {
+      const { error } = await supabase
+        .from('admin_roles')
+        .upsert({
+          user_id: userId,
+          role: role as any,
+          assigned_by: user?.id,
+          assigned_at: new Date().toISOString()
+        });
 
-    if (error) {
+      if (error) {
+        toast({
+          title: "Error adding user",
+          description: error.message,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "User added successfully",
+          description: `User promoted to ${getRoleLabel(role)}`
+        });
+        
+        setIsAddUserOpen(false);
+        setSearchQuery("");
+        setSearchResults([]);
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error('Error adding user:', error);
       toast({
-        title: "Error updating role",
-        description: error.message,
+        title: "Error adding user",
+        description: "Please try again later.",
         variant: "destructive"
       });
-    } else {
+    }
+  };
+
+  const removeUser = async (userId: string) => {
+    try {
+      const { error } = await supabase
+        .from('admin_roles')
+        .delete()
+        .eq('user_id', userId);
+
+      if (error) {
+        toast({
+          title: "Error removing user",
+          description: error.message,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "User removed successfully",
+          description: "User access has been revoked"
+        });
+        
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error('Error removing user:', error);
       toast({
-        title: "Role updated successfully",
-        description: `User role changed to ${getRoleLabel(newRole)}`
+        title: "Error removing user",
+        description: "Please try again later.",
+        variant: "destructive"
       });
-      
-      // Refresh the users list
-      const event = new Event('storage');
-      window.dispatchEvent(event);
-      window.location.reload();
     }
   };
 
@@ -215,6 +331,7 @@ const AdminManagement = () => {
         
         <div className="px-6 py-16">
           <div className="max-w-7xl mx-auto">
+            {/* Header Section */}
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center space-x-4">
                 <Button
@@ -227,24 +344,104 @@ const AdminManagement = () => {
                   <span>Back</span>
                 </Button>
                 <div>
-                <h1 className="text-3xl font-bold text-foreground">Manage Admin Roles and Permissions</h1>
-                <p className="text-muted-foreground">Manage admin roles and permissions</p>
+                  <h1 className="text-3xl font-bold text-foreground">Manage Admin Roles and Permissions</h1>
+                  <p className="text-muted-foreground">Manage admin roles and permissions</p>
                 </div>
               </div>
 
-              <div className="flex items-center space-x-2">
-                <Input
-                  placeholder="Search by name or email..."
-                  className="w-64"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-                <Button size="sm" variant="outline">
-                  <Search className="w-4 h-4" />
-                </Button>
+              <div className="flex items-center space-x-3">
+                <Dialog open={isAddUserOpen} onOpenChange={setIsAddUserOpen}>
+                  <DialogTrigger asChild>
+                    <Button className="flex items-center space-x-2">
+                      <UserPlus className="w-4 h-4" />
+                      <span>Add User</span>
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>Add User to Admin Panel</DialogTitle>
+                    </DialogHeader>
+                    <div className="space-y-4">
+                      <div className="relative">
+                        <Input
+                          placeholder="Search by name..."
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          className="pr-10"
+                        />
+                        <Search className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                      </div>
+                      
+                      {isSearching && (
+                        <div className="text-center py-4 text-muted-foreground">
+                          Searching...
+                        </div>
+                      )}
+                      
+                      {searchResults.length > 0 && (
+                        <div className="max-h-60 overflow-y-auto space-y-2">
+                          {searchResults.map((searchUser) => (
+                            <div
+                              key={searchUser.id}
+                              className="flex items-center justify-between p-3 border rounded-lg hover:bg-accent"
+                            >
+                              <div>
+                                <div className="font-medium">{searchUser.full_name}</div>
+                                <div className="text-sm text-muted-foreground">{searchUser.email}</div>
+                              </div>
+                              <div className="flex space-x-1">
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => addUserToAdmin(searchUser.id, 'trusted_entity')}
+                                  className="text-xs"
+                                >
+                                  🕵️ Spectre
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => addUserToAdmin(searchUser.id, 'phantom_moderator')}
+                                  className="text-xs"
+                                >
+                                  👻 Phantom
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => addUserToAdmin(searchUser.id, 'spectral_admin')}
+                                  className="text-xs"
+                                >
+                                  🧙 Oracle
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      
+                      {searchQuery.length >= 2 && !isSearching && searchResults.length === 0 && (
+                        <div className="text-center py-4 text-muted-foreground">
+                          No users found
+                        </div>
+                      )}
+                    </div>
+                  </DialogContent>
+                </Dialog>
+
+                <div className="relative">
+                  <Input
+                    placeholder="Search current admins..."
+                    className="w-64 pr-10"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                  <Search className="absolute right-3 top-3 w-4 h-4 text-muted-foreground" />
+                </div>
               </div>
             </div>
 
+            {/* User Management Card */}
             <Card>
               <CardHeader>
                 <CardTitle>User Management</CardTitle>
@@ -252,124 +449,105 @@ const AdminManagement = () => {
               <CardContent>
                 {isLoading ? (
                   <div className="text-center py-8">Loading users...</div>
+                ) : adminUsers.length === 0 ? (
+                  <div className="text-center py-8 text-muted-foreground">
+                    No admin users found. Use the "Add User" button to promote users.
+                  </div>
                 ) : (
-                  <>
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Name</TableHead>
-                          <TableHead>Email</TableHead>
-                          <TableHead>Current Role</TableHead>
-                          <TableHead>Member Since</TableHead>
-                          <TableHead>Actions</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {users.map((userData) => (
-                          <TableRow key={userData.id}>
-                            <TableCell className="font-medium">
-                              <div className="flex items-center space-x-2">
-                                {getRoleIcon(userData.role || 'guest')}
-                                <span>{userData.full_name}</span>
-                              </div>
-                            </TableCell>
-                            <TableCell>
-                              <div className="flex items-center space-x-2">
-                                <Mail className="w-4 h-4 text-muted-foreground" />
-                                <span>{userData.email || userData.id}</span>
-                              </div>
-                            </TableCell>
-                            <TableCell>
-                              <Badge variant={getRoleBadgeVariant(userData.role || 'guest')}>
-                                {getRoleLabel(userData.role || 'guest')}
-                              </Badge>
-                            </TableCell>
-                            <TableCell>
-                              {new Date(userData.created_at).toLocaleDateString()}
-                            </TableCell>
-                            <TableCell>
-                              {userData.id !== user?.id && (
-                                <div className="flex items-center space-x-2">
-                                  <Select
-                                    defaultValue={userData.role || 'guest'}
-                                    onValueChange={(value) => {
-                                      // Show confirmation dialog for role changes
-                                      const confirmChange = () => updateUserRole(userData.id, value);
-                                      confirmChange();
-                                    }}
-                                  >
-                                    <SelectTrigger className="w-40">
-                                      <SelectValue />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="guest">🧍 Guest</SelectItem>
-                                      <SelectItem value="trusted_entity">🪄 Trusted Entity</SelectItem>
-                                      <SelectItem value="phantom_moderator">🕵️‍♀️ Phantom Moderator</SelectItem>
-                                      <SelectItem value="spectral_admin">👻 Spectral Admin</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                  
-                                  <AlertDialog>
-                                    <AlertDialogTrigger asChild>
-                                      <Button variant="destructive" size="sm">
-                                        Remove
-                                      </Button>
-                                    </AlertDialogTrigger>
-                                    <AlertDialogContent>
-                                      <AlertDialogHeader>
-                                        <AlertDialogTitle>Remove User Access</AlertDialogTitle>
-                                        <AlertDialogDescription>
-                                          Are you sure you want to remove all admin privileges from {userData.full_name}? 
-                                          This action will set their role to Guest.
-                                        </AlertDialogDescription>
-                                      </AlertDialogHeader>
-                                      <AlertDialogFooter>
-                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                        <AlertDialogAction 
-                                          onClick={() => updateUserRole(userData.id, 'guest')}
-                                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                        >
-                                          Remove Access
-                                        </AlertDialogAction>
-                                      </AlertDialogFooter>
-                                    </AlertDialogContent>
-                                  </AlertDialog>
-                                </div>
+                  <div className="space-y-4">
+                    {adminUsers.map((adminUser) => (
+                      <div
+                        key={adminUser.id}
+                        className="flex items-center justify-between p-4 border rounded-lg hover:bg-accent/50"
+                      >
+                        {/* User Info */}
+                        <div className="flex-1 grid grid-cols-4 gap-4">
+                          <div className="flex items-center space-x-3">
+                            {getRoleIcon(adminUser.role)}
+                            <div>
+                              <div className="font-medium">{adminUser.full_name}</div>
+                              {adminUser.id === user?.id && (
+                                <Badge variant="secondary" className="text-xs">You</Badge>
                               )}
-                              {userData.id === user?.id && (
-                                <Badge variant="default">You</Badge>
-                              )}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
+                            </div>
+                          </div>
+                          
+                          <div className="flex items-center space-x-2">
+                            <Mail className="w-4 h-4 text-muted-foreground" />
+                            <span className="text-sm">{adminUser.email}</span>
+                          </div>
+                          
+                          <div className="text-sm text-muted-foreground">
+                            {formatAustralianDate(adminUser.created_at)}
+                          </div>
+                          
+                          {/* Role Selection Buttons */}
+                          <div className="flex space-x-1">
+                            {adminUser.id !== user?.id && (
+                              <>
+                                <Button
+                                  size="sm"
+                                  variant={adminUser.role === 'trusted_entity' ? 'default' : 'outline'}
+                                  onClick={() => updateUserRole(adminUser.id, 'trusted_entity')}
+                                  className="text-xs"
+                                >
+                                  🕵️ Spectre
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant={adminUser.role === 'phantom_moderator' ? 'default' : 'outline'}
+                                  onClick={() => updateUserRole(adminUser.id, 'phantom_moderator')}
+                                  className="text-xs"
+                                >
+                                  👻 Phantom
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant={adminUser.role === 'spectral_admin' ? 'default' : 'outline'}
+                                  onClick={() => updateUserRole(adminUser.id, 'spectral_admin')}
+                                  className="text-xs"
+                                >
+                                  🧙 Oracle
+                                </Button>
+                              </>
+                            )}
+                            {adminUser.role === 'supernatural_overlord' && (
+                              <Badge variant="default" className="text-xs">🦇 Overlord</Badge>
+                            )}
+                          </div>
+                        </div>
 
-                    {/* Pagination */}
-                    <div className="flex items-center justify-between mt-6">
-                      <div className="text-sm text-muted-foreground">
-                        Page {currentPage} of {totalPages}
+                        {/* Remove Button */}
+                        {adminUser.id !== user?.id && (
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button variant="ghost" size="sm" className="ml-2 text-destructive hover:text-destructive">
+                                <X className="w-4 h-4" />
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Remove User Access</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  Are you sure you want to remove all admin privileges from {adminUser.full_name}? 
+                                  This action cannot be undone.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction 
+                                  onClick={() => removeUser(adminUser.id)}
+                                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                >
+                                  Remove Access
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        )}
                       </div>
-                      <div className="flex items-center space-x-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={currentPage === 1}
-                          onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                        >
-                          Previous
-                        </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={currentPage === totalPages}
-                          onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                        >
-                          Next
-                        </Button>
-                      </div>
-                    </div>
-                  </>
+                    ))}
+                  </div>
                 )}
               </CardContent>
             </Card>
