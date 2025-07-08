@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Activity, ItineraryDay } from "./useEventForm";
 
@@ -78,12 +79,14 @@ export const useDragAndDrop = (
         const insertIndex = targetIndex > draggedItem.sourceIndex ? targetIndex - 1 : targetIndex;
         newActivities.splice(insertIndex, 0, removed);
         
-        // Update the itinerary
-        setItinerary(itinerary.map(day => 
+        // Update the itinerary with reordered activities
+        const updatedItinerary = itinerary.map(day => 
           day.id === draggedItem.dayId 
             ? { ...day, activities: newActivities }
             : day
-        ));
+        );
+        
+        setItinerary(updatedItinerary);
       }
     }
 
@@ -102,13 +105,24 @@ export const useDragAndDrop = (
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/plain", "");
     
-    // Add visual feedback - removed rotation for cleaner drag
+    // Add visual feedback
     (e.currentTarget as HTMLElement).style.opacity = '0.8';
   };
 
   const handleDayDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
+    
+    // Auto-scroll while dragging
+    const scrollThreshold = 100;
+    const scrollSpeed = 10;
+    const rect = window.innerHeight;
+    
+    if (e.clientY < scrollThreshold) {
+      window.scrollBy(0, -scrollSpeed);
+    } else if (e.clientY > rect - scrollThreshold) {
+      window.scrollBy(0, scrollSpeed);
+    }
     
     // Add hover effect to potential drop target only between days
     if (draggedDay) {
@@ -120,9 +134,13 @@ export const useDragAndDrop = (
       if (isTopHalf) {
         (e.currentTarget as HTMLElement).style.borderTopColor = 'hsl(var(--primary))';
         (e.currentTarget as HTMLElement).style.borderTopWidth = '3px';
+        (e.currentTarget as HTMLElement).style.borderBottomColor = '';
+        (e.currentTarget as HTMLElement).style.borderBottomWidth = '';
       } else {
         (e.currentTarget as HTMLElement).style.borderBottomColor = 'hsl(var(--primary))';
         (e.currentTarget as HTMLElement).style.borderBottomWidth = '3px';
+        (e.currentTarget as HTMLElement).style.borderTopColor = '';
+        (e.currentTarget as HTMLElement).style.borderTopWidth = '';
       }
     }
   };
@@ -150,11 +168,20 @@ export const useDragAndDrop = (
 
     const newItinerary = [...itinerary];
     const [removed] = newItinerary.splice(draggedIndex, 1);
-    newItinerary.splice(targetIndex, 0, removed);
+    
+    // Determine drop position based on mouse position
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    const isTopHalf = y < rect.height / 2;
+    
+    const insertIndex = isTopHalf ? targetIndex : targetIndex + 1;
+    newItinerary.splice(insertIndex, 0, removed);
 
+    // Renumber days and update dates
     const renumberedItinerary = newItinerary.map((day, index) => ({
       ...day,
-      dayNumber: index + 1
+      dayNumber: index + 1,
+      date: itinerary[0]?.date ? new Date(itinerary[0].date.getTime() + (index * 24 * 60 * 60 * 1000)) : day.date
     }));
 
     setItinerary(renumberedItinerary);

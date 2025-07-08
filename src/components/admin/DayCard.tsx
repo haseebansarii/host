@@ -59,27 +59,28 @@ const DayCard = ({
     >
       <CardHeader>
         <div className="flex items-center justify-between">
-        <div className="w-full">
-          <div className="flex items-center justify-between mb-2">
-            <div className="text-lg font-medium text-white">
-              Day {day.dayNumber}
-            </div>
-            <div className="text-lg text-muted-foreground">
-              {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
-                weekday: 'long', 
-                day: 'numeric',
-                month: 'long', 
-                year: 'numeric' 
-              }).replace(/(\d+)/, (match) => {
-                const num = parseInt(match);
-                const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
-                             num === 2 || num === 22 ? 'nd' : 
-                             num === 3 || num === 23 ? 'rd' : 'th';
-                return `${num}${suffix}`;
-              }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
+          <div className="w-full">
+            {/* Centered Day and Date Section */}
+            <div className="flex items-center justify-center space-x-4 mb-4">
+              <div className="text-lg font-medium text-white">
+                Day {day.dayNumber}
+              </div>
+              <div className="text-lg text-muted-foreground">
+                {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
+                  weekday: 'long', 
+                  day: 'numeric',
+                  month: 'long', 
+                  year: 'numeric' 
+                }).replace(/(\d+)/, (match) => {
+                  const num = parseInt(match);
+                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
+                               num === 2 || num === 22 ? 'nd' : 
+                               num === 3 || num === 23 ? 'rd' : 'th';
+                  return `${num}${suffix}`;
+                }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
+              </div>
             </div>
           </div>
-        </div>
           <Button
             size="sm"
             variant="ghost"
@@ -138,14 +139,14 @@ const DayCard = ({
                  <Button
                    size="sm"
                    variant="ghost"
-                   className="absolute -top-1 -right-1 h-6 w-6 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F]"
+                   className="absolute -top-1 -right-1 h-7 w-7 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F] text-lg font-bold"
                    style={{ backgroundColor: '#371E1E' }}
                    onClick={() => {
                      const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
                      onUpdate({ photos: updatedPhotos });
                    }}
                  >
-                   <span className="text-xl font-bold">×</span>
+                   ×
                  </Button>
               </div>
             ))}
