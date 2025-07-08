@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import DashboardSidebar from "@/components/DashboardSidebar";
 import { Search, Users, ListChecks, Calendar, UsersRound } from "lucide-react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -40,10 +41,12 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Navigation />
-      
-      <div className="px-6 py-16">
-        <div className="max-w-7xl mx-auto">
+      <DashboardSidebar />
+      <div className="lg:pl-72">
+        <Navigation />
+        
+        <div className="px-6 py-16">
+          <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8 animate-fade-in-up">
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">Admin Dashboard</h1>
@@ -110,10 +113,11 @@ const AdminDashboard = () => {
             sortConfig={sortConfig}
             onSort={handleSort}
           />
+          </div>
         </div>
+        
+        <Footer />
       </div>
-      
-      <Footer />
     </div>
   );
 };

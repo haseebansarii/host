@@ -60,12 +60,12 @@ const DayCard = ({
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="w-full">
-            {/* Centered Day and Date Section */}
-            <div className="flex items-center justify-center space-x-4 mb-4">
+            {/* Day and Date Section - Day far left, Date centered */}
+            <div className="flex items-center justify-between mb-4">
               <div className="text-lg font-medium text-white">
                 Day {day.dayNumber}
               </div>
-              <div className="text-lg text-muted-foreground">
+              <div className="text-lg text-muted-foreground flex-1 text-center">
                 {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
                   weekday: 'long', 
                   day: 'numeric',
@@ -79,6 +79,7 @@ const DayCard = ({
                   return `${num}${suffix}`;
                 }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
               </div>
+              <div className="w-16"></div> {/* Spacer to balance the layout */}
             </div>
           </div>
           <Button

@@ -10,6 +10,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
+import CountryCodeSelector from "@/components/CountryCodeSelector";
+import BirthdayPicker from "@/components/BirthdayPicker";
 import { ArrowLeft, User, Upload, Trash2, Save, CalendarIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -32,6 +34,7 @@ const PersonalDetails = () => {
   const [lastName, setLastName] = useState(profile?.full_name?.split(' ').slice(1).join(' ') || '');
   const [email, setEmail] = useState(user?.email || '');
   const [mobile, setMobile] = useState('');
+  const [countryCode, setCountryCode] = useState('+61');
   const [dateOfBirth, setDateOfBirth] = useState<Date>();
   const [emergencyContactName, setEmergencyContactName] = useState('');
   const [emergencyContactNumber, setEmergencyContactNumber] = useState('');
@@ -154,36 +157,27 @@ const PersonalDetails = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="mobile">Phone Number</Label>
-                      <Input id="mobile" value={mobile} onChange={e => setMobile(e.target.value)} placeholder="Enter your mobile number" />
+                      <div className="flex gap-2">
+                        <CountryCodeSelector
+                          value={countryCode}
+                          onValueChange={setCountryCode}
+                          className="w-28"
+                        />
+                        <Input 
+                          id="mobile" 
+                          value={mobile} 
+                          onChange={e => setMobile(e.target.value)} 
+                          placeholder="Enter your mobile number"
+                          className="flex-1"
+                        />
+                      </div>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="dateOfBirth">Birthday</Label>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <Button
-                            variant="outline"
-                            className={cn(
-                              "w-full justify-start text-left font-normal",
-                              !dateOfBirth && "text-muted-foreground"
-                            )}
-                          >
-                            <CalendarIcon className="mr-2 h-4 w-4" />
-                            {dateOfBirth ? format(dateOfBirth, "PPP") : <span>Pick a date</span>}
-                          </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="start">
-                          <Calendar
-                            mode="single"
-                            selected={dateOfBirth}
-                            onSelect={setDateOfBirth}
-                            disabled={(date) =>
-                              date > new Date() || date < new Date("1900-01-01")
-                            }
-                            initialFocus
-                            className="p-3 pointer-events-auto"
-                          />
-                        </PopoverContent>
-                      </Popover>
+                      <BirthdayPicker
+                        value={dateOfBirth}
+                        onValueChange={setDateOfBirth}
+                      />
                     </div>
                   </div>
                   

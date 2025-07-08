@@ -32,6 +32,19 @@ export const useDragAndDrop = (
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
     
+    // Only show drop indicators if we're over the activities container, not over buttons
+    const target = e.target as HTMLElement;
+    const isOverButton = target.closest('button') || target.closest('[role="button"]');
+    
+    if (isOverButton) {
+      // Hide all indicators when over buttons
+      const dropZones = document.querySelectorAll('.drop-zone-indicator');
+      dropZones.forEach(zone => {
+        (zone as HTMLElement).style.opacity = '0';
+      });
+      return;
+    }
+    
     // Show drop indicators
     const dropZones = document.querySelectorAll('.drop-zone-indicator');
     const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -113,15 +126,15 @@ export const useDragAndDrop = (
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
     
-    // Auto-scroll while dragging
-    const scrollThreshold = 100;
-    const scrollSpeed = 10;
-    const rect = window.innerHeight;
+    // Improved auto-scroll while dragging
+    const scrollThreshold = 150;
+    const scrollSpeed = 15;
+    const viewportHeight = window.innerHeight;
     
     if (e.clientY < scrollThreshold) {
-      window.scrollBy(0, -scrollSpeed);
-    } else if (e.clientY > rect - scrollThreshold) {
-      window.scrollBy(0, scrollSpeed);
+      window.scrollBy({ top: -scrollSpeed, behavior: 'smooth' });
+    } else if (e.clientY > viewportHeight - scrollThreshold) {
+      window.scrollBy({ top: scrollSpeed, behavior: 'smooth' });
     }
     
     // Add hover effect to potential drop target only between days
