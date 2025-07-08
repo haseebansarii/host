@@ -102,18 +102,28 @@ export const useDragAndDrop = (
     e.dataTransfer.effectAllowed = "move";
     e.dataTransfer.setData("text/plain", "");
     
-    // Add visual feedback
-    (e.currentTarget as HTMLElement).style.transform = 'rotate(2deg)';
+    // Add visual feedback - removed rotation for cleaner drag
+    (e.currentTarget as HTMLElement).style.opacity = '0.8';
   };
 
   const handleDayDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = "move";
     
-    // Add hover effect to potential drop target
+    // Add hover effect to potential drop target only between days
     if (draggedDay) {
-      (e.currentTarget as HTMLElement).style.borderColor = 'hsl(var(--primary))';
-      (e.currentTarget as HTMLElement).style.borderWidth = '2px';
+      const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      const y = e.clientY - rect.top;
+      const isTopHalf = y < rect.height / 2;
+      
+      // Only show border effect at top or bottom edges
+      if (isTopHalf) {
+        (e.currentTarget as HTMLElement).style.borderTopColor = 'hsl(var(--primary))';
+        (e.currentTarget as HTMLElement).style.borderTopWidth = '3px';
+      } else {
+        (e.currentTarget as HTMLElement).style.borderBottomColor = 'hsl(var(--primary))';
+        (e.currentTarget as HTMLElement).style.borderBottomWidth = '3px';
+      }
     }
   };
 
@@ -123,9 +133,11 @@ export const useDragAndDrop = (
     // Reset visual effects
     const allCards = document.querySelectorAll('[draggable="true"]');
     allCards.forEach(card => {
-      (card as HTMLElement).style.transform = '';
-      (card as HTMLElement).style.borderColor = '';
-      (card as HTMLElement).style.borderWidth = '';
+      (card as HTMLElement).style.opacity = '';
+      (card as HTMLElement).style.borderTopColor = '';
+      (card as HTMLElement).style.borderTopWidth = '';
+      (card as HTMLElement).style.borderBottomColor = '';
+      (card as HTMLElement).style.borderBottomWidth = '';
     });
     
     if (!draggedDay || draggedDay.id === targetDay.id) {

@@ -60,6 +60,11 @@ const DayCard = ({
       <CardHeader>
         <div className="flex items-center justify-between">
         <div className="w-full">
+          <div className="flex items-center justify-between mb-2">
+            <div className="text-sm font-medium text-muted-foreground">
+              Day {day.dayNumber}
+            </div>
+          </div>
           <div className="text-center mb-2">
             <CardTitle className="text-lg">
               {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
@@ -72,7 +77,7 @@ const DayCard = ({
                 const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
                              num === 2 || num === 22 ? 'nd' : 
                              num === 3 || num === 23 ? 'rd' : 'th';
-                return `${num}${suffix}`;
+                return `${num}${suffix},`;
               }) : 'Date not set'}
             </CardTitle>
           </div>
@@ -135,14 +140,14 @@ const DayCard = ({
                  <Button
                    size="sm"
                    variant="ghost"
-                   className="absolute -top-1 -right-1 h-5 w-5 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F]"
+                   className="absolute -top-1 -right-1 h-6 w-6 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F]"
                    style={{ backgroundColor: '#371E1E' }}
                    onClick={() => {
                      const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
                      onUpdate({ photos: updatedPhotos });
                    }}
                  >
-                   <span className="text-lg font-bold">×</span>
+                   <span className="text-xl font-bold">×</span>
                  </Button>
               </div>
             ))}

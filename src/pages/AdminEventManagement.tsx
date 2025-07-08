@@ -21,6 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
 
 const AdminEventManagement = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -109,6 +110,18 @@ const AdminEventManagement = () => {
     }
   };
 
+  const getEventStatus = (event) => {
+    // For now, returning default status based on some logic
+    // This can be enhanced when the status field is added to the database
+    if (event.status === 'published') {
+      return { variant: 'live', label: 'Live' };
+    } else if (event.start_date && event.end_date) {
+      return { variant: 'locked-in', label: 'Locked In' };
+    } else {
+      return { variant: 'eoi', label: 'EOI Open' };
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background text-foreground">
@@ -182,10 +195,24 @@ const AdminEventManagement = () => {
                     <Card key={event.id} className="bg-card border-border">
                       <CardHeader>
                         <div className="flex items-center justify-between">
-                          <CardTitle className="text-xl text-foreground flex items-center">
-                            <Calendar className="w-5 h-5 mr-2" />
-                            {event.title}
-                          </CardTitle>
+                          <div className="flex items-center space-x-3">
+                            <CardTitle className="text-xl text-foreground flex items-center">
+                              <Calendar className="w-5 h-5 mr-2" />
+                              {event.title}
+                            </CardTitle>
+                            <Badge 
+                              variant={getEventStatus(event).variant as "live" | "locked-in" | "eoi"}
+                              className={
+                                getEventStatus(event).variant === 'locked-in' 
+                                  ? 'bg-[#E7B008]' 
+                                  : getEventStatus(event).variant === 'eoi'
+                                  ? 'bg-[#69A6DC]'
+                                  : ''
+                              }
+                            >
+                              {getEventStatus(event).label}
+                            </Badge>
+                          </div>
                           <div className="flex items-center space-x-2">
                             <Button 
                               size="sm" 
