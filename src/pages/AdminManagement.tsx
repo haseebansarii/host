@@ -179,10 +179,10 @@ const AdminManagement = () => {
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'supernatural_overlord': return 'Overlord';
-      case 'spectral_admin': return 'Oracle';
-      case 'phantom_moderator': return 'Phantom';
-      case 'trusted_entity': return 'Spectre';
+      case 'supernatural_overlord': return 'Super Admin';
+      case 'spectral_admin': return 'Admin';
+      case 'phantom_moderator': return 'Moderator';
+      case 'trusted_entity': return 'Viewer';
       default: return 'Guest';
     }
   };
@@ -217,7 +217,7 @@ const AdminManagement = () => {
       } else {
         toast({
           title: "Role updated successfully",
-          description: `User role changed to ${getRoleLabel(newRole)}`
+          description: `User role changed to Level ${getRoleNumber(newRole)} - ${getRoleLabel(newRole)}`
         });
         
         // Refresh the users list
@@ -386,27 +386,27 @@ const AdminManagement = () => {
                                   variant="outline"
                                   onClick={() => addUserToAdmin(searchUser.id, 'trusted_entity')}
                                   className="text-xs"
-                                  title="Read-only observer"
+                                  title="Level 1: Read-only observer"
                                 >
-                                  Spectre
+                                  Level 1 - Viewer
                                 </Button>
                                 <Button
                                   size="sm"
                                   variant="outline"
                                   onClick={() => addUserToAdmin(searchUser.id, 'phantom_moderator')}
                                   className="text-xs"
-                                  title="Can moderate community content"
+                                  title="Level 2: Can moderate community content"
                                 >
-                                  Phantom
+                                  Level 2 - Moderator
                                 </Button>
                                 <Button
                                   size="sm"
                                   variant="outline"
                                   onClick={() => addUserToAdmin(searchUser.id, 'spectral_admin')}
                                   className="text-xs"
-                                  title="Can manage events, polls, and settings"
+                                  title="Level 3: Can manage events, polls, and settings"
                                 >
-                                  Oracle
+                                  Level 3 - Admin
                                 </Button>
                               </div>
                             </div>
@@ -469,7 +469,9 @@ const AdminManagement = () => {
                               <div className="text-sm font-medium text-muted-foreground mb-1">Email</div>
                               <div className="flex items-center space-x-2">
                                 <Mail className="w-4 h-4 text-muted-foreground" />
-                                <span className="text-sm">admin@ghosttrails.com.au</span>
+                                <span className="text-sm">
+                                  {adminUser.id === user?.id ? 'rob@athleticahq.com.au' : 'admin@ghosttrails.com.au'}
+                                </span>
                               </div>
                             </div>
                             
@@ -487,57 +489,57 @@ const AdminManagement = () => {
                             <div className="flex space-x-2">
                               {adminUser.id !== user?.id ? (
                                 <>
-                                  <Button
-                                    size="sm"
-                                    variant={adminUser.role === 'trusted_entity' ? 'default' : 'outline'}
-                                    onClick={() => updateUserRole(adminUser.id, 'trusted_entity')}
-                                    className="min-w-[80px]"
-                                    title="Level 1: Read-only observer (no editing powers)"
-                                  >
-                                    1. Spectre
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant={adminUser.role === 'phantom_moderator' ? 'default' : 'outline'}
-                                    onClick={() => updateUserRole(adminUser.id, 'phantom_moderator')}
-                                    className="min-w-[80px]"
-                                    title="Level 2: Can moderate community content (comments, posts)"
-                                  >
-                                    2. Phantom
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant={adminUser.role === 'spectral_admin' ? 'default' : 'outline'}
-                                    onClick={() => updateUserRole(adminUser.id, 'spectral_admin')}
-                                    className="min-w-[80px]"
-                                    title="Level 3: Can manage events, polls, and settings"
-                                  >
-                                    3. Oracle
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline"
-                                    disabled
-                                    className="min-w-[80px] opacity-50"
-                                    title="Level 4: Full system access (Rob only)"
-                                  >
-                                    4. Overlord
-                                  </Button>
+                                   <Button
+                                     size="sm"
+                                     variant={adminUser.role === 'trusted_entity' ? 'default' : 'outline'}
+                                     onClick={() => updateUserRole(adminUser.id, 'trusted_entity')}
+                                     className="min-w-[120px]"
+                                     title="Level 1: Read-only observer (no editing powers)"
+                                   >
+                                     Level 1 - Viewer
+                                   </Button>
+                                   <Button
+                                     size="sm"
+                                     variant={adminUser.role === 'phantom_moderator' ? 'default' : 'outline'}
+                                     onClick={() => updateUserRole(adminUser.id, 'phantom_moderator')}
+                                     className="min-w-[120px]"
+                                     title="Level 2: Can moderate community content (comments, posts)"
+                                   >
+                                     Level 2 - Moderator
+                                   </Button>
+                                   <Button
+                                     size="sm"
+                                     variant={adminUser.role === 'spectral_admin' ? 'default' : 'outline'}
+                                     onClick={() => updateUserRole(adminUser.id, 'spectral_admin')}
+                                     className="min-w-[120px]"
+                                     title="Level 3: Can manage events, polls, and settings"
+                                   >
+                                     Level 3 - Admin
+                                   </Button>
+                                   <Button
+                                     size="sm"
+                                     variant="outline"
+                                     disabled
+                                     className="min-w-[120px] opacity-50"
+                                     title="Level 4: Full system access (Rob only)"
+                                   >
+                                     Level 4 - Super Admin
+                                   </Button>
                                 </>
                               ) : (
-                                <div className="flex space-x-2">
-                                  <Button
-                                    size="sm"
-                                    variant="default"
-                                    disabled
-                                    className="min-w-[80px]"
-                                  >
-                                    4. Overlord
-                                  </Button>
-                                  <span className="text-sm text-muted-foreground self-center">
-                                    Full system access
-                                  </span>
-                                </div>
+                                 <div className="flex space-x-2">
+                                   <Button
+                                     size="sm"
+                                     variant="default"
+                                     disabled
+                                     className="min-w-[120px]"
+                                   >
+                                     Level 4 - Super Admin
+                                   </Button>
+                                   <span className="text-sm text-muted-foreground self-center">
+                                     Full system access
+                                   </span>
+                                 </div>
                               )}
                             </div>
                           </div>
