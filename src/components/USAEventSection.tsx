@@ -40,7 +40,7 @@ const USAEventSection = () => {
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
                 <p className="text-sm font-medium">Winchester Mystery House</p>
-                <p className="text-xs opacity-80">San Francisco's most haunted prison</p>
+                <p className="text-xs opacity-80">Haunted Architectural Maze in San Jose, California</p>
               </div>
             </div>
 
