@@ -31,7 +31,18 @@ const VietnamEventSection = () => {
           {/* Event Details Grid */}
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
-            
+            <div className="relative order-2 md:order-1">
+              <img 
+                src="/lovable-uploads/c3b96909-7d97-4d03-8d02-8d6d159b0b0f.png" 
+                alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg transition-opacity duration-500 hover:opacity-90"
+              />
+              <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
+              <div className="absolute bottom-4 left-4 text-white pointer-events-none">
+                <p className="text-sm font-medium">Cu Chi Tunnels</p>
+                <p className="text-xs opacity-80">Powerful journey through history</p>
+              </div>
+            </div>
 
             {/* Right Column - Event Info */}
             <div className="space-y-6 order-1 md:order-2">

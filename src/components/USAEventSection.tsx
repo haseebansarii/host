@@ -12,7 +12,7 @@ const USAEventSection = () => {
   const [showLocations, setShowLocations] = useState(false);
   const [showWaitlist, setShowWaitlist] = useState(false);
   return <>
-      <section className="py-16 px-6 bg-muted/20">
+      <section className="py-16 px-6 bg-background">
         <div className="max-w-6xl mx-auto">
           {/* Event Header */}
           <div className="text-center mb-12">
@@ -31,20 +31,31 @@ const USAEventSection = () => {
           {/* Event Details Grid */}
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
-            
+            <div className="relative order-2 md:order-1">
+              <img 
+                src="/lovable-uploads/47b7a418-5a90-496a-a00b-947e896accfc.png" 
+                alt="USA Paranormal Road Trip - Alcatraz Prison" 
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg transition-opacity duration-500 hover:opacity-90"
+              />
+              <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
+              <div className="absolute bottom-4 left-4 text-white pointer-events-none">
+                <p className="text-sm font-medium">Alcatraz Prison</p>
+                <p className="text-xs opacity-80">San Francisco's most haunted prison</p>
+              </div>
+            </div>
 
             {/* Right Column - Event Info */}
             <div className="space-y-6 order-1 md:order-2">
               <div className="bg-card border border-border rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Tour Destinations</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-4">Event Highlights</h3>
                 <ul className="space-y-3 text-muted-foreground">
                 <li className="flex items-center gap-2">
                   <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                  USS Hornet (Overnight)
+                  USS Hornet (overnight)
                 </li>
                 <li className="flex items-center gap-2">
                   <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                  Old Washoe Club, Virginia City (Overnight)
+                  Old Washoe Club, Virginia City (overnight)
                 </li>
                 <li className="flex items-center gap-2">
                   <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
