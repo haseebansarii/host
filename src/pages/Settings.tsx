@@ -7,9 +7,10 @@ import { Separator } from "@/components/ui/separator";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
-import { ArrowLeft, Bell, Shield, Trash2, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Bell, Shield, Trash2, AlertTriangle, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { usePushNotifications } from "@/hooks/usePushNotifications";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,20 +25,34 @@ import {
 
 const Settings = () => {
   const { profile } = useAuth();
+  const {
+    isSupported,
+    isSubscribed,
+    preferences,
+    loading,
+    enablePushNotifications,
+    unsubscribeFromPush,
+    updatePreferences
+  } = usePushNotifications();
+  
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [eventComments, setEventComments] = useState(true);
   const [eventReminders, setEventReminders] = useState(true);
   const [marketingEmails, setMarketingEmails] = useState(false);
-  const [mentionsTags, setMentionsTags] = useState(true);
-  const [eventChanges, setEventChanges] = useState(true);
-  const [pollVotes, setPollVotes] = useState(false);
-  const [reactionComments, setReactionComments] = useState(true);
 
   const firstName = profile?.full_name?.split(' ')[0] || 'User';
 
   const handleDeactivateAccount = () => {
     // Handle account deactivation logic here
     console.log("Account deactivation requested");
+  };
+
+  const handlePushToggle = async (enabled: boolean) => {
+    if (enabled) {
+      await enablePushNotifications();
+    } else {
+      await unsubscribeFromPush();
+    }
   };
 
   return (
@@ -62,12 +77,137 @@ const Settings = () => {
             </div>
 
             <div className="space-y-6">
+              {/* Push Notifications */}
+              {isSupported && (
+                <Card className="bg-card border-border animate-fade-in-up">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Smartphone className="w-5 h-5 mr-2" />
+                      Push Notifications
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="flex items-center justify-between">
+                      <div className="space-y-0.5">
+                        <Label htmlFor="push-enabled">Enable Push Notifications</Label>
+                        <p className="text-sm text-muted-foreground">
+                          Receive notifications directly on your device, even when the app is closed
+                        </p>
+                      </div>
+                      <Switch
+                        id="push-enabled"
+                        checked={preferences.push_enabled}
+                        onCheckedChange={handlePushToggle}
+                        disabled={loading}
+                        className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                      />
+                    </div>
+                    
+                    {preferences.push_enabled && (
+                      <>
+                        <Separator />
+                        
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between">
+                            <div className="space-y-0.5">
+                              <Label htmlFor="push-event-updates">Event Updates</Label>
+                              <p className="text-sm text-muted-foreground">
+                                Changes to events you're attending
+                              </p>
+                            </div>
+                            <Switch
+                              id="push-event-updates"
+                              checked={preferences.event_updates}
+                              onCheckedChange={(checked) => updatePreferences({ event_updates: checked })}
+                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                            />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div className="space-y-0.5">
+                              <Label htmlFor="push-event-reminders">Event Reminders</Label>
+                              <p className="text-sm text-muted-foreground">
+                                Reminders 24 hours before your events
+                              </p>
+                            </div>
+                            <Switch
+                              id="push-event-reminders"
+                              checked={preferences.event_reminders}
+                              onCheckedChange={(checked) => updatePreferences({ event_reminders: checked })}
+                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                            />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div className="space-y-0.5">
+                              <Label htmlFor="push-comments">Comments & Reactions</Label>
+                              <p className="text-sm text-muted-foreground">
+                                When someone reacts to or replies to your comments
+                              </p>
+                            </div>
+                            <Switch
+                              id="push-comments"
+                              checked={preferences.comments}
+                              onCheckedChange={(checked) => updatePreferences({ comments: checked })}
+                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                            />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div className="space-y-0.5">
+                              <Label htmlFor="push-community">Community Alerts</Label>
+                              <p className="text-sm text-muted-foreground">
+                                Important announcements and community updates
+                              </p>
+                            </div>
+                            <Switch
+                              id="push-community"
+                              checked={preferences.community_alerts}
+                              onCheckedChange={(checked) => updatePreferences({ community_alerts: checked })}
+                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                            />
+                          </div>
+                          
+                          <div className="flex items-center justify-between">
+                            <div className="space-y-0.5">
+                              <Label htmlFor="push-promotions">Promotions & Offers</Label>
+                              <p className="text-sm text-muted-foreground">
+                                Special deals and promotional offers
+                              </p>
+                            </div>
+                            <Switch
+                              id="push-promotions"
+                              checked={preferences.promotions}
+                              onCheckedChange={(checked) => updatePreferences({ promotions: checked })}
+                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
+                            />
+                          </div>
+                        </div>
+                        
+                        <Separator />
+                        
+                        <div className="bg-muted/50 p-4 rounded-lg">
+                          <h4 className="text-sm font-medium mb-2">Privacy Notice</h4>
+                          <p className="text-xs text-muted-foreground">
+                            By enabling push notifications, you consent to receiving alerts on your device. 
+                            We comply with Australian Privacy Principles and GDPR. Your notification preferences 
+                            can be changed anytime. We do not share your device information with third parties.
+                            {' '}
+                            <Link to="/privacy" className="underline">Learn more</Link>
+                          </p>
+                        </div>
+                      </>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+
               {/* Email & Event Notifications */}
               <Card className="bg-card border-border animate-fade-in-up">
                 <CardHeader>
                   <CardTitle className="flex items-center">
                     <Bell className="w-5 h-5 mr-2" />
-                    Email & Event Notifications
+                    Email Notifications
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -75,7 +215,7 @@ const Settings = () => {
                     <div className="space-y-0.5">
                       <Label htmlFor="event-reminders">Event Reminders</Label>
                       <p className="text-sm text-muted-foreground">
-                        Get reminders 24 hours before your paranormal adventures
+                        Get email reminders 24 hours before your paranormal adventures
                       </p>
                     </div>
                     <Switch
@@ -102,23 +242,6 @@ const Settings = () => {
                       className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>
-                  
-                  <Separator />
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
-                      <Label htmlFor="event-changes">Event Updates</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Get notified if an event you're attending is updated
-                      </p>
-                    </div>
-                    <Switch
-                      id="event-changes"
-                      checked={eventChanges}
-                      onCheckedChange={setEventChanges}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
-                  </div>
                 </CardContent>
               </Card>
 
@@ -133,49 +256,15 @@ const Settings = () => {
                 <CardContent className="space-y-6">
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label htmlFor="mentions-tags">Mentions & Tags</Label>
+                      <Label htmlFor="event-comments">Event Comments</Label>
                       <p className="text-sm text-muted-foreground">
-                        Get notified when someone tags you by name
+                        Email notifications for comments on events you're attending
                       </p>
                     </div>
                     <Switch
-                      id="mentions-tags"
-                      checked={mentionsTags}
-                      onCheckedChange={setMentionsTags}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
-                      <Label htmlFor="poll-votes">Poll Activity</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Notify when your poll has results or someone interacts with your poll
-                      </p>
-                    </div>
-                    <Switch
-                      id="poll-votes"
-                      checked={pollVotes}
-                      onCheckedChange={setPollVotes}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
-                  </div>
-                  
-                  <Separator />
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-0.5">
-                      <Label htmlFor="reaction-comments">Reactions & Comments</Label>
-                      <p className="text-sm text-muted-foreground">
-                        Get notified when someone reacts to your comments or replies to events you're attending
-                      </p>
-                    </div>
-                    <Switch
-                      id="reaction-comments"
-                      checked={reactionComments}
-                      onCheckedChange={setReactionComments}
+                      id="event-comments"
+                      checked={eventComments}
+                      onCheckedChange={setEventComments}
                       className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
                     />
                   </div>

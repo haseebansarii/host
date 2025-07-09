@@ -586,6 +586,53 @@ export type Database = {
           },
         ]
       }
+      notification_preferences: {
+        Row: {
+          comments: boolean
+          community_alerts: boolean
+          created_at: string
+          event_reminders: boolean
+          event_updates: boolean
+          id: string
+          promotions: boolean
+          push_enabled: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          comments?: boolean
+          community_alerts?: boolean
+          created_at?: string
+          event_reminders?: boolean
+          event_updates?: boolean
+          id?: string
+          promotions?: boolean
+          push_enabled?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          comments?: boolean
+          community_alerts?: boolean
+          created_at?: string
+          event_reminders?: boolean
+          event_updates?: boolean
+          id?: string
+          promotions?: boolean
+          push_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_entries: {
         Row: {
           amount: number
@@ -761,6 +808,107 @@ export type Database = {
         }
         Relationships: []
       }
+      push_notifications: {
+        Row: {
+          created_at: string
+          event_id: string | null
+          failure_count: number
+          id: string
+          message: string
+          recipient_ids: string[] | null
+          recipient_type: string
+          sent_at: string
+          sent_by: string
+          success_count: number
+          title: string
+          total_sent: number
+        }
+        Insert: {
+          created_at?: string
+          event_id?: string | null
+          failure_count?: number
+          id?: string
+          message: string
+          recipient_ids?: string[] | null
+          recipient_type: string
+          sent_at?: string
+          sent_by: string
+          success_count?: number
+          title: string
+          total_sent?: number
+        }
+        Update: {
+          created_at?: string
+          event_id?: string | null
+          failure_count?: number
+          id?: string
+          message?: string
+          recipient_ids?: string[] | null
+          recipient_type?: string
+          sent_at?: string
+          sent_by?: string
+          success_count?: number
+          title?: string
+          total_sent?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_notifications_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "push_notifications_sent_by_fkey"
+            columns: ["sent_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      push_subscriptions: {
+        Row: {
+          auth_key: string
+          created_at: string
+          endpoint: string
+          id: string
+          p256dh_key: string
+          updated_at: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          auth_key: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          p256dh_key: string
+          updated_at?: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          auth_key?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          p256dh_key?: string
+          updated_at?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reactions: {
         Row: {
           created_at: string | null
@@ -831,6 +979,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_push_notification_recipients: {
+        Args: {
+          p_recipient_type: string
+          p_event_id?: string
+          p_recipient_ids?: string[]
+        }
+        Returns: {
+          user_id: string
+          endpoint: string
+          p256dh_key: string
+          auth_key: string
+        }[]
+      }
       get_user_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["admin_role"]

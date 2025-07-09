@@ -40,6 +40,7 @@ const AdminCreatePaymentPlan = lazy(() => import("./pages/AdminCreatePaymentPlan
 const AdminPolls = lazy(() => import("./pages/AdminPolls"));
 const AdminContentModeration = lazy(() => import("./pages/AdminContentModeration"));
 const AdminEventUpdates = lazy(() => import("./pages/AdminEventUpdates"));
+const AdminPushNotifications = lazy(() => import("./pages/AdminPushNotifications"));
 const AdminForms = lazy(() => import("./pages/AdminForms"));
 
 // Customer pages - lazy loaded
@@ -175,6 +176,12 @@ function App() {
                       <AdminStripeSettings />
                     </Suspense>
                   } />
+                  <Route path="/admin/push-notifications" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminPushNotifications />
+                    </Suspense>
+                  } />
+                  
                   
                   {/* Customer routes with lazy loading */}
                   <Route path="/customer/:id" element={
