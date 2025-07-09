@@ -263,25 +263,26 @@ const CustomerManagement = () => {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>
-                      <div className="flex items-center space-x-3">
-                        <div className="flex flex-col items-center space-y-1">
-                          <input
-                            type="checkbox"
-                            onChange={(e) => {
-                              if (e.target.checked) {
-                                setSelectedCustomers(new Set(filteredCustomers.map(c => c.id)));
-                              } else {
-                                setSelectedCustomers(new Set());
-                              }
-                            }}
-                            checked={selectedCustomers.size === filteredCustomers.length && filteredCustomers.length > 0}
-                          />
-                          <span className="text-xs text-muted-foreground">Select All</span>
-                        </div>
-                        <span>Full Name</span>
-                      </div>
-                    </TableHead>
+                     <TableHead>
+                       <div className="flex items-start space-x-3">
+                         <div className="flex flex-col items-start space-y-1 -mt-1">
+                           <input
+                             type="checkbox"
+                             onChange={(e) => {
+                               if (e.target.checked) {
+                                 setSelectedCustomers(new Set(filteredCustomers.map(c => c.id)));
+                               } else {
+                                 setSelectedCustomers(new Set());
+                               }
+                             }}
+                             checked={selectedCustomers.size === filteredCustomers.length && filteredCustomers.length > 0}
+                             className="mr-1"
+                           />
+                           <span className="text-xs text-muted-foreground">Select All</span>
+                         </div>
+                         <span className="-ml-2">Full Name</span>
+                       </div>
+                     </TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead className="text-center">Actions</TableHead>

@@ -5,13 +5,26 @@ import Footer from "@/components/Footer";
 import { useAuth } from "@/hooks/useAuth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { User, Mail, Calendar, DollarSign, Ghost, Star, ArrowLeft, Edit } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { User, Mail, Calendar, DollarSign, Ghost, Star, ArrowLeft, Edit, Check } from "lucide-react";
 import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const CustomerDetail = () => {
   const { id } = useParams();
   const { user, loading, isAdmin } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
+  const { toast } = useToast();
+  
+  // Edit form state
+  const [editForm, setEditForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    memberStatus: ""
+  });
 
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
@@ -31,6 +44,8 @@ const CustomerDetail = () => {
   const mockCustomer = {
     id: 1,
     name: "John Smith",
+    firstName: "John",
+    lastName: "Smith",
     email: "john@example.com",
     joinDate: "15 January, 2025",
     totalSpent: 5600,
@@ -42,6 +57,26 @@ const CustomerDetail = () => {
     favoriteLocations: ["Port Arthur Historic Site", "The Stanley Hotel"],
   };
 
+  // Initialize form when editing starts
+  const handleEditStart = () => {
+    setEditForm({
+      firstName: mockCustomer.firstName,
+      lastName: mockCustomer.lastName,
+      email: mockCustomer.email,
+      memberStatus: mockCustomer.memberStatus
+    });
+    setIsEditing(true);
+  };
+
+  const handleSaveChanges = () => {
+    // Here you would save to database
+    toast({
+      title: "Customer Updated",
+      description: "Customer information has been successfully updated.",
+    });
+    setIsEditing(false);
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navigation />
@@ -50,18 +85,26 @@ const CustomerDetail = () => {
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-4">
-              <Link to="/admin">
-                <Button variant="outline" size="sm">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
-                </Button>
-              </Link>
+              <Button variant="outline" size="sm" onClick={() => window.history.back()}>
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back
+              </Button>
               <h1 className="text-3xl font-bold text-foreground">Customer Details</h1>
             </div>
-            <Button variant="outline" onClick={() => setIsEditing(!isEditing)}>
-              <Edit className="w-4 h-4 mr-2" />
-              {isEditing ? 'Save Changes' : 'Edit Customer'}
-            </Button>
+            {isEditing ? (
+              <Button 
+                onClick={handleSaveChanges}
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+              >
+                <Check className="w-4 h-4 mr-2" />
+                Save Changes
+              </Button>
+            ) : (
+              <Button variant="outline" onClick={handleEditStart}>
+                <Edit className="w-4 h-4 mr-2" />
+                Edit Customer
+              </Button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -76,15 +119,46 @@ const CustomerDetail = () => {
               <CardContent>
                 <div className="space-y-4">
                   <div>
-                    <p className="text-sm text-muted-foreground">Full Name</p>
-                    <p className="text-foreground font-medium">{mockCustomer.name}</p>
+                    <Label className="text-sm text-muted-foreground">First Name</Label>
+                    {isEditing ? (
+                      <Input 
+                        value={editForm.firstName}
+                        onChange={(e) => setEditForm({...editForm, firstName: e.target.value})}
+                        className="mt-1"
+                      />
+                    ) : (
+                      <p className="text-foreground font-medium">{mockCustomer.firstName}</p>
+                    )}
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Email</p>
-                    <div className="flex items-center space-x-2">
-                      <Mail className="w-4 h-4 text-muted-foreground" />
-                      <p className="text-foreground">{mockCustomer.email}</p>
-                    </div>
+                    <Label className="text-sm text-muted-foreground">Last Name</Label>
+                    {isEditing ? (
+                      <Input 
+                        value={editForm.lastName}
+                        onChange={(e) => setEditForm({...editForm, lastName: e.target.value})}
+                        className="mt-1"
+                      />
+                    ) : (
+                      <p className="text-foreground font-medium">{mockCustomer.lastName}</p>
+                    )}
+                  </div>
+                  <div>
+                    <Label className="text-sm text-muted-foreground">Email</Label>
+                    {isEditing ? (
+                      <div className="flex items-center space-x-2 mt-1">
+                        <Mail className="w-4 h-4 text-muted-foreground" />
+                        <Input 
+                          value={editForm.email}
+                          onChange={(e) => setEditForm({...editForm, email: e.target.value})}
+                          type="email"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex items-center space-x-2">
+                        <Mail className="w-4 h-4 text-muted-foreground" />
+                        <p className="text-foreground">{mockCustomer.email}</p>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Join Date</p>
@@ -101,11 +175,31 @@ const CustomerDetail = () => {
                     </div>
                   </div>
                   <div>
-                    <p className="text-sm text-muted-foreground">Member Status</p>
-                    <div className="flex items-center space-x-2">
-                      <Star className="w-4 h-4 text-yellow" />
-                      <p className="text-foreground font-medium">{mockCustomer.memberStatus}</p>
-                    </div>
+                    <Label className="text-sm text-muted-foreground">Member Status</Label>
+                    {isEditing ? (
+                      <div className="flex items-center space-x-2 mt-1">
+                        <Star className="w-4 h-4 text-yellow" />
+                        <Select 
+                          value={editForm.memberStatus} 
+                          onValueChange={(value) => setEditForm({...editForm, memberStatus: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select status" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="VIP Member">VIP Member</SelectItem>
+                            <SelectItem value="Premium Member">Premium Member</SelectItem>
+                            <SelectItem value="Standard Member">Standard Member</SelectItem>
+                            <SelectItem value="Guest">Guest</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ) : (
+                      <div className="flex items-center space-x-2">
+                        <Star className="w-4 h-4 text-yellow" />
+                        <p className="text-foreground font-medium">{mockCustomer.memberStatus}</p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </CardContent>
