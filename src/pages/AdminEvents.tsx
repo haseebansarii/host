@@ -3,14 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Calendar as CalendarIcon, ArrowLeft, Plus, Edit, Trash2, Copy, ChevronRight } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Copy, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { format } from "date-fns";
+
 import { cn } from "@/lib/utils";
 
 const AdminEvents = () => {
@@ -147,58 +145,23 @@ const AdminEvents = () => {
 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <Label>Start Date</Label>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          className={cn(
-                            "w-full justify-start text-left font-normal",
-                            !formData.startDate && "text-muted-foreground"
-                          )}
-                        >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
-                          {formData.startDate ? format(formData.startDate, "PPP") : "Pick start date"}
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={formData.startDate}
-                          onSelect={(date) => setFormData({...formData, startDate: date})}
-                          initialFocus
-                          className="pointer-events-auto"
-                        />
-                      </PopoverContent>
-                    </Popover>
+                    <Label htmlFor="startDate">Start Date</Label>
+                    <Input
+                      id="startDate"
+                      type="date"
+                      value={formData.startDate ? formData.startDate.toISOString().split('T')[0] : ""}
+                      onChange={(e) => setFormData({...formData, startDate: e.target.value ? new Date(e.target.value) : null})}
+                    />
                   </div>
                   
                   <div>
-                    <Label>End Date</Label>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <Button
-                          variant="outline"
-                          className={cn(
-                            "w-full justify-start text-left font-normal",
-                            !formData.endDate && "text-muted-foreground"
-                          )}
-                        >
-                          <CalendarIcon className="mr-2 h-4 w-4" />
-                          {formData.endDate ? format(formData.endDate, "PPP") : "Pick end date"}
-                        </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={formData.endDate}
-                          onSelect={(date) => setFormData({...formData, endDate: date})}
-                          initialFocus
-                          className="pointer-events-auto"
-                          defaultMonth={formData.startDate || new Date()}
-                        />
-                      </PopoverContent>
-                    </Popover>
+                    <Label htmlFor="endDate">End Date</Label>
+                    <Input
+                      id="endDate"
+                      type="date"
+                      value={formData.endDate ? formData.endDate.toISOString().split('T')[0] : ""}
+                      onChange={(e) => setFormData({...formData, endDate: e.target.value ? new Date(e.target.value) : null})}
+                    />
                   </div>
                 </div>
 
@@ -282,11 +245,11 @@ const AdminEvents = () => {
                     <div className="grid md:grid-cols-4 gap-4 text-sm">
                       <div>
                         <p className="text-muted-foreground">Start Date</p>
-                        <p>{format(new Date(event.startDate), "PPP")}</p>
+                        <p>{new Date(event.startDate).toLocaleDateString()}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground">End Date</p>
-                        <p>{format(new Date(event.endDate), "PPP")}</p>
+                        <p>{new Date(event.endDate).toLocaleDateString()}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground">Retail Price</p>

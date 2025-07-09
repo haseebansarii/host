@@ -5,19 +5,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import CountryCodeSelector from "@/components/CountryCodeSelector";
-import BirthdayPicker from "@/components/BirthdayPicker";
-import { ArrowLeft, User, Upload, Trash2, Save, CalendarIcon } from "lucide-react";
+
+import { ArrowLeft, User, Upload, Trash2, Save } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { format } from "date-fns";
+
 import { cn } from "@/lib/utils";
 const PersonalDetails = () => {
   const {
@@ -177,9 +175,11 @@ const PersonalDetails = () => {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="dateOfBirth">Birthday</Label>
-                      <BirthdayPicker
-                        value={dateOfBirth}
-                        onValueChange={setDateOfBirth}
+                      <Input
+                        id="dateOfBirth"
+                        type="date"
+                        value={dateOfBirth ? dateOfBirth.toISOString().split('T')[0] : ""}
+                        onChange={(e) => setDateOfBirth(e.target.value ? new Date(e.target.value) : undefined)}
                       />
                     </div>
                   </div>

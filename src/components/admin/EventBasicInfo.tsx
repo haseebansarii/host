@@ -1,11 +1,6 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { EventFormData } from "@/hooks/useEventForm";
 import LocationAutocomplete from "./LocationAutocomplete";
@@ -59,76 +54,25 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
 
       <div className="grid md:grid-cols-2 gap-6">
         <div>
-          <Label>Start Date</Label>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                className={cn(
-                  "w-full justify-start text-left font-normal mt-1",
-                  !formData.startDate && "text-muted-foreground"
-                )}
-              >
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {formData.startDate ? formData.startDate.toLocaleDateString('en-AU', { 
-                  day: 'numeric',
-                  month: 'long', 
-                  year: 'numeric' 
-                }).replace(/(\d+)/, (match) => {
-                  const num = parseInt(match);
-                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
-                               num === 2 || num === 22 ? 'nd' : 
-                               num === 3 || num === 23 ? 'rd' : 'th';
-                  return `${num}${suffix}`;
-                }) : "Pick start date"}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-              <Calendar
-                mode="single"
-                selected={formData.startDate}
-                onSelect={(date) => handleDateSelect(date, 'startDate')}
-                initialFocus
-              />
-            </PopoverContent>
-          </Popover>
+          <Label htmlFor="startDate">Start Date</Label>
+          <Input
+            id="startDate"
+            type="date"
+            value={formData.startDate ? formData.startDate.toISOString().split('T')[0] : ""}
+            onChange={(e) => handleDateSelect(e.target.value ? new Date(e.target.value) : undefined, 'startDate')}
+            className="mt-1"
+          />
         </div>
         
         <div>
-          <Label>End Date</Label>
-          <Popover>
-            <PopoverTrigger asChild>
-              <Button
-                variant="outline"
-                className={cn(
-                  "w-full justify-start text-left font-normal mt-1",
-                  !formData.endDate && "text-muted-foreground"
-                )}
-              >
-                <CalendarIcon className="mr-2 h-4 w-4" />
-                {formData.endDate ? formData.endDate.toLocaleDateString('en-AU', { 
-                  day: 'numeric',
-                  month: 'long', 
-                  year: 'numeric' 
-                }).replace(/(\d+)/, (match) => {
-                  const num = parseInt(match);
-                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
-                               num === 2 || num === 22 ? 'nd' : 
-                               num === 3 || num === 23 ? 'rd' : 'th';
-                  return `${num}${suffix}`;
-                }) : "Pick end date"}
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-              <Calendar
-                mode="single"
-                selected={formData.endDate}
-                onSelect={(date) => handleDateSelect(date, 'endDate')}
-                initialFocus
-                defaultMonth={formData.startDate || new Date()}
-              />
-            </PopoverContent>
-          </Popover>
+          <Label htmlFor="endDate">End Date</Label>
+          <Input
+            id="endDate"
+            type="date"
+            value={formData.endDate ? formData.endDate.toISOString().split('T')[0] : ""}
+            onChange={(e) => handleDateSelect(e.target.value ? new Date(e.target.value) : undefined, 'endDate')}
+            className="mt-1"
+          />
         </div>
       </div>
 
