@@ -24,7 +24,7 @@ const AdminPushNotifications = () => {
               <Link to="/admin/dashboard" className="mr-4">
                 <Button variant="outline" size="sm">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
+                  Back
                 </Button>
               </Link>
               <div>
@@ -85,7 +85,7 @@ const AdminPushNotifications = () => {
                     <Send className="w-4 h-4 mr-2" />
                     Send Notification
                   </TabsTrigger>
-                  <TabsTrigger value="history" className="flex items-center">
+                  <TabsTrigger value="history" className="flex items-center data-[state=active]:bg-foreground data-[state=active]:text-background">
                     <History className="w-4 h-4 mr-2" />
                     History & Analytics
                   </TabsTrigger>

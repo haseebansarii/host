@@ -307,7 +307,7 @@ export const PushNotificationForm = () => {
             <Button
               onClick={handleSendNotification}
               disabled={loading || !title.trim() || !message.trim()}
-              className="flex items-center"
+              className="flex items-center bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
             >
               <Send className="w-4 h-4 mr-2" />
               {loading ? 'Sending...' : 'Send Notification'}
