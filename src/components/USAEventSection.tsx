@@ -32,7 +32,11 @@ const USAEventSection = () => {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
-              
+              <img 
+                src="/lovable-uploads/dd49eb00-ea33-4ced-b09c-915840bcfcdb.png" 
+                alt="USA Paranormal Road Trip - Alcatraz Prison" 
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+              />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
                 <p className="text-sm font-medium">Alcatraz Prison</p>

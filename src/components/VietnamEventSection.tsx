@@ -32,7 +32,11 @@ const VietnamEventSection = () => {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
-              
+              <img 
+                src="/lovable-uploads/07e6d6c1-34b3-4a89-8084-a7f8502205de.png" 
+                alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+              />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
                 <p className="text-sm font-medium">Cu Chi Tunnels</p>
