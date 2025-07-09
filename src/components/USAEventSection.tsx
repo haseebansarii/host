@@ -18,15 +18,15 @@ const USAEventSection = () => {
         <div className="max-w-6xl mx-auto">
           {/* Event Header */}
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 bg-orange-900/30 px-4 py-2 rounded-full mb-4">
-              <MapPin className="w-4 h-4 text-orange-300" />
-              <span className="text-sm font-medium text-orange-300">USA East Coast</span>
+            <div className="inline-flex items-center gap-2 bg-[#403514]/10 dark:bg-[#403514]/20 px-4 py-2 rounded-full mb-4">
+              <MapPin className="w-4 h-4 text-[#403514]" />
+              <span className="text-sm font-medium text-[#403514]">USA</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
               USA Paranormal Road Trip
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              A spine-chilling journey through America's most haunted locations on the East Coast.
+              Explore America's most legendary haunted destinations on this journey through the country's darkest paranormal hotspots.
             </p>
           </div>
 
@@ -36,54 +36,54 @@ const USAEventSection = () => {
             <div className="relative order-2 md:order-1">
               <img 
                 src="/lovable-uploads/8c260756-2107-41bf-8598-05e71616272f.png" 
-                alt="USA Paranormal Road Trip - Eastern State Penitentiary" 
+                alt="USA Paranormal Road Trip - Alcatraz Prison" 
                 className="w-full h-[400px] object-cover rounded-lg shadow-lg"
               />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
-                <p className="text-sm font-medium">Eastern State Penitentiary</p>
-                <p className="text-xs opacity-80">Philadelphia's most haunted prison</p>
+                <p className="text-sm font-medium">Alcatraz Prison</p>
+                <p className="text-xs opacity-80">San Francisco's most haunted prison</p>
               </div>
             </div>
 
             {/* Right Column - Event Info */}
             <div className="space-y-6 order-1 md:order-2">
               <div className="bg-card border border-border rounded-lg p-6">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Planned Investigations Include</h3>
+                <h3 className="text-xl font-semibold text-foreground mb-4">Tour Destinations</h3>
                 <ul className="space-y-3 text-muted-foreground">
                   <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                    Eastern State Penitentiary, Philadelphia
+                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
+                    USS Hornet (Overnight)
                   </li>
                   <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                    Salem Witch Museum and Historic Sites
+                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
+                    Old Washoe Club, Virginia City (Overnight)
                   </li>
                   <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                    Gettysburg Battlefield after-hours access
+                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
+                    Mizpah Hotel, Tonopah (2 nights)
                   </li>
                   <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                    The Stanley Hotel, Colorado (The Shining)
+                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
+                    Goldfield High School
                   </li>
                   <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
-                    Plus 3-4 additional surprise locations
+                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
+                    Alcatraz Prison, San Francisco
                   </li>
                 </ul>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-card border border-border rounded-lg p-4 text-center">
-                  <Calendar className="w-6 h-6 text-orange-300 mx-auto mb-2" />
+                  <Calendar className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                   <p className="text-sm font-medium text-foreground">Date</p>
-                  <p className="text-xs text-muted-foreground">Late 2026</p>
+                  <p className="text-xs text-muted-foreground">6th November, 2026</p>
                 </div>
                 <div className="bg-card border border-border rounded-lg p-4 text-center">
-                  <Clock className="w-6 h-6 text-orange-300 mx-auto mb-2" />
+                  <Clock className="w-6 h-6 text-[#403514] mx-auto mb-2" />
                   <p className="text-sm font-medium text-foreground">Duration</p>
-                  <p className="text-xs text-muted-foreground">14 Days</p>
+                  <p className="text-xs text-muted-foreground">12 Nights</p>
                 </div>
               </div>
             </div>
@@ -92,11 +92,11 @@ const USAEventSection = () => {
           {/* Pricing and CTA */}
           <div className="bg-card border border-border rounded-lg p-8 text-center">
             <div className="mb-6">
-              <Badge className="mb-4 bg-orange-900/30 text-orange-300 border-orange-700">
+              <Badge className="mb-4 bg-[#403514]/30 text-[#E7B008] border-[#403514]">
                 Planning Phase
               </Badge>
-              <p className="text-3xl font-bold text-foreground mb-2">Small Group Experience</p>
-              <p className="text-muted-foreground">Epic road trip through the most paranormally active East Coast locations</p>
+              <p className="text-3xl font-bold text-foreground mb-2">Planning Phase</p>
+              <p className="text-muted-foreground">Detailed itinerary coming in Winter 2025</p>
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -105,7 +105,7 @@ const USAEventSection = () => {
                 className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
                 onClick={() => setShowWaitlist(true)}
               >
-                Join Waitlist
+                Express Interest
               </Button>
               <Button 
                 size="lg" 
@@ -113,7 +113,6 @@ const USAEventSection = () => {
                 className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
                 onClick={() => setShowLocations(true)}
               >
-                <Eye className="w-4 h-4 mr-2" />
                 View Locations
               </Button>
             </div>
