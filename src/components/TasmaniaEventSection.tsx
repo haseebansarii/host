@@ -103,23 +103,23 @@ const TasmaniaEventSection = () => {
             <p className="text-muted-foreground">Detailed itinerary and booking will open soon</p>
           </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
-              className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
-              onClick={() => setShowWaitlistModal(true)}
-            >
-              Join Waitlist
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
-              onClick={() => setShowLearnMoreModal(true)}
-            >
-              Learn More
-            </Button>
-          </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                size="lg" 
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors h-11"
+                onClick={() => setShowWaitlistModal(true)}
+              >
+                Join Waitlist
+              </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors h-11"
+                onClick={() => setShowLearnMoreModal(true)}
+              >
+                Learn More
+              </Button>
+            </div>
         </div>
       </div>
 

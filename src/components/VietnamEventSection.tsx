@@ -36,12 +36,12 @@ const VietnamEventSection = () => {
             <div className="relative order-2 md:order-1">
               <img 
                 src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png" 
-                alt="Vietnam Battlefield Tour - Vietnam Historical Site" 
+                alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
                 className="w-full h-[400px] object-cover rounded-lg shadow-lg"
               />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
-                <p className="text-sm font-medium">Vietnam Historical Site</p>
+                <p className="text-sm font-medium">Cu Chi Tunnels</p>
                 <p className="text-xs opacity-80">Powerful journey through history</p>
               </div>
             </div>
@@ -51,26 +51,26 @@ const VietnamEventSection = () => {
               <div className="bg-card border border-border rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-foreground mb-4">Event Highlights</h3>
                 <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Hoa Lo Prison
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    DMZ (Vietnamese Demilitarized Zone)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Hoi An
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Long Tan
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Nui Dat
-                  </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Hoa Lo Prison
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  DMZ (Vietnamese Demilitarized Zone)
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Hoi An
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Long Tan
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Nui Dat
+                </li>
                 </ul>
               </div>
 
@@ -102,15 +102,15 @@ const VietnamEventSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors h-11"
                 onClick={() => setShowWaitlist(true)}
               >
-                Express Interest
+                Join Waitlist
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
+                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors h-11"
                 onClick={() => setShowLearnMore(true)}
               >
                 Learn More

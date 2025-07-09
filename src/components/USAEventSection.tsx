@@ -51,26 +51,26 @@ const USAEventSection = () => {
               <div className="bg-card border border-border rounded-lg p-6">
                 <h3 className="text-xl font-semibold text-foreground mb-4">Tour Destinations</h3>
                 <ul className="space-y-3 text-muted-foreground">
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    USS Hornet (Overnight)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Old Washoe Club, Virginia City (Overnight)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Mizpah Hotel, Tonopah (2 nights)
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Goldfield High School
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <ArrowRight className="w-3 h-3 text-[#403514] transform -rotate-45 flex-shrink-0" />
-                    Alcatraz Prison, San Francisco
-                  </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  USS Hornet (Overnight)
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Old Washoe Club, Virginia City (Overnight)
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Mizpah Hotel, Tonopah (2 nights)
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Goldfield High School
+                </li>
+                <li className="flex items-center gap-2">
+                  <ArrowRight className="w-3 h-3 text-white transform -rotate-45 flex-shrink-0" />
+                  Alcatraz Prison, San Francisco
+                </li>
                 </ul>
               </div>
 
@@ -102,15 +102,15 @@ const USAEventSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors h-11"
                 onClick={() => setShowWaitlist(true)}
               >
-                Express Interest
+                Join Waitlist
               </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
+                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors h-11"
                 onClick={() => setShowLocations(true)}
               >
                 View Locations
