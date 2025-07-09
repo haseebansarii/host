@@ -35,7 +35,7 @@ const VietnamEventSection = () => {
               <img 
                 src="/lovable-uploads/07e6d6c1-34b3-4a89-8084-a7f8502205de.png" 
                 alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
-                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg transition-opacity duration-500 ease-in-out hover:opacity-90"
               />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">

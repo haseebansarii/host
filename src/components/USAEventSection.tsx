@@ -35,7 +35,7 @@ const USAEventSection = () => {
               <img 
                 src="/lovable-uploads/dd49eb00-ea33-4ced-b09c-915840bcfcdb.png" 
                 alt="USA Paranormal Road Trip - Alcatraz Prison" 
-                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
+                className="w-full h-[400px] object-cover rounded-lg shadow-lg transition-opacity duration-500 ease-in-out hover:opacity-90"
               />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
