@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,14 +5,13 @@ import { Calendar, MapPin, Clock, ArrowRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import VietnamLearnMoreModal from "./VietnamLearnMoreModal";
 import WaitlistModal from "./WaitlistModal";
-
 const VietnamEventSection = () => {
-  const { user } = useAuth();
+  const {
+    user
+  } = useAuth();
   const [showLearnMore, setShowLearnMore] = useState(false);
   const [showWaitlist, setShowWaitlist] = useState(false);
-
-  return (
-    <>
+  return <>
       <section className="py-16 px-6 bg-background">
         <div className="max-w-6xl mx-auto">
           {/* Event Header */}
@@ -22,10 +20,10 @@ const VietnamEventSection = () => {
               <MapPin className="w-4 h-4 text-[#403514]" />
               <span className="text-sm font-medium text-[#403514]">Vietnam</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-4 text-center lg:text-5xl">
               Vietnam Battlefield Tour
             </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto text-center">
               Explore the battlefields of Vietnam on a reflective and powerful journey through history.
             </p>
           </div>
@@ -34,11 +32,7 @@ const VietnamEventSection = () => {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
-              <img 
-                src="/lovable-uploads/1ed44515-6fe9-4f81-a654-0fa38a7a1a13.png" 
-                alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
-                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
-              />
+              
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
                 <p className="text-sm font-medium">Cu Chi Tunnels</p>
@@ -100,19 +94,10 @@ const VietnamEventSection = () => {
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg" 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
-                onClick={() => setShowWaitlist(true)}
-              >
+              <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors" onClick={() => setShowWaitlist(true)}>
                 Join Waitlist
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
-                onClick={() => setShowLearnMore(true)}
-              >
+              <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors" onClick={() => setShowLearnMore(true)}>
                 <span>Learn More</span>
                 <ArrowRight className="w-4 h-4 ml-2 text-white" />
               </Button>
@@ -121,18 +106,9 @@ const VietnamEventSection = () => {
         </div>
       </section>
 
-      <VietnamLearnMoreModal 
-        isOpen={showLearnMore} 
-        onClose={() => setShowLearnMore(false)} 
-      />
+      <VietnamLearnMoreModal isOpen={showLearnMore} onClose={() => setShowLearnMore(false)} />
       
-      <WaitlistModal 
-        isOpen={showWaitlist} 
-        onClose={() => setShowWaitlist(false)}
-        eventName="Vietnam Battlefield Tour"
-      />
-    </>
-  );
+      <WaitlistModal isOpen={showWaitlist} onClose={() => setShowWaitlist(false)} eventName="Vietnam Battlefield Tour" />
+    </>;
 };
-
 export default VietnamEventSection;

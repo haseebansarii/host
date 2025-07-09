@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,14 +5,13 @@ import { Calendar, MapPin, Clock, ArrowRight, Eye } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import USALocationsModal from "./USALocationsModal";
 import WaitlistModal from "./WaitlistModal";
-
 const USAEventSection = () => {
-  const { user } = useAuth();
+  const {
+    user
+  } = useAuth();
   const [showLocations, setShowLocations] = useState(false);
   const [showWaitlist, setShowWaitlist] = useState(false);
-
-  return (
-    <>
+  return <>
       <section className="py-16 px-6 bg-muted/20">
         <div className="max-w-6xl mx-auto">
           {/* Event Header */}
@@ -34,11 +32,7 @@ const USAEventSection = () => {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
-              <img 
-                src="/lovable-uploads/a3d1e121-0771-4dc3-a7e1-b3179190bb3f.png" 
-                alt="USA Paranormal Road Trip - Alcatraz Prison" 
-                className="w-full h-[400px] object-cover rounded-lg shadow-lg"
-              />
+              
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
                 <p className="text-sm font-medium">Alcatraz Prison</p>
@@ -100,19 +94,10 @@ const USAEventSection = () => {
             </div>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg" 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
-                onClick={() => setShowWaitlist(true)}
-              >
+              <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors" onClick={() => setShowWaitlist(true)}>
                 Join Waitlist
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
-                onClick={() => setShowLocations(true)}
-              >
+              <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors" onClick={() => setShowLocations(true)}>
                 <span>View Locations</span>
                 <ArrowRight className="w-4 h-4 ml-2 text-white" />
               </Button>
@@ -121,18 +106,9 @@ const USAEventSection = () => {
         </div>
       </section>
 
-      <USALocationsModal 
-        isOpen={showLocations} 
-        onClose={() => setShowLocations(false)} 
-      />
+      <USALocationsModal isOpen={showLocations} onClose={() => setShowLocations(false)} />
       
-      <WaitlistModal 
-        isOpen={showWaitlist} 
-        onClose={() => setShowWaitlist(false)}
-        eventName="USA Paranormal Road Trip"
-      />
-    </>
-  );
+      <WaitlistModal isOpen={showWaitlist} onClose={() => setShowWaitlist(false)} eventName="USA Paranormal Road Trip" />
+    </>;
 };
-
 export default USAEventSection;
