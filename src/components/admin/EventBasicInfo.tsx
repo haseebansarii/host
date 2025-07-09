@@ -9,6 +9,8 @@ import { Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { EventFormData } from "@/hooks/useEventForm";
+import LocationAutocomplete from "./LocationAutocomplete";
+import EventStatusSelector, { EventStatus } from "./EventStatusSelector";
 
 interface EventBasicInfoProps {
   formData: EventFormData;
@@ -35,10 +37,9 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
         
         <div>
           <Label htmlFor="location">Location</Label>
-          <Input
-            id="location"
+          <LocationAutocomplete
             value={formData.location || ""}
-            onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+            onChange={(value) => setFormData({ ...formData, location: value })}
             placeholder="Enter event location"
             className="mt-1"
           />
@@ -57,7 +58,7 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
         />
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 gap-6">
         <div>
           <Label>Start Date</Label>
           <Popover>
@@ -130,7 +131,9 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             </PopoverContent>
           </Popover>
         </div>
-        
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-6">
         <div>
           <Label htmlFor="maxRegistrations">Max Registrations</Label>
           <Input
@@ -140,6 +143,13 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             onChange={(e) => setFormData({ ...formData, maxRegistrations: e.target.value })}
             placeholder="e.g., 20"
             className="mt-1"
+          />
+        </div>
+        
+        <div>
+          <EventStatusSelector
+            value={(formData.status as EventStatus) || 'eoi'}
+            onChange={(status) => setFormData({ ...formData, status })}
           />
         </div>
       </div>

@@ -168,13 +168,15 @@ const DayCard = ({
                 onDragStart={(e) => onDragStart(e, activity)}
               />
               <div 
-                className="absolute top-0 left-0 w-full h-1 bg-primary/60 opacity-0 transition-opacity duration-200 pointer-events-none drop-zone-indicator"
+                className="absolute top-0 left-0 w-full h-0.5 opacity-0 transition-opacity duration-200 pointer-events-none drop-zone-indicator"
+                style={{ backgroundColor: '#E7B008' }}
                 data-drop-index={index}
               />
             </div>
           ))}
           <div 
-            className="w-full h-1 bg-primary/60 opacity-0 transition-opacity duration-200 pointer-events-none drop-zone-indicator"
+            className="w-full h-0.5 opacity-0 transition-opacity duration-200 pointer-events-none drop-zone-indicator"
+            style={{ backgroundColor: '#E7B008' }}
             data-drop-index={day.activities.length}
           />
         </div>

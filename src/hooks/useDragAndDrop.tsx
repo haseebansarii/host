@@ -143,15 +143,15 @@ export const useDragAndDrop = (
       const y = e.clientY - rect.top;
       const isTopHalf = y < rect.height / 2;
       
-      // Only show border effect at top or bottom edges
+      // Only show border effect at top or bottom edges with bright yellow color
       if (isTopHalf) {
-        (e.currentTarget as HTMLElement).style.borderTopColor = 'hsl(var(--primary))';
-        (e.currentTarget as HTMLElement).style.borderTopWidth = '3px';
+        (e.currentTarget as HTMLElement).style.borderTopColor = '#E7B008';
+        (e.currentTarget as HTMLElement).style.borderTopWidth = '2px';
         (e.currentTarget as HTMLElement).style.borderBottomColor = '';
         (e.currentTarget as HTMLElement).style.borderBottomWidth = '';
       } else {
-        (e.currentTarget as HTMLElement).style.borderBottomColor = 'hsl(var(--primary))';
-        (e.currentTarget as HTMLElement).style.borderBottomWidth = '3px';
+        (e.currentTarget as HTMLElement).style.borderBottomColor = '#E7B008';
+        (e.currentTarget as HTMLElement).style.borderBottomWidth = '2px';
         (e.currentTarget as HTMLElement).style.borderTopColor = '';
         (e.currentTarget as HTMLElement).style.borderTopWidth = '';
       }

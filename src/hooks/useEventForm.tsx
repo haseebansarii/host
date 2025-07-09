@@ -13,6 +13,7 @@ export interface EventFormData {
   location?: string;
   price?: string;
   currency?: string;
+  status?: string;
   customFields?: Record<string, any>;
 }
 
@@ -49,6 +50,7 @@ export const useEventForm = () => {
     location: "",
     price: "",
     currency: "AUD",
+    status: "eoi",
     customFields: {},
   });
 
@@ -75,7 +77,7 @@ export const useEventForm = () => {
           max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
           price: eventData.price ? parseFloat(eventData.price) : null,
           currency: eventData.currency || 'AUD',
-          status: publish ? 'published' : 'draft',
+          status: eventData.status || 'eoi',
           custom_fields: eventData.customFields || {},
           event_type: 'paranormal_trip'
         })
@@ -398,6 +400,7 @@ export const useEventForm = () => {
       location: "",
       price: "",
       currency: "AUD",
+      status: "eoi",
       customFields: {},
     });
     setItinerary([]);

@@ -35,9 +35,14 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
       // Load the editing event data into the form
       setFormData({
         title: editingEvent.title,
-        startDate: editingEvent.startDate ? new Date(editingEvent.startDate) : null,
-        endDate: editingEvent.endDate ? new Date(editingEvent.endDate) : null,
-        maxRegistrations: editingEvent.maxRegistrations,
+        startDate: editingEvent.start_date ? new Date(editingEvent.start_date) : null,
+        endDate: editingEvent.end_date ? new Date(editingEvent.end_date) : null,
+        maxRegistrations: editingEvent.max_registrations?.toString() || "",
+        description: editingEvent.description || "",
+        location: editingEvent.location || "",
+        price: editingEvent.price?.toString() || "",
+        currency: editingEvent.currency || "AUD",
+        status: editingEvent.status || "eoi",
       });
       setItinerary(editingEvent.itinerary || []);
     }

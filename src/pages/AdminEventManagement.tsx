@@ -22,6 +22,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { StatusBadge, getStatusConfig } from "@/components/admin/EventStatusSelector";
 
 const AdminEventManagement = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -111,15 +112,9 @@ const AdminEventManagement = () => {
   };
 
   const getEventStatus = (event) => {
-    // For now, returning default status based on some logic
-    // This can be enhanced when the status field is added to the database
-    if (event.status === 'published') {
-      return { variant: 'live', label: 'Live' };
-    } else if (event.start_date && event.end_date) {
-      return { variant: 'locked-in', label: 'Locked In' };
-    } else {
-      return { variant: 'eoi', label: 'EOI Open' };
-    }
+    // Use the status field directly from the event
+    const status = event.status || 'eoi';
+    return status;
   };
 
   if (isLoading) {
@@ -198,18 +193,7 @@ const AdminEventManagement = () => {
                               <Calendar className="w-5 h-5 mr-2" />
                               {event.title}
                             </CardTitle>
-                            <Badge 
-                              variant={getEventStatus(event).variant as "live" | "locked-in" | "eoi"}
-                              className={
-                                getEventStatus(event).variant === 'locked-in' 
-                                  ? 'bg-[#403514] text-[#E7B008]' 
-                                  : getEventStatus(event).variant === 'eoi'
-                                  ? 'bg-[#69A6DC]'
-                                  : ''
-                              }
-                            >
-                              {getEventStatus(event).label}
-                            </Badge>
+                            <StatusBadge status={getEventStatus(event)} />
                           </div>
                           <div className="flex items-center space-x-2">
                             <Button 
