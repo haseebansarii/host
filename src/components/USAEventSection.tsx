@@ -24,7 +24,7 @@ const USAEventSection = () => {
               USA Paranormal Road Trip
             </h2>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              Explore America's most legendary haunted destinations on this journey through the country's darkest paranormal hotspots.
+              A haunted architectural maze in San Jose, California. Explore America's most legendary haunted destinations on this journey through the country's darkest paranormal hotspots.
             </p>
           </div>
 
@@ -39,7 +39,7 @@ const USAEventSection = () => {
               />
               <div className="absolute inset-0 bg-black/20 rounded-lg pointer-events-none"></div>
               <div className="absolute bottom-4 left-4 text-white pointer-events-none">
-                <p className="text-sm font-medium">Alcatraz Prison</p>
+                <p className="text-sm font-medium">Winchester Mystery House</p>
                 <p className="text-xs opacity-80">San Francisco's most haunted prison</p>
               </div>
             </div>
