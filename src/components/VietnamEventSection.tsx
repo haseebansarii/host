@@ -98,8 +98,7 @@ const VietnamEventSection = () => {
                 Join Waitlist
               </Button>
               <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors" onClick={() => setShowLearnMore(true)}>
-                <span>Learn More</span>
-                <ArrowRight className="w-4 h-4 ml-2 text-white" />
+                Learn More
               </Button>
             </div>
           </div>

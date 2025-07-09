@@ -98,8 +98,7 @@ const USAEventSection = () => {
                 Join Waitlist
               </Button>
               <Button size="lg" variant="outline" className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors" onClick={() => setShowLocations(true)}>
-                <span>View Locations</span>
-                <ArrowRight className="w-4 h-4 ml-2 text-white" />
+                View Locations
               </Button>
             </div>
           </div>

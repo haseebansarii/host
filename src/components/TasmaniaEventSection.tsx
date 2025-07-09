@@ -117,8 +117,7 @@ const TasmaniaEventSection = () => {
                 className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
                 onClick={() => setShowLearnMoreModal(true)}
               >
-                <span>Learn More</span>
-                <ArrowRight className="w-4 h-4 ml-2 text-white" />
+                Learn More
               </Button>
             </div>
         </div>
