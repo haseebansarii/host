@@ -18,7 +18,7 @@ const BirthdayPicker = ({ value, onValueChange, className }: BirthdayPickerProps
   const [selectedMonth, setSelectedMonth] = useState<string>(value ? (value.getMonth() + 1).toString() : "");
   const [tempDate, setTempDate] = useState<Date | undefined>(value);
 
-  // Generate years from 1900 to current year
+  // Generate years from 1900 to current year (reversed for better UX)
   const currentYear = new Date().getFullYear();
   const years = Array.from({ length: currentYear - 1899 }, (_, i) => currentYear - i);
 
@@ -126,6 +126,7 @@ const BirthdayPicker = ({ value, onValueChange, className }: BirthdayPickerProps
             classNames={{
               day_today: "text-[#12B974] border border-[#12B974]"
             }}
+            weekStartsOn={1}
           />
         </div>
       </PopoverContent>

@@ -10,7 +10,8 @@ import {
   Flag,
   Shield,
   Crown,
-  Settings
+  Settings,
+  Bell
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -43,6 +44,13 @@ const ManagementTools = () => {
       icon: Shield,
       href: "/admin/moderation",
       color: "text-red-500"
+    },
+    {
+      title: "Push Notifications",
+      description: "Send notifications to users",
+      icon: Bell,
+      href: "/admin/push-notifications",
+      color: "text-orange-500"
     },
     {
       title: "Store Management",
