@@ -33,7 +33,7 @@ const VietnamEventSection = () => {
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
               <img 
-                src="/lovable-uploads/c3b96909-7d97-4d03-8d02-8d6d159b0b0f.png" 
+                src="/lovable-uploads/a853a617-533d-44e1-861c-d810e97d5784.png" 
                 alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
                 className="w-full h-[400px] object-cover rounded-lg shadow-lg transition-opacity duration-500 hover:opacity-90"
               />
