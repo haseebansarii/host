@@ -35,7 +35,7 @@ const VietnamEventSection = () => {
             {/* Left Column - Single Image */}
             <div className="relative order-2 md:order-1">
               <img 
-                src="/lovable-uploads/4572189f-dcfb-4b46-96f5-505f831379e9.png" 
+                src="/lovable-uploads/1ed44515-6fe9-4f81-a654-0fa38a7a1a13.png" 
                 alt="Vietnam Battlefield Tour - Cu Chi Tunnels" 
                 className="w-full h-[400px] object-cover rounded-lg shadow-lg"
               />
@@ -102,7 +102,7 @@ const VietnamEventSection = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg" 
-                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors h-9 px-8"
+                className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
                 onClick={() => setShowWaitlist(true)}
               >
                 Join Waitlist
@@ -110,7 +110,7 @@ const VietnamEventSection = () => {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors h-9 px-8"
+                className="border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
                 onClick={() => setShowLearnMore(true)}
               >
                 <span>Learn More</span>
