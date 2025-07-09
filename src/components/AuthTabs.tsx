@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,14 +7,18 @@ import { Star, LogIn } from "lucide-react";
 import MembershipModal from "./MembershipModal";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
+
 interface AuthTabsProps {
   defaultTab?: string;
 }
+
 const AuthTabs = ({
   defaultTab = 'register'
 }: AuthTabsProps) => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
-  return <>
+
+  return (
+    <>
       <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
         <CardHeader className="text-center">
           <CardTitle className="text-foreground text-lg">Access the Paranormal Holiday Portal</CardTitle>
@@ -24,14 +29,14 @@ const AuthTabs = ({
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger 
                 value="login" 
-                className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="flex items-center gap-2 data-[state=active]:bg-matt-black data-[state=active]:text-ivory"
               >
                 <LogIn className="w-4 h-4" />
                 Login
               </TabsTrigger>
               <TabsTrigger 
                 value="register" 
-                className="flex items-center gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="flex items-center gap-2 data-[state=active]:bg-matt-black data-[state=active]:text-ivory"
               >
                 <Star className="w-4 h-4" />
                 Register
@@ -62,6 +67,8 @@ const AuthTabs = ({
       </Card>
 
       <MembershipModal isOpen={showMembershipModal} onClose={() => setShowMembershipModal(false)} onShowAuth={() => {}} />
-    </>;
+    </>
+  );
 };
+
 export default AuthTabs;

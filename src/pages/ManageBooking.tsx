@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import VerticalSidebar from "@/components/VerticalSidebar";
-import { Calendar, MapPin, Clock, ArrowLeft, Users, CreditCard, Edit } from "lucide-react";
+import { Calendar, MapPin, Clock, ArrowLeft, Users, CreditCard, Edit, Save } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -33,7 +34,7 @@ const ManageBooking = () => {
     location: "Tasmania, Australia",
     totalPrice: 2400,
     amountPaid: 800,
-    status: "confirmed",
+    status: "Confirmed",
     paymentStatus: "partial",
     nextPaymentDue: "15 January, 2026",
     guestDetails: {
@@ -82,7 +83,7 @@ const ManageBooking = () => {
               <Link to="/dashboard">
                 <Button variant="ghost" size="sm" className="mr-4">
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back to Dashboard
+                  Back
                 </Button>
               </Link>
               <div>
@@ -118,8 +119,8 @@ const ManageBooking = () => {
                       </div>
                     </div>
                     <div className="text-right">
-                      <Badge variant={bookingDetails.status === 'confirmed' ? 'default' : 'secondary'}>
-                        {bookingDetails.status.charAt(0).toUpperCase() + bookingDetails.status.slice(1)}
+                      <Badge className="bg-[#183A2F] text-[#12B974] border-[#183A2F]">
+                        {bookingDetails.status}
                       </Badge>
                     </div>
                   </div>
@@ -201,7 +202,11 @@ const ManageBooking = () => {
                         </div>
                       </div>
                       <div className="flex items-center space-x-2 pt-4">
-                        <Button onClick={handleSaveChanges}>
+                        <Button 
+                          onClick={handleSaveChanges}
+                          className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                        >
+                          <Save className="w-4 h-4 mr-2" />
                           Save Changes
                         </Button>
                         <Button variant="outline" onClick={handleCancelEdit}>
