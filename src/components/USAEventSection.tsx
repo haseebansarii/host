@@ -33,7 +33,7 @@ const USAEventSection = () => {
             <Card className="bg-card border-border animate-fade-in-up animate-delay-200">
               <CardHeader>
                 <div className="flex items-center justify-between mb-4">
-                  <CardTitle className="text-2xl text-foreground">East Coast Paranormal Adventure</CardTitle>
+                  <CardTitle className="text-2xl text-foreground">USA Paranormal Road Trip</CardTitle>
                   <Badge className="bg-orange-900/30 text-orange-300 border-orange-700">Planning</Badge>
                 </div>
                 
@@ -83,14 +83,16 @@ const USAEventSection = () => {
                   <Button 
                     onClick={() => setShowLocations(true)}
                     variant="outline" 
-                    className="flex-1"
+                    className="flex-1 border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
+                    size="lg"
                   >
                     <Eye className="w-4 h-4 mr-2" />
                     View Locations
                   </Button>
                   <Button 
                     onClick={() => setShowWaitlist(true)}
-                    className="flex-1 bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                    className="flex-1 bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
+                    size="lg"
                   >
                     <Star className="w-4 h-4 mr-2" />
                     Join Waitlist

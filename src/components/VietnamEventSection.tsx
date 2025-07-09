@@ -81,13 +81,15 @@ const VietnamEventSection = () => {
                   <Button 
                     onClick={() => setShowLearnMore(true)}
                     variant="outline" 
-                    className="flex-1"
+                    className="flex-1 border-[#403514] text-[#403514] hover:bg-[#403514] hover:text-white transition-colors"
+                    size="lg"
                   >
                     Learn More
                   </Button>
                   <Button 
                     onClick={() => setShowWaitlist(true)}
-                    className="flex-1 bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
+                    className="flex-1 bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] transition-colors"
+                    size="lg"
                   >
                     <Star className="w-4 h-4 mr-2" />
                     Join Waitlist
