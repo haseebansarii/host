@@ -11,20 +11,11 @@ import { ArrowLeft, Bell, Shield, Trash2, AlertTriangle, Smartphone } from "luci
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 const Settings = () => {
-  const { profile } = useAuth();
+  const {
+    profile
+  } = useAuth();
   const {
     isSupported,
     isSubscribed,
@@ -34,19 +25,15 @@ const Settings = () => {
     unsubscribeFromPush,
     updatePreferences
   } = usePushNotifications();
-  
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [eventComments, setEventComments] = useState(true);
   const [eventReminders, setEventReminders] = useState(true);
   const [marketingEmails, setMarketingEmails] = useState(false);
-
   const firstName = profile?.full_name?.split(' ')[0] || 'User';
-
   const handleDeactivateAccount = () => {
     // Handle account deactivation logic here
     console.log("Account deactivation requested");
   };
-
   const handlePushToggle = async (enabled: boolean) => {
     if (enabled) {
       await enablePushNotifications();
@@ -54,9 +41,7 @@ const Settings = () => {
       await unsubscribeFromPush();
     }
   };
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background text-foreground">
       <DashboardSidebar />
       <div className="lg:pl-72">
         <Navigation />
@@ -78,8 +63,7 @@ const Settings = () => {
 
             <div className="space-y-6">
               {/* Push Notifications */}
-              {isSupported && (
-                <Card className="bg-card border-border animate-fade-in-up">
+              {isSupported && <Card className="bg-card border-border animate-fade-in-up">
                   <CardHeader>
                     <CardTitle className="flex items-center">
                       <Smartphone className="w-5 h-5 mr-2" />
@@ -94,17 +78,10 @@ const Settings = () => {
                           Receive notifications directly on your device, even when the app is closed
                         </p>
                       </div>
-                      <Switch
-                        id="push-enabled"
-                        checked={preferences.push_enabled}
-                        onCheckedChange={handlePushToggle}
-                        disabled={loading}
-                        className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                      />
+                      <Switch id="push-enabled" checked={preferences.push_enabled} onCheckedChange={handlePushToggle} disabled={loading} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                     </div>
                     
-                    {preferences.push_enabled && (
-                      <>
+                    {preferences.push_enabled && <>
                         <Separator />
                         
                         <div className="space-y-4">
@@ -115,12 +92,9 @@ const Settings = () => {
                                 Changes to events you're attending
                               </p>
                             </div>
-                            <Switch
-                              id="push-event-updates"
-                              checked={preferences.event_updates}
-                              onCheckedChange={(checked) => updatePreferences({ event_updates: checked })}
-                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                            />
+                            <Switch id="push-event-updates" checked={preferences.event_updates} onCheckedChange={checked => updatePreferences({
+                        event_updates: checked
+                      })} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                           </div>
                           
                           <div className="flex items-center justify-between">
@@ -130,12 +104,9 @@ const Settings = () => {
                                 Reminders 24 hours before your events
                               </p>
                             </div>
-                            <Switch
-                              id="push-event-reminders"
-                              checked={preferences.event_reminders}
-                              onCheckedChange={(checked) => updatePreferences({ event_reminders: checked })}
-                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                            />
+                            <Switch id="push-event-reminders" checked={preferences.event_reminders} onCheckedChange={checked => updatePreferences({
+                        event_reminders: checked
+                      })} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                           </div>
                           
                           <div className="flex items-center justify-between">
@@ -145,12 +116,9 @@ const Settings = () => {
                                 When someone reacts to or replies to your comments
                               </p>
                             </div>
-                            <Switch
-                              id="push-comments"
-                              checked={preferences.comments}
-                              onCheckedChange={(checked) => updatePreferences({ comments: checked })}
-                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                            />
+                            <Switch id="push-comments" checked={preferences.comments} onCheckedChange={checked => updatePreferences({
+                        comments: checked
+                      })} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                           </div>
                           
                           <div className="flex items-center justify-between">
@@ -160,12 +128,9 @@ const Settings = () => {
                                 Important announcements and community updates
                               </p>
                             </div>
-                            <Switch
-                              id="push-community"
-                              checked={preferences.community_alerts}
-                              onCheckedChange={(checked) => updatePreferences({ community_alerts: checked })}
-                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                            />
+                            <Switch id="push-community" checked={preferences.community_alerts} onCheckedChange={checked => updatePreferences({
+                        community_alerts: checked
+                      })} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                           </div>
                           
                           <div className="flex items-center justify-between">
@@ -175,12 +140,9 @@ const Settings = () => {
                                 Special deals and promotional offers
                               </p>
                             </div>
-                            <Switch
-                              id="push-promotions"
-                              checked={preferences.promotions}
-                              onCheckedChange={(checked) => updatePreferences({ promotions: checked })}
-                              className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                            />
+                            <Switch id="push-promotions" checked={preferences.promotions} onCheckedChange={checked => updatePreferences({
+                        promotions: checked
+                      })} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                           </div>
                         </div>
                         
@@ -196,11 +158,9 @@ const Settings = () => {
                             <Link to="/privacy" className="underline">Learn more</Link>
                           </p>
                         </div>
-                      </>
-                    )}
+                      </>}
                   </CardContent>
-                </Card>
-              )}
+                </Card>}
 
               {/* Email & Event Notifications */}
               <Card className="bg-card border-border animate-fade-in-up">
@@ -218,12 +178,7 @@ const Settings = () => {
                         Get email reminders 24 hours before your paranormal adventures
                       </p>
                     </div>
-                    <Switch
-                      id="event-reminders"
-                      checked={eventReminders}
-                      onCheckedChange={setEventReminders}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
+                    <Switch id="event-reminders" checked={eventReminders} onCheckedChange={setEventReminders} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                   </div>
                   
                   <Separator />
@@ -235,12 +190,7 @@ const Settings = () => {
                         Receive updates about new events and special offers
                       </p>
                     </div>
-                    <Switch
-                      id="marketing-emails"
-                      checked={marketingEmails}
-                      onCheckedChange={setMarketingEmails}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
+                    <Switch id="marketing-emails" checked={marketingEmails} onCheckedChange={setMarketingEmails} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                   </div>
                 </CardContent>
               </Card>
@@ -261,12 +211,7 @@ const Settings = () => {
                         Email notifications for comments on events you're attending
                       </p>
                     </div>
-                    <Switch
-                      id="event-comments"
-                      checked={eventComments}
-                      onCheckedChange={setEventComments}
-                      className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]"
-                    />
+                    <Switch id="event-comments" checked={eventComments} onCheckedChange={setEventComments} className="data-[state=checked]:bg-[#183A2F] data-[state=unchecked]:bg-[#371E1E]" />
                   </div>
                 </CardContent>
               </Card>
@@ -287,13 +232,10 @@ const Settings = () => {
                         Change your account password for enhanced security
                       </p>
                     </div>
-                    <Button 
-                      variant="outline"
-                      onClick={() => {
-                        // Implement password reset functionality
-                        console.log("Password reset requested");
-                      }}
-                    >
+                    <Button variant="outline" onClick={() => {
+                    // Implement password reset functionality
+                    console.log("Password reset requested");
+                  }}>
                       Reset Password
                     </Button>
                   </div>
@@ -325,10 +267,7 @@ const Settings = () => {
                 <CardContent>
                   <div className="flex items-center justify-between">
                     <div className="space-y-0.5">
-                      <Label className="text-[#BA1F1F] flex items-center">
-                        <Trash2 className="w-4 h-4 mr-2" />
-                        Deactivate Account
-                      </Label>
+                      
                       <p className="text-sm text-muted-foreground">
                         Permanently deactivate your account and delete all data. This action cannot be undone.
                       </p>
@@ -351,10 +290,7 @@ const Settings = () => {
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction
-                            onClick={handleDeactivateAccount}
-                            className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F]"
-                          >
+                          <AlertDialogAction onClick={handleDeactivateAccount} className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F]">
                             Yes, deactivate my account
                           </AlertDialogAction>
                         </AlertDialogFooter>
@@ -369,8 +305,6 @@ const Settings = () => {
         
         <Footer />
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Settings;
