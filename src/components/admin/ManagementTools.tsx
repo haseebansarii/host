@@ -81,6 +81,13 @@ const ManagementTools = () => {
       color: "text-purple-500"
     },
     {
+      title: "Budget Management",
+      description: "Manage event budgets and cost tracking",
+      icon: DollarSign,
+      href: "/admin/budget-management",
+      color: "text-green-500"
+    },
+    {
       title: "Admin Management",
       description: "Manage admin roles and permissions",
       icon: Crown,

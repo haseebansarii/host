@@ -42,6 +42,7 @@ const AdminContentModeration = lazy(() => import("./pages/AdminContentModeration
 const AdminEventUpdates = lazy(() => import("./pages/AdminEventUpdates"));
 const AdminPushNotifications = lazy(() => import("./pages/AdminPushNotifications"));
 const AdminForms = lazy(() => import("./pages/AdminForms"));
+const AdminBudgetManagement = lazy(() => import("./pages/AdminBudgetManagement"));
 
 // Customer pages - lazy loaded
 const CustomerDetail = lazy(() => import("./pages/CustomerDetail"));
@@ -179,6 +180,11 @@ function App() {
                   <Route path="/admin/push-notifications" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <AdminPushNotifications />
+                    </Suspense>
+                  } />
+                  <Route path="/admin/budget-management" element={
+                    <Suspense fallback={<LoadingSpinner variant="page" />}>
+                      <AdminBudgetManagement />
                     </Suspense>
                   } />
                   
