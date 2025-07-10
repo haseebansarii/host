@@ -1,4 +1,4 @@
-/* React DatePicker Custom Styles */
+/* React DatePicker Custom Styles - Modern Athletica-inspired Layout */
 
 .date-picker-popper {
   z-index: 9999 !important;
@@ -7,8 +7,10 @@
 .custom-calendar {
   font-family: inherit;
   border: none;
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  min-width: 280px;
+  padding: 0;
 }
 
 /* Dark mode styles */
@@ -138,14 +140,14 @@
 
 .light .react-datepicker__day--today {
   background-color: transparent !important;
-  color: #12B974 !important;
-  border: 1px solid #12B974 !important;
+  color: hsl(var(--foreground)) !important;
+  border: 1px solid hsl(var(--border)) !important;
   font-weight: 600;
 }
 
 .light .react-datepicker__day--today:hover {
-  background-color: #12B974 !important;
-  color: white !important;
+  background-color: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
 }
 
 .light .react-datepicker__navigation {
@@ -181,34 +183,78 @@
   color: hsl(var(--primary-foreground)) !important;
 }
 
-/* Common styles for both themes */
+/* Common styles for both themes - Modern Athletica Layout */
 .react-datepicker__triangle {
   display: none !important;
 }
 
 .react-datepicker__header {
-  padding: 1rem !important;
+  padding: 1.25rem 1rem 1rem 1rem !important;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+.react-datepicker__current-month {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
 }
 
 .react-datepicker__month {
-  padding: 1rem !important;
+  padding: 0.75rem 1rem 1.25rem 1rem !important;
+  margin: 0 !important;
+}
+
+.react-datepicker__month-container {
+  border-radius: 0.75rem !important;
+}
+
+.react-datepicker__day-names {
+  margin-bottom: 0.5rem !important;
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.react-datepicker__day-name {
+  margin: 0 !important;
+  padding: 0.5rem !important;
+  width: 2.25rem !important;
+  text-align: center !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+}
+
+.react-datepicker__week {
+  display: flex !important;
+  justify-content: space-between !important;
+  margin-bottom: 0.25rem !important;
 }
 
 .react-datepicker__day {
-  margin: 0.125rem !important;
-  padding: 0.5rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
   line-height: 1 !important;
-  width: 2rem !important;
-  height: 2rem !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
 }
 
 .react-datepicker__navigation {
-  top: 1.2rem !important;
+  top: 1.25rem !important;
   width: 1.5rem !important;
   height: 1.5rem !important;
+  line-height: 1.5rem !important;
+  border-radius: 0.25rem !important;
+  cursor: pointer !important;
 }
 
 .react-datepicker__navigation--previous {
@@ -219,7 +265,36 @@
   right: 1rem !important;
 }
 
-.react-datepicker__year-dropdown {
+.react-datepicker__navigation-icon::before {
+  border-width: 2px 2px 0 0 !important;
+  height: 7px !important;
+  width: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+.react-datepicker__year-dropdown,
+.react-datepicker__month-dropdown {
   max-height: 200px !important;
   overflow-y: auto !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.react-datepicker__year-option,
+.react-datepicker__month-option {
+  padding: 0.5rem 1rem !important;
+  cursor: pointer !important;
+}
+
+/* Year and Month Dropdown Header */
+.react-datepicker__year-read-view--down-arrow,
+.react-datepicker__month-read-view--down-arrow {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
 }

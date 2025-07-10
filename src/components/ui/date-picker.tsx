@@ -40,8 +40,8 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
         <Calendar 
           className={cn(
             "absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 pointer-events-none",
-            "dark:text-[#E7B008]",
-            "light:text-foreground"
+            "dark:text-white",
+            "light:text-black"
           )} 
         />
       </div>
@@ -62,6 +62,8 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
           openToDate={openToDate || selected || new Date()}
           popperClassName="date-picker-popper"
           calendarClassName="custom-calendar"
+          locale="en-AU"
+          calendarStartDay={1}
           {...props}
         />
       </div>
