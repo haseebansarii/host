@@ -1,9 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import EventReactions from "./EventReactions";
 import FacebookStyleComments from "./comments/FacebookStyleComments";
 import EventFollowButton from "./EventFollowButton";
-import { MapPin, Calendar, Moon } from "lucide-react";
+import { MapPin, Calendar, Moon, CalendarCheck } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 interface Event {
   id: string;
@@ -12,6 +13,9 @@ interface Event {
   location: string;
   start_date?: string;
   end_date?: string;
+  status?: string;
+  price?: number;
+  currency?: string;
 }
 interface ReactionCounts {
   [eventId: string]: {
@@ -75,13 +79,39 @@ const EventCard = ({
     if (!eventReactions) return 0;
     return Object.values(eventReactions).reduce((sum, count) => sum + count, 0);
   };
+
+  const getEventBadge = () => {
+    switch (event.status) {
+      case 'live_online':
+        return <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">Live Online</Badge>;
+      case 'locked_in':
+        return <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100">Locked In</Badge>;
+      case 'eoi':
+        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100">EOI Open</Badge>;
+      default:
+        return <Badge variant="secondary">Not Yet Open</Badge>;
+    }
+  };
+
+  const canBook = () => {
+    return event.status === 'live_online' || event.status === 'locked_in';
+  };
+
+  const formatPrice = () => {
+    if (!event.price) return '';
+    const currency = event.currency || 'AUD';
+    return new Intl.NumberFormat('en-AU', {
+      style: 'currency',
+      currency: currency
+    }).format(event.price);
+  };
   return <Card className="bg-card border-border animate-fade-in-up">
       <CardHeader>
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center justify-between mb-3">
               <CardTitle className="text-2xl text-foreground">{event.title}</CardTitle>
-              <Badge variant="eoi">EOI Open</Badge>
+              {getEventBadge()}
             </div>
             
             {/* Horizontal metadata row */}
@@ -101,8 +131,13 @@ const EventCard = ({
               {/* Duration */}
               {event.start_date && event.end_date && <div className="flex items-center">
                   <Moon className="w-4 h-4 mr-1" />
-                  <span>{calculateNights(event.start_date, event.end_date)} nights</span>
-                </div>}
+                   <span>{calculateNights(event.start_date, event.end_date)} nights</span>
+                 </div>}
+
+               {/* Price */}
+               {event.price && <div className="flex items-center font-semibold text-primary">
+                   <span>{formatPrice()}</span>
+                 </div>}
             </div>
           </div>
           
@@ -110,7 +145,32 @@ const EventCard = ({
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
-        
+        {/* Event Description */}
+        {event.description && (
+          <p className="text-muted-foreground">{event.description}</p>
+        )}
+
+        {/* Booking Button */}
+        <div className="flex justify-center">
+          {canBook() ? (
+            <Button 
+              size="lg"
+              className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] font-semibold px-8 py-3"
+            >
+              <CalendarCheck className="w-5 h-5 mr-2" />
+              Book Now
+            </Button>
+          ) : (
+            <Button 
+              size="lg"
+              disabled
+              variant="outline"
+              className="px-8 py-3 opacity-60 cursor-not-allowed"
+            >
+              {event.status === 'eoi' ? 'Expression of Interest Only' : 'Not Yet Open'}
+            </Button>
+          )}
+        </div>
         
         <EventReactions eventId={event.id} reactionCounts={reactionCounts} userReactions={userReactions} onReactionUpdate={onReactionUpdate} />
         

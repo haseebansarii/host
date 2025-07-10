@@ -39,7 +39,7 @@ const Events = () => {
       price: 1200,
       currency: "AUD",
       max_registrations: 15,
-      status: "published",
+      status: "live_online",
       event_type: "paranormal",
       created_at: "2024-01-01",
       custom_fields: null
@@ -54,7 +54,7 @@ const Events = () => {
       price: 850,
       currency: "USD", 
       max_registrations: 25,
-      status: "published",
+      status: "locked_in", 
       event_type: "paranormal",
       created_at: "2024-01-01",
       custom_fields: null

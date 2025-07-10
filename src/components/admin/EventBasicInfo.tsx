@@ -6,6 +6,9 @@ import { EventFormData } from "@/hooks/useEventForm";
 import LocationAutocomplete from "./LocationAutocomplete";
 import EventStatusSelector, { EventStatus } from "./EventStatusSelector";
 import CustomDatePicker from "@/components/ui/date-picker";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 interface EventBasicInfoProps {
   formData: EventFormData;
@@ -13,7 +16,27 @@ interface EventBasicInfoProps {
   handleDateSelect: (date: Date | undefined, field: 'startDate' | 'endDate') => void;
 }
 
+interface Form {
+  id: string;
+  name: string;
+  description?: string;
+}
+
 const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicInfoProps) => {
+  // Fetch available forms
+  const { data: forms = [] } = useQuery({
+    queryKey: ['forms'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('forms')
+        .select('id, name, description')
+        .order('name', { ascending: true });
+      
+      if (error) throw error;
+      return data as Form[];
+    }
+  });
+
   return (
     <div className="space-y-6">
       <h3 className="text-lg font-semibold">Event Details</h3>
@@ -97,6 +120,31 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             onChange={(status) => setFormData({ ...formData, status })}
           />
         </div>
+      </div>
+
+      <div>
+        <Label htmlFor="formId">Attach Form (Optional)</Label>
+        <Select 
+          value={formData.formId || ""} 
+          onValueChange={(value) => setFormData({ ...formData, formId: value || undefined })}
+        >
+          <SelectTrigger className="mt-1">
+            <SelectValue placeholder="Select a form to attach to this event" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="">No form attached</SelectItem>
+            {forms.map((form) => (
+              <SelectItem key={form.id} value={form.id}>
+                {form.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        {formData.formId && (
+          <p className="text-xs text-muted-foreground mt-1">
+            Customers will need to fill out this form when booking this event.
+          </p>
+        )}
       </div>
     </div>
   );

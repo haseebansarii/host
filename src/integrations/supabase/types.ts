@@ -446,6 +446,7 @@ export type Database = {
           description: string | null
           end_date: string | null
           event_type: string | null
+          form_id: string | null
           id: string
           location: string | null
           max_registrations: number | null
@@ -461,6 +462,7 @@ export type Database = {
           description?: string | null
           end_date?: string | null
           event_type?: string | null
+          form_id?: string | null
           id?: string
           location?: string | null
           max_registrations?: number | null
@@ -476,6 +478,7 @@ export type Database = {
           description?: string | null
           end_date?: string | null
           event_type?: string | null
+          form_id?: string | null
           id?: string
           location?: string | null
           max_registrations?: number | null
@@ -484,7 +487,15 @@ export type Database = {
           status?: string | null
           title?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "events_form_id_fkey"
+            columns: ["form_id"]
+            isOneToOne: false
+            referencedRelation: "forms"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       experience_shares: {
         Row: {
@@ -541,6 +552,122 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      form_fields: {
+        Row: {
+          created_at: string | null
+          field_type: string
+          form_id: string
+          id: string
+          label: string
+          options: Json | null
+          placeholder: string | null
+          required: boolean | null
+          sort_order: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          field_type: string
+          form_id: string
+          id?: string
+          label: string
+          options?: Json | null
+          placeholder?: string | null
+          required?: boolean | null
+          sort_order?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          field_type?: string
+          form_id?: string
+          id?: string
+          label?: string
+          options?: Json | null
+          placeholder?: string | null
+          required?: boolean | null
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "form_fields_form_id_fkey"
+            columns: ["form_id"]
+            isOneToOne: false
+            referencedRelation: "forms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      form_responses: {
+        Row: {
+          event_id: string | null
+          form_id: string
+          id: string
+          response_data: Json
+          submitted_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          event_id?: string | null
+          form_id: string
+          id?: string
+          response_data?: Json
+          submitted_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          event_id?: string | null
+          form_id?: string
+          id?: string
+          response_data?: Json
+          submitted_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "form_responses_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "form_responses_form_id_fkey"
+            columns: ["form_id"]
+            isOneToOne: false
+            referencedRelation: "forms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      forms: {
+        Row: {
+          created_at: string | null
+          created_by: string | null
+          description: string | null
+          id: string
+          include_tshirt_options: boolean | null
+          name: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          include_tshirt_options?: boolean | null
+          name: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          include_tshirt_options?: boolean | null
+          name?: string
+          updated_at?: string | null
+        }
+        Relationships: []
       }
       itinerary_items: {
         Row: {

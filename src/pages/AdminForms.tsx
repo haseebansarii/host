@@ -1,17 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import FormBuilder from "@/components/admin/FormBuilder";
 import { 
   ArrowLeft, 
   Plus, 
-  Edit2, 
   Trash2, 
   FileText, 
   Settings,
@@ -22,80 +19,227 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 interface FormField {
   id: string;
-  type: 'text' | 'textarea' | 'select' | 'radio' | 'checkbox' | 'email' | 'phone';
+  type: 'text' | 'textarea' | 'select' | 'radio' | 'checkbox' | 'email' | 'phone' | 'file' | 'tshirt';
   label: string;
+  placeholder?: string;
   required: boolean;
   options?: string[];
+  sort_order: number;
 }
 
-interface EventForm {
+interface Form {
   id: string;
-  title: string;
-  description: string;
-  event_id?: string;
-  event_name?: string;
-  fields: FormField[];
+  name: string;
+  description?: string;
+  include_tshirt_options: boolean;
   created_at: string;
-  submissions_count: number;
+  updated_at: string;
+  fields?: FormField[];
 }
 
 const AdminForms = () => {
   const { user, loading, isAdmin } = useAuth();
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   
-  // Mock forms data
-  const [forms, setForms] = useState<EventForm[]>([
-    {
-      id: "1",
-      title: "Tasmania Paranormal Getaway - Pre-Event Form",
-      description: "Required information for participants before the Tasmania event",
-      event_id: "550e8400-e29b-41d4-a716-446655440001",
-      event_name: "Tasmania Paranormal Getaway",
-      submissions_count: 8,
-      created_at: "2024-01-15",
-      fields: [
-        { id: "1", type: "text", label: "Full Name", required: true },
-        { id: "2", type: "email", label: "Email Address", required: true },
-        { id: "3", type: "phone", label: "Mobile Number", required: true },
-        { id: "4", type: "select", label: "Room Preference", required: true, options: ["Private Room", "Twin Share", "No Preference"] },
-        { id: "5", type: "text", label: "Emergency Contact Name", required: true },
-        { id: "6", type: "phone", label: "Emergency Contact Number", required: true },
-        { id: "7", type: "radio", label: "Any Medical Conditions?", required: true, options: ["Yes", "No"] },
-        { id: "8", type: "textarea", label: "If yes, please explain medical conditions", required: false },
-        { id: "9", type: "textarea", label: "Dietary Requirements", required: false },
-        { id: "10", type: "textarea", label: "Special Requests", required: false },
-      ]
-    },
-    {
-      id: "2",
-      title: "USA Road Trip - Registration Form",
-      description: "Pre-registration form for the USA Paranormal Road Trip",
-      event_id: "550e8400-e29b-41d4-a716-446655440002",
-      event_name: "USA Paranormal Road Trip",
-      submissions_count: 15,
-      created_at: "2024-02-01",
-      fields: [
-        { id: "1", type: "text", label: "Full Name", required: true },
-        { id: "2", type: "email", label: "Email Address", required: true },
-        { id: "3", type: "text", label: "Passport Number", required: true },
-        { id: "4", type: "select", label: "Accommodation Type", required: true, options: ["Hotel Room", "Shared Accommodation", "RV Rental"] },
-        { id: "5", type: "checkbox", label: "Dietary Restrictions", required: false, options: ["Vegetarian", "Vegan", "Gluten-Free", "Lactose Intolerant", "Other"] },
-      ]
-    }
-  ]);
-
   const [showCreateForm, setShowCreateForm] = useState(false);
-  const [editingForm, setEditingForm] = useState<EventForm | null>(null);
+  const [editingForm, setEditingForm] = useState<Form | null>(null);
+
+  // Fetch forms from database
+  const { data: forms = [], isLoading } = useQuery({
+    queryKey: ['forms'],
+    queryFn: async () => {
+      const { data: formsData, error: formsError } = await supabase
+        .from('forms')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (formsError) throw formsError;
+
+      // Fetch fields for each form
+      const formsWithFields = await Promise.all(
+        formsData.map(async (form) => {
+          const { data: fieldsData, error: fieldsError } = await supabase
+            .from('form_fields')
+            .select('*')
+            .eq('form_id', form.id)
+            .order('sort_order', { ascending: true });
+
+          if (fieldsError) throw fieldsError;
+
+          return {
+            ...form,
+            fields: fieldsData?.map(field => ({
+              id: field.id,
+              type: field.field_type as FormField['type'],
+              label: field.label,
+              placeholder: field.placeholder || undefined,
+              required: field.required || false,
+              options: Array.isArray(field.options) ? field.options as string[] : [],
+              sort_order: field.sort_order || 0
+            })) || []
+          };
+        })
+      );
+
+      return formsWithFields;
+    }
+  });
+
+  // Create form mutation
+  const createFormMutation = useMutation({
+    mutationFn: async (formData: { name: string; description: string; include_tshirt_options: boolean; fields: FormField[] }) => {
+      const { data: form, error: formError } = await supabase
+        .from('forms')
+        .insert({
+          name: formData.name,
+          description: formData.description,
+          include_tshirt_options: formData.include_tshirt_options,
+          created_by: user?.id
+        })
+        .select()
+        .single();
+
+      if (formError) throw formError;
+
+      // Insert fields
+      if (formData.fields.length > 0) {
+        const fieldsToInsert = formData.fields.map(field => ({
+          form_id: form.id,
+          field_type: field.type,
+          label: field.label,
+          placeholder: field.placeholder,
+          required: field.required,
+          options: field.options || [],
+          sort_order: field.sort_order
+        }));
+
+        const { error: fieldsError } = await supabase
+          .from('form_fields')
+          .insert(fieldsToInsert);
+
+        if (fieldsError) throw fieldsError;
+      }
+
+      return form;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['forms'] });
+      toast({
+        title: "Form created",
+        description: "Your form has been successfully created.",
+      });
+      setShowCreateForm(false);
+    },
+    onError: (error) => {
+      toast({
+        title: "Error",
+        description: "Failed to create form. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Update form mutation
+  const updateFormMutation = useMutation({
+    mutationFn: async ({ formId, formData }: { formId: string; formData: { name: string; description: string; include_tshirt_options: boolean; fields: FormField[] } }) => {
+      const { data: form, error: formError } = await supabase
+        .from('forms')
+        .update({
+          name: formData.name,
+          description: formData.description,
+          include_tshirt_options: formData.include_tshirt_options
+        })
+        .eq('id', formId)
+        .select()
+        .single();
+
+      if (formError) throw formError;
+
+      // Delete existing fields
+      const { error: deleteError } = await supabase
+        .from('form_fields')
+        .delete()
+        .eq('form_id', formId);
+
+      if (deleteError) throw deleteError;
+
+      // Insert new fields
+      if (formData.fields.length > 0) {
+        const fieldsToInsert = formData.fields.map(field => ({
+          form_id: formId,
+          field_type: field.type,
+          label: field.label,
+          placeholder: field.placeholder,
+          required: field.required,
+          options: field.options || [],
+          sort_order: field.sort_order
+        }));
+
+        const { error: fieldsError } = await supabase
+          .from('form_fields')
+          .insert(fieldsToInsert);
+
+        if (fieldsError) throw fieldsError;
+      }
+
+      return form;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['forms'] });
+      toast({
+        title: "Form updated",
+        description: "Your form has been successfully updated.",
+      });
+      setShowCreateForm(false);
+      setEditingForm(null);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update form. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  // Delete form mutation
+  const deleteFormMutation = useMutation({
+    mutationFn: async (formId: string) => {
+      const { error } = await supabase
+        .from('forms')
+        .delete()
+        .eq('id', formId);
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['forms'] });
+      toast({
+        title: "Form deleted",
+        description: "The form has been successfully deleted.",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete form. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
 
   // Redirect non-admin users
   if (!loading && (!user || !isAdmin)) {
     return <Navigate to="/login" replace />;
   }
 
-  if (loading) {
+  if (loading || isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-foreground">Loading...</div>
@@ -108,32 +252,31 @@ const AdminForms = () => {
     setEditingForm(null);
   };
 
-  const handleEditForm = (form: EventForm) => {
+  const handleEditForm = (form: Form) => {
     setEditingForm(form);
     setShowCreateForm(true);
   };
 
   const handleDeleteForm = (formId: string) => {
-    setForms(forms.filter(f => f.id !== formId));
-    toast({
-      title: "Form deleted",
-      description: "The form has been successfully deleted.",
-    });
+    deleteFormMutation.mutate(formId);
   };
 
-  const handleDuplicateForm = (form: EventForm) => {
-    const duplicatedForm: EventForm = {
-      ...form,
-      id: Math.random().toString(),
-      title: `${form.title} (Copy)`,
-      submissions_count: 0,
-      created_at: new Date().toISOString().split('T')[0]
+  const handleSaveForm = (formData: { name: string; description: string; include_tshirt_options: boolean; fields: FormField[] }) => {
+    if (editingForm) {
+      updateFormMutation.mutate({ formId: editingForm.id, formData });
+    } else {
+      createFormMutation.mutate(formData);
+    }
+  };
+
+  const handleDuplicateForm = async (form: Form) => {
+    const duplicatedFormData = {
+      name: `${form.name} (Copy)`,
+      description: form.description || '',
+      include_tshirt_options: form.include_tshirt_options,
+      fields: form.fields || []
     };
-    setForms([...forms, duplicatedForm]);
-    toast({
-      title: "Form duplicated",
-      description: "The form has been successfully duplicated.",
-    });
+    createFormMutation.mutate(duplicatedFormData);
   };
 
   return (
@@ -151,8 +294,8 @@ const AdminForms = () => {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-3xl font-bold text-foreground mb-2">Event Forms</h1>
-                <p className="text-muted-foreground">Create and manage forms for event participants</p>
+                <h1 className="text-3xl font-bold text-foreground mb-2">Form Builder</h1>
+                <p className="text-muted-foreground">Create and manage custom forms for event participants</p>
               </div>
             </div>
             
@@ -172,12 +315,12 @@ const AdminForms = () => {
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div className="space-y-2">
-                      <CardTitle className="text-foreground">{form.title}</CardTitle>
+                      <CardTitle className="text-foreground">{form.name}</CardTitle>
                       <p className="text-sm text-muted-foreground">{form.description}</p>
-                      {form.event_name && (
+                      {form.include_tshirt_options && (
                         <Badge variant="secondary" className="w-fit">
                           <FileText className="w-3 h-3 mr-1" />
-                          {form.event_name}
+                          Includes T-shirt Options
                         </Badge>
                       )}
                     </div>
@@ -198,14 +341,34 @@ const AdminForms = () => {
                       >
                         <Copy className="w-4 h-4" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleDeleteForm(form.id)}
-                        className="h-8 w-8 p-0 text-red-500 hover:text-red-600"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-8 w-8 p-0 text-red-500 hover:text-red-600"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              This will permanently delete the form "{form.name}" and all its data. This action cannot be undone.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={() => handleDeleteForm(form.id)}
+                              className="bg-red-600 hover:bg-red-700"
+                            >
+                              Delete Form
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
                     </div>
                   </div>
                 </CardHeader>
@@ -214,15 +377,15 @@ const AdminForms = () => {
                     <div className="grid grid-cols-2 gap-4 text-sm">
                       <div>
                         <span className="font-medium">Fields:</span>
-                        <span className="ml-2 text-muted-foreground">{form.fields.length}</span>
+                        <span className="ml-2 text-muted-foreground">{form.fields?.length || 0}</span>
                       </div>
                       <div>
-                        <span className="font-medium">Submissions:</span>
-                        <span className="ml-2 text-muted-foreground">{form.submissions_count}</span>
+                        <span className="font-medium">T-shirt Options:</span>
+                        <span className="ml-2 text-muted-foreground">{form.include_tshirt_options ? 'Yes' : 'No'}</span>
                       </div>
                       <div>
                         <span className="font-medium">Created:</span>
-                        <span className="ml-2 text-muted-foreground">{form.created_at}</span>
+                        <span className="ml-2 text-muted-foreground">{new Date(form.created_at).toLocaleDateString()}</span>
                       </div>
                     </div>
                     
@@ -233,7 +396,7 @@ const AdminForms = () => {
                       </Button>
                       <Button variant="outline" size="sm" className="flex-1">
                         <FileText className="w-4 h-4 mr-2" />
-                        Responses ({form.submissions_count})
+                        Responses
                       </Button>
                     </div>
                   </div>
@@ -259,49 +422,23 @@ const AdminForms = () => {
             </div>
           )}
 
-          {/* Form Builder (you would implement this as a separate component) */}
+          {/* Form Builder */}
           {showCreateForm && (
-            <Card className="mt-8 bg-card border-border">
-              <CardHeader>
-                <CardTitle>
-                  {editingForm ? 'Edit Form' : 'Create New Form'}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <p className="text-muted-foreground">
-                    Form builder interface would go here. This would include:
-                  </p>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
-                    <li>Drag & drop field builder</li>
-                    <li>Field type selection (text, email, select, etc.)</li>
-                    <li>Required field toggles</li>
-                    <li>Event association</li>
-                    <li>Form settings and validation</li>
-                  </ul>
-                  <div className="flex space-x-2 pt-4">
-                    <Button 
-                      onClick={() => setShowCreateForm(false)}
-                      variant="outline"
-                    >
-                      Cancel
-                    </Button>
-                    <Button 
-                      className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]"
-                      onClick={() => {
-                        setShowCreateForm(false);
-                        toast({
-                          title: "Form saved",
-                          description: "Your form has been successfully saved.",
-                        });
-                      }}
-                    >
-                      Save Form
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            <div className="mt-8">
+              <FormBuilder
+                formData={editingForm ? {
+                  name: editingForm.name,
+                  description: editingForm.description || '',
+                  include_tshirt_options: editingForm.include_tshirt_options,
+                  fields: editingForm.fields || []
+                } : undefined}
+                onSave={handleSaveForm}
+                onCancel={() => {
+                  setShowCreateForm(false);
+                  setEditingForm(null);
+                }}
+              />
+            </div>
           )}
         </div>
       </div>

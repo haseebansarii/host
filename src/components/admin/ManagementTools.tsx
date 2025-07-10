@@ -74,6 +74,13 @@ const ManagementTools = () => {
       color: "text-emerald-500"
     },
     {
+      title: "Form Builder",
+      description: "Create and manage custom forms",
+      icon: Flag,
+      href: "/admin/forms",
+      color: "text-purple-500"
+    },
+    {
       title: "Admin Management",
       description: "Manage admin roles and permissions",
       icon: Crown,

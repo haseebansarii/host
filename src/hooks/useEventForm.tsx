@@ -14,6 +14,7 @@ export interface EventFormData {
   price?: string;
   currency?: string;
   status?: string;
+  formId?: string;
   customFields?: Record<string, any>;
 }
 
@@ -51,6 +52,7 @@ export const useEventForm = () => {
     price: "",
     currency: "AUD",
     status: "eoi",
+    formId: undefined,
     customFields: {},
   });
 
@@ -78,6 +80,7 @@ export const useEventForm = () => {
           price: eventData.price ? parseFloat(eventData.price) : null,
           currency: eventData.currency || 'AUD',
           status: eventData.status || 'eoi',
+          form_id: eventData.formId || null,
           custom_fields: eventData.customFields || {},
           event_type: 'paranormal_trip'
         })
@@ -433,6 +436,7 @@ export const useEventForm = () => {
       price: "",
       currency: "AUD",
       status: "eoi",
+      formId: undefined,
       customFields: {},
     });
     setItinerary([]);

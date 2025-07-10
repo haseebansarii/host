@@ -45,6 +45,7 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
         price: editingEvent.price?.toString() || "",
         currency: editingEvent.currency || "AUD",
         status: editingEvent.status || "eoi",
+        formId: editingEvent.form_id || undefined,
       });
       setItinerary(editingEvent.itinerary || []);
     }
