@@ -1,13 +1,16 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Upload, Trash2 } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Plus, Upload, Trash2, ChevronUp, ChevronDown } from "lucide-react";
 import { ItineraryDay, Activity } from "@/hooks/useEventForm";
 import ActivityCard from "./ActivityCard";
 
 interface DayCardProps {
   day: ItineraryDay;
+  dayIndex: number;
+  totalDays: number;
   onUpdate: (updates: Partial<ItineraryDay>) => void;
   onRemove: () => void;
   onAddActivity: () => void;
@@ -17,14 +20,14 @@ interface DayCardProps {
   onDragOver: (e: React.DragEvent) => void;
   onDrop: (e: React.DragEvent) => void;
   onPhotoUpload: (files: File[]) => void;
-  onDayDragStart: (e: React.DragEvent, day: ItineraryDay) => void;
-  onDayDragOver: (e: React.DragEvent) => void;
-  onDayDrop: (e: React.DragEvent, day: ItineraryDay) => void;
-  isDragging?: boolean;
+  onMoveDayUp: () => void;
+  onMoveDayDown: () => void;
 }
 
 const DayCard = ({
   day,
+  dayIndex,
+  totalDays,
   onUpdate,
   onRemove,
   onAddActivity,
@@ -34,10 +37,8 @@ const DayCard = ({
   onDragOver,
   onDrop,
   onPhotoUpload,
-  onDayDragStart,
-  onDayDragOver,
-  onDayDrop,
-  isDragging = false
+  onMoveDayUp,
+  onMoveDayDown
 }: DayCardProps) => {
   const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
@@ -50,20 +51,36 @@ const DayCard = ({
   const maxPhotos = 20;
 
   return (
-    <Card 
-      className={`bg-card border-border transition-all duration-200 ${isDragging ? 'opacity-50 scale-95' : ''} hover:border-primary/20`}
-      draggable
-      onDragStart={(e) => onDayDragStart(e, day)}
-      onDragOver={onDayDragOver}
-      onDrop={(e) => onDayDrop(e, day)}
-    >
+    <Card className="bg-card border-border transition-all duration-200 hover:border-primary/20">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="w-full">
-            {/* Day and Date Section - Day far left, Date centered */}
+            {/* Day and Date Section with Arrow Controls */}
             <div className="flex items-center justify-between mb-4">
-              <div className="text-lg font-medium text-white">
-                Day {day.dayNumber}
+              <div className="flex items-center space-x-2">
+                <div className="text-lg font-medium text-white">
+                  Day {day.dayNumber}
+                </div>
+                <div className="flex flex-col space-y-0.5">
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={onMoveDayUp}
+                    disabled={dayIndex === 0}
+                    className="h-5 w-5 p-0 hover:bg-muted"
+                  >
+                    <ChevronUp className="w-3 h-3" />
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={onMoveDayDown}
+                    disabled={dayIndex === totalDays - 1}
+                    className="h-5 w-5 p-0 hover:bg-muted"
+                  >
+                    <ChevronDown className="w-3 h-3" />
+                  </Button>
+                </div>
               </div>
               <div className="text-lg text-muted-foreground flex-1 text-center">
                 {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
@@ -79,17 +96,36 @@ const DayCard = ({
                   return `${num}${suffix}`;
                 }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
               </div>
-              <div className="w-16"></div> {/* Spacer to balance the layout */}
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Delete Day {day.dayNumber}</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Are you sure you want to delete this day? This action cannot be undone and will remove all activities and photos associated with this day.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction 
+                      onClick={onRemove}
+                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                    >
+                      Delete Day
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           </div>
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={onRemove}
-            className="text-destructive hover:text-destructive hover:bg-destructive/10"
-          >
-            <Trash2 className="w-4 h-4" />
-          </Button>
         </div>
         <Input
           value={day.title || ''}

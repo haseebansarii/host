@@ -15,6 +15,8 @@ interface ItineraryBuilderProps {
   onRemoveDay: (dayId: number) => void;
   onAddPhoto: (dayId: number) => void;
   onRemovePhoto: (dayId: number, photoId: number) => void;
+  onMoveDayUp: (dayId: number) => void;
+  onMoveDayDown: (dayId: number) => void;
 }
 
 const ItineraryBuilder = ({
@@ -26,15 +28,14 @@ const ItineraryBuilder = ({
   onRemoveActivity,
   onRemoveDay,
   onAddPhoto,
-  onRemovePhoto
+  onRemovePhoto,
+  onMoveDayUp,
+  onMoveDayDown
 }: ItineraryBuilderProps) => {
   const {
     handleActivityDragStart,
     handleActivityDragOver,
-    handleActivityDrop,
-    handleDayDragStart,
-    handleDayDragOver,
-    handleDayDrop
+    handleActivityDrop
   } = useDragAndDrop(itinerary, setItinerary, onRemoveActivity);
 
   return (
@@ -48,10 +49,12 @@ const ItineraryBuilder = ({
       </div>
 
       <div className="space-y-6">
-        {itinerary.map((day) => (
+        {itinerary.map((day, index) => (
           <DayCard
             key={day.id}
             day={day}
+            dayIndex={index}
+            totalDays={itinerary.length}
             onUpdate={(updates) => {
               setItinerary(itinerary.map(d => 
                 d.id === day.id ? { ...d, ...updates } : d
@@ -64,9 +67,8 @@ const ItineraryBuilder = ({
             onDragStart={handleActivityDragStart}
             onDragOver={handleActivityDragOver}
             onDrop={handleActivityDrop}
-            onDayDragStart={handleDayDragStart}
-            onDayDragOver={handleDayDragOver}
-            onDayDrop={handleDayDrop}
+            onMoveDayUp={() => onMoveDayUp(day.id)}
+            onMoveDayDown={() => onMoveDayDown(day.id)}
             onPhotoUpload={(files) => {
               // Handle photo upload for this specific day
               const updatedPhotos = files.map((file, index) => ({

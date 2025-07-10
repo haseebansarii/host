@@ -377,6 +377,38 @@ export const useEventForm = () => {
     ));
   };
 
+  const moveDayUp = (dayId: number) => {
+    const dayIndex = itinerary.findIndex(d => d.id === dayId);
+    if (dayIndex > 0) {
+      const newItinerary = [...itinerary];
+      // Swap with previous day
+      [newItinerary[dayIndex], newItinerary[dayIndex - 1]] = [newItinerary[dayIndex - 1], newItinerary[dayIndex]];
+      
+      // Update day numbers
+      newItinerary.forEach((day, index) => {
+        day.dayNumber = index + 1;
+      });
+      
+      setItinerary(newItinerary);
+    }
+  };
+
+  const moveDayDown = (dayId: number) => {
+    const dayIndex = itinerary.findIndex(d => d.id === dayId);
+    if (dayIndex < itinerary.length - 1) {
+      const newItinerary = [...itinerary];
+      // Swap with next day
+      [newItinerary[dayIndex], newItinerary[dayIndex + 1]] = [newItinerary[dayIndex + 1], newItinerary[dayIndex]];
+      
+      // Update day numbers
+      newItinerary.forEach((day, index) => {
+        day.dayNumber = index + 1;
+      });
+      
+      setItinerary(newItinerary);
+    }
+  };
+
   const saveEvent = (publish = false) => {
     if (!formData.title.trim()) {
       toast({
@@ -421,6 +453,8 @@ export const useEventForm = () => {
     removeDay,
     addPhoto,
     removePhoto,
+    moveDayUp,
+    moveDayDown,
     saveEvent,
     resetForm,
     formatAustralianDate,
