@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { EventFormData } from "@/hooks/useEventForm";
 import LocationAutocomplete from "./LocationAutocomplete";
 import EventStatusSelector, { EventStatus } from "./EventStatusSelector";
+import CustomDatePicker from "@/components/ui/date-picker";
 
 interface EventBasicInfoProps {
   formData: EventFormData;
@@ -55,22 +56,23 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <Label htmlFor="startDate">Start Date</Label>
-          <Input
+          <CustomDatePicker
             id="startDate"
-            type="date"
-            value={formData.startDate ? formData.startDate.toISOString().split('T')[0] : ""}
-            onChange={(e) => handleDateSelect(e.target.value ? new Date(e.target.value) : undefined, 'startDate')}
+            selected={formData.startDate}
+            onChange={(date) => handleDateSelect(date, 'startDate')}
+            placeholder="Select start date"
             className="mt-1"
           />
         </div>
         
         <div>
           <Label htmlFor="endDate">End Date</Label>
-          <Input
+          <CustomDatePicker
             id="endDate"
-            type="date"
-            value={formData.endDate ? formData.endDate.toISOString().split('T')[0] : ""}
-            onChange={(e) => handleDateSelect(e.target.value ? new Date(e.target.value) : undefined, 'endDate')}
+            selected={formData.endDate}
+            onChange={(date) => handleDateSelect(date, 'endDate')}
+            placeholder="Select end date"
+            openToDate={formData.startDate || undefined}
             className="mt-1"
           />
         </div>

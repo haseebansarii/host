@@ -9,6 +9,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import CountryCodeSelector from "@/components/CountryCodeSelector";
+import CustomDatePicker from "@/components/ui/date-picker";
 
 import { ArrowLeft, User, Upload, Trash2, Save } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -175,11 +176,13 @@ const PersonalDetails = () => {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="dateOfBirth">Birthday</Label>
-                      <Input
+                      <CustomDatePicker
                         id="dateOfBirth"
-                        type="date"
-                        value={dateOfBirth ? dateOfBirth.toISOString().split('T')[0] : ""}
-                        onChange={(e) => setDateOfBirth(e.target.value ? new Date(e.target.value) : undefined)}
+                        selected={dateOfBirth}
+                        onChange={(date) => setDateOfBirth(date)}
+                        placeholder="Select your birthday"
+                        showYearDropdown={true}
+                        maxDate={new Date()}
                       />
                     </div>
                   </div>
