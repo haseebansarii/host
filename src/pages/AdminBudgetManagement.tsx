@@ -5,11 +5,11 @@ import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { GuestCategory, BudgetItem, FacilitatorCost, BUDGET_CATEGORIES } from "@/types/budget";
+import { GuestCategory, BudgetItem, FacilitatorCost, BUDGET_CATEGORIES, PHASE_OPTIONS } from "@/types/budget";
 import { useBudgetCalculations } from "@/hooks/useBudgetCalculations";
 import { GuestCategoriesSection } from "@/components/admin/budget/GuestCategoriesSection";
 import { BudgetBreakdownSection } from "@/components/admin/budget/BudgetBreakdownSection";
-import { FacilitatorCostsSection } from "@/components/admin/budget/FacilitatorCostsSection";
+import { FacilitatorPhaseSection } from "@/components/admin/budget/FacilitatorPhaseSection";
 import { SummaryCards } from "@/components/admin/budget/SummaryCards";
 
 const AdminBudgetManagement = () => {
@@ -36,11 +36,14 @@ const AdminBudgetManagement = () => {
     { id: "12", category: "Miscellaneous", subcategory: "Equipment", nights: 1, estimatedCost: 0, actualCost: 0 },
   ]);
 
-  const [facilitatorCosts, setFacilitatorCosts] = useState<FacilitatorCost[]>([
-    { id: "1", phase: "Pre-Event Planning", description: "Planning & Preparation", cost: 0 },
-    { id: "2", phase: "During Trip", description: "Facilitation & Management", cost: 0 },
-    { id: "3", phase: "After Trip", description: "Follow-up & Reporting", cost: 0 },
-  ]);
+  const [facilitatorCosts, setFacilitatorCosts] = useState<FacilitatorCost[]>([]);
+  
+  const [facilitatorCounts, setFacilitatorCounts] = useState<Record<string, number>>({
+    "Pre-Event Planning": 1,
+    "Before Trip": 1,
+    "During Trip": 1,
+    "After Trip": 1,
+  });
 
   const calculations = useBudgetCalculations(guestCategories, budgetItems, facilitatorCosts);
 
@@ -94,6 +97,20 @@ const AdminBudgetManagement = () => {
     setBudgetItems([...budgetItems, newItem]);
   };
 
+  const addSubcategory = (category: string) => {
+    const newItem: BudgetItem = {
+      id: `${category.toLowerCase()}-${Date.now()}`,
+      category,
+      subcategory: "New Subcategory",
+      nights: 1,
+      estimatedCost: 0,
+      actualCost: 0,
+      isCustom: true,
+      isEditing: true,
+    };
+    setBudgetItems([...budgetItems, newItem]);
+  };
+
   const deleteItem = (id: string) => {
     setBudgetItems(budgetItems.filter(item => item.id !== id));
   };
@@ -111,12 +128,13 @@ const AdminBudgetManagement = () => {
   };
 
   // Facilitator Cost Functions
-  const addFacilitatorCost = () => {
+  const addFacilitatorCost = (phase: string) => {
     const newCost: FacilitatorCost = {
       id: `facilitator-${Date.now()}`,
-      phase: "Custom",
+      phase,
       description: "New Cost",
       cost: 0,
+      facilitatorCount: facilitatorCounts[phase] || 1,
     };
     setFacilitatorCosts([...facilitatorCosts, newCost]);
   };
@@ -128,6 +146,14 @@ const AdminBudgetManagement = () => {
   const updateFacilitatorCost = (id: string, field: keyof FacilitatorCost, value: any) => {
     setFacilitatorCosts(facilitatorCosts.map(cost => 
       cost.id === id ? { ...cost, [field]: value } : cost
+    ));
+  };
+
+  const updateFacilitatorCount = (phase: string, count: number) => {
+    setFacilitatorCounts(prev => ({ ...prev, [phase]: count }));
+    // Update facilitator count for all costs in this phase
+    setFacilitatorCosts(facilitatorCosts.map(cost => 
+      cost.phase === phase ? { ...cost, facilitatorCount: count } : cost
     ));
   };
 
@@ -163,6 +189,7 @@ const AdminBudgetManagement = () => {
               totalRevenue={calculations.totalRevenue}
               totalProfit={calculations.totalProfit}
               profitPerGuest={calculations.profitPerGuest}
+              profitPerCategory={calculations.profitPerCategory}
               singleSupplement={calculations.singleSupplement}
             />
 
@@ -171,17 +198,28 @@ const AdminBudgetManagement = () => {
               groupedBudgetItems={groupedBudgetItems}
               onUpdateItem={updateItem}
               onAddCustomRow={addCustomRow}
+              onAddSubcategory={addSubcategory}
               onDeleteItem={deleteItem}
               onToggleEdit={toggleEditItem}
             />
 
-            <FacilitatorCostsSection
-              facilitatorCosts={facilitatorCosts}
-              totalGuests={calculations.totalGuests}
-              onUpdateCost={updateFacilitatorCost}
-              onAddCost={addFacilitatorCost}
-              onDeleteCost={deleteFacilitatorCost}
-            />
+            {/* Facilitator Cost Sections by Phase */}
+            {PHASE_OPTIONS.map((phase) => {
+              const phaseCosts = facilitatorCosts.filter(cost => cost.phase === phase);
+              return (
+                <FacilitatorPhaseSection
+                  key={phase}
+                  phase={phase}
+                  costs={phaseCosts}
+                  facilitatorCount={facilitatorCounts[phase] || 1}
+                  totalGuests={calculations.totalGuests}
+                  onUpdateCost={updateFacilitatorCost}
+                  onUpdateFacilitatorCount={(count) => updateFacilitatorCount(phase, count)}
+                  onAddCost={() => addFacilitatorCost(phase)}
+                  onDeleteCost={deleteFacilitatorCost}
+                />
+              );
+            })}
 
             <SummaryCards
               totalEstimated={calculations.totalEstimated}

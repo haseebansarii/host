@@ -15,6 +15,7 @@ interface GuestCategoriesSectionProps {
   totalRevenue: number;
   totalProfit: number;
   profitPerGuest: number;
+  profitPerCategory: Array<GuestCategory & { profitPerGuest: number }>;
   singleSupplement: number;
 }
 
@@ -27,6 +28,7 @@ export const GuestCategoriesSection = ({
   totalRevenue,
   totalProfit,
   profitPerGuest,
+  profitPerCategory,
   singleSupplement
 }: GuestCategoriesSectionProps) => {
   return (
@@ -40,68 +42,82 @@ export const GuestCategoriesSection = ({
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {guestCategories.map((category) => (
-            <div key={category.id} className="border rounded-lg p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <Label className="font-medium">Category Label</Label>
-                {category.isCustom && (
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-red-500 hover:text-red-600 hover:bg-red-50">
-                        <X className="h-4 w-4" />
-                      </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Delete Guest Category</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          Are you sure you want to delete this guest category? This action cannot be undone.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction 
-                          onClick={() => onDeleteCategory(category.id)}
-                          className="bg-red-600 hover:bg-red-700"
-                        >
-                          Delete
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+          {guestCategories.map((category) => {
+            const categoryProfit = profitPerCategory.find(p => p.id === category.id);
+            
+            return (
+              <div key={category.id} className="border rounded-lg p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <Label className="font-medium">Category Label</Label>
+                  {category.isCustom && (
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-red-500 hover:text-red-600 hover:bg-red-500/20">
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Delete Guest Category</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            Are you sure you want to delete this guest category? This action cannot be undone.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction 
+                            onClick={() => onDeleteCategory(category.id)}
+                            className="bg-red-600 hover:bg-red-700"
+                          >
+                            Delete
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
+                  )}
+                </div>
+                <Input
+                  value={category.label}
+                  onChange={(e) => onUpdateCategory(category.id, "label", e.target.value)}
+                  placeholder="e.g. Private Room"
+                  className="bg-muted"
+                />
+                <div>
+                  <Label>Number of Guests</Label>
+                  <Input
+                    type="number"
+                    value={category.guestCount || ""}
+                    onChange={(e) => onUpdateCategory(category.id, "guestCount", parseInt(e.target.value) || 0)}
+                    placeholder="e.g. 5"
+                    min="0"
+                    className="bg-muted"
+                  />
+                </div>
+                <div>
+                  <Label>Retail Price per Person</Label>
+                  <Input
+                    type="number"
+                    value={category.retailPrice || ""}
+                    onChange={(e) => onUpdateCategory(category.id, "retailPrice", parseFloat(e.target.value) || 0)}
+                    placeholder="e.g. $2500"
+                    min="0"
+                    step="0.01"
+                    className="bg-muted"
+                  />
+                </div>
+                
+                {/* Profit per guest for this category */}
+                {categoryProfit && category.guestCount > 0 && (
+                  <div className="pt-2 border-t">
+                    <p className="text-sm text-muted-foreground">Profit per Guest</p>
+                    <p className={`text-lg font-bold ${categoryProfit.profitPerGuest >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                      ${categoryProfit.profitPerGuest.toFixed(2)}
+                    </p>
+                  </div>
                 )}
               </div>
-              <Input
-                value={category.label}
-                onChange={(e) => onUpdateCategory(category.id, "label", e.target.value)}
-                placeholder="e.g. Private Room"
-                className="bg-muted"
-              />
-              <div>
-                <Label>Number of Guests</Label>
-                <Input
-                  type="number"
-                  value={category.guestCount || ""}
-                  onChange={(e) => onUpdateCategory(category.id, "guestCount", parseInt(e.target.value) || 0)}
-                  placeholder="e.g. 5"
-                  min="0"
-                  className="bg-muted"
-                />
-              </div>
-              <div>
-                <Label>Retail Price per Person</Label>
-                <Input
-                  type="number"
-                  value={category.retailPrice || ""}
-                  onChange={(e) => onUpdateCategory(category.id, "retailPrice", parseFloat(e.target.value) || 0)}
-                  placeholder="e.g. $2500"
-                  min="0"
-                  step="0.01"
-                  className="bg-muted"
-                />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         
         {singleSupplement > 0 && (

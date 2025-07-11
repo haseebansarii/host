@@ -22,21 +22,27 @@ export interface FacilitatorCost {
   phase: string;
   description: string;
   cost: number;
+  facilitatorCount?: number;
+}
+
+export interface FacilitatorPhase {
+  phase: string;
+  costs: FacilitatorCost[];
+  facilitatorCount: number;
 }
 
 export const BUDGET_CATEGORIES = [
-  { name: "Accommodation", icon: "🛏️" },
-  { name: "Tours & Experiences", icon: "🎟️" },
-  { name: "Meals", icon: "🍽️" },
-  { name: "Transport", icon: "🚐" },
-  { name: "Miscellaneous", icon: "🧾" },
-  { name: "Custom", icon: "⚙️" }
+  { name: "Accommodation", icon: "bed" },
+  { name: "Tours & Experiences", icon: "ticket" },
+  { name: "Meals", icon: "utensils" },
+  { name: "Transport", icon: "car" },
+  { name: "Miscellaneous", icon: "file-text" },
+  { name: "Custom", icon: "settings" }
 ];
 
 export const PHASE_OPTIONS = [
   "Pre-Event Planning",
   "Before Trip", 
   "During Trip",
-  "After Trip",
-  "Custom"
+  "After Trip"
 ];
