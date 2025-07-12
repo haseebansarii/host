@@ -8,9 +8,10 @@
   font-family: inherit;
   border: none;
   border-radius: 0.75rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  min-width: 280px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  min-width: 320px;
   padding: 0;
+  transform: scale(1.05);
 }
 
 /* Dark mode styles */
@@ -259,16 +260,18 @@
 
 .react-datepicker__navigation--previous {
   left: 1rem !important;
+  transform: rotate(45deg) !important;
 }
 
 .react-datepicker__navigation--next {
   right: 1rem !important;
+  transform: rotate(-135deg) !important;
 }
 
 .react-datepicker__navigation-icon::before {
   border-width: 2px 2px 0 0 !important;
-  height: 7px !important;
-  width: 7px !important;
+  height: 9px !important;
+  width: 9px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
 }

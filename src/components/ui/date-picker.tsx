@@ -4,6 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import { Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
+import { enUS } from "date-fns/locale";
 
 interface CustomDatePickerProps {
   selected?: Date | null;
@@ -62,7 +63,7 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
           openToDate={openToDate || selected || new Date()}
           popperClassName="date-picker-popper"
           calendarClassName="custom-calendar"
-          locale="en-AU"
+          locale={enUS}
           calendarStartDay={1}
           {...props}
         />

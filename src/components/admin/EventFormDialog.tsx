@@ -29,27 +29,15 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
     moveDayUp,
     moveDayDown,
     saveEvent,
-    resetForm
+    resetForm,
+    setEditingEvent
   } = useEventForm();
 
   useEffect(() => {
-    if (editingEvent && open) {
-      // Load the editing event data into the form
-      setFormData({
-        title: editingEvent.title,
-        startDate: editingEvent.start_date ? new Date(editingEvent.start_date) : null,
-        endDate: editingEvent.end_date ? new Date(editingEvent.end_date) : null,
-        maxRegistrations: editingEvent.max_registrations?.toString() || "",
-        description: editingEvent.description || "",
-        location: editingEvent.location || "",
-        price: editingEvent.price?.toString() || "",
-        currency: editingEvent.currency || "AUD",
-        status: editingEvent.status || "eoi",
-        formId: editingEvent.form_id || undefined,
-      });
-      setItinerary(editingEvent.itinerary || []);
+    if (open) {
+      setEditingEvent(editingEvent);
     }
-  }, [editingEvent, open, setFormData, setItinerary]);
+  }, [editingEvent, open, setEditingEvent]);
 
   const handleSave = (publish = false) => {
     saveEvent(publish);
@@ -59,7 +47,7 @@ const EventFormDialog = ({ open, onOpenChange, editingEvent }: EventFormDialogPr
 
   const handleClose = () => {
     onOpenChange(false);
-    resetForm();
+    setEditingEvent(null);
   };
 
   return (

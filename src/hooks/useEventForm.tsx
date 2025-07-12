@@ -61,33 +61,68 @@ export const useEventForm = () => {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
+
   // Save event mutation
   const saveEventMutation = useMutation({
-    mutationFn: async ({ eventData, publish }: { eventData: EventFormData; publish: boolean }) => {
+    mutationFn: async ({ eventData, publish, isEditing, eventId }: { 
+      eventData: EventFormData; 
+      publish: boolean; 
+      isEditing?: boolean; 
+      eventId?: string; 
+    }) => {
       // Upload images first
       const uploadedImages = await uploadEventImages();
       
-      // Create event in database
-      const { data: event, error } = await supabase
-        .from('events')
-        .insert({
-          title: eventData.title,
-          description: eventData.description,
-          location: eventData.location,
-          start_date: eventData.startDate?.toISOString().split('T')[0],
-          end_date: eventData.endDate?.toISOString().split('T')[0],
-          max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
-          price: eventData.price ? parseFloat(eventData.price) : null,
-          currency: eventData.currency || 'AUD',
-          status: eventData.status || 'eoi',
-          form_id: eventData.formId || null,
-          custom_fields: eventData.customFields || {},
-          event_type: 'paranormal_trip'
-        })
-        .select()
-        .single();
+      let event;
+      
+      if (isEditing && eventId) {
+        // Update existing event
+        const { data: updatedEvent, error } = await supabase
+          .from('events')
+          .update({
+            title: eventData.title,
+            description: eventData.description,
+            location: eventData.location,
+            start_date: eventData.startDate?.toISOString().split('T')[0],
+            end_date: eventData.endDate?.toISOString().split('T')[0],
+            max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
+            price: eventData.price ? parseFloat(eventData.price) : null,
+            currency: eventData.currency || 'AUD',
+            status: eventData.status || 'eoi',
+            form_id: eventData.formId || null,
+            custom_fields: eventData.customFields || {},
+          })
+          .eq('id', eventId)
+          .select()
+          .single();
 
-      if (error) throw error;
+        if (error) throw error;
+        event = updatedEvent;
+      } else {
+        // Create new event
+        const { data: newEvent, error } = await supabase
+          .from('events')
+          .insert({
+            title: eventData.title,
+            description: eventData.description,
+            location: eventData.location,
+            start_date: eventData.startDate?.toISOString().split('T')[0],
+            end_date: eventData.endDate?.toISOString().split('T')[0],
+            max_registrations: eventData.maxRegistrations ? parseInt(eventData.maxRegistrations) : null,
+            price: eventData.price ? parseFloat(eventData.price) : null,
+            currency: eventData.currency || 'AUD',
+            status: eventData.status || 'eoi',
+            form_id: eventData.formId || null,
+            custom_fields: eventData.customFields || {},
+            event_type: 'paranormal_trip'
+          })
+          .select()
+          .single();
+
+        if (error) throw error;
+        event = newEvent;
+      }
 
       // Save itinerary data
       if (itinerary.length > 0) {
@@ -422,7 +457,39 @@ export const useEventForm = () => {
       return;
     }
 
-    saveEventMutation.mutate({ eventData: formData, publish });
+    saveEventMutation.mutate({ 
+      eventData: formData, 
+      publish, 
+      isEditing: !!editingEventId, 
+      eventId: editingEventId || undefined 
+    });
+  };
+
+  const setEditingEvent = (event: any) => {
+    if (event) {
+      setEditingEventId(event.id);
+      setFormData({
+        title: event.title || "",
+        startDate: event.start_date ? new Date(event.start_date) : null,
+        endDate: event.end_date ? new Date(event.end_date) : null,
+        maxRegistrations: event.max_registrations?.toString() || "",
+        description: event.description || "",
+        location: event.location || "",
+        price: event.price?.toString() || "",
+        currency: event.currency || "AUD",
+        status: event.status || "eoi",
+        formId: event.form_id || undefined,
+        customFields: event.custom_fields || {},
+      });
+      
+      // Load itinerary if it exists
+      if (event.itinerary) {
+        setItinerary(event.itinerary);
+      }
+    } else {
+      setEditingEventId(null);
+      resetForm();
+    }
   };
 
   const resetForm = () => {
@@ -449,6 +516,7 @@ export const useEventForm = () => {
     itinerary,
     setItinerary,
     isPublished,
+    editingEventId,
     handleDateSelect,
     addDay,
     addActivity,
@@ -461,6 +529,7 @@ export const useEventForm = () => {
     moveDayDown,
     saveEvent,
     resetForm,
+    setEditingEvent,
     formatAustralianDate,
     isLoading: saveEventMutation.isPending
   };
