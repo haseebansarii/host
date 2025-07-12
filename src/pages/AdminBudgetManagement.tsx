@@ -135,6 +135,8 @@ const AdminBudgetManagement = () => {
       description: "New Cost",
       cost: 0,
       facilitatorCount: facilitatorCounts[phase] || 1,
+      isSharedCost: false,
+      notes: ""
     };
     setFacilitatorCosts([...facilitatorCosts, newCost]);
   };

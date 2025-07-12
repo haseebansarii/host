@@ -23,6 +23,8 @@ export interface FacilitatorCost {
   description: string;
   cost: number;
   facilitatorCount?: number;
+  isSharedCost?: boolean; // true = shared across all guests, false = per facilitator
+  notes?: string;
 }
 
 export interface FacilitatorPhase {

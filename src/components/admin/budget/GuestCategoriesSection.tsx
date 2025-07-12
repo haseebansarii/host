@@ -15,7 +15,7 @@ interface GuestCategoriesSectionProps {
   totalRevenue: number;
   totalProfit: number;
   profitPerGuest: number;
-  profitPerCategory: Array<GuestCategory & { profitPerGuest: number }>;
+  profitPerCategory: Array<GuestCategory & { estimatedProfitPerGuest: number; actualProfitPerGuest: number }>;
   singleSupplement: number;
 }
 
@@ -106,13 +106,23 @@ export const GuestCategoriesSection = ({
                   />
                 </div>
                 
-                {/* Profit per guest for this category */}
+                {/* Profit per guest for this category - Estimate vs Actual */}
                 {categoryProfit && category.guestCount > 0 && (
                   <div className="pt-2 border-t">
-                    <p className="text-sm text-muted-foreground">Profit per Guest</p>
-                    <p className={`text-lg font-bold ${categoryProfit.profitPerGuest >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                      ${categoryProfit.profitPerGuest.toFixed(2)}
-                    </p>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Est. Profit/Guest</p>
+                        <p className={`text-sm font-bold ${categoryProfit.estimatedProfitPerGuest >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          ${categoryProfit.estimatedProfitPerGuest.toFixed(2)}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Act. Profit/Guest</p>
+                        <p className={`text-sm font-bold ${categoryProfit.actualProfitPerGuest >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          ${categoryProfit.actualProfitPerGuest.toFixed(2)}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>

@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
 import { FacilitatorCost } from "@/types/budget";
 
@@ -28,7 +29,10 @@ export const FacilitatorPhaseSection = ({
   onAddCost,
   onDeleteCost
 }: FacilitatorPhaseSectionProps) => {
-  const totalPhaseCost = costs.reduce((sum, cost) => sum + (cost.cost * facilitatorCount), 0);
+  const totalPhaseCost = costs.reduce((sum, cost) => {
+    const costTotal = cost.isSharedCost ? cost.cost : cost.cost * facilitatorCount;
+    return sum + costTotal;
+  }, 0);
   const costPerGuest = totalGuests > 0 ? totalPhaseCost / totalGuests : 0;
 
   return (
@@ -64,7 +68,8 @@ export const FacilitatorPhaseSection = ({
             <TableHeader>
               <TableRow>
                 <TableHead>Description</TableHead>
-                <TableHead>Cost Per Facilitator</TableHead>
+                <TableHead>Cost Type</TableHead>
+                <TableHead>Unit Cost</TableHead>
                 <TableHead>Total Cost</TableHead>
                 <TableHead>Cost Per Guest</TableHead>
                 <TableHead>Actions</TableHead>
@@ -72,7 +77,7 @@ export const FacilitatorPhaseSection = ({
             </TableHeader>
             <TableBody>
               {costs.map((cost) => {
-                const totalCost = cost.cost * facilitatorCount;
+                const totalCost = cost.isSharedCost ? cost.cost : cost.cost * facilitatorCount;
                 const costPerGuestForItem = totalGuests > 0 ? totalCost / totalGuests : 0;
                 
                 return (
@@ -81,18 +86,32 @@ export const FacilitatorPhaseSection = ({
                       <Input
                         value={cost.description}
                         onChange={(e) => onUpdateCost(cost.id, "description", e.target.value)}
-                        placeholder="Enter description"
+                        placeholder="e.g., Flight, Insurance"
                         className="bg-muted"
                       />
+                    </TableCell>
+                    <TableCell>
+                      <Select 
+                        value={cost.isSharedCost ? "shared" : "per-facilitator"} 
+                        onValueChange={(value) => onUpdateCost(cost.id, "isSharedCost", value === "shared")}
+                      >
+                        <SelectTrigger className="bg-muted">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="per-facilitator">Per Facilitator</SelectItem>
+                          <SelectItem value="shared">Shared Cost</SelectItem>
+                        </SelectContent>
+                      </Select>
                     </TableCell>
                     <TableCell>
                       <Input
                         type="number"
                         value={cost.cost || ""}
                         onChange={(e) => onUpdateCost(cost.id, "cost", parseFloat(e.target.value) || 0)}
-                        className="w-32 bg-muted"
-                        placeholder="1000"
-                        step="0.01"
+                        className="w-24 bg-muted"
+                        placeholder="100"
+                        step="1"
                       />
                     </TableCell>
                     <TableCell>${totalCost.toFixed(2)}</TableCell>
@@ -103,7 +122,7 @@ export const FacilitatorPhaseSection = ({
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 text-red-500 hover:text-red-600 hover:bg-[#8B0000]"
+                            className="h-8 w-8 p-0 text-red-500 hover:text-red-600 hover:bg-red-900/20"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>

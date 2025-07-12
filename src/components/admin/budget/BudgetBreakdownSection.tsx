@@ -71,19 +71,20 @@ export const BudgetBreakdownSection = ({
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-4">
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Subcategory</TableHead>
-                          <TableHead>{category.name === "Accommodation" ? "Nights" : "Qty"}</TableHead>
-                          <TableHead className="text-muted-foreground font-normal">Est. Cost</TableHead>
-                          <TableHead className="text-muted-foreground font-normal">Act. Cost</TableHead>
-                          <TableHead className="text-muted-foreground font-normal">Total Est.</TableHead>
-                          <TableHead className="text-muted-foreground font-normal">Total Act.</TableHead>
-                          <TableHead className="text-muted-foreground font-normal">Variance</TableHead>
-                          <TableHead>Actions</TableHead>
-                        </TableRow>
-                      </TableHeader>
+                    <div className="overflow-x-auto">
+                      <Table className="min-w-full">
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead className="min-w-[120px]">Subcategory</TableHead>
+                            <TableHead className="min-w-[60px]">{category.name === "Accommodation" ? "Nights" : "Qty"}</TableHead>
+                            <TableHead className="text-muted-foreground font-normal min-w-[80px]">Est. Cost</TableHead>
+                            <TableHead className="text-muted-foreground font-normal min-w-[80px]">Act. Cost</TableHead>
+                            <TableHead className="text-muted-foreground font-normal min-w-[80px]">Total Est.</TableHead>
+                            <TableHead className="text-muted-foreground font-normal min-w-[80px]">Total Act.</TableHead>
+                            <TableHead className="text-muted-foreground font-normal min-w-[100px]">Variance</TableHead>
+                            <TableHead className="min-w-[80px]">Actions</TableHead>
+                          </TableRow>
+                        </TableHeader>
                       <TableBody>
                         {categoryItems.map((item) => {
                           const totalEstimated = item.estimatedCost * item.nights;
@@ -93,15 +94,15 @@ export const BudgetBreakdownSection = ({
                           
                           return (
                             <TableRow key={item.id}>
-                              <TableCell className="min-w-0">
+                              <TableCell className="max-w-[120px]">
                                 {item.isEditing ? (
                                   <Input
                                     value={item.subcategory}
                                     onChange={(e) => onUpdateItem(item.id, "subcategory", e.target.value)}
-                                    className="bg-muted border-primary"
+                                    className="bg-muted border-primary w-full"
                                   />
                                 ) : (
-                                  <span className="truncate">{item.subcategory}</span>
+                                  <span className="truncate block">{item.subcategory}</span>
                                 )}
                               </TableCell>
                               <TableCell>
@@ -109,7 +110,7 @@ export const BudgetBreakdownSection = ({
                                   type="number"
                                   value={item.nights || ""}
                                   onChange={(e) => onUpdateItem(item.id, "nights", parseInt(e.target.value) || 1)}
-                                  className="w-16 bg-muted"
+                                  className="w-full max-w-[60px] bg-muted"
                                   min="1"
                                   placeholder="1"
                                 />
@@ -119,9 +120,9 @@ export const BudgetBreakdownSection = ({
                                   type="number"
                                   value={item.estimatedCost || ""}
                                   onChange={(e) => onUpdateItem(item.id, "estimatedCost", parseFloat(e.target.value) || 0)}
-                                  className="w-24 bg-muted"
+                                  className="w-full max-w-[80px] bg-muted"
                                   placeholder="100"
-                                  step="0.01"
+                                  step="1"
                                 />
                               </TableCell>
                               <TableCell>
@@ -129,14 +130,14 @@ export const BudgetBreakdownSection = ({
                                   type="number"
                                   value={item.actualCost || ""}
                                   onChange={(e) => onUpdateItem(item.id, "actualCost", parseFloat(e.target.value) || 0)}
-                                  className="w-24 bg-muted"
+                                  className="w-full max-w-[80px] bg-muted"
                                   placeholder="100"
-                                  step="0.01"
+                                  step="1"
                                 />
                               </TableCell>
-                              <TableCell>${totalEstimated.toFixed(2)}</TableCell>
-                              <TableCell>${totalActual.toFixed(2)}</TableCell>
-                              <TableCell>
+                              <TableCell className="text-sm">${totalEstimated.toFixed(2)}</TableCell>
+                              <TableCell className="text-sm">${totalActual.toFixed(2)}</TableCell>
+                              <TableCell className="text-sm">
                                 <span className={getVarianceColor(totalEstimated, totalActual)}>
                                   ${Math.abs(variance).toFixed(2)} ({Math.abs(variancePercentage).toFixed(1)}%)
                                 </span>
@@ -156,7 +157,7 @@ export const BudgetBreakdownSection = ({
                                       <Button
                                         variant="ghost"
                                         size="sm"
-                                        className="h-8 w-8 p-0 text-red-500 hover:text-red-600 hover:bg-[#8B0000]"
+                                        className="h-8 w-8 p-0 text-red-500 hover:text-red-600 hover:bg-red-900/20"
                                       >
                                         <Trash2 className="h-4 w-4" />
                                       </Button>
@@ -184,8 +185,9 @@ export const BudgetBreakdownSection = ({
                             </TableRow>
                           );
                         })}
-                      </TableBody>
-                    </Table>
+                        </TableBody>
+                      </Table>
+                    </div>
                     
                     {/* Add Subcategory Button */}
                     <Button

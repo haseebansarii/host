@@ -10,7 +10,10 @@ export const useBudgetCalculations = (
     const totalGuests = guestCategories.reduce((sum, cat) => sum + cat.guestCount, 0);
     const totalEstimated = budgetItems.reduce((sum, item) => sum + (item.estimatedCost * item.nights), 0);
     const totalActual = budgetItems.reduce((sum, item) => sum + (item.actualCost * item.nights), 0);
-    const totalFacilitatorCosts = facilitatorCosts.reduce((sum, cost) => sum + (cost.cost * (cost.facilitatorCount || 1)), 0);
+    const totalFacilitatorCosts = facilitatorCosts.reduce((sum, cost) => {
+      const costTotal = cost.isSharedCost ? cost.cost : cost.cost * (cost.facilitatorCount || 1);
+      return sum + costTotal;
+    }, 0);
     const facilitatorCostPerGuest = totalGuests > 0 ? totalFacilitatorCosts / totalGuests : 0;
     const totalRevenue = guestCategories.reduce((sum, cat) => sum + (cat.guestCount * cat.retailPrice), 0);
     const totalProfit = totalRevenue - totalActual - totalFacilitatorCosts;
@@ -22,11 +25,14 @@ export const useBudgetCalculations = (
     const privateCost = accommodationItems.find(item => item.subcategory.toLowerCase().includes('private'))?.actualCost || 0;
     const singleSupplement = privateCost - (twinShareCost / 2);
 
-    // Calculate profit per guest category
+    // Calculate profit per guest category with both estimate and actual
+    const totalEstimatedCostPerGuest = totalGuests > 0 ? (totalEstimated + totalFacilitatorCosts) / totalGuests : 0;
     const totalActualCostPerGuest = totalGuests > 0 ? (totalActual + totalFacilitatorCosts) / totalGuests : 0;
+    
     const profitPerCategory = guestCategories.map(category => ({
       ...category,
-      profitPerGuest: category.retailPrice - totalActualCostPerGuest
+      estimatedProfitPerGuest: category.retailPrice - totalEstimatedCostPerGuest,
+      actualProfitPerGuest: category.retailPrice - totalActualCostPerGuest
     }));
 
     return {
