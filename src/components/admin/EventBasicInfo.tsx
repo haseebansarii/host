@@ -125,14 +125,14 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
       <div>
         <Label htmlFor="formId">Attach Form (Optional)</Label>
         <Select 
-          value={formData.formId || ""} 
-          onValueChange={(value) => setFormData({ ...formData, formId: value || undefined })}
+          value={formData.formId || "none"} 
+          onValueChange={(value) => setFormData({ ...formData, formId: value === "none" ? undefined : value })}
         >
           <SelectTrigger className="mt-1">
             <SelectValue placeholder="Select a form to attach to this event" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">No form attached</SelectItem>
+            <SelectItem value="none">No form attached</SelectItem>
             {forms.map((form) => (
               <SelectItem key={form.id} value={form.id}>
                 {form.name}

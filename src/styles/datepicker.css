@@ -1,4 +1,4 @@
-/* React DatePicker Custom Styles - Modern Athletica-inspired Layout */
+/* React DatePicker Custom Styles - Modern Dark Theme */
 
 .date-picker-popper {
   z-index: 9999 !important;
@@ -7,11 +7,11 @@
 .custom-calendar {
   font-family: inherit;
   border: none;
-  border-radius: 0.75rem;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-  min-width: 320px;
+  border-radius: 0.875rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  min-width: 380px;
   padding: 0;
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
 /* Dark mode styles */
@@ -260,20 +260,24 @@
 
 .react-datepicker__navigation--previous {
   left: 1rem !important;
-  transform: rotate(45deg) !important;
+  transform: rotate(0deg) !important;
 }
 
 .react-datepicker__navigation--next {
   right: 1rem !important;
-  transform: rotate(-135deg) !important;
+  transform: rotate(0deg) !important;
 }
 
 .react-datepicker__navigation-icon::before {
-  border-width: 2px 2px 0 0 !important;
-  height: 9px !important;
-  width: 9px !important;
+  border-width: 0 2px 2px 0 !important;
+  height: 12px !important;
+  width: 12px !important;
   top: 50% !important;
-  transform: translateY(-50%) !important;
+  transform: translateY(-50%) rotate(-45deg) !important;
+}
+
+.react-datepicker__navigation--next .react-datepicker__navigation-icon::before {
+  transform: translateY(-50%) rotate(135deg) !important;
 }
 
 .react-datepicker__year-dropdown,
