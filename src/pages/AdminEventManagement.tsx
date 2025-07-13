@@ -284,7 +284,7 @@ const AdminEventManagement = () => {
               Delete Event
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogFooter>
+        </AlertDialogContent>
       </AlertDialog>
       
       <Footer />
