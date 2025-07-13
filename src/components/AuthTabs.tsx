@@ -29,14 +29,14 @@ const AuthTabs = ({
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger 
                 value="login" 
-                className="flex items-center gap-2 data-[state=active]:bg-matt-black data-[state=active]:text-ivory"
+                className="flex items-center gap-2 data-[state=active]:bg-black data-[state=active]:text-ivory"
               >
                 <LogIn className="w-4 h-4" />
                 Login
               </TabsTrigger>
               <TabsTrigger 
                 value="register" 
-                className="flex items-center gap-2 data-[state=active]:bg-matt-black data-[state=active]:text-ivory"
+                className="flex items-center gap-2 data-[state=active]:bg-black data-[state=active]:text-ivory"
               >
                 <Star className="w-4 h-4" />
                 Register
