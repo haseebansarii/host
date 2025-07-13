@@ -1,3 +1,4 @@
+
 import React, { forwardRef } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
@@ -5,6 +6,7 @@ import { Calendar } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { enUS } from "date-fns/locale";
+import { formatAustralianDate } from "@/utils/dateFormat";
 
 interface CustomDatePickerProps {
   selected?: Date | null;
@@ -16,10 +18,23 @@ interface CustomDatePickerProps {
   maxDate?: Date;
   openToDate?: Date;
   id?: string;
+  variant?: 'default' | 'birthday';
 }
 
 const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
-  ({ selected, onChange, placeholder = "Select date", className, showYearDropdown = false, minDate, maxDate, openToDate, id, ...props }, ref) => {
+  ({ 
+    selected, 
+    onChange, 
+    placeholder = "Select date", 
+    className, 
+    showYearDropdown = false, 
+    minDate, 
+    maxDate, 
+    openToDate, 
+    id, 
+    variant = 'default',
+    ...props 
+  }, ref) => {
     const CustomInput = forwardRef<HTMLInputElement, any>(({ value, onClick, onChange: inputOnChange, ...inputProps }, inputRef) => (
       <div className="relative w-full">
         <Input
@@ -48,21 +63,33 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
       </div>
     ));
 
+    const formatDisplayDate = (date: Date | null) => {
+      if (!date) return "";
+      return formatAustralianDate(date);
+    };
+
     return (
       <div className="date-picker-wrapper">
         <DatePicker
           selected={selected}
           onChange={onChange}
           customInput={<CustomInput />}
-          showYearDropdown={showYearDropdown}
+          showYearDropdown={variant === 'birthday' ? true : showYearDropdown}
+          showMonthDropdown={variant === 'birthday'}
           yearDropdownItemNumber={100}
-          scrollableYearDropdown={showYearDropdown}
+          scrollableYearDropdown={variant === 'birthday' ? true : showYearDropdown}
           dateFormat="dd/MM/yyyy"
           minDate={minDate}
           maxDate={maxDate}
           openToDate={openToDate || selected || new Date()}
-          popperClassName="date-picker-popper"
-          calendarClassName="custom-calendar"
+          popperClassName={cn(
+            "date-picker-popper",
+            variant === 'birthday' ? "birthday-calendar" : "default-calendar"
+          )}
+          calendarClassName={cn(
+            "custom-calendar",
+            variant === 'birthday' ? "birthday-style" : "default-style"
+          )}
           locale={enUS}
           calendarStartDay={1}
           {...props}

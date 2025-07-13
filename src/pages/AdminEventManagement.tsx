@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { StatusBadge, getStatusConfig } from "@/components/admin/EventStatusSelector";
+import { formatAustralianDate } from "@/utils/dateFormat";
 
 const AdminEventManagement = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
@@ -30,17 +31,6 @@ const AdminEventManagement = () => {
   const [deletingEventId, setDeletingEventId] = useState(null);
   const { toast } = useToast();
   const queryClient = useQueryClient();
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const day = date.getDate();
-    const suffix = day === 1 || day === 21 || day === 31 ? 'st' : 
-                   day === 2 || day === 22 ? 'nd' : 
-                   day === 3 || day === 23 ? 'rd' : 'th';
-    const month = date.toLocaleString('en-AU', { month: 'long' });
-    const year = date.getFullYear();
-    return `${day}${suffix} ${month}, ${year}`;
-  };
 
   // Fetch events from Supabase
   const { data: events = [], isLoading } = useQuery({
@@ -227,13 +217,13 @@ const AdminEventManagement = () => {
                           <div>
                             <p className="text-muted-foreground">Start Date</p>
                             <p className="text-foreground">
-                              {event.start_date ? formatDate(event.start_date) : 'Not set'}
+                              {event.start_date ? formatAustralianDate(event.start_date) : 'Not set'}
                             </p>
                           </div>
                           <div>
                             <p className="text-muted-foreground">End Date</p>
                             <p className="text-foreground">
-                              {event.end_date ? formatDate(event.end_date) : 'Not set'}
+                              {event.end_date ? formatAustralianDate(event.end_date) : 'Not set'}
                             </p>
                           </div>
                           <div>
@@ -294,7 +284,7 @@ const AdminEventManagement = () => {
               Delete Event
             </AlertDialogAction>
           </AlertDialogFooter>
-        </AlertDialogContent>
+        </AlertDialogFooter>
       </AlertDialog>
       
       <Footer />

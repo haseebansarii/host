@@ -18,6 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
 import { cn } from "@/lib/utils";
+
 const PersonalDetails = () => {
   const {
     user,
@@ -44,6 +45,7 @@ const PersonalDetails = () => {
   const [profilePhoto, setProfilePhoto] = useState<File | null>(null);
   const [profilePhotoUrl, setProfilePhotoUrl] = useState('');
   const [bio, setBio] = useState('');
+
   const handlePhotoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
@@ -58,6 +60,7 @@ const PersonalDetails = () => {
     setProfilePhoto(null);
     setProfilePhotoUrl('');
   };
+  
   const handleSave = async () => {
     if (!user) return;
     setIsLoading(true);
@@ -110,6 +113,7 @@ const PersonalDetails = () => {
       setIsLoading(false);
     }
   };
+
   return <div className="min-h-screen bg-background text-foreground">
       <DashboardSidebar />
       <div className="lg:pl-72">
@@ -181,6 +185,7 @@ const PersonalDetails = () => {
                         selected={dateOfBirth}
                         onChange={(date) => setDateOfBirth(date)}
                         placeholder="Select your birthday"
+                        variant="birthday"
                         showYearDropdown={true}
                         maxDate={new Date()}
                       />
@@ -311,4 +316,5 @@ const PersonalDetails = () => {
       </div>
     </div>;
 };
+
 export default PersonalDetails;
