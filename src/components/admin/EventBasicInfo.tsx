@@ -1,3 +1,4 @@
+
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -85,7 +86,7 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             onChange={(date) => handleDateSelect(date, 'startDate')}
             placeholder="Select start date"
             variant="default"
-            className="mt-1 w-full"
+            className="mt-1"
           />
         </div>
         
@@ -98,7 +99,7 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             placeholder="Select end date"
             variant="default"
             openToDate={formData.startDate || undefined}
-            className="mt-1 w-full"
+            className="mt-1"
           />
         </div>
       </div>

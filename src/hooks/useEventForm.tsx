@@ -308,16 +308,6 @@ export const useEventForm = () => {
         ...prev,
         endDate: date
       }));
-    } else if (field === 'startDate' && !date) {
-      setFormData(prev => ({
-        ...prev,
-        startDate: null
-      }));
-    } else if (field === 'endDate' && !date) {
-      setFormData(prev => ({
-        ...prev,
-        endDate: null
-      }));
     }
   };
 

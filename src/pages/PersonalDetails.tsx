@@ -35,7 +35,7 @@ const PersonalDetails = () => {
   const [email, setEmail] = useState(user?.email || '');
   const [mobile, setMobile] = useState('');
   const [countryCode, setCountryCode] = useState('+61');
-  const [dateOfBirth, setDateOfBirth] = useState<Date | null>(null);
+  const [dateOfBirth, setDateOfBirth] = useState<Date>();
   const [emergencyContactFirstName, setEmergencyContactFirstName] = useState('');
   const [emergencyContactLastName, setEmergencyContactLastName] = useState('');
   const [emergencyContactNumber, setEmergencyContactNumber] = useState('');
@@ -187,9 +187,7 @@ const PersonalDetails = () => {
                         placeholder="Select your birthday"
                         variant="birthday"
                         showYearDropdown={true}
-                        showMonthDropdown={true}
                         maxDate={new Date()}
-                        className="w-full"
                       />
                     </div>
                   </div>
