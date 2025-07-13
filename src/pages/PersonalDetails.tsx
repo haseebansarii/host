@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,6 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import CountryCodeSelector from "@/components/CountryCodeSelector";
-import CustomDatePicker from "@/components/ui/date-picker";
 
 import { ArrowLeft, User, Upload, Trash2, Save } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -35,7 +35,7 @@ const PersonalDetails = () => {
   const [email, setEmail] = useState(user?.email || '');
   const [mobile, setMobile] = useState('');
   const [countryCode, setCountryCode] = useState('+61');
-  const [dateOfBirth, setDateOfBirth] = useState<Date>();
+  const [dateOfBirth, setDateOfBirth] = useState('');
   const [emergencyContactFirstName, setEmergencyContactFirstName] = useState('');
   const [emergencyContactLastName, setEmergencyContactLastName] = useState('');
   const [emergencyContactNumber, setEmergencyContactNumber] = useState('');
@@ -180,14 +180,12 @@ const PersonalDetails = () => {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="dateOfBirth">Birthday</Label>
-                      <CustomDatePicker
+                      <Input
                         id="dateOfBirth"
-                        selected={dateOfBirth}
-                        onChange={(date) => setDateOfBirth(date)}
-                        placeholder="Select your birthday"
-                        variant="birthday"
-                        showYearDropdown={true}
-                        maxDate={new Date()}
+                        type="date"
+                        value={dateOfBirth}
+                        onChange={(e) => setDateOfBirth(e.target.value)}
+                        className="w-full"
                       />
                     </div>
                   </div>
