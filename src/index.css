@@ -1,202 +1,528 @@
-
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+@import "./styles/datepicker.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import './styles/datepicker.css';
-
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
-@layer base {
-  :root {
-    --background: 0 0% 9%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 13%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 13%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
-
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 0 0% 35%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 13%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 9%;
-    --sidebar-accent: 0 0% 15%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 20%;
-    --sidebar-ring: 0 0% 35%;
-    
-    /* Custom colour variables */
-    --charcoal: 0 0% 35%;
-    --black: 0 0% 0%;
-    --matt-black: 0 0% 13%;
-    --ivory: 60 9% 98%;
-    --yellow: 45 93% 47%;
-    --dark-yellow: 40 58% 20%; /* #403514 */
-    --bright-yellow: 45 93% 47%; /* #E7B008 */
-    
-    /* Progress bar colors - dark mode */
-    --progress-paid: 147 68% 20%; /* #183A2F */
-    --progress-remaining: 0 20% 22%; /* #371E1E - Dark Red */
-  }
-
-  .light {
-    --background: 60 9% 98%;
-    --foreground: 0 0% 3.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 85%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-
-    --sidebar-background: 60 9% 98%;
-    --sidebar-foreground: 0 0% 3.9%;
-    --sidebar-primary: 0 0% 9%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 0 0% 96.1%;
-    --sidebar-accent-foreground: 0 0% 9%;
-    --sidebar-border: 0 0% 85%;
-    --sidebar-ring: 0 0% 3.9%;
-    
-    /* Custom colour variables for light mode */
-    --charcoal: 0 0% 35%;
-    --black: 0 0% 0%;
-    --matt-black: 60 9% 98%;
-    --ivory: 60 9% 98%;
-    --yellow: 45 93% 47%;
-    --dark-yellow: 40 58% 20%; /* #403514 */
-    --bright-yellow: 45 93% 47%; /* #E7B008 */
-    
-    /* Progress bar colors - light mode */
-    --progress-paid: 149 80% 40%; /* #12B974 */
-    --progress-remaining: 0 73% 43%; /* #BA1F1F */
-  }
-}
 
 @layer base {
   * {
     @apply border-border;
   }
-
   body {
-    @apply bg-background text-foreground font-montserrat transition-colors duration-300;
+    @apply bg-background text-foreground;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
   }
 }
 
-/* Mobile responsive fixes */
-@media (max-width: 768px) {
-  .md\:ml-16 {
-    margin-left: 0;
-  }
-  
-  /* Ensure text is not cut off by sidebar on mobile */
-  .relative {
-    z-index: 1;
-  }
-  
-  /* Fix header spacing on mobile */
-  nav {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  
-  /* Ensure content flows properly around sidebar */
-  section, main, div {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
+@layer components {
+  .container {
+    @apply max-w-[1400px];
   }
 }
 
-/* Animation keyframes */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+@layer utilities {
+  .animate-in {
+    animation: animate-in 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+
+  .animate-out {
+    animation: animate-out 0.6s ease-out forwards;
+  }
+
+  .zoom-in {
+    animation: zoom-in 0.6s ease-out;
+  }
+
+  .zoom-out {
+    animation: zoom-out 0.6s ease-out;
+  }
+
+  .slide-in-from-top {
+    animation: slide-in-from-top 0.4s ease-out;
+  }
+
+  .slide-in-from-bottom {
+    animation: slide-in-from-bottom 0.4s ease-out;
+  }
+
+  .slide-in-from-left {
+    animation: slide-in-from-left 0.4s ease-out;
+  }
+
+  .slide-in-from-right {
+    animation: slide-in-from-right 0.4s ease-out;
+  }
+
+  .slide-out-to-top {
+    animation: slide-out-to-top 0.4s ease-out forwards;
+  }
+
+  .slide-out-to-bottom {
+    animation: slide-out-to-bottom 0.4s ease-out forwards;
+  }
+
+  .slide-out-to-left {
+    animation: slide-out-to-left 0.4s ease-out forwards;
+  }
+
+  .slide-out-to-right {
+    animation: slide-out-to-right 0.4s ease-out forwards;
+  }
+
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+
+  .pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .ping {
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .fade-in {
+    animation: fade-in 0.5s ease-in-out forwards;
+  }
+
+  .fade-out {
+    animation: fade-out 0.5s ease-in-out forwards;
+  }
+
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+
+  .animate-height-grow {
+    animation: height-grow 0.3s ease-out forwards;
+  }
+
+  .animate-height-shrink {
+    animation: height-shrink 0.3s ease-out forwards;
+  }
+
+  .animate-width-grow {
+    animation: width-grow 0.3s ease-out forwards;
+  }
+
+  .animate-width-shrink {
+    animation: width-shrink 0.3s ease-out forwards;
+  }
+
+  .animate-opacity-in {
+    animation: opacity-in 0.3s ease-out forwards;
+  }
+
+  .animate-opacity-out {
+    animation: opacity-out 0.3s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out forwards;
+  }
+
+  .animate-scale-out {
+    animation: scale-out 0.2s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out forwards;
+  }
+
+  .animate-fade-in-down {
+    animation: fade-in-down 0.4s ease-out forwards;
+  }
+
+  .animate-fade-in-left {
+    animation: fade-in-left 0.4s ease-out forwards;
+  }
+
+  .animate-fade-in-right {
+    animation: fade-in-right 0.4s ease-out forwards;
+  }
+
+  .animate-fade-out-up {
+    animation: fade-out-up 0.4s ease-out forwards;
+  }
+
+  .animate-fade-out-down {
+    animation: fade-out-down 0.4s ease-out forwards;
+  }
+
+  .animate-fade-out-left {
+    animation: fade-out-left 0.4s ease-out forwards;
+  }
+
+  .animate-fade-out-right {
+    animation: fade-out-right 0.4s ease-out forwards;
+  }
 }
 
-@keyframes fadeInUp {
-  from {
+@keyframes animate-in {
+  0% {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(-10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes animate-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+}
+
+@keyframes zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoom-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes slide-in-from-top {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-bottom {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-from-left {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-from-right {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out-to-top {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-bottom {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-left {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-out-to-right {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
   }
   to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes height-grow {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  100% {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+@keyframes height-shrink {
+  0% {
+    height: auto;
+    opacity: 1;
+  }
+  100% {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes width-grow {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: auto;
+    opacity: 1;
+  }
+}
+
+@keyframes width-shrink {
+  0% {
+    width: auto;
+    opacity: 1;
+  }
+  100% {
+    width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes opacity-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes opacity-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scale-in {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-out {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-@keyframes slideIn {
-  from {
+@keyframes fade-in-down {
+  0% {
     opacity: 0;
-    transform: translateX(-30px);
+    transform: translateY(-10px);
   }
-  to {
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-left {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+@keyframes fade-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out;
+@keyframes fade-out-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
-.animate-slide-in {
-  animation: slideIn 0.6s ease-out;
+@keyframes fade-out-down {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
-.animate-delay-200 {
-  animation-delay: 200ms;
+@keyframes fade-out-left {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
 }
 
-.animate-delay-400 {
-  animation-delay: 400ms;
-}
-
-.animate-delay-600 {
-  animation-delay: 600ms;
+@keyframes fade-out-right {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
 }

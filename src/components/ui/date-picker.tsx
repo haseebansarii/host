@@ -14,6 +14,7 @@ interface CustomDatePickerProps {
   placeholder?: string;
   className?: string;
   showYearDropdown?: boolean;
+  showMonthDropdown?: boolean;
   minDate?: Date;
   maxDate?: Date;
   openToDate?: Date;
@@ -27,7 +28,8 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
     onChange, 
     placeholder = "Select date", 
     className, 
-    showYearDropdown = false, 
+    showYearDropdown = false,
+    showMonthDropdown = false,
     minDate, 
     maxDate, 
     openToDate, 
@@ -44,7 +46,7 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
           onChange={inputOnChange}
           placeholder={placeholder}
           className={cn(
-            "w-full cursor-pointer pr-10",
+            "w-full cursor-pointer pr-10 font-medium",
             "dark:bg-input dark:border-border dark:text-foreground",
             "light:bg-background light:border-border light:text-foreground",
             className
@@ -75,7 +77,7 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
           onChange={onChange}
           customInput={<CustomInput />}
           showYearDropdown={variant === 'birthday' ? true : showYearDropdown}
-          showMonthDropdown={variant === 'birthday'}
+          showMonthDropdown={variant === 'birthday' ? true : showMonthDropdown}
           yearDropdownItemNumber={100}
           scrollableYearDropdown={variant === 'birthday' ? true : showYearDropdown}
           dateFormat="dd/MM/yyyy"
@@ -92,6 +94,7 @@ const CustomDatePicker = forwardRef<HTMLInputElement, CustomDatePickerProps>(
           )}
           locale={enUS}
           calendarStartDay={1}
+          placeholderText={placeholder}
           {...props}
         />
       </div>

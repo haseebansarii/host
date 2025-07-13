@@ -1,4 +1,3 @@
-
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -6,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { EventFormData } from "@/hooks/useEventForm";
 import LocationAutocomplete from "./LocationAutocomplete";
 import EventStatusSelector, { EventStatus } from "./EventStatusSelector";
+import CustomDatePicker from "@/components/ui/date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -36,21 +36,6 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
       return data as Form[];
     }
   });
-
-  const handleStartDateChange = (value: string) => {
-    const date = value ? new Date(value) : undefined;
-    handleDateSelect(date, 'startDate');
-  };
-
-  const handleEndDateChange = (value: string) => {
-    const date = value ? new Date(value) : undefined;
-    handleDateSelect(date, 'endDate');
-  };
-
-  const formatDateForInput = (date: Date | null) => {
-    if (!date) return '';
-    return date.toISOString().split('T')[0];
-  };
 
   return (
     <div className="space-y-6">
@@ -94,22 +79,25 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <Label htmlFor="startDate">Start Date</Label>
-          <Input
+          <CustomDatePicker
             id="startDate"
-            type="date"
-            value={formatDateForInput(formData.startDate)}
-            onChange={(e) => handleStartDateChange(e.target.value)}
+            selected={formData.startDate}
+            onChange={(date) => handleDateSelect(date, 'startDate')}
+            placeholder="Select start date"
+            variant="default"
             className="mt-1 w-full"
           />
         </div>
         
         <div>
           <Label htmlFor="endDate">End Date</Label>
-          <Input
+          <CustomDatePicker
             id="endDate"
-            type="date"
-            value={formatDateForInput(formData.endDate)}
-            onChange={(e) => handleEndDateChange(e.target.value)}
+            selected={formData.endDate}
+            onChange={(date) => handleDateSelect(date, 'endDate')}
+            placeholder="Select end date"
+            variant="default"
+            openToDate={formData.startDate || undefined}
             className="mt-1 w-full"
           />
         </div>
