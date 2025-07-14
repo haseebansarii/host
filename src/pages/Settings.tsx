@@ -290,7 +290,8 @@ const Settings = () => {
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={handleDeactivateAccount} className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F]">
+                          <AlertDialogAction onClick={handleDeactivateAccount} className="bg-[#371E1E] hover:bg-[#371E1E]/90 text-[#BA1F1F] flex items-center">
+                            <Trash2 className="w-4 h-4 mr-2 text-[#BA1F1F]" />
                             Yes, deactivate my account
                           </AlertDialogAction>
                         </AlertDialogFooter>

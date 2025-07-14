@@ -82,7 +82,7 @@ const ManagementTools = () => {
     },
     {
       title: "Budget Management",
-      description: "Manage event budgets and cost tracking",
+      description: "Manage Event Budgets",
       icon: DollarSign,
       href: "/admin/budget-management",
       color: "text-green-500"

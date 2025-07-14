@@ -1,5 +1,5 @@
 
-/* React DatePicker Custom Styles - Athletica Style */
+/* React DatePicker Custom Styles - Paranormal Holiday Style */
 
 .date-picker-popper {
   z-index: 9999 !important;
@@ -110,9 +110,9 @@
 
 .birthday-calendar .react-datepicker__day--today {
   background-color: transparent !important;
-  color: #ffffff !important;
+  color: #12B974 !important;
   font-weight: 600 !important;
-  border: 1px solid #666666 !important;
+  border: 1px solid #12B974 !important;
 }
 
 .birthday-calendar .react-datepicker__day--outside-month {
@@ -246,9 +246,9 @@
 
 .default-calendar .react-datepicker__day--today {
   background-color: transparent !important;
-  color: #ffffff !important;
+  color: #12B974 !important;
   font-weight: 600 !important;
-  border: 1px solid #666666 !important;
+  border: 1px solid #12B974 !important;
 }
 
 .default-calendar .react-datepicker__day--outside-month {

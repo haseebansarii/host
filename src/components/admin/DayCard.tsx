@@ -61,6 +61,22 @@ const DayCard = ({
                 <div className="text-lg font-medium text-white">
                   Day {day.dayNumber}
                 </div>
+              </div>
+              <div className="text-lg text-muted-foreground flex-1 text-center">
+                {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
+                  weekday: 'long', 
+                  day: 'numeric',
+                  month: 'long', 
+                  year: 'numeric' 
+                }).replace(/(\d+)/, (match) => {
+                  const num = parseInt(match);
+                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
+                               num === 2 || num === 22 ? 'nd' : 
+                               num === 3 || num === 23 ? 'rd' : 'th';
+                  return `${num}${suffix}`;
+                }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
+              </div>
+              <div className="flex items-center space-x-2">
                 <div className="flex flex-col space-y-0.5">
                   <Button
                     size="sm"
@@ -81,32 +97,17 @@ const DayCard = ({
                     <ChevronDown className="w-3 h-3" />
                   </Button>
                 </div>
-              </div>
-              <div className="text-lg text-muted-foreground flex-1 text-center">
-                {day.date ? new Date(day.date).toLocaleDateString('en-AU', { 
-                  weekday: 'long', 
-                  day: 'numeric',
-                  month: 'long', 
-                  year: 'numeric' 
-                }).replace(/(\d+)/, (match) => {
-                  const num = parseInt(match);
-                  const suffix = num === 1 || num === 21 || num === 31 ? 'st' : 
-                               num === 2 || num === 22 ? 'nd' : 
-                               num === 3 || num === 23 ? 'rd' : 'th';
-                  return `${num}${suffix}`;
-                }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
-              </div>
-              <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                </AlertDialogTrigger>
-                <AlertDialogContent>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="text-[#BA1F1F] hover:text-[#BA1F1F] hover:bg-[#371E1E] border border-gray-600"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
                   <AlertDialogHeader>
                     <AlertDialogTitle>Delete Day {day.dayNumber}</AlertDialogTitle>
                     <AlertDialogDescription>
@@ -122,8 +123,9 @@ const DayCard = ({
                       Delete Day
                     </AlertDialogAction>
                   </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
             </div>
           </div>
         </div>
@@ -173,18 +175,17 @@ const DayCard = ({
                   alt={`Day ${day.dayNumber} photo ${index + 1}`}
                   className="w-full h-16 object-cover rounded border aspect-square"
                 />
-                 <Button
-                   size="sm"
-                   variant="ghost"
-                   className="absolute -top-1 -right-1 h-7 w-7 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F] text-lg font-bold"
-                   style={{ backgroundColor: '#371E1E' }}
-                   onClick={() => {
-                     const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
-                     onUpdate({ photos: updatedPhotos });
-                   }}
-                 >
-                   ×
-                 </Button>
+                   <Button
+                     size="sm"
+                     variant="ghost"
+                     className="absolute -top-1 -right-1 h-7 w-7 p-0 rounded-full text-[#BA1F1F] hover:text-[#BA1F1F] hover:bg-[#371E1E] text-lg font-bold border border-gray-600"
+                     onClick={() => {
+                       const updatedPhotos = day.photos?.filter((_, i) => i !== index) || [];
+                       onUpdate({ photos: updatedPhotos });
+                     }}
+                   >
+                     ×
+                   </Button>
               </div>
             ))}
           </div>

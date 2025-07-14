@@ -35,7 +35,7 @@ const ActivityCard = ({ activity, onUpdate, onRemove, onDragStart }: ActivityCar
             <Button
               size="sm"
               variant="ghost"
-              className="text-destructive hover:text-destructive hover:bg-destructive/10"
+              className="text-[#BA1F1F] hover:text-[#BA1F1F] hover:bg-[#371E1E] border border-gray-600"
             >
               <Trash2 className="w-4 h-4" />
             </Button>

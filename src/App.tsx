@@ -220,11 +220,11 @@ function App() {
                       <EventUpdates />
                     </Suspense>
                   } />
-                  <Route path="/event-details/:id" element={
-                    <Suspense fallback={<LoadingSpinner variant="page" />}>
-                      <EventDetails />
-                    </Suspense>
-                  } />
+                   <Route path="/event/:id" element={
+                     <Suspense fallback={<LoadingSpinner variant="page" />}>
+                       <EventDetails />
+                     </Suspense>
+                   } />
                   <Route path="/extra-payment" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <ExtraPayment />
