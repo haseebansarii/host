@@ -10,34 +10,35 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, MapPin, Calendar, Moon, Users, ShoppingBag, CreditCard } from "lucide-react";
 import { formatAustralianDate } from "@/utils/dateFormat";
-
 const EventDetails = () => {
-  const { id } = useParams<{ id: string }>();
-
-  const { data: event, isLoading } = useQuery({
+  const {
+    id
+  } = useParams<{
+    id: string;
+  }>();
+  const {
+    data: event,
+    isLoading
+  } = useQuery({
     queryKey: ['event-details', id],
     queryFn: async () => {
       if (!id) throw new Error('Event ID is required');
-      
-      const { data, error } = await supabase
-        .from('events')
-        .select(`
+      const {
+        data,
+        error
+      } = await supabase.from('events').select(`
           *,
           event_itineraries (
             *,
             itinerary_items (*)
           ),
           event_images (*)
-        `)
-        .eq('id', id)
-        .single();
-      
+        `).eq('id', id).single();
       if (error) throw error;
       return data;
     },
     enabled: !!id
   });
-
   const mockEvent = {
     id: "550e8400-e29b-41d4-a716-446655440001",
     title: "Tasmania Paranormal Getaway",
@@ -50,60 +51,82 @@ const EventDetails = () => {
     max_registrations: 15,
     status: "live_online",
     event_type: "paranormal",
-    inclusions: [
-      "4 nights accommodation in historic properties",
-      "All meals and refreshments",
-      "Professional paranormal equipment provided",
-      "Expert guide throughout the experience",
-      "Transportation between locations",
-      "Evening investigation sessions",
-      "Digital photos and evidence review"
-    ],
-    mockItinerary: [
-      {
+    inclusions: ["4 nights accommodation in historic properties", "All meals and refreshments", "Professional paranormal equipment provided", "Expert guide throughout the experience", "Transportation between locations", "Evening investigation sessions", "Digital photos and evidence review"],
+    mockItinerary: [{
+      id: 1,
+      day_number: 1,
+      title: "Arrival Day",
+      date: "2026-02-12",
+      description: "Arrival and orientation",
+      itinerary_items: [{
         id: 1,
-        day_number: 1,
-        title: "Arrival Day",
-        date: "2026-02-12",
-        description: "Arrival and orientation",
-        itinerary_items: [
-          { id: 1, title: "Check-in at Historic Hotel", description: "Settle into your haunted accommodation", start_time: "14:00", end_time: "15:30" },
-          { id: 2, title: "Welcome Dinner & Briefing", description: "Meet your fellow investigators and learn about the paranormal equipment", start_time: "18:00", end_time: "21:00" }
-        ]
-      },
-      {
+        title: "Check-in at Historic Hotel",
+        description: "Settle into your haunted accommodation",
+        start_time: "14:00",
+        end_time: "15:30"
+      }, {
         id: 2,
-        day_number: 2,
-        title: "Port Arthur Investigation",
-        date: "2026-02-13",
-        description: "Explore the most haunted site in Australia",
-        itinerary_items: [
-          { id: 3, title: "Breakfast", description: "Start the day with a hearty meal", start_time: "07:30", end_time: "09:00" },
-          { id: 4, title: "Port Arthur Historic Site Tour", description: "Daytime exploration and history lesson", start_time: "10:00", end_time: "16:00" },
-          { id: 5, title: "Evening Paranormal Investigation", description: "Ghost hunt in the penitentiary and asylum ruins", start_time: "20:00", end_time: "01:00" }
-        ]
-      },
-      {
+        title: "Welcome Dinner & Briefing",
+        description: "Meet your fellow investigators and learn about the paranormal equipment",
+        start_time: "18:00",
+        end_time: "21:00"
+      }]
+    }, {
+      id: 2,
+      day_number: 2,
+      title: "Port Arthur Investigation",
+      date: "2026-02-13",
+      description: "Explore the most haunted site in Australia",
+      itinerary_items: [{
         id: 3,
-        day_number: 3,
-        title: "Richmond Village",
-        date: "2026-02-14",
-        description: "Australia's oldest bridge and gaol",
-        itinerary_items: [
-          { id: 6, title: "Richmond Bridge Investigation", description: "Explore the haunted bridge and surrounding area", start_time: "10:00", end_time: "13:00" },
-          { id: 7, title: "Richmond Gaol Experience", description: "Step inside Australia's oldest intact gaol", start_time: "14:00", end_time: "17:00" },
-          { id: 8, title: "Evidence Review Session", description: "Analyze captured footage and recordings", start_time: "19:00", end_time: "22:00" }
-        ]
-      }
-    ]
+        title: "Breakfast",
+        description: "Start the day with a hearty meal",
+        start_time: "07:30",
+        end_time: "09:00"
+      }, {
+        id: 4,
+        title: "Port Arthur Historic Site Tour",
+        description: "Daytime exploration and history lesson",
+        start_time: "10:00",
+        end_time: "16:00"
+      }, {
+        id: 5,
+        title: "Evening Paranormal Investigation",
+        description: "Ghost hunt in the penitentiary and asylum ruins",
+        start_time: "20:00",
+        end_time: "01:00"
+      }]
+    }, {
+      id: 3,
+      day_number: 3,
+      title: "Richmond Village",
+      date: "2026-02-14",
+      description: "Australia's oldest bridge and gaol",
+      itinerary_items: [{
+        id: 6,
+        title: "Richmond Bridge Investigation",
+        description: "Explore the haunted bridge and surrounding area",
+        start_time: "10:00",
+        end_time: "13:00"
+      }, {
+        id: 7,
+        title: "Richmond Gaol Experience",
+        description: "Step inside Australia's oldest intact gaol",
+        start_time: "14:00",
+        end_time: "17:00"
+      }, {
+        id: 8,
+        title: "Evidence Review Session",
+        description: "Analyze captured footage and recordings",
+        start_time: "19:00",
+        end_time: "22:00"
+      }]
+    }]
   };
-
   const eventData = event || (id === "550e8400-e29b-41d4-a716-446655440001" ? mockEvent : null);
-
   const formatDate = (dateString: string) => {
     return formatAustralianDate(new Date(dateString));
   };
-
   const calculateNights = (startDate: string, endDate: string) => {
     const start = new Date(startDate);
     const end = new Date(endDate);
@@ -111,7 +134,6 @@ const EventDetails = () => {
     const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
     return daysDiff;
   };
-
   const getEventBadge = (status: string) => {
     switch (status) {
       case 'live_online':
@@ -124,17 +146,14 @@ const EventDetails = () => {
         return <Badge variant="secondary">Not Yet Open</Badge>;
     }
   };
-
   const formatPrice = (price: number, currency: string = 'AUD') => {
     return new Intl.NumberFormat('en-AU', {
       style: 'currency',
       currency: currency
     }).format(price);
   };
-
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-background text-foreground">
+    return <div className="min-h-screen bg-background text-foreground">
         <Navigation />
         <div className="px-6 py-16">
           <div className="max-w-4xl mx-auto text-center">
@@ -142,13 +161,10 @@ const EventDetails = () => {
           </div>
         </div>
         <Footer />
-      </div>
-    );
+      </div>;
   }
-
   if (!eventData) {
-    return (
-      <div className="min-h-screen bg-background text-foreground">
+    return <div className="min-h-screen bg-background text-foreground">
         <Navigation />
         <div className="px-6 py-16">
           <div className="max-w-4xl mx-auto text-center">
@@ -163,14 +179,10 @@ const EventDetails = () => {
           </div>
         </div>
         <Footer />
-      </div>
-    );
+      </div>;
   }
-
   const itineraryData = (eventData as any)?.event_itineraries || (eventData as any)?.mockItinerary || [];
-
-  return (
-    <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-screen bg-background text-foreground">
       <Navigation />
       
       <div className="px-6 py-16">
@@ -229,34 +241,28 @@ const EventDetails = () => {
           </Card>
 
           {/* Inclusions */}
-          {(eventData as any)?.inclusions && (
-            <Card className="mb-8">
+          {(eventData as any)?.inclusions && <Card className="mb-8">
               <CardHeader>
                 <CardTitle>What's Included</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2">
-                  {(eventData as any).inclusions.map((inclusion: string, index: number) => (
-                    <li key={index} className="flex items-start">
+                  {(eventData as any).inclusions.map((inclusion: string, index: number) => <li key={index} className="flex items-start">
                       <span className="text-green-500 mr-2 mt-1">✓</span>
                       <span>{inclusion}</span>
-                    </li>
-                  ))}
+                    </li>)}
                 </ul>
               </CardContent>
-            </Card>
-          )}
+            </Card>}
 
           {/* Itinerary */}
-          {itineraryData.length > 0 && (
-            <Card className="mb-8">
+          {itineraryData.length > 0 && <Card className="mb-8">
               <CardHeader>
                 <CardTitle>Daily Itinerary</CardTitle>
               </CardHeader>
               <CardContent>
                 <Accordion type="single" collapsible>
-                  {itineraryData.map((day: any) => (
-                    <AccordionItem key={day.id} value={`day-${day.day_number}`}>
+                  {itineraryData.map((day: any) => <AccordionItem key={day.id} value={`day-${day.day_number}`}>
                       <AccordionTrigger className="text-left">
                         <div>
                           <div className="font-semibold">Day {day.day_number}: {day.title}</div>
@@ -267,34 +273,24 @@ const EventDetails = () => {
                       </AccordionTrigger>
                       <AccordionContent>
                         <div className="space-y-4 pt-4">
-                          {day.description && (
-                            <p className="text-muted-foreground">{day.description}</p>
-                          )}
-                          {day.itinerary_items && day.itinerary_items.length > 0 && (
-                            <div className="space-y-3">
-                              {day.itinerary_items.map((item: any) => (
-                                <div key={item.id} className="border-l-2 border-primary/20 pl-4">
+                          {day.description && <p className="text-muted-foreground">{day.description}</p>}
+                          {day.itinerary_items && day.itinerary_items.length > 0 && <div className="space-y-3">
+                              {day.itinerary_items.map((item: any) => <div key={item.id} className="border-l-2 border-primary/20 pl-4">
                                   <div className="flex items-center justify-between mb-1">
                                     <h4 className="font-medium">{item.title}</h4>
-                                    {item.start_time && (
-                                      <span className="text-sm text-muted-foreground">
+                                    {item.start_time && <span className="text-sm text-muted-foreground">
                                         {item.start_time} - {item.end_time}
-                                      </span>
-                                    )}
+                                      </span>}
                                   </div>
                                   <p className="text-sm text-muted-foreground">{item.description}</p>
-                                </div>
-                              ))}
-                            </div>
-                          )}
+                                </div>)}
+                            </div>}
                         </div>
                       </AccordionContent>
-                    </AccordionItem>
-                  ))}
+                    </AccordionItem>)}
                 </Accordion>
               </CardContent>
-            </Card>
-          )}
+            </Card>}
 
           {/* Booking Actions */}
           <Card>
@@ -309,17 +305,13 @@ const EventDetails = () => {
                   Payment Plan Options
                 </Button>
               </div>
-              <p className="text-center text-sm text-muted-foreground mt-4">
-                Secure booking • Full refund up to 30 days before event
-              </p>
+              
             </CardContent>
           </Card>
         </div>
       </div>
       
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default EventDetails;
