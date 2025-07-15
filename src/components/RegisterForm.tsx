@@ -19,6 +19,18 @@ const RegisterForm = () => {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setRegisterLoading(true);
+    
+    // Block registration - site under construction
+    toast({
+      title: "Registrations Currently Closed",
+      description: "Site under construction. Please check back soon!",
+      variant: "destructive"
+    });
+    setRegisterLoading(false);
+    return;
+    
+    // Original registration code commented out for construction
+    /*
     try {
       const { error } = await signUp(registerEmail, registerPassword, registerName);
       if (error) {
@@ -46,10 +58,17 @@ const RegisterForm = () => {
     } finally {
       setRegisterLoading(false);
     }
+    */
   };
 
   return (
     <>
+      <div className="rounded-lg p-4 text-center mb-4 bg-orange-100 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800">
+        <p className="text-orange-700 dark:text-orange-300 font-medium text-sm">
+          🚧 Registrations are currently closed — site under construction
+        </p>
+      </div>
+      
       <div className="rounded-lg p-4 text-center mb-4 bg-[#FFFAF0] dark:bg-[#403514] border border-[#F1B440]/30 dark:border-[#E7B008]/30">
         <p className="text-[#F1B440] dark:text-[#E7B008] font-medium text-sm">
           VIP Member Benefits: React to events • Comment on adventures • Early booking access

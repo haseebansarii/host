@@ -48,9 +48,17 @@ const HeroSection = () => {
             </div>
           </div>
           <div className="space-y-4 animate-fade-in-up animate-delay-400">
-            <Button size="lg" onClick={() => setShowMembershipModal(true)} className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] font-normal px-8 py-6 hover:scale-105 transition-transform duration-300 border border-[#403514] text-base">
+            <Button 
+              size="lg" 
+              onClick={() => {
+                setShowMembershipModal(true);
+                // Disabled for construction
+              }} 
+              disabled
+              className="bg-gray-600 text-gray-400 font-normal px-8 py-6 border border-gray-600 text-base cursor-not-allowed"
+            >
               <Users className="w-4 h-4 mr-2" />
-              Join Our Community
+              Join Our Community (Coming Soon)
             </Button>
           </div>
         </div>

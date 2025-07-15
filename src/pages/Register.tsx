@@ -66,12 +66,10 @@ const Register = () => {
               </div>
 
               <div className="text-center space-y-4">
-                <Link to="/login">
-                  <Button size="lg" className="text-lg px-8 py-6">
-                    <Star className="w-5 h-5 mr-2" />
-                    Join the Paranormal Community
-                  </Button>
-                </Link>
+                <Button size="lg" className="text-lg px-8 py-6 bg-gray-600 text-gray-400 cursor-not-allowed" disabled>
+                  <Star className="w-5 h-5 mr-2" />
+                  Registrations Currently Closed
+                </Button>
                 
                 <p className="text-muted-foreground text-sm">
                   Already have an account? <Link to="/login" className="text-primary hover:underline">Sign in here</Link>

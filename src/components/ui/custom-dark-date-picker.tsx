@@ -278,7 +278,7 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
                   "h-8 w-8 p-0 text-sm font-normal",
                   "hover:bg-black text-white",
                   !calendarDay.isCurrentMonth && "text-gray-500",
-                  calendarDay.isSelected && "bg-white text-black hover:bg-white",
+                  calendarDay.isSelected && "bg-[#403514] text-[#E7B008] hover:bg-[#403514]",
                   calendarDay.isToday && !calendarDay.isSelected && "text-green-400 border border-green-400",
                   calendarDay.isDisabled && "text-gray-600 cursor-not-allowed hover:bg-transparent"
                 )}
