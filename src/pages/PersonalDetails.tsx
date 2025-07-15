@@ -173,7 +173,7 @@ const PersonalDetails = () => {
                           id="mobile" 
                           value={mobile} 
                           onChange={e => setMobile(e.target.value)} 
-                          placeholder="Enter your mobile number"
+                          placeholder="Enter your number"
                           className="flex-1"
                         />
                       </div>
@@ -238,7 +238,7 @@ const PersonalDetails = () => {
                           id="emergencyContactNumber" 
                           value={emergencyContactNumber} 
                           onChange={e => setEmergencyContactNumber(e.target.value)} 
-                          placeholder="Enter emergency contact number"
+                          placeholder="Enter emergency number"
                           className="flex-1"
                         />
                       </div>

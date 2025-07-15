@@ -62,11 +62,23 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
 
   const formatDisplayDate = (date: Date | null) => {
     if (!date) return "";
-    return date.toLocaleDateString('en-AU', {
-      day: 'numeric',
-      month: 'numeric',
-      year: 'numeric'
-    });
+    
+    // Get ordinal suffix for day
+    const getOrdinalSuffix = (day: number) => {
+      if (day > 3 && day < 21) return 'th';
+      switch (day % 10) {
+        case 1: return 'st';
+        case 2: return 'nd';
+        case 3: return 'rd';
+        default: return 'th';
+      }
+    };
+    
+    const day = date.getDate();
+    const month = date.toLocaleDateString('en-AU', { month: 'long' });
+    const year = date.getFullYear();
+    
+    return `${day}${getOrdinalSuffix(day)} ${month}, ${year}`;
   };
 
   const generateCalendarDays = () => {
@@ -183,15 +195,15 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
               // Birthday variant: Month and Year dropdowns
               <div className="flex items-center gap-2">
                 <Select value={currentDate.getMonth().toString()} onValueChange={handleMonthChange}>
-                  <SelectTrigger className="w-32 bg-gray-800 border-gray-600 text-white">
+                  <SelectTrigger className="w-32 bg-black border-gray-600 text-white">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-gray-600">
+                  <SelectContent className="bg-black border-gray-600">
                     {MONTHS.map((month, index) => (
                       <SelectItem 
                         key={index} 
                         value={index.toString()}
-                        className="text-white hover:bg-gray-700 focus:bg-gray-700"
+                        className="text-white hover:bg-black focus:bg-black"
                       >
                         {month}
                       </SelectItem>
@@ -200,15 +212,15 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
                 </Select>
                 
                 <Select value={currentDate.getFullYear().toString()} onValueChange={handleYearChange}>
-                  <SelectTrigger className="w-20 bg-gray-800 border-gray-600 text-white">
+                  <SelectTrigger className="w-20 bg-black border-gray-600 text-white">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-gray-800 border-gray-600 max-h-48">
+                  <SelectContent className="bg-black border-gray-600 max-h-48">
                     {getYearOptions().map((year) => (
                       <SelectItem 
                         key={year} 
                         value={year.toString()}
-                        className="text-white hover:bg-gray-700 focus:bg-gray-700"
+                        className="text-white hover:bg-black focus:bg-black"
                       >
                         {year}
                       </SelectItem>
@@ -223,7 +235,7 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => navigateMonth('prev')}
-                  className="p-1 h-8 w-8 text-white hover:bg-gray-800"
+                  className="p-1 h-8 w-8 text-white hover:bg-black"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -236,7 +248,7 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
                   variant="ghost"
                   size="sm"
                   onClick={() => navigateMonth('next')}
-                  className="p-1 h-8 w-8 text-white hover:bg-gray-800"
+                  className="p-1 h-8 w-8 text-white hover:bg-black"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>
@@ -264,7 +276,7 @@ const CustomDarkDatePicker: React.FC<CustomDarkDatePickerProps> = ({
                 disabled={calendarDay.isDisabled}
                 className={cn(
                   "h-8 w-8 p-0 text-sm font-normal",
-                  "hover:bg-gray-700 text-white",
+                  "hover:bg-black text-white",
                   !calendarDay.isCurrentMonth && "text-gray-500",
                   calendarDay.isSelected && "bg-white text-black hover:bg-white",
                   calendarDay.isToday && !calendarDay.isSelected && "text-green-400 border border-green-400",
