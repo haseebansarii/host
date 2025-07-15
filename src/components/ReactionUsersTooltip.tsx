@@ -58,15 +58,26 @@ const ReactionUsersTooltip = ({ eventId, reactionType, count, children }: Reacti
     }
   };
 
+  const getReactionLabel = () => {
+    switch (reactionType) {
+      case 'heart': return 'Love';
+      case 'ghost': return 'Ghosted';
+      case 'flame': return 'Fire';
+      case 'interested': return 'Interested';
+      case 'going': return 'Can\'t wait!';
+      default: return 'Reaction';
+    }
+  };
+
   const getTooltipContent = () => {
-    if (count === 0) return "No reactions yet";
+    if (count === 0) return `${getReactionLabel()}: No reactions yet`;
     if (loading) return "Loading...";
-    if (users.length === 0) return `${count} reaction${count !== 1 ? 's' : ''}`;
+    if (users.length === 0) return `${getReactionLabel()}: ${count} reaction${count !== 1 ? 's' : ''}`;
 
     const displayUsers = users.slice(0, 3);
     const remainingCount = count - displayUsers.length;
 
-    let content = displayUsers.join(", ");
+    let content = `${getReactionLabel()}:\n${displayUsers.join(", ")}`;
     if (remainingCount > 0) {
       content += ` and ${remainingCount} other${remainingCount !== 1 ? 's' : ''}`;
     }
@@ -80,8 +91,10 @@ const ReactionUsersTooltip = ({ eventId, reactionType, count, children }: Reacti
         <TooltipTrigger asChild onMouseEnter={handleMouseEnter}>
           {children}
         </TooltipTrigger>
-        <TooltipContent>
-          <p>{getTooltipContent()}</p>
+        <TooltipContent className="max-w-xs">
+          <div className="whitespace-pre-line text-sm">
+            {getTooltipContent()}
+          </div>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

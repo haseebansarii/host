@@ -84,7 +84,7 @@ const EventCard = ({
   const getEventBadge = () => {
     switch (event.status) {
       case 'live_online':
-        return <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">Live Online</Badge>;
+        return <Badge variant="secondary" className="bg-[#183A2F] text-[#12B974]">Live Online</Badge>;
       case 'locked_in':
         return <Badge variant="secondary" className="bg-[#48221A] text-[#F4321A]">Planning</Badge>;
       case 'eoi':

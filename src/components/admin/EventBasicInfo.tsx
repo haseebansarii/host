@@ -48,7 +48,10 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
           <Input
             id="title"
             value={formData.title}
-            onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+            onChange={(e) => {
+              console.log('Title changed to:', e.target.value);
+              setFormData({ ...formData, title: e.target.value });
+            }}
             placeholder="Enter event title"
             className="mt-1"
           />
@@ -67,10 +70,13 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
 
       <div>
         <Label htmlFor="description">Description</Label>
-        <Textarea
+          <Textarea
           id="description"
           value={formData.description || ""}
-          onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+          onChange={(e) => {
+            console.log('Description changed to:', e.target.value);
+            setFormData({ ...formData, description: e.target.value });
+          }}
           placeholder="Enter event description"
           className="mt-1"
           rows={4}
@@ -111,7 +117,10 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             id="maxRegistrations"
             type="number"
             value={formData.maxRegistrations}
-            onChange={(e) => setFormData({ ...formData, maxRegistrations: e.target.value })}
+            onChange={(e) => {
+              console.log('Max registrations changed to:', e.target.value);
+              setFormData({ ...formData, maxRegistrations: e.target.value });
+            }}
             placeholder="e.g., 20"
             className="mt-1"
           />
