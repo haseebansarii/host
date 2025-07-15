@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { EventFormData } from "@/hooks/useEventForm";
 import LocationAutocomplete from "./LocationAutocomplete";
 import EventStatusSelector, { EventStatus } from "./EventStatusSelector";
-import CustomDatePicker from "@/components/ui/date-picker";
+import CustomDarkDatePicker from "@/components/ui/custom-dark-date-picker";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -80,24 +80,24 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
       <div className="grid md:grid-cols-2 gap-6">
         <div>
           <Label htmlFor="startDate">Start Date</Label>
-          <CustomDatePicker
+          <CustomDarkDatePicker
             id="startDate"
             selected={formData.startDate}
             onChange={(date) => handleDateSelect(date, 'startDate')}
             placeholder="Select start date"
-            variant="default"
+            variant="event"
             className="mt-1"
           />
         </div>
         
         <div>
           <Label htmlFor="endDate">End Date</Label>
-          <CustomDatePicker
+          <CustomDarkDatePicker
             id="endDate"
             selected={formData.endDate}
             onChange={(date) => handleDateSelect(date, 'endDate')}
             placeholder="Select end date"
-            variant="default"
+            variant="event"
             openToDate={formData.startDate || undefined}
             className="mt-1"
           />

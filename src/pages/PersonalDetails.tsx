@@ -9,7 +9,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import CountryCodeSelector from "@/components/CountryCodeSelector";
-import CustomDatePicker from "@/components/ui/date-picker";
+import CustomDarkDatePicker from "@/components/ui/custom-dark-date-picker";
 
 import { ArrowLeft, User, Upload, Trash2, Save } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -180,13 +180,12 @@ const PersonalDetails = () => {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="dateOfBirth">Birthday</Label>
-                      <CustomDatePicker
+                      <CustomDarkDatePicker
                         id="dateOfBirth"
                         selected={dateOfBirth}
                         onChange={(date) => setDateOfBirth(date)}
                         placeholder="Select your birthday"
                         variant="birthday"
-                        showYearDropdown={true}
                         maxDate={new Date()}
                       />
                     </div>
