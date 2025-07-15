@@ -48,7 +48,7 @@ const DayCard = ({
   };
 
   const photoCount = day.photos?.length || 0;
-  const maxPhotos = 20;
+  const maxPhotos = 12;
 
   return (
     <Card className="bg-card border-border transition-all duration-200 hover:border-primary/20">
@@ -107,23 +107,27 @@ const DayCard = ({
                       <Trash2 className="w-4 h-4" />
                     </Button>
                   </AlertDialogTrigger>
-                  <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Delete Day {day.dayNumber}</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      Are you sure you want to delete this day? This action cannot be undone and will remove all activities and photos associated with this day.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                    <AlertDialogAction 
-                      onClick={onRemove}
-                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                    >
-                      Delete Day
-                    </AlertDialogAction>
-                  </AlertDialogFooter>
-                  </AlertDialogContent>
+                   <AlertDialogContent className="bg-[#371E1E]">
+                   <AlertDialogHeader>
+                     <AlertDialogTitle className="text-[#BA1F1F] flex items-center">
+                       <Trash2 className="w-4 h-4 mr-2" />
+                       Delete Day {day.dayNumber}
+                     </AlertDialogTitle>
+                     <AlertDialogDescription>
+                       Are you sure you want to delete this day? This action cannot be undone and will remove all activities and photos associated with this day.
+                     </AlertDialogDescription>
+                   </AlertDialogHeader>
+                   <AlertDialogFooter>
+                     <AlertDialogCancel>Cancel</AlertDialogCancel>
+                     <AlertDialogAction 
+                       onClick={onRemove}
+                       className="bg-[#BA1F1F] text-white hover:bg-[#BA1F1F]/90"
+                     >
+                       <Trash2 className="w-4 h-4 mr-2" />
+                       Delete Day
+                     </AlertDialogAction>
+                   </AlertDialogFooter>
+                   </AlertDialogContent>
                 </AlertDialog>
               </div>
             </div>
@@ -170,10 +174,10 @@ const DayCard = ({
           <div className="grid grid-cols-4 gap-2">
             {day.photos.map((photo, index) => (
               <div key={index} className="relative">
-                <img
+                 <img
                   src={photo.preview || photo.url}
                   alt={`Day ${day.dayNumber} photo ${index + 1}`}
-                  className="w-full h-16 object-cover rounded border aspect-square"
+                  className="w-full aspect-square object-cover rounded border"
                 />
                    <Button
                      size="sm"

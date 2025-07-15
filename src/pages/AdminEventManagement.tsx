@@ -268,9 +268,12 @@ const AdminEventManagement = () => {
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={!!deletingEventId} onOpenChange={() => setDeletingEventId(null)}>
-        <AlertDialogContent>
+        <AlertDialogContent className="bg-[#371E1E]">
           <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure you want to delete this event?</AlertDialogTitle>
+            <AlertDialogTitle className="text-[#BA1F1F] flex items-center">
+              <Trash2 className="w-4 h-4 mr-2" />
+              Delete Event
+            </AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. This will permanently delete the event and all associated data.
             </AlertDialogDescription>
@@ -279,8 +282,9 @@ const AdminEventManagement = () => {
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction 
               onClick={confirmDelete}
-              className="bg-red-600 hover:bg-red-700"
+              className="bg-[#BA1F1F] text-white hover:bg-[#BA1F1F]/90"
             >
+              <Trash2 className="w-4 h-4 mr-2" />
               Delete Event
             </AlertDialogAction>
           </AlertDialogFooter>

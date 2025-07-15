@@ -86,9 +86,9 @@ const EventCard = ({
       case 'live_online':
         return <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100">Live Online</Badge>;
       case 'locked_in':
-        return <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100">Locked In</Badge>;
+        return <Badge variant="secondary" className="bg-[#48221A] text-[#F4321A]">Planning</Badge>;
       case 'eoi':
-        return <Badge variant="secondary" className="bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-100">EOI Open</Badge>;
+        return <Badge variant="secondary" className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-100">Expression of Interest</Badge>;
       default:
         return <Badge variant="secondary">Not Yet Open</Badge>;
     }
@@ -159,7 +159,9 @@ const EventCard = ({
                 size="lg"
                 className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] font-semibold px-8 py-3"
               >
-                <ShoppingBag className="w-5 h-5 mr-2" />
+                <svg className="w-5 h-5 mr-2 fill-current" viewBox="0 0 20 20">
+                  <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                </svg>
                 Book Now
               </Button>
             </Link>

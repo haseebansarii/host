@@ -90,8 +90,12 @@ const ItineraryBuilder = ({
         
         {itinerary.length > 0 && (
           <div className="flex justify-center pt-4">
-            <Button onClick={onAddDay} variant="outline">
-              <Plus className="w-4 h-4 mr-2" />
+            <Button 
+              onClick={onAddDay} 
+              variant="outline"
+              className="w-full border-[#403514] text-[#403514] hover:bg-[#403514]/10"
+            >
+              <Plus className="w-4 h-4 mr-2 text-[#403514]" />
               Add Day
             </Button>
           </div>

@@ -377,10 +377,10 @@ export const useEventForm = () => {
       const files = (e.target as HTMLInputElement).files;
       if (files) {
         const day = itinerary.find(d => d.id === dayId);
-        if (day && day.photos.length + files.length > 20) {
+        if (day && day.photos.length + files.length > 12) {
           toast({
             title: "Photo limit reached",
-            description: "Maximum 20 photos allowed per event.",
+            description: "Maximum 12 photos allowed per day.",
             variant: "destructive",
           });
           return;

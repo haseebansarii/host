@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import ReactionUsersTooltip from "./ReactionUsersTooltip";
 
 interface ReactionCounts {
   [eventId: string]: {
@@ -124,35 +125,33 @@ const EventReactions = ({ eventId, reactionCounts, userReactions, onReactionUpda
 
   return (
     <div className="border-t border-border pt-4">
-      <TooltipProvider>
-        <div className="flex items-center justify-center space-x-6">
-          {reactions.map(({ type, icon: Icon, color, hoverColor, tooltip, customStyle }) => (
-            <Tooltip key={type}>
-              <TooltipTrigger asChild>
-                <button
-                  onClick={() => handleReaction(type)}
-                  disabled={!user}
-                  className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${
-                    !user ? 'opacity-50 cursor-not-allowed' : ''
-                  }`}
-                >
-                  <Icon 
-                    className={`w-5 h-5 ${
-                      customStyle 
-                        ? customStyle(isReactionSelected(type))
-                        : `${color} ${hoverColor} ${isReactionSelected(type) ? 'fill-current' : ''}`
-                    }`} 
-                  />
-                  <span className="text-sm font-medium">{getReactionCount(type)}</span>
-                </button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>{tooltip}</p>
-              </TooltipContent>
-            </Tooltip>
-          ))}
-        </div>
-      </TooltipProvider>
+      <div className="flex items-center justify-center space-x-6">
+        {reactions.map(({ type, icon: Icon, color, hoverColor, tooltip, customStyle }) => (
+          <ReactionUsersTooltip 
+            key={type}
+            eventId={eventId}
+            reactionType={type}
+            count={getReactionCount(type)}
+          >
+            <button
+              onClick={() => handleReaction(type)}
+              disabled={!user}
+              className={`flex items-center space-x-2 px-3 py-2 rounded-lg bg-muted/30 hover:bg-muted/50 transition-all duration-200 hover:scale-110 group ${
+                !user ? 'opacity-50 cursor-not-allowed' : ''
+              }`}
+            >
+              <Icon 
+                className={`w-5 h-5 ${
+                  customStyle 
+                    ? customStyle(isReactionSelected(type))
+                    : `${color} ${hoverColor} ${isReactionSelected(type) ? 'fill-current' : ''}`
+                }`} 
+              />
+              <span className="text-sm font-medium">{getReactionCount(type)}</span>
+            </button>
+          </ReactionUsersTooltip>
+        ))}
+      </div>
     </div>
   );
 };
