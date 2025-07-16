@@ -93,9 +93,9 @@ const ItineraryBuilder = ({
             <Button 
               onClick={onAddDay} 
               variant="outline"
-              className="w-full border-[#403514] text-[#403514] hover:bg-[#403514]/10"
+              className="w-full border-[#403514] text-[#403514] hover:bg-[#403514]/10 hover:text-[#E7B008] group"
             >
-              <Plus className="w-4 h-4 mr-2 text-[#403514]" />
+              <Plus className="w-4 h-4 mr-2 text-[#403514] group-hover:text-[#E7B008]" />
               Add Day
             </Button>
           </div>

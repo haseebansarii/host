@@ -60,9 +60,9 @@ const ReactionUsersTooltip = ({ eventId, reactionType, count, children }: Reacti
 
   const getReactionLabel = () => {
     switch (reactionType) {
-      case 'heart': return 'Love';
-      case 'ghost': return 'Ghosted';
-      case 'flame': return 'Fire';
+      case 'heart': return 'Love this!';
+      case 'ghost': return 'Haunted';
+      case 'flame': return 'Awesome';
       case 'interested': return 'Interested';
       case 'going': return 'Can\'t wait!';
       default: return 'Reaction';

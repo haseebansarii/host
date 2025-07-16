@@ -22,9 +22,6 @@ const AuthTabs = ({
   if (showForgotPassword) {
     return (
       <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
-        <CardHeader>
-          <CardTitle className="text-center text-foreground">Reset Password</CardTitle>
-        </CardHeader>
         <CardContent>
           <ForgotPasswordForm onBack={() => setShowForgotPassword(false)} />
         </CardContent>

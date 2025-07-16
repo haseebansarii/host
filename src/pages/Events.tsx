@@ -52,7 +52,7 @@ const Events = () => {
       end_date: "2026-11-18",
       location: "California, Nevada",
       price: 850,
-      currency: "USD", 
+      currency: "AUD", 
       max_registrations: 25,
       status: "locked_in", 
       event_type: "paranormal",

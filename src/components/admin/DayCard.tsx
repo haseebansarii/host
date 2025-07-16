@@ -77,24 +77,24 @@ const DayCard = ({
                 }).replace(/(\w+) (\d{4})/, '$1, $2') : 'Date not set'}
               </div>
               <div className="flex items-center space-x-2">
-                <div className="flex flex-col space-y-0.5">
+                <div className="flex flex-col space-y-0.5 mr-3">
                   <Button
                     size="sm"
                     variant="ghost"
                     onClick={onMoveDayUp}
                     disabled={dayIndex === 0}
-                    className="h-5 w-5 p-0 hover:bg-muted"
+                    className="h-7 w-7 p-0 hover:bg-muted"
                   >
-                    <ChevronUp className="w-3 h-3" />
+                    <ChevronUp className="w-5 h-5" />
                   </Button>
                   <Button
                     size="sm"
                     variant="ghost"
                     onClick={onMoveDayDown}
                     disabled={dayIndex === totalDays - 1}
-                    className="h-5 w-5 p-0 hover:bg-muted"
+                    className="h-7 w-7 p-0 hover:bg-muted"
                   >
-                    <ChevronDown className="w-3 h-3" />
+                    <ChevronDown className="w-5 h-5" />
                   </Button>
                 </div>
                 <AlertDialog>

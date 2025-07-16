@@ -201,16 +201,18 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
                   </Button>
                 </>
               )}
-              {user?.id === comment.user_id && (
+              {(user?.id === comment.user_id || isAdmin) && (
                 <>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={startEdit}
-                    className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
-                  >
-                    <Edit2 className="w-3 h-3" />
-                  </Button>
+                  {user?.id === comment.user_id && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={startEdit}
+                      className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
+                    >
+                      <Edit2 className="w-3 h-3" />
+                    </Button>
+                  )}
                   <Button
                     variant="ghost"
                     size="sm"
@@ -292,6 +294,12 @@ const CommentItem = ({ comment, onEdit, onDelete, onReply, isReplying, isAdmin }
         open={showDeleteDialog}
         onOpenChange={setShowDeleteDialog}
         onConfirm={handleDelete}
+        className="bg-[#371E1E]"
+        titleClassName="text-[#BA1F1F] flex items-center"
+        titleIcon={<Trash2 className="w-4 h-4 mr-2" />}
+        cancelClassName="border-[#BA1F1F] text-[#BA1F1F]"
+        confirmClassName="bg-[#BA1F1F] hover:bg-[#BA1F1F]/90 text-white"
+        confirmIcon={<Trash2 className="w-4 h-4 mr-2" />}
       />
     </>
   );
