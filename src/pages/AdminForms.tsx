@@ -13,7 +13,8 @@ import {
   FileText, 
   Settings,
   Eye,
-  Copy
+  Copy,
+  Edit
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -331,7 +332,7 @@ const AdminForms = () => {
                         onClick={() => handleEditForm(form)}
                         className="h-8 w-8 p-0"
                       >
-                        <Settings className="w-4 h-4" />
+                        <Edit className="w-4 h-4" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -346,23 +347,23 @@ const AdminForms = () => {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 text-red-500 hover:text-red-600"
+                            className="h-8 w-8 p-0 text-[#371E1E] hover:text-[#BA1F1F] hover:bg-[#371E1E]/10"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </AlertDialogTrigger>
-                        <AlertDialogContent>
+                        <AlertDialogContent className="bg-background border-[#371E1E]">
                           <AlertDialogHeader>
-                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                            <AlertDialogDescription>
+                            <AlertDialogTitle className="text-foreground">Delete Form</AlertDialogTitle>
+                            <AlertDialogDescription className="text-muted-foreground">
                               This will permanently delete the form "{form.name}" and all its data. This action cannot be undone.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogCancel className="border-border text-foreground">Cancel</AlertDialogCancel>
                             <AlertDialogAction
                               onClick={() => handleDeleteForm(form.id)}
-                              className="bg-red-600 hover:bg-red-700"
+                              className="bg-[#371E1E] hover:bg-[#BA1F1F] text-white"
                             >
                               Delete Form
                             </AlertDialogAction>
@@ -385,16 +386,42 @@ const AdminForms = () => {
                       </div>
                       <div>
                         <span className="font-medium">Created:</span>
-                        <span className="ml-2 text-muted-foreground">{new Date(form.created_at).toLocaleDateString()}</span>
+                        <span className="ml-2 text-muted-foreground">{new Date(form.created_at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/(\d+)/, (match) => {
+                          const day = parseInt(match);
+                          const suffix = day === 1 || day === 21 || day === 31 ? 'st' : day === 2 || day === 22 ? 'nd' : day === 3 || day === 23 ? 'rd' : 'th';
+                          return `${day}${suffix}`;
+                        })}</span>
                       </div>
                     </div>
                     
                     <div className="flex space-x-2">
-                      <Button variant="outline" size="sm" className="flex-1">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1"
+                        onClick={() => {
+                          console.log('Preview form:', form.id);
+                          toast({
+                            title: "Preview",
+                            description: "Form preview functionality will be available soon.",
+                          });
+                        }}
+                      >
                         <Eye className="w-4 h-4 mr-2" />
                         Preview
                       </Button>
-                      <Button variant="outline" size="sm" className="flex-1">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1"
+                        onClick={() => {
+                          console.log('View responses for form:', form.id);
+                          toast({
+                            title: "Responses",
+                            description: "Form responses functionality will be available soon.",
+                          });
+                        }}
+                      >
                         <FileText className="w-4 h-4 mr-2" />
                         Responses
                       </Button>

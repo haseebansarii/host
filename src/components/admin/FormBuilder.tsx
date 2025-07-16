@@ -344,27 +344,41 @@ const FormBuilder = ({ formData, onSave, onCancel }: FormBuilderProps) => {
                         {(field.type === 'select' || field.type === 'radio' || field.type === 'checkbox' || field.type === 'tshirt') && field.options && (
                           <div>
                             <Label className="text-xs">Options</Label>
-                            <div className="space-y-2 mt-1">
-                              {field.options.map((option, optionIndex) => (
+                          <div className="space-y-2 mt-1">
+                            {field.type === 'tshirt' ? (
+                              <div className="grid grid-cols-4 gap-2">
+                                {field.options.map((option, optionIndex) => (
+                                  <div key={optionIndex} className="text-center">
+                                    <Input
+                                      value={option}
+                                      onChange={(e) => updateFieldOption(field.id, optionIndex, e.target.value)}
+                                      className="text-center"
+                                      disabled={field.type === 'tshirt'}
+                                    />
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              field.options.map((option, optionIndex) => (
                                 <div key={optionIndex} className="flex items-center space-x-2">
                                   <Input
                                     value={option}
                                     onChange={(e) => updateFieldOption(field.id, optionIndex, e.target.value)}
                                     className="flex-1"
-                                    disabled={field.type === 'tshirt'}
                                   />
-                                  {field.type !== 'tshirt' && field.options && field.options.length > 1 && (
+                                  {field.options && field.options.length > 1 && (
                                     <Button
                                       variant="ghost"
                                       size="sm"
                                       onClick={() => removeFieldOption(field.id, optionIndex)}
-                                      className="h-8 w-8 p-0 text-red-500"
+                                      className="h-8 w-8 p-0 text-[#371E1E] hover:text-[#BA1F1F] hover:bg-[#371E1E]/10"
                                     >
                                       <Trash2 className="w-3 h-3" />
                                     </Button>
                                   )}
                                 </div>
-                              ))}
+                              ))
+                            )}
                               {field.type !== 'tshirt' && (
                                 <Button
                                   variant="outline"

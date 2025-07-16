@@ -192,7 +192,7 @@ const EventDetails = () => {
             <Link to="/events" className="mr-4">
               <Button variant="outline" size="sm">
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Events
+                Back
               </Button>
             </Link>
           </div>
@@ -296,14 +296,23 @@ const EventDetails = () => {
           <Card>
             <CardContent className="p-6">
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] font-semibold px-8">
+                <Button 
+                  size="lg" 
+                  className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] font-semibold px-8"
+                  onClick={() => {
+                    // Open itinerary modal or navigate to detailed view
+                    console.log('Book Now clicked');
+                  }}
+                >
                   <ShoppingBag className="w-5 h-5 mr-2" />
                   Book Now - {formatPrice(eventData.price, eventData.currency)}
                 </Button>
-                <Button size="lg" variant="outline" className="px-8">
-                  <CreditCard className="w-5 h-5 mr-2" />
-                  Payment Plan Options
-                </Button>
+                <Link to={`/event/${eventData.id}/payment-plan`}>
+                  <Button size="lg" variant="outline" className="px-8">
+                    <CreditCard className="w-5 h-5 mr-2" />
+                    Payment Plan Options
+                  </Button>
+                </Link>
               </div>
               
             </CardContent>

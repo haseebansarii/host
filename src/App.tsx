@@ -50,6 +50,7 @@ const CustomerFavorites = lazy(() => import("./pages/CustomerFavorites"));
 const CustomerManagement = lazy(() => import("./pages/CustomerManagement"));
 const ManageBooking = lazy(() => import("./pages/ManageBooking"));
 const ManagePaymentPlan = lazy(() => import("./pages/ManagePaymentPlan"));
+const PaymentPlanSetup = lazy(() => import("./pages/PaymentPlanSetup"));
 const EventUpdates = lazy(() => import("./pages/EventUpdates"));
 const EventDetails = lazy(() => import("./pages/EventDetails"));
 const ExtraPayment = lazy(() => import("./pages/ExtraPayment"));
@@ -210,11 +211,16 @@ function App() {
                       <ManageBooking />
                     </Suspense>
                   } />
-                  <Route path="/manage-payment-plan" element={
-                    <Suspense fallback={<LoadingSpinner variant="page" />}>
-                      <ManagePaymentPlan />
-                    </Suspense>
-                  } />
+                   <Route path="/manage-payment-plan" element={
+                     <Suspense fallback={<LoadingSpinner variant="page" />}>
+                       <ManagePaymentPlan />
+                     </Suspense>
+                   } />
+                   <Route path="/event/:eventId/payment-plan" element={
+                     <Suspense fallback={<LoadingSpinner variant="page" />}>
+                       <PaymentPlanSetup />
+                     </Suspense>
+                   } />
                   <Route path="/event-updates" element={
                     <Suspense fallback={<LoadingSpinner variant="page" />}>
                       <EventUpdates />
