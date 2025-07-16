@@ -1,5 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import DashboardSidebar from "@/components/DashboardSidebar";
@@ -11,36 +12,8 @@ import { BookingCard } from "@/components/dashboard/BookingCard";
 const Dashboard = () => {
   const { profile } = useAuth();
   
-  // Mock data for demonstration
-  const mockBookings = [
-    {
-      id: 1,
-      event: "Tasmania Paranormal Getaway",
-      date: "12th February 2026",
-      totalPrice: 2400,
-      paid: 800,
-      invoiceNumber: "INV-2024-001",
-      installments: [
-        { date: "Jan 2025", amount: 800, paid: true, paidDate: "15th Jan 2025" },
-        { date: "Feb 2025", amount: 800, paid: false },
-        { date: "Mar 2025", amount: 800, paid: false },
-      ]
-    },
-    {
-      id: 2,
-      event: "USA Paranormal Road Trip",
-      date: "6th November 2026",
-      totalPrice: 3200,
-      paid: 800,
-      invoiceNumber: "INV-2024-002",
-      installments: [
-        { date: "Dec 2025", amount: 800, paid: true, paidDate: "10th Dec 2025" },
-        { date: "Jan 2026", amount: 800, paid: false },
-        { date: "Feb 2026", amount: 800, paid: false },
-        { date: "Mar 2026", amount: 800, paid: false },
-      ]
-    }
-  ];
+  // For now, no bookings - user will book their first events
+  const mockBookings: any[] = [];
 
   const firstName = profile?.full_name?.split(' ')[0] || 'User';
 
@@ -71,7 +44,7 @@ const Dashboard = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-muted-foreground text-sm">Booked Events</p>
-                      <p className="text-2xl font-bold text-foreground">2</p>
+                      <p className="text-2xl font-bold text-foreground">{mockBookings.length}</p>
                     </div>
                     <div className="relative">
                       <Calendar className="w-8 h-8 text-primary" />
@@ -140,13 +113,30 @@ const Dashboard = () => {
                 Your Bookings
               </h2>
               
-              {mockBookings.map((booking) => (
-                <BookingCard
-                  key={booking.id}
-                  booking={booking}
-                  formatCurrency={formatCurrency}
-                />
-              ))}
+              {mockBookings.length > 0 ? (
+                mockBookings.map((booking) => (
+                  <BookingCard
+                    key={booking.id}
+                    booking={booking}
+                    formatCurrency={formatCurrency}
+                  />
+                ))
+              ) : (
+                <Card className="bg-card border-border p-8 text-center">
+                  <CardContent>
+                    <Calendar className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+                    <h3 className="text-lg font-semibold mb-2">No bookings yet</h3>
+                    <p className="text-muted-foreground mb-4">
+                      You haven't booked any paranormal adventures yet. Start exploring our events!
+                    </p>
+                    <Button asChild className="bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
+                      <Link to="/events" state={{ from: '/dashboard' }}>
+                        Browse Events
+                      </Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
             </div>
             </div>
           </div>

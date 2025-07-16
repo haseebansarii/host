@@ -69,14 +69,14 @@ const MembershipModal = ({
           <div className="text-center">
             <Button 
               size="lg" 
-              className="w-full bg-gray-600 text-gray-400 px-8 py-3 text-sm cursor-not-allowed"
-              disabled
+              className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008] px-8 py-3 text-sm"
               onClick={() => {
-                // Disabled for construction
+                onClose();
+                onShowAuth();
               }}
             >
               <Crown className="w-5 h-5 mr-2" />
-              Registrations Currently Closed
+              Join Now - Become a VIP Member
             </Button>
           </div>
         </div>

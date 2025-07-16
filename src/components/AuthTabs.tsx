@@ -7,6 +7,7 @@ import { Star, LogIn } from "lucide-react";
 import MembershipModal from "./MembershipModal";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
+import ForgotPasswordForm from "./ForgotPasswordForm";
 
 interface AuthTabsProps {
   defaultTab?: string;
@@ -16,11 +17,33 @@ const AuthTabs = ({
   defaultTab = 'register'
 }: AuthTabsProps) => {
   const [showMembershipModal, setShowMembershipModal] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
+
+  if (showForgotPassword) {
+    return (
+      <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
+        <CardHeader>
+          <CardTitle className="text-center text-foreground">Reset Password</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ForgotPasswordForm onBack={() => setShowForgotPassword(false)} />
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <>
-      <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto">
-        <CardHeader className="text-center">
+      <Card className="bg-card border-border animate-fade-in-up max-w-md mx-auto max-h-[90vh] overflow-y-auto relative">
+        <CardHeader className="text-center relative">
+          <button 
+            onClick={() => window.history.back()}
+            className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
           <CardTitle className="text-foreground text-lg">Access the Paranormal Holiday Portal</CardTitle>
           <p className="text-muted-foreground text-sm">Create your account to start your paranormal journey.</p>
         </CardHeader>
@@ -44,7 +67,7 @@ const AuthTabs = ({
             </TabsList>
             
             <TabsContent value="login" className="space-y-4 mt-6">
-              <LoginForm />
+              <LoginForm onForgotPassword={() => setShowForgotPassword(true)} />
             </TabsContent>
             
             <TabsContent value="register" className="space-y-4 mt-6">

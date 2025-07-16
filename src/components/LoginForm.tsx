@@ -8,7 +8,11 @@ import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 
-const LoginForm = () => {
+interface LoginFormProps {
+  onForgotPassword: () => void;
+}
+
+const LoginForm = ({ onForgotPassword }: LoginFormProps) => {
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
@@ -47,35 +51,47 @@ const LoginForm = () => {
   };
 
   return (
-    <form onSubmit={handleLogin} className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="login-email">Email</Label>
-        <Input 
-          id="login-email" 
-          type="email" 
-          placeholder="Enter your email" 
-          value={loginEmail} 
-          onChange={(e) => setLoginEmail(e.target.value)} 
-          required 
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="login-password">Password</Label>
-        <Input 
-          id="login-password" 
-          type="password" 
-          placeholder="Enter your password" 
-          value={loginPassword} 
-          onChange={(e) => setLoginPassword(e.target.value)} 
-          showPasswordToggle={true}
-          required 
-        />
-      </div>
+    <>
+      <form onSubmit={handleLogin} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="login-email">Email</Label>
+          <Input 
+            id="login-email" 
+            type="email" 
+            placeholder="Enter your email" 
+            value={loginEmail} 
+            onChange={(e) => setLoginEmail(e.target.value)} 
+            required 
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="login-password">Password</Label>
+          <Input 
+            id="login-password" 
+            type="password" 
+            placeholder="Enter your password" 
+            value={loginPassword} 
+            onChange={(e) => setLoginPassword(e.target.value)} 
+            showPasswordToggle={true}
+            required 
+          />
+        </div>
         <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]" disabled={loginLoading}>
           <LogIn className="w-4 h-4 mr-2" />
           {loginLoading ? "Signing In..." : "Sign In"}
         </Button>
-    </form>
+      </form>
+      
+      <div className="text-center mt-4">
+        <button
+          type="button"
+          onClick={onForgotPassword}
+          className="text-sm text-muted-foreground hover:text-foreground underline"
+        >
+          Forgot your password?
+        </button>
+      </div>
+    </>
   );
 };
 

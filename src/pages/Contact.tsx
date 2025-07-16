@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import VerticalSidebar from "@/components/VerticalSidebar";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -19,10 +20,41 @@ const Contact = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const canGoBack = location.state?.from === '/dashboard';
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
+    setSubmitting(true);
+    
+    try {
+      const response = await fetch('/api/send-contact-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message sent!",
+          description: "Thank you for your message. We'll get back to you soon!",
+        });
+        // Clear form
+        setFormData({ name: '', email: '', phone: '', message: '' });
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
+      toast({
+        title: "Error sending message",
+        description: "Please try again later or contact us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -67,7 +99,19 @@ const Contact = () => {
                   
                   <div className="space-y-2">
                     <Label htmlFor="phone">Phone</Label>
-                    <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} className="bg-background border-input" />
+                    <Input 
+                      id="phone" 
+                      name="phone" 
+                      type="tel" 
+                      value={formData.phone} 
+                      onChange={(e) => {
+                        // Only allow digits, spaces, hyphens, parentheses, and plus sign
+                        const value = e.target.value.replace(/[^0-9\s\-\(\)\+]/g, '');
+                        setFormData({ ...formData, phone: value });
+                      }}
+                      placeholder="+61 400 000 000"
+                      className="bg-background border-input" 
+                    />
                   </div>
                   
                   <div className="space-y-2">
@@ -75,9 +119,9 @@ const Contact = () => {
                     <Textarea id="message" name="message" required rows={6} value={formData.message} onChange={handleChange} className="bg-background border-input resize-none" />
                   </div>
                   
-                  <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]">
+                  <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]" disabled={submitting}>
                     <Send className="w-4 h-4 mr-2" />
-                    Send Message
+                    {submitting ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </CardContent>

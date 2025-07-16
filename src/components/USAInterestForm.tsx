@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 interface USAInterestFormProps {
   isOpen: boolean;
@@ -20,15 +21,41 @@ const USAInterestForm = ({ isOpen, onClose }: USAInterestFormProps) => {
   });
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+  
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    toast({
-      title: "Interest Registered!",
-      description: "Thank you for your interest in our USA Paranormal Road Trip. We'll be in touch soon!",
-    });
-    setFormData({ name: "", email: "", phone: "", message: "" });
-    onClose();
+    setSubmitting(true);
+    
+    try {
+      const { error } = await supabase
+        .from('waitlist_submissions')
+        .insert({
+          event_name: 'USA Paranormal Road Trip',
+          full_name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          notes: formData.message
+        });
+
+      if (error) throw error;
+
+      toast({
+        title: "Interest Registered!",
+        description: "Thank you for your interest in our USA Paranormal Road Trip. We'll be in touch soon!",
+      });
+      setFormData({ name: "", email: "", phone: "", message: "" });
+      onClose();
+    } catch (error) {
+      console.error('Error submitting waitlist:', error);
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -88,8 +115,8 @@ const USAInterestForm = ({ isOpen, onClose }: USAInterestFormProps) => {
             />
           </div>
           
-          <Button type="submit" className="w-full">
-            Join the Adventure
+          <Button type="submit" className="w-full bg-[#403514] hover:bg-[#403514]/90 text-[#E7B008]" disabled={submitting}>
+            {submitting ? "Submitting..." : "Join the Adventure"}
           </Button>
         </form>
       </DialogContent>
