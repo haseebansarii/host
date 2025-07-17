@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,6 +67,10 @@ const FormBuilder = ({ formData, onSave, onCancel }: FormBuilderProps) => {
     fields: []
   });
 
+  const [draggedField, setDraggedField] = useState<string | null>(null);
+  const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
+  const [selectedTShirtSizes, setSelectedTShirtSizes] = useState<string[]>([]);
+
   const addField = (type: FormField['type']) => {
     const newField: FormField = {
       id: Math.random().toString(36).substr(2, 9),
@@ -81,6 +85,58 @@ const FormBuilder = ({ formData, onSave, onCancel }: FormBuilderProps) => {
       ...prev,
       fields: [...prev.fields, newField]
     }));
+  };
+
+  // Drag and drop handlers
+  const handleDragStart = useCallback((e: React.DragEvent, fieldId: string) => {
+    setDraggedField(fieldId);
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", "");
+  }, []);
+
+  const handleDragOver = useCallback((e: React.DragEvent, index: number) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    setDragOverIndex(index);
+  }, []);
+
+  const handleDragLeave = useCallback(() => {
+    setDragOverIndex(null);
+  }, []);
+
+  const handleDrop = useCallback((e: React.DragEvent, targetIndex: number) => {
+    e.preventDefault();
+    if (!draggedField) return;
+
+    const sourceIndex = form.fields.findIndex(field => field.id === draggedField);
+    if (sourceIndex === -1 || sourceIndex === targetIndex) return;
+
+    const newFields = [...form.fields];
+    const [draggedItem] = newFields.splice(sourceIndex, 1);
+    const insertIndex = sourceIndex < targetIndex ? targetIndex - 1 : targetIndex;
+    newFields.splice(insertIndex, 0, draggedItem);
+
+    // Update sort_order
+    const reorderedFields = newFields.map((field, index) => ({
+      ...field,
+      sort_order: index
+    }));
+
+    setForm(prev => ({
+      ...prev,
+      fields: reorderedFields
+    }));
+
+    setDraggedField(null);
+    setDragOverIndex(null);
+  }, [draggedField, form.fields]);
+
+  const handleTShirtSizeToggle = (size: string) => {
+    setSelectedTShirtSizes(prev => 
+      prev.includes(size) 
+        ? prev.filter(s => s !== size)
+        : [...prev, size]
+    );
   };
 
   const updateField = (fieldId: string, updates: Partial<FormField>) => {
@@ -287,116 +343,138 @@ const FormBuilder = ({ formData, onSave, onCancel }: FormBuilderProps) => {
           ) : (
             <div className="space-y-3">
               {form.fields.map((field, index) => (
-                <Card key={field.id} className="bg-muted/50 border-border">
-                  <CardContent className="p-4">
-                    <div className="flex items-start space-x-3">
-                      <GripVertical className="w-4 h-4 text-muted-foreground mt-2 cursor-move" />
-                      
-                      <div className="flex-1 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <Badge variant="secondary">
-                            {field.type === 'tshirt' ? 'T-shirt Size' : field.type}
-                          </Badge>
-                          <div className="flex items-center space-x-2">
-                            <div className="flex items-center space-x-1">
-                              <Switch
-                                checked={field.required}
-                                onCheckedChange={(checked) => updateField(field.id, { required: checked })}
+                <div
+                  key={field.id}
+                  onDragOver={(e) => handleDragOver(e, index)}
+                  onDragLeave={handleDragLeave}
+                  onDrop={(e) => handleDrop(e, index)}
+                  className={`relative ${dragOverIndex === index ? 'border-t-2 border-yellow-400' : ''}`}
+                >
+                  <Card 
+                    className={`bg-muted/50 border-border transition-all duration-200 ${
+                      draggedField === field.id ? 'opacity-50 scale-105 shadow-lg' : ''
+                    }`}
+                    draggable
+                    onDragStart={(e) => handleDragStart(e, field.id)}
+                  >
+                    <CardContent className="p-4">
+                      <div className="flex items-start space-x-3">
+                        <GripVertical className="w-5 h-5 text-muted-foreground mt-2 cursor-move" />
+                        
+                        <div className="flex-1 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <Badge variant="secondary">
+                              {field.type === 'tshirt' ? 'T-shirt Size' : field.type}
+                            </Badge>
+                            <div className="flex items-center space-x-2">
+                              <div className="flex items-center space-x-1">
+                                <Switch
+                                  checked={field.required}
+                                  onCheckedChange={(checked) => updateField(field.id, { required: checked })}
+                                  disabled={field.type === 'tshirt'}
+                                />
+                                <Label className="text-xs">Required</Label>
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => removeField(field.id)}
+                                className="h-8 w-8 p-0 text-[#E53935] hover:text-[#E53935] hover:bg-[#371E1E]"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <Label className="text-xs">Label</Label>
+                              <Input
+                                value={field.label}
+                                onChange={(e) => updateField(field.id, { label: e.target.value })}
+                                placeholder="Enter field label"
+                                className="mt-1"
                                 disabled={field.type === 'tshirt'}
                               />
-                              <Label className="text-xs">Required</Label>
                             </div>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => removeField(field.id)}
-                              className="h-6 w-6 p-0 text-red-500 hover:text-red-600"
-                            >
-                              <Trash2 className="w-3 h-3" />
-                            </Button>
+                            
+                            {(field.type === 'text' || field.type === 'textarea' || field.type === 'email' || field.type === 'phone') && (
+                              <div>
+                                <Label className="text-xs">Placeholder</Label>
+                                <Input
+                                  value={field.placeholder || ''}
+                                  onChange={(e) => updateField(field.id, { placeholder: e.target.value })}
+                                  placeholder="Enter placeholder text"
+                                  className="mt-1"
+                                />
+                              </div>
+                            )}
                           </div>
-                        </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          <div>
-                            <Label className="text-xs">Label</Label>
-                            <Input
-                              value={field.label}
-                              onChange={(e) => updateField(field.id, { label: e.target.value })}
-                              className="mt-1"
-                              disabled={field.type === 'tshirt'}
-                            />
-                          </div>
-                          
-                          {(field.type === 'text' || field.type === 'textarea' || field.type === 'email' || field.type === 'phone') && (
+                          {/* Options for select, radio, checkbox fields */}
+                          {(field.type === 'select' || field.type === 'radio' || field.type === 'checkbox' || field.type === 'tshirt') && field.options && (
                             <div>
-                              <Label className="text-xs">Placeholder</Label>
-                              <Input
-                                value={field.placeholder || ''}
-                                onChange={(e) => updateField(field.id, { placeholder: e.target.value })}
-                                className="mt-1"
-                              />
+                              <Label className="text-xs">Options</Label>
+                              <div className="space-y-2 mt-1">
+                                {field.type === 'tshirt' ? (
+                                  <div className="flex flex-wrap gap-1">
+                                    {field.options.map((option, optionIndex) => (
+                                      <Button
+                                        key={optionIndex}
+                                        variant={selectedTShirtSizes.includes(option) ? "default" : "outline"}
+                                        size="sm"
+                                        onClick={() => handleTShirtSizeToggle(option)}
+                                        className={`text-xs px-2 py-1 min-w-[40px] ${
+                                          selectedTShirtSizes.includes(option) 
+                                            ? 'border-[#FFD700] text-[#FFD700] bg-transparent hover:bg-[#FFD700]/10' 
+                                            : 'hover:border-[#FFD700] hover:text-[#FFD700]'
+                                        }`}
+                                      >
+                                        {option}
+                                      </Button>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  field.options.map((option, optionIndex) => (
+                                    <div key={optionIndex} className="flex items-center space-x-2">
+                                      <Input
+                                        value={option}
+                                        onChange={(e) => updateFieldOption(field.id, optionIndex, e.target.value)}
+                                        placeholder="Enter option text"
+                                        className="flex-1"
+                                      />
+                                      {field.options && field.options.length > 1 && (
+                                        <Button
+                                          variant="ghost"
+                                          size="sm"
+                                          onClick={() => removeFieldOption(field.id, optionIndex)}
+                                          className="h-8 w-8 p-0 text-[#E53935] hover:text-[#E53935] hover:bg-[#371E1E]"
+                                        >
+                                          <Trash2 className="w-3 h-3" />
+                                        </Button>
+                                      )}
+                                    </div>
+                                  ))
+                                )}
+                                {field.type !== 'tshirt' && (
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => addFieldOption(field.id)}
+                                    className="w-full"
+                                  >
+                                    <Plus className="w-3 h-3 mr-1" />
+                                    Add Option
+                                  </Button>
+                                )}
+                              </div>
                             </div>
                           )}
                         </div>
-
-                        {/* Options for select, radio, checkbox fields */}
-                        {(field.type === 'select' || field.type === 'radio' || field.type === 'checkbox' || field.type === 'tshirt') && field.options && (
-                          <div>
-                            <Label className="text-xs">Options</Label>
-                          <div className="space-y-2 mt-1">
-                            {field.type === 'tshirt' ? (
-                              <div className="grid grid-cols-4 gap-2">
-                                {field.options.map((option, optionIndex) => (
-                                  <div key={optionIndex} className="text-center">
-                                    <Input
-                                      value={option}
-                                      onChange={(e) => updateFieldOption(field.id, optionIndex, e.target.value)}
-                                      className="text-center"
-                                      disabled={field.type === 'tshirt'}
-                                    />
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              field.options.map((option, optionIndex) => (
-                                <div key={optionIndex} className="flex items-center space-x-2">
-                                  <Input
-                                    value={option}
-                                    onChange={(e) => updateFieldOption(field.id, optionIndex, e.target.value)}
-                                    className="flex-1"
-                                  />
-                                  {field.options && field.options.length > 1 && (
-                                    <Button
-                                      variant="ghost"
-                                      size="sm"
-                                      onClick={() => removeFieldOption(field.id, optionIndex)}
-                                      className="h-8 w-8 p-0 text-[#371E1E] hover:text-[#BA1F1F] hover:bg-[#371E1E]/10"
-                                    >
-                                      <Trash2 className="w-3 h-3" />
-                                    </Button>
-                                  )}
-                                </div>
-                              ))
-                            )}
-                              {field.type !== 'tshirt' && (
-                                <Button
-                                  variant="outline"
-                                  size="sm"
-                                  onClick={() => addFieldOption(field.id)}
-                                  className="w-full"
-                                >
-                                  <Plus className="w-3 h-3 mr-1" />
-                                  Add Option
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-                        )}
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </div>
               ))}
             </div>
           )}

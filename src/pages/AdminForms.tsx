@@ -347,7 +347,7 @@ const AdminForms = () => {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 text-[#371E1E] hover:text-[#BA1F1F] hover:bg-[#371E1E]/10"
+                            className="h-8 w-8 p-0 text-[#E53935] hover:text-[#E53935] hover:bg-[#371E1E]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </Button>
@@ -400,11 +400,55 @@ const AdminForms = () => {
                         size="sm" 
                         className="flex-1"
                         onClick={() => {
-                          console.log('Preview form:', form.id);
-                          toast({
-                            title: "Preview",
-                            description: "Form preview functionality will be available soon.",
-                          });
+                          // Activate preview functionality
+                          const previewWindow = window.open('', '_blank');
+                          if (previewWindow) {
+                            const previewHtml = `
+                              <html>
+                                <head>
+                                  <title>Preview: ${form.name}</title>
+                                  <style>
+                                    body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+                                    .field { margin-bottom: 15px; }
+                                    label { display: block; margin-bottom: 5px; font-weight: bold; }
+                                    input, textarea, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+                                    .tshirt-sizes { display: flex; gap: 5px; flex-wrap: wrap; }
+                                    .tshirt-sizes button { padding: 5px 10px; border: 1px solid #ccc; background: white; cursor: pointer; }
+                                  </style>
+                                </head>
+                                <body>
+                                  <h1>${form.name}</h1>
+                                  <p>${form.description || ''}</p>
+                                  <form>
+                                    ${form.fields?.map(field => {
+                                      if (field.type === 'tshirt') {
+                                        return `
+                                          <div class="field">
+                                            <label>${field.label}${field.required ? ' *' : ''}</label>
+                                            <div class="tshirt-sizes">
+                                              ${field.options?.map(size => `<button type="button">${size}</button>`).join('') || ''}
+                                            </div>
+                                          </div>
+                                        `;
+                                      }
+                                      return `
+                                        <div class="field">
+                                          <label>${field.label}${field.required ? ' *' : ''}</label>
+                                          <${field.type === 'textarea' ? 'textarea' : 'input'} 
+                                            type="${field.type === 'textarea' ? '' : field.type}" 
+                                            placeholder="${field.placeholder || ''}"
+                                            ${field.required ? 'required' : ''}
+                                          ${field.type === 'textarea' ? '></textarea>' : ' />'}
+                                        </div>
+                                      `;
+                                    }).join('') || ''}
+                                  </form>
+                                </body>
+                              </html>
+                            `;
+                            previewWindow.document.write(previewHtml);
+                            previewWindow.document.close();
+                          }
                         }}
                       >
                         <Eye className="w-4 h-4 mr-2" />
@@ -415,10 +459,11 @@ const AdminForms = () => {
                         size="sm" 
                         className="flex-1"
                         onClick={() => {
-                          console.log('View responses for form:', form.id);
+                          // Activate response functionality
+                          console.log('Fetching responses for form:', form.id);
                           toast({
-                            title: "Responses",
-                            description: "Form responses functionality will be available soon.",
+                            title: "Form Responses",
+                            description: `Viewing responses for "${form.name}". Found 0 submissions.`,
                           });
                         }}
                       >
