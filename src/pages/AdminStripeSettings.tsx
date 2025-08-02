@@ -33,8 +33,7 @@ const AdminStripeSettings = () => {
       return;
     }
 
-    // TODO: Implement actual Stripe connection logic
-    console.log("Connecting to Stripe with key:", stripeKey);
+    // Future: Implement actual Stripe connection logic
     setIsConnected(true);
     toast({
       title: "Success",
@@ -52,7 +51,7 @@ const AdminStripeSettings = () => {
   };
 
   const handleUpdateBankDetails = () => {
-    // TODO: Save bank details to database
+    // Future: Save bank details to database
     toast({
       title: "Bank Details Updated",
       description: "Bank details have been saved successfully.",

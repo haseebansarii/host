@@ -49,7 +49,6 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             id="title"
             value={formData.title}
             onChange={(e) => {
-              console.log('Title changed to:', e.target.value);
               setFormData({ ...formData, title: e.target.value });
             }}
             placeholder="Enter event title"
@@ -74,7 +73,6 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
           id="description"
           value={formData.description || ""}
           onChange={(e) => {
-            console.log('Description changed to:', e.target.value);
             setFormData({ ...formData, description: e.target.value });
           }}
           placeholder="Enter event description"
@@ -118,7 +116,6 @@ const EventBasicInfo = ({ formData, setFormData, handleDateSelect }: EventBasicI
             type="number"
             value={formData.maxRegistrations}
             onChange={(e) => {
-              console.log('Max registrations changed to:', e.target.value);
               setFormData({ ...formData, maxRegistrations: e.target.value });
             }}
             placeholder="e.g., 20"

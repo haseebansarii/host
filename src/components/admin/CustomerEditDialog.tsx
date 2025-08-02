@@ -34,7 +34,6 @@ const CustomerEditDialog = ({ open, onOpenChange, customer }: CustomerEditDialog
   }, [customer, open]);
 
   const handleSave = () => {
-    console.log("Saving customer:", formData);
     toast({
       title: "Customer Updated",
       description: "Customer information has been successfully updated.",

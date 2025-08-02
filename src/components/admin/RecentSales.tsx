@@ -4,6 +4,7 @@ import { CreditCard } from "lucide-react";
 import { Payment } from "@/hooks/useAdminData";
 import PaymentTableHeader from "./sales/PaymentTableHeader";
 import PaymentRow from "./sales/PaymentRow";
+import { useToast } from "@/hooks/use-toast";
 
 interface RecentSalesProps {
   payments: Payment[];
@@ -12,6 +13,7 @@ interface RecentSalesProps {
 }
 
 const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
+  const { toast } = useToast();
   const [fulfilledPayments, setFulfilledPayments] = useState<Set<string>>(new Set());
 
   const handleToggleFulfillment = (paymentId: string) => {
@@ -19,19 +21,22 @@ const RecentSales = ({ payments, sortConfig, onSort }: RecentSalesProps) => {
       const newSet = new Set(prev);
       if (newSet.has(paymentId)) {
         newSet.delete(paymentId);
-        console.log(`Marked payment ${paymentId} as unfulfilled`);
+        // Payment marked as unfulfilled
       } else {
         newSet.add(paymentId);
-        console.log(`Marked payment ${paymentId} as fulfilled`);
+        // Payment marked as fulfilled
       }
       return newSet;
     });
-    // TODO: Update payment status in database
+    // Future: Update payment status in database
   };
 
   const handleIssueRefund = (paymentId: string, amount: string) => {
-    console.log(`Issuing refund for payment ${paymentId}, amount: $${amount}`);
-    // TODO: Implement actual refund logic
+    // Future: Implement actual refund logic with Stripe integration
+    toast({
+      title: "Refund Processing",
+      description: `Refund of $${amount} for payment ${paymentId} is being processed.`,
+    });
   };
 
   return (

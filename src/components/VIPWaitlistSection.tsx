@@ -50,13 +50,13 @@ const VIPWaitlistSection = () => {
   };
 
   return (
-    <section className="px-6 py-16 bg-black">
+    <section className="px-6 py-16 bg-card">
       <div className="max-w-4xl mx-auto text-center">
         <div className="flex items-center justify-center mb-4">
-          <Mail className="w-8 h-8 text-white mr-3" />
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Join the VIP Waitlist</h2>
+          <Mail className="w-8 h-8 text-card-foreground mr-3" />
+          <h2 className="text-3xl md:text-4xl font-bold text-card-foreground">Join the VIP Waitlist</h2>
         </div>
-        <p className="text-xl text-white mb-8">
+        <p className="text-xl text-card-foreground mb-8">
           Be the first to know where and when our events are happening and early bird discounts.
         </p>
         
@@ -71,13 +71,13 @@ const VIPWaitlistSection = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="bg-white border-white text-black focus:border-white"
+                className="bg-background border-input text-foreground"
               />
             </div>
             <Button 
               type="submit" 
               disabled={isSubmitting}
-              className="bg-white hover:bg-gray-100 text-black px-8"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 px-8"
             >
               {isSubmitting ? "Joining..." : "Join Waitlist"}
             </Button>

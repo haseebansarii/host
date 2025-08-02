@@ -35,7 +35,7 @@ const EventImageCarousel = ({ images, eventName, className = "" }: EventImageCar
           <Button
             variant="outline"
             size="icon"
-            className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 hover:bg-white"
+            className="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background/80 hover:bg-background"
             onClick={prevImage}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -44,7 +44,7 @@ const EventImageCarousel = ({ images, eventName, className = "" }: EventImageCar
           <Button
             variant="outline"
             size="icon"
-            className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-white/80 hover:bg-white"
+            className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-background/80 hover:bg-background"
             onClick={nextImage}
           >
             <ChevronRight className="h-4 w-4" />
@@ -55,7 +55,7 @@ const EventImageCarousel = ({ images, eventName, className = "" }: EventImageCar
               <button
                 key={index}
                 className={`w-2 h-2 rounded-full transition-colors ${
-                  index === currentIndex ? 'bg-white' : 'bg-white/50'
+                  index === currentIndex ? 'bg-primary-foreground' : 'bg-primary-foreground/50'
                 }`}
                 onClick={() => setCurrentIndex(index)}
               />

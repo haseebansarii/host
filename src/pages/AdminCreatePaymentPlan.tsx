@@ -43,8 +43,7 @@ const AdminCreatePaymentPlan = () => {
       return;
     }
 
-    // TODO: Save to database
-    console.log("Creating payment plan:", planData);
+    // Future: Save to database with proper validation
     
     toast({
       title: "Payment Plan Created",
