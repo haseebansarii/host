@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { supabase } from '@/lib/supabase';
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Send, ArrowLeft } from "lucide-react";
@@ -23,39 +24,84 @@ const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitting(true);
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   setSubmitting(true);
     
-    try {
-      const response = await fetch('/api/send-contact-email', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+  //   try {
+  //     const response = await fetch('/api/send-contact-email', {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //       },
+  //       body: JSON.stringify(formData),
+  //     });
 
-      if (response.ok) {
-        toast({
-          title: "Message sent!",
-          description: "Thank you for your message. We'll get back to you soon!",
-        });
-        // Clear form
-        setFormData({ name: '', email: '', phone: '', message: '' });
-      } else {
-        throw new Error('Failed to send message');
-      }
-    } catch (error) {
-      toast({
-        title: "Error sending message",
-        description: "Please try again later or contact us directly.",
-        variant: "destructive",
-      });
-    } finally {
-      setSubmitting(false);
-    }
-  };
+  //     if (response.ok) {
+  //       toast({
+  //         title: "Message sent!",
+  //         description: "Thank you for your message. We'll get back to you soon!",
+  //       });
+  //       // Clear form
+  //       setFormData({ name: '', email: '', phone: '', message: '' });
+  //     } else {
+  //       throw new Error('Failed to send message');
+  //     }
+  //   } catch (error) {
+  //     toast({
+  //       title: "Error sending message",
+  //       description: "Please try again later or contact us directly.",
+  //       variant: "destructive",
+  //     });
+  //   } finally {
+  //     setSubmitting(false);
+  //   }
+  // };
+
+
+
+// ...existing code...
+
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setSubmitting(true);
+  
+  try {
+    const { error } = await supabase
+      .from('contact_messages')
+      .insert([{
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone || null, // Handle empty phone numbers
+        message: formData.message
+      }]);
+
+    if (error) throw error;
+
+    toast({
+      title: "Message sent!",
+      description: "Thank you for your message. We'll get back to you soon!",
+    });
+    // Clear form
+    setFormData({ name: '', email: '', phone: '', message: '' });
+  } catch (error) {
+    console.error('Contact form error:', error);
+    toast({
+      title: "Error sending message",
+      description: "Please try again later or contact us directly.",
+      variant: "destructive",
+    });
+  } finally {
+    setSubmitting(false);
+  }
+};
+
+// ...existing code...
+
+
+
+
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
